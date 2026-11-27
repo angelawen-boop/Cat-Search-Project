@@ -1,0 +1,137 @@
+[2026-11-27T10:11:42.875Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-11-27T10:11:42.879Z] Cat Watch Sweep Prototype — starting
+[2026-11-27T10:11:42.879Z] Lookback floor: 2024-07-01
+[2026-11-27T10:11:42.882Z] Routine sweep: morgan read shows on, upcoming or closed since 2026-05-27 (--full for everything back to the floor).
+[2026-11-27T10:11:42.882Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_211142
+[2026-11-27T10:11:42.882Z] Machine: home (no proxy, so this is not the container)
+[2026-11-27T10:11:42.882Z] Venues this run: morgan
+[2026-11-27T10:11:42.884Z] 
+[2026-11-27T10:11:42.884Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:11:42.884Z]   PACING — her machine
+[2026-11-27T10:11:42.885Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:11:42.885Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-11-27T10:11:42.885Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-11-27T10:11:42.886Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-11-27T10:11:42.886Z]   In the Chrome you opened and left open, in a tab of its own (mode B): morgan
+[2026-11-27T10:11:42.901Z]   morgan: behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Fri, 27 Nov, 9:08 pm Sydney. Quiet period until Sat, 28 Nov, 9:08 pm Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-11-27T10:11:42.903Z]   Venues this run: morgan
+[2026-11-27T10:11:42.905Z] Proxy: (none — direct egress assumed)
+[2026-11-27T10:11:42.906Z]   Expected on an ordinary machine; Chromium will connect directly.
+[2026-11-27T10:11:42.907Z]   In a Claude Code container this means every venue will fail to load.
+[2026-11-27T10:11:42.910Z] Chromium: /home/awen/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+[2026-11-27T10:11:43.217Z] Running 0 venue(s) headless, 0 at a time (one page at a time within each venue)
+[2026-11-27T10:11:43.218Z] Running 1 venue(s) in a visible Chrome, one after another: morgan
+[2026-11-27T10:11:43.500Z] [morgan] 
+[2026-11-27T10:11:43.501Z] [morgan] ────────────────────────────────────────────────────────────
+[2026-11-27T10:11:43.501Z] [morgan]   MORGAN — Morgan Library & Museum, New York
+[2026-11-27T10:11:43.501Z] [morgan] ────────────────────────────────────────────────────────────
+[2026-11-27T10:11:43.502Z] [morgan]   Fetching current: https://www.themorgan.org/exhibitions/current
+[2026-11-27T10:11:43.512Z] [morgan]   robots.txt (www.themorgan.org, kept copy of 2026-11-27): states no delay, 0 path(s) off-limits
+[2026-11-27T10:11:43.518Z] [morgan]   paced: request 1 via Cloudflare
+[2026-11-27T10:11:47.092Z] [morgan]     ongoing (permanent), excluded: J. Pierpont Morgan's Library
+[2026-11-27T10:11:47.094Z] [morgan]   current: 5 links seen -> 0 navigation, 0 already-seen URL, 1 ongoing/permanent -> 4 collected (0 of them with no readable title)
+[2026-11-27T10:11:47.108Z] [morgan]   Fetching upcoming: https://www.themorgan.org/exhibitions/upcoming
+[2026-11-27T10:12:19.549Z] [morgan]   paced: request 2 via Cloudflare, after 32s
+[2026-11-27T10:12:22.667Z] [morgan]   upcoming: 7 links seen -> 0 navigation, 0 already-seen URL -> 7 collected (0 of them with no readable title)
+[2026-11-27T10:12:22.674Z] [morgan]   Fetching past 2025-2026: https://www.themorgan.org/exhibitions/past/2025-2026
+[2026-11-27T10:12:57.150Z] [morgan]   paced: request 3 via Cloudflare, after 34s
+[2026-11-27T10:13:02.136Z] [morgan]     not a temporary exhibition (venue rule), excluded: Collections Spotlight, Summer 2026
+[2026-11-27T10:13:02.392Z] [morgan]   past 2025-2026: 10 links seen -> 0 navigation, 0 already-seen URL, 1 labelled permanent by the venue -> 9 collected (0 of them with no readable title)
+[2026-11-27T10:13:02.392Z] [morgan]   Fetching past 2024-2025: https://www.themorgan.org/exhibitions/past/2024-2025
+[2026-11-27T10:13:27.821Z] [morgan]   paced: request 4 via Cloudflare, after 25s
+[2026-11-27T10:13:31.021Z] [morgan]   past 2024-2025: 3 links seen -> 0 navigation, 0 already-seen URL -> 3 collected (0 of them with no readable title)
+[2026-11-27T10:13:31.022Z] [morgan]   Fetching past 2023-2024: https://www.themorgan.org/exhibitions/past/2023-2024
+[2026-11-27T10:13:54.728Z] [morgan]   paced: request 5 via Cloudflare, after 24s
+[2026-11-27T10:13:58.258Z] [morgan]   past 2023-2024: 10 links seen -> 0 navigation, 0 already-seen URL -> 10 collected (0 of them with no readable title)
+[2026-11-27T10:13:58.259Z] [morgan]   Fetching past 2025-2026 p1: https://www.themorgan.org/exhibitions/past/2025-2026?page=1
+[2026-11-27T10:14:23.593Z] [morgan]   paced: request 6 via Cloudflare, after 25s
+[2026-11-27T10:14:27.009Z] [morgan]     not a temporary exhibition (venue rule), excluded: Collections Spotlight, Spring 2026
+[2026-11-27T10:14:27.196Z] [morgan]     not a temporary exhibition (venue rule), excluded: Collections Spotlight, Fall 2025
+[2026-11-27T10:14:27.363Z] [morgan]   past 2025-2026 p1: 10 links seen -> 0 navigation, 0 already-seen URL, 2 labelled permanent by the venue -> 8 collected (0 of them with no readable title)
+[2026-11-27T10:14:27.363Z] [morgan]   Fetching past 2024-2025 p1: https://www.themorgan.org/exhibitions/past/2024-2025?page=1
+[2026-11-27T10:14:50.201Z] [morgan]   paced: request 7 via Cloudflare, after 23s
+[2026-11-27T10:14:53.138Z] [morgan]   past 2024-2025 p1: 0 links seen -> 0 navigation, 0 already-seen URL -> 0 collected (0 of them with no readable title)
+[2026-11-27T10:14:53.138Z] [morgan]   PAGINATION end: past 2024-2025 p1 added no new exhibitions
+[2026-11-27T10:14:53.138Z] [morgan]   Fetching past 2023-2024 p1: https://www.themorgan.org/exhibitions/past/2023-2024?page=1
+[2026-11-27T10:15:24.760Z] [morgan]   paced: request 8 via Cloudflare, after 32s
+[2026-11-27T10:15:27.972Z] [morgan]     not a temporary exhibition (venue rule), excluded: Collections Spotlight, Fall 2023 / Winter 2024
+[2026-11-27T10:15:27.973Z] [morgan]   past 2023-2024 p1: 6 links seen -> 0 navigation, 0 already-seen URL, 1 labelled permanent by the venue -> 5 collected (0 of them with no readable title)
+[2026-11-27T10:15:27.973Z] [morgan]   PAGINATION end: past 2023-2024 p1 — its newest exhibition closed 2024-04-21, before the 2024-07-01 floor, so every later page is older still
+[2026-11-27T10:15:27.973Z] [morgan]   Fetching past 2025-2026 p2: https://www.themorgan.org/exhibitions/past/2025-2026?page=2
+[2026-11-27T10:16:03.109Z] [morgan]   paced: request 9 via Cloudflare, after 35s
+[2026-11-27T10:16:06.617Z] [morgan]     not a temporary exhibition (venue rule), excluded: Collections Spotlight, Summer 2025
+[2026-11-27T10:16:06.851Z] [morgan]     not a temporary exhibition (venue rule), excluded: Collections Spotlight, Spring 2025
+[2026-11-27T10:16:06.852Z] [morgan]   past 2025-2026 p2: 9 links seen -> 0 navigation, 0 already-seen URL, 2 labelled permanent by the venue -> 7 collected (0 of them with no readable title)
+[2026-11-27T10:16:06.852Z] [morgan]   Fetching past 2025-2026 p3: https://www.themorgan.org/exhibitions/past/2025-2026?page=3
+[2026-11-27T10:16:35.499Z] [morgan]   paced: request 10 via Cloudflare, after 29s
+[2026-11-27T10:16:38.454Z] [morgan]   past 2025-2026 p3: 0 links seen -> 0 navigation, 0 already-seen URL -> 0 collected (0 of them with no readable title)
+[2026-11-27T10:16:38.455Z] [morgan]   PAGINATION end: past 2025-2026 p3 added no new exhibitions
+[2026-11-27T10:16:38.456Z] [morgan]   lookback (listing): kept 46, dropped 7 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-11-27T10:16:38.459Z] [morgan]   routine sweep: 27 show(s) closed before 2026-05-27 not swept (--full reads them)
+[2026-11-27T10:16:38.461Z] [morgan]   reading 11 individual page(s)…
+[2026-11-27T10:16:38.462Z] [morgan]     page 1 of 11
+[2026-11-27T10:17:10.698Z] [morgan]   paced: request 11 via Cloudflare, after 32s
+[2026-11-27T10:17:42.866Z] [morgan]   paced: request 12 via Cloudflare, after 31s
+[2026-11-27T10:18:15.977Z] [morgan]   paced: request 13 via Cloudflare, after 32s
+[2026-11-27T10:18:46.100Z] [morgan]   paced: request 14 via Cloudflare, after 29s
+[2026-11-27T10:19:24.493Z] [morgan]   paced: request 15 via Cloudflare, after 37s
+[2026-11-27T10:20:00.800Z] [morgan]   paced: request 16 via Cloudflare, after 35s
+[2026-11-27T10:20:30.458Z] [morgan]   paced: request 17 via Cloudflare, after 28s
+[2026-11-27T10:20:55.925Z] [morgan]   paced: request 18 via Cloudflare, after 24s
+[2026-11-27T10:21:28.961Z] [morgan]   paced: request 19 via Cloudflare, after 31s
+[2026-11-27T10:21:30.369Z] [morgan]     page 10 of 11
+[2026-11-27T10:22:06.797Z] [morgan]   paced: request 20 via Cloudflare, after 36s
+[2026-11-27T10:22:32.989Z] [morgan]   paced: request 21 via Cloudflare, after 25s
+[2026-11-27T10:22:34.493Z] [morgan]   Individual pages: 11 got text, 0 no curatorial text, 0 failed
+[2026-11-27T10:22:34.494Z] [morgan]   11 page(s) kept on disk as read (pages_kept/morgan)
+[2026-11-27T10:22:34.494Z] [morgan]   41 row(s) took their description from the listing; their pages are not opened
+[2026-11-27T10:22:34.503Z] [morgan]   → 19 exhibitions, 19 with curatorial text → morgan.csv
+[2026-11-27T10:22:35.863Z] 
+[2026-11-27T10:22:35.864Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:22:35.864Z]   QC — faulty rows and exceptions
+[2026-11-27T10:22:35.864Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:22:35.864Z]   No faulty rows: every row has a title and a known venue code.
+[2026-11-27T10:22:35.864Z]   No exceptions: every venue looks like the last run that had it.
+[2026-11-27T10:22:35.864Z] 
+[2026-11-27T10:22:35.864Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:22:35.864Z]   SWEEP COMPLETE — SUMMARY
+[2026-11-27T10:22:35.864Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:22:35.864Z]   MORGAN: 19 exhibitions | 19 with text
+[2026-11-27T10:22:35.864Z] 
+[2026-11-27T10:22:35.864Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:22:35.864Z]   PACING — where each gatekeeper got to
+[2026-11-27T10:22:35.864Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:22:35.864Z]   Cloudflare: morgan — 21 clean page(s)
+[2026-11-27T10:22:35.864Z] 
+[2026-11-27T10:22:35.864Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:22:35.864Z]   COVERAGE — every link accounted for
+[2026-11-27T10:22:35.864Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:22:35.864Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-11-27T10:22:35.864Z]   -----------------------------------------------------------------------------------------------
+[2026-11-27T10:22:35.865Z]   morgan     current                          5     0       0     0        1        0          4
+[2026-11-27T10:22:35.866Z]   morgan     upcoming                         7     0       0     0        0        0          7
+[2026-11-27T10:22:35.866Z]   morgan     past 2025-2026                  10     0       0     0        0        0          9
+[2026-11-27T10:22:35.866Z]   morgan     past 2024-2025                   3     0       0     0        0        0          3
+[2026-11-27T10:22:35.866Z]   morgan     past 2023-2024                  10     0       0     0        0        0         10
+[2026-11-27T10:22:35.866Z]   morgan     past 2025-2026 p1               10     0       0     0        0        0          8
+[2026-11-27T10:22:35.867Z]   morgan     past 2024-2025 p1                0     0       0     0        0        0          0
+[2026-11-27T10:22:35.867Z]   morgan     past 2023-2024 p1                6     0       0     0        0        0          5
+[2026-11-27T10:22:35.867Z]   morgan     past 2025-2026 p2                9     0       0     0        0        0          7
+[2026-11-27T10:22:35.867Z]   morgan     past 2025-2026 p3                0     0       0     0        0        0          0
+[2026-11-27T10:22:35.867Z] 
+[2026-11-27T10:22:35.867Z]   seen      = links matching the venue's selector on that page
+[2026-11-27T10:22:35.867Z]   nav       = site navigation and filter links, not exhibitions
+[2026-11-27T10:22:35.867Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-11-27T10:22:35.867Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-11-27T10:22:35.867Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-11-27T10:22:35.867Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-11-27T10:22:35.867Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-11-27T10:22:35.868Z] 
+[2026-11-27T10:22:35.868Z] Network bridge: 0 requests served, 0 handed back from files already fetched (not asked again), 0 skipped (image/media/font), 0 failed
+[2026-11-27T10:22:35.868Z] 
+[2026-11-27T10:22:35.868Z] Run directory:   /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_211142
+[2026-11-27T10:22:35.869Z] Cumulative CSV:  /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_211142/sweep.csv  (19 rows — morgan:19)
+[2026-11-27T10:22:35.869Z] Log written to:  /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_211142/log_2026-11-27_211142.txt
+[2026-11-27T10:22:35.869Z] Not yet in this run: met, ng, rijks, acq, lgd, borghese, frick, menil, va, louvre, capo, uffizi, brera, orsay, mam, mad, ashmolean, jacquemart, khm, artic, moma, brit, dellav, tate-modern, tate-britain, wallace, cincinnati
+[2026-11-27T10:22:35.869Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-11-27T10:22:35.869Z] No de-duplication is applied — see passThrough.

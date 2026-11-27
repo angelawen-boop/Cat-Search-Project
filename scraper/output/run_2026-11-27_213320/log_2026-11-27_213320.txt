@@ -1,0 +1,217 @@
+[2026-11-27T10:33:20.611Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-11-27T10:33:20.616Z] Cat Watch Sweep Prototype — starting
+[2026-11-27T10:33:20.616Z] Lookback floor: 2024-07-01
+[2026-11-27T10:33:20.620Z] Routine sweep: met, orsay, mad, artic, moma, brit read shows on, upcoming or closed since 2026-05-27 (--full for everything back to the floor).
+[2026-11-27T10:33:20.620Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_213320
+[2026-11-27T10:33:20.620Z] Machine: home (no proxy, so this is not the container)
+[2026-11-27T10:33:20.621Z] Venues this run: met, orsay, mad, artic, moma, brit
+[2026-11-27T10:33:20.622Z] 
+[2026-11-27T10:33:20.623Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:33:20.623Z]   PACING — her machine
+[2026-11-27T10:33:20.626Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:33:20.629Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-11-27T10:33:20.630Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-11-27T10:33:20.630Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-11-27T10:33:20.631Z]   In the Chrome you opened and left open, in a tab of its own (mode B): orsay, moma, brit
+[2026-11-27T10:33:20.646Z]   met: behind Vercel, from an earlier run.
+[2026-11-27T10:33:20.648Z]   orsay: SKIPPED — behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Fri, 27 Nov, 9:08 pm Sydney. Not asked again before Sat, 28 Nov, 9:08 pm Sydney.
+[2026-11-27T10:33:20.649Z]   mad: behind site:madparis.fr, from an earlier run.
+[2026-11-27T10:33:20.650Z]   artic: SKIPPED — behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Fri, 27 Nov, 9:08 pm Sydney. Not asked again before Sat, 28 Nov, 9:08 pm Sydney.
+[2026-11-27T10:33:20.652Z]   moma: SKIPPED — behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Fri, 27 Nov, 9:08 pm Sydney. Not asked again before Sat, 28 Nov, 9:08 pm Sydney.
+[2026-11-27T10:33:20.653Z]   brit: SKIPPED — behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Fri, 27 Nov, 9:08 pm Sydney. Not asked again before Sat, 28 Nov, 9:08 pm Sydney.
+[2026-11-27T10:33:20.656Z]   Venues this run: met, mad
+[2026-11-27T10:33:20.658Z] Proxy: (none — direct egress assumed)
+[2026-11-27T10:33:20.658Z]   Expected on an ordinary machine; Chromium will connect directly.
+[2026-11-27T10:33:20.658Z]   In a Claude Code container this means every venue will fail to load.
+[2026-11-27T10:33:20.662Z] Chromium: /home/awen/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+[2026-11-27T10:33:21.424Z] Running 2 venue(s) headless, 2 at a time (one page at a time within each venue)
+[2026-11-27T10:33:21.502Z] No proxy set — Chromium is making its own requests (network bridge off)
+[2026-11-27T10:33:22.118Z] [met] 
+[2026-11-27T10:33:22.118Z] [met] ────────────────────────────────────────────────────────────
+[2026-11-27T10:33:22.119Z] [met]   MET — The Metropolitan Museum of Art, New York
+[2026-11-27T10:33:22.119Z] [met] ────────────────────────────────────────────────────────────
+[2026-11-27T10:33:22.120Z] [met]   Fetching current/upcoming: https://www.metmuseum.org/exhibitions
+[2026-11-27T10:33:22.219Z] [mad] 
+[2026-11-27T10:33:22.220Z] [mad] ────────────────────────────────────────────────────────────
+[2026-11-27T10:33:22.220Z] [mad]   MAD — Musée des Arts Décoratifs, Paris
+[2026-11-27T10:33:22.220Z] [mad] ────────────────────────────────────────────────────────────
+[2026-11-27T10:33:22.220Z] [mad]   Fetching current: https://madparis.fr/?page=expo-actu-en
+[2026-11-27T10:33:22.609Z] [met]   robots.txt (www.metmuseum.org, read now): unreadable (HTTP 429) — asks nothing we can see
+[2026-11-27T10:33:22.610Z] [met]   paced: request 1 via Vercel
+[2026-11-27T10:33:24.378Z] [mad]   robots.txt (madparis.fr, read now): asks 1s between requests, 6 path(s) off-limits — pages at least 1s apart
+[2026-11-27T10:33:24.379Z] [mad]   paced: request 1 via site:madparis.fr
+[2026-11-27T10:33:27.169Z] [met]     ongoing (permanent), excluded: The Face Of Life Modern Portraits At The Met
+[2026-11-27T10:33:28.192Z] [mad]   current: 4 links seen -> 0 navigation, 0 already-seen URL -> 4 collected (0 of them with no readable title)
+[2026-11-27T10:33:28.205Z] [mad]   Fetching upcoming: https://madparis.fr/?page=expo-avenir-en
+[2026-11-27T10:33:29.825Z] [met]     ongoing (permanent), excluded: Decorative Arts In China 1000 To The Present
+[2026-11-27T10:33:29.897Z] [met]     ongoing (permanent), excluded: A Lasting Legacy Chinese Jades From New York Collections
+[2026-11-27T10:33:29.985Z] [met]     ongoing (permanent), excluded: Wedding Attire Three Cultures One Celebration
+[2026-11-27T10:33:30.063Z] [met]     ongoing (permanent), excluded: Arts Of Oceania
+[2026-11-27T10:33:30.143Z] [met]     ongoing (permanent), excluded: Arts Of The Ancient Americas
+[2026-11-27T10:33:30.218Z] [met]     ongoing (permanent), excluded: Arts Of Africa
+[2026-11-27T10:33:30.293Z] [met]     ongoing (permanent), excluded: Defensive Display Shields From The Met Collection
+[2026-11-27T10:33:30.366Z] [met]     ongoing (permanent), excluded: The American Wing At 100
+[2026-11-27T10:33:30.438Z] [met]     ongoing (permanent), excluded: The Calculated Curve Eighteenth Century American Furniture
+[2026-11-27T10:33:30.512Z] [met]     ongoing (permanent), excluded: Cycladic Art
+[2026-11-27T10:33:30.582Z] [met]     ongoing (permanent), excluded: Look Again European Paintings 1300 1800
+[2026-11-27T10:33:30.655Z] [met]     ongoing (permanent), excluded: Layered Narratives The Northern Renaissance Gallery
+[2026-11-27T10:33:30.731Z] [met]     ongoing (permanent), excluded: Art Of Native America Diker Collection
+[2026-11-27T10:33:30.800Z] [met]     ongoing (permanent), excluded: Renaissance Masterpieces
+[2026-11-27T10:33:30.882Z] [met]     ongoing (permanent), excluded: Michael Lin Pentachrome
+[2026-11-27T10:33:30.960Z] [met]     ongoing (permanent), excluded: Afrofuturist Period Room
+[2026-11-27T10:33:31.039Z] [met]     ongoing (permanent), excluded: British Galleries
+[2026-11-27T10:33:31.118Z] [met]     ongoing (permanent), excluded: Faberge
+[2026-11-27T10:33:31.451Z] [met]     ongoing (permanent), excluded: The American Guitar A Twentieth Century Icon
+[2026-11-27T10:33:31.932Z] [met]   current/upcoming: 106 links seen -> 2 navigation, 53 already-seen URL, 20 ongoing/permanent -> 31 collected (0 of them with no readable title)
+[2026-11-27T10:33:31.938Z] [met]   Fetching past: https://www.metmuseum.org/exhibitions/past
+[2026-11-27T10:33:49.623Z] [met]   paced: request 2 via Vercel, after 18s
+[2026-11-27T10:33:55.747Z] [met]   past: 78 links seen -> 10 navigation, 34 already-seen URL -> 34 collected (0 of them with no readable title)
+[2026-11-27T10:33:55.755Z] [met]   Fetching past 2025: https://www.metmuseum.org/exhibitions/past?year=2025
+[2026-11-27T10:34:01.920Z] [mad]   paced: request 2 via site:madparis.fr, after 34s
+[2026-11-27T10:34:05.130Z] [mad]   upcoming: 1 links seen -> 0 navigation, 0 already-seen URL -> 1 collected (0 of them with no readable title)
+[2026-11-27T10:34:05.138Z] [mad]   Fetching past: https://madparis.fr/?page=expo-archives-en
+[2026-11-27T10:34:16.933Z] [met]   paced: request 3 via Vercel, after 21s
+[2026-11-27T10:34:23.694Z] [met]   past 2025: 128 links seen -> 10 navigation, 81 already-seen URL -> 37 collected (0 of them with no readable title)
+[2026-11-27T10:34:23.701Z] [met]   Fetching past 2024: https://www.metmuseum.org/exhibitions/past?year=2024
+[2026-11-27T10:34:33.790Z] [mad]   paced: request 3 via site:madparis.fr, after 29s
+[2026-11-27T10:34:38.941Z] [mad]   past: 78 links seen -> 0 navigation, 0 already-seen URL -> 78 collected (0 of them with no readable title)
+[2026-11-27T10:34:38.971Z] [mad]   lookback (listing): kept 23, dropped 60 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-11-27T10:34:39.055Z] [mad]   routine sweep: 15 show(s) closed before 2026-05-27 not swept (--full reads them)
+[2026-11-27T10:34:39.059Z] [mad]   reading 7 individual page(s)…
+[2026-11-27T10:34:39.059Z] [mad]     page 1 of 7
+[2026-11-27T10:34:44.117Z] [met]   paced: request 4 via Vercel, after 20s
+[2026-11-27T10:34:51.273Z] [met]   past 2024: 144 links seen -> 10 navigation, 93 already-seen URL -> 41 collected (0 of them with no readable title)
+[2026-11-27T10:34:51.279Z] [met]   lookback (listing): kept 118, dropped 25 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-11-27T10:34:51.280Z] [met]   routine sweep: 71 show(s) closed before 2026-05-27 not swept (--full reads them)
+[2026-11-27T10:34:51.285Z] [met]   reading 47 individual page(s)…
+[2026-11-27T10:34:51.285Z] [met]     page 1 of 47
+[2026-11-27T10:35:04.941Z] [mad]   paced: request 4 via site:madparis.fr, after 26s
+[2026-11-27T10:35:22.537Z] [met]   paced: request 5 via Vercel, after 31s
+[2026-11-27T10:35:30.964Z] [mad]   paced: request 5 via site:madparis.fr, after 24s
+[2026-11-27T10:35:50.963Z] [met]   paced: request 6 via Vercel, after 28s
+[2026-11-27T10:36:00.346Z] [mad]   paced: request 6 via site:madparis.fr, after 28s
+[2026-11-27T10:36:14.136Z] [met]   paced: request 7 via Vercel, after 23s
+[2026-11-27T10:36:23.769Z] [mad]   paced: request 7 via site:madparis.fr, after 21s
+[2026-11-27T10:36:38.301Z] [met]   paced: request 8 via Vercel, after 23s
+[2026-11-27T10:36:59.578Z] [mad]   paced: request 8 via site:madparis.fr, after 34s
+[2026-11-27T10:37:12.973Z] [met]   paced: request 9 via Vercel, after 34s
+[2026-11-27T10:37:28.801Z] [mad]   paced: request 9 via site:madparis.fr, after 27s
+[2026-11-27T10:37:42.566Z] [met]   paced: request 10 via Vercel, after 29s
+[2026-11-27T10:37:54.697Z] [mad]   paced: request 10 via site:madparis.fr, after 24s
+[2026-11-27T10:37:55.853Z] [mad]   Individual pages: 7 got text, 0 no curatorial text, 0 failed
+[2026-11-27T10:37:55.854Z] [mad]   7 page(s) kept on disk as read (pages_kept/mad)
+[2026-11-27T10:37:55.872Z] [mad]   → 7 exhibitions, 7 with curatorial text → mad.csv
+[2026-11-27T10:38:14.925Z] [met]   paced: request 11 via Vercel, after 32s
+[2026-11-27T10:38:50.218Z] [met]   paced: request 12 via Vercel, after 34s
+[2026-11-27T10:39:17.313Z] [met]   paced: request 13 via Vercel, after 26s
+[2026-11-27T10:39:17.999Z] [met]     page 10 of 47
+[2026-11-27T10:39:47.630Z] [met]   paced: request 14 via Vercel, after 30s
+[2026-11-27T10:40:24.515Z] [met]   paced: request 15 via Vercel, after 36s
+[2026-11-27T10:40:58.419Z] [met]   paced: request 16 via Vercel, after 33s
+[2026-11-27T10:41:35.755Z] [met]   paced: request 17 via Vercel, after 36s
+[2026-11-27T10:42:00.429Z] [met]   paced: request 18 via Vercel, after 24s
+[2026-11-27T10:42:24.459Z] [met]   paced: request 19 via Vercel, after 23s
+[2026-11-27T10:42:54.283Z] [met]   paced: request 20 via Vercel, after 29s
+[2026-11-27T10:43:22.051Z] [met]   paced: request 21 via Vercel, after 27s
+[2026-11-27T10:43:48.420Z] [met]   paced: request 22 via Vercel, after 26s
+[2026-11-27T10:44:16.491Z] [met]   paced: request 23 via Vercel, after 27s
+[2026-11-27T10:44:17.046Z] [met]     page 20 of 47
+[2026-11-27T10:44:44.829Z] [met]   paced: request 24 via Vercel, after 28s
+[2026-11-27T10:45:19.305Z] [met]   paced: request 25 via Vercel, after 34s
+[2026-11-27T10:45:55.344Z] [met]   paced: request 26 via Vercel, after 36s
+[2026-11-27T10:46:26.370Z] [met]   paced: request 27 via Vercel, after 30s
+[2026-11-27T10:46:51.367Z] [met]   paced: request 28 via Vercel, after 24s
+[2026-11-27T10:47:26.480Z] [met]   paced: request 29 via Vercel, after 34s
+[2026-11-27T10:47:56.385Z] [met]   paced: request 30 via Vercel, after 29s
+[2026-11-27T10:48:20.597Z] [met]   paced: request 31 via Vercel, after 24s
+[2026-11-27T10:48:45.306Z] [met]   paced: request 32 via Vercel, after 24s
+[2026-11-27T10:49:21.136Z] [met]   paced: request 33 via Vercel, after 35s
+[2026-11-27T10:49:21.602Z] [met]     page 30 of 47
+[2026-11-27T10:49:50.736Z] [met]   paced: request 34 via Vercel, after 29s
+[2026-11-27T10:50:21.258Z] [met]   paced: request 35 via Vercel, after 30s
+[2026-11-27T10:50:58.236Z] [met]   paced: request 36 via Vercel, after 36s
+[2026-11-27T10:51:33.713Z] [met]   paced: request 37 via Vercel, after 35s
+[2026-11-27T10:51:58.736Z] [met]   paced: request 38 via Vercel, after 24s
+[2026-11-27T10:52:23.320Z] [met]   paced: request 39 via Vercel, after 24s
+[2026-11-27T10:52:46.726Z] [met]   paced: request 40 via Vercel, after 23s
+[2026-11-27T10:53:12.609Z] [met]   paced: request 41 via Vercel, after 25s
+[2026-11-27T10:53:39.510Z] [met]   paced: request 42 via Vercel, after 26s
+[2026-11-27T10:54:05.520Z] [met]   paced: request 43 via Vercel, after 25s
+[2026-11-27T10:54:06.351Z] [met]     page 40 of 47
+[2026-11-27T10:54:40.825Z] [met]   paced: request 44 via Vercel, after 34s
+[2026-11-27T10:55:12.330Z] [met]   paced: request 45 via Vercel, after 31s
+[2026-11-27T10:55:37.025Z] [met]   paced: request 46 via Vercel, after 24s
+[2026-11-27T10:56:02.201Z] [met]   paced: request 47 via Vercel, after 24s
+[2026-11-27T10:56:28.988Z] [met]   paced: request 48 via Vercel, after 26s
+[2026-11-27T10:56:55.056Z] [met]   paced: request 49 via Vercel, after 25s
+[2026-11-27T10:57:31.023Z] [met]   paced: request 50 via Vercel, after 35s
+[2026-11-27T10:58:05.330Z] [met]   paced: request 51 via Vercel, after 33s
+[2026-11-27T10:58:06.101Z] [met]   Individual pages: 40 got text, 0 no curatorial text, 0 failed
+[2026-11-27T10:58:06.101Z] [met]   47 page(s) kept on disk as read (pages_kept/met)
+[2026-11-27T10:58:06.102Z] [met]     not a temporary exhibition (venue rule), excluded: The Genesis Facade Commission: Jeffrey Gibson, The Animal That Therefore I Am
+[2026-11-27T10:58:06.102Z] [met]     not a temporary exhibition (venue rule), excluded: P. S. Art 2026: Celebrating the Creative Spirit of New York City Kids
+[2026-11-27T10:58:06.102Z] [met]     not a temporary exhibition (venue rule), excluded: The Great Hall Commission: Sandra Mujinga
+[2026-11-27T10:58:06.102Z] [met]     not a temporary exhibition (venue rule), excluded: The Genesis Facade Commission: Danh Vo
+[2026-11-27T10:58:06.102Z] [met]     not a temporary exhibition (venue rule), excluded: Baseball Cards from the Collection of Jefferson R. Burdick
+[2026-11-27T10:58:06.102Z] [met]     not a temporary exhibition (venue rule), excluded: Christmas Tree and Neapolitan Baroque Crèche
+[2026-11-27T10:58:06.102Z] [met]     not a temporary exhibition (venue rule), excluded: The Genesis Facade Commission: Liu Wei, Speculation
+[2026-11-27T10:58:06.102Z] [met]   7 row(s) excluded on their own page (type printed there, or the name it gave)
+[2026-11-27T10:58:06.114Z] [met]   → 40 exhibitions, 40 with curatorial text → met.csv
+[2026-11-27T10:58:08.438Z] 
+[2026-11-27T10:58:08.438Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.438Z]   QC — faulty rows and exceptions
+[2026-11-27T10:58:08.438Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.438Z]   No faulty rows: every row has a title and a known venue code.
+[2026-11-27T10:58:08.438Z]   1 exception(s) against the last run that had each venue:
+[2026-11-27T10:58:08.439Z]     mad: 1 of 8 rows have no description.
+[2026-11-27T10:58:08.439Z] 
+[2026-11-27T10:58:08.439Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.439Z]   SWEEP COMPLETE — SUMMARY
+[2026-11-27T10:58:08.439Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.439Z]   MAD: 7 exhibitions | 7 with text | 1 page(s) blocked/empty
+[2026-11-27T10:58:08.439Z]   MET: 40 exhibitions | 40 with text
+[2026-11-27T10:58:08.439Z] 
+[2026-11-27T10:58:08.439Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.439Z]   PACING — where each gatekeeper got to
+[2026-11-27T10:58:08.439Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.439Z]   Vercel: met — 51 clean page(s)
+[2026-11-27T10:58:08.439Z]   site:madparis.fr: mad — 10 clean page(s)
+[2026-11-27T10:58:08.439Z] 
+[2026-11-27T10:58:08.439Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.439Z]   COVERAGE — every link accounted for
+[2026-11-27T10:58:08.439Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.439Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-11-27T10:58:08.439Z]   -----------------------------------------------------------------------------------------------
+[2026-11-27T10:58:08.440Z]   mad        current                          4     0       0     0        0        0          4
+[2026-11-27T10:58:08.440Z]   met        current/upcoming               106     2       0    53       20        0         31
+[2026-11-27T10:58:08.440Z]   met        past                            78    10       0    34        0        0         34
+[2026-11-27T10:58:08.440Z]   mad        upcoming                         1     0       0     0        0        0          1
+[2026-11-27T10:58:08.440Z]   met        past 2025                      128    10       0    81        0        0         37
+[2026-11-27T10:58:08.440Z]   mad        past                            78     0       0     0        0        0         78
+[2026-11-27T10:58:08.440Z]   met        past 2024                      144    10       0    93        0        0         41
+[2026-11-27T10:58:08.440Z] 
+[2026-11-27T10:58:08.440Z] 
+[2026-11-27T10:58:08.440Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.440Z]   TITLES TAKEN FROM THE EXHIBITION'S OWN PAGE — READ BEFORE SENDING
+[2026-11-27T10:58:08.440Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:58:08.441Z] 
+[2026-11-27T10:58:08.441Z]   NAMES STILL MISSING WORDS — the tab title carries words the page does not hold where the check looks:
+[2026-11-27T10:58:08.441Z]   met: recorded "Flip Sides: Seeing Korean Art Anew", tab says "Flip Sides: See Korean Art Anew"
+    https://www.metmuseum.org/exhibitions/flip-sides-seeing-korean-art-anew
+[2026-11-27T10:58:08.441Z] 
+[2026-11-27T10:58:08.441Z]   seen      = links matching the venue's selector on that page
+[2026-11-27T10:58:08.441Z]   nav       = site navigation and filter links, not exhibitions
+[2026-11-27T10:58:08.441Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-11-27T10:58:08.441Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-11-27T10:58:08.441Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-11-27T10:58:08.441Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-11-27T10:58:08.441Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-11-27T10:58:08.441Z] 
+[2026-11-27T10:58:08.441Z] Network bridge: 0 requests served, 0 handed back from files already fetched (not asked again), 0 skipped (image/media/font), 0 failed
+[2026-11-27T10:58:08.442Z] 
+[2026-11-27T10:58:08.442Z] Run directory:   /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_213320
+[2026-11-27T10:58:08.442Z] Cumulative CSV:  /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_213320/sweep.csv  (48 rows — met:40, mad:8)
+[2026-11-27T10:58:08.442Z] Log written to:  /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_213320/log_2026-11-27_213320.txt
+[2026-11-27T10:58:08.442Z] Not yet in this run: ng, rijks, acq, lgd, borghese, frick, morgan, menil, va, louvre, capo, uffizi, brera, orsay, mam, ashmolean, jacquemart, khm, artic, moma, brit, dellav, tate-modern, tate-britain, wallace, cincinnati
+[2026-11-27T10:58:08.443Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-11-27T10:58:08.443Z] No de-duplication is applied — see passThrough.

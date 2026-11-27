@@ -1,0 +1,20 @@
+[2026-11-27T10:08:05.072Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-11-27T10:08:05.076Z] Cat Watch Sweep Prototype — starting
+[2026-11-27T10:08:05.077Z] Lookback floor: 2024-07-01
+[2026-11-27T10:08:05.080Z] Routine sweep: morgan, orsay, moma, brit read shows on, upcoming or closed since 2026-05-27 (--full for everything back to the floor).
+[2026-11-27T10:08:05.080Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_210805
+[2026-11-27T10:08:05.080Z] Machine: home (no proxy, so this is not the container)
+[2026-11-27T10:08:05.081Z] Venues this run: morgan, orsay, moma, brit
+[2026-11-27T10:08:05.087Z] 
+[2026-11-27T10:08:05.088Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:05.089Z]   PACING — her machine
+[2026-11-27T10:08:05.089Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:05.089Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-11-27T10:08:05.090Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-11-27T10:08:05.090Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-11-27T10:08:05.090Z]   In the Chrome you opened and left open, in a tab of its own (mode B): morgan, orsay, moma, brit
+[2026-11-27T10:08:05.115Z]   morgan: SKIPPED — behind Cloudflare, which refused us at cincinnati (BLOCKED_CHALLENGE) on Fri, 27 Nov, 7:16 pm Sydney. Not asked again before Sat, 28 Nov, 7:16 pm Sydney.
+[2026-11-27T10:08:05.120Z]   orsay: SKIPPED — behind Cloudflare, which refused us at cincinnati (BLOCKED_CHALLENGE) on Fri, 27 Nov, 7:16 pm Sydney. Not asked again before Sat, 28 Nov, 7:16 pm Sydney.
+[2026-11-27T10:08:05.123Z]   moma: SKIPPED — behind Cloudflare, which refused us at cincinnati (BLOCKED_CHALLENGE) on Fri, 27 Nov, 7:16 pm Sydney. Not asked again before Sat, 28 Nov, 7:16 pm Sydney.
+[2026-11-27T10:08:05.124Z]   brit: SKIPPED — behind Cloudflare, which refused us at cincinnati (BLOCKED_CHALLENGE) on Fri, 27 Nov, 7:16 pm Sydney. Not asked again before Sat, 28 Nov, 7:16 pm Sydney.
+[2026-11-27T10:08:05.126Z]   Nothing left to ask this run.

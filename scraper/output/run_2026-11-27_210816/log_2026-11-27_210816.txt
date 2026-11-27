@@ -1,0 +1,131 @@
+[2026-11-27T10:08:16.669Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-11-27T10:08:16.672Z] Cat Watch Sweep Prototype — starting
+[2026-11-27T10:08:16.672Z] Lookback floor: 2024-07-01
+[2026-11-27T10:08:16.676Z] Routine sweep: morgan, orsay, moma, brit read shows on, upcoming or closed since 2026-05-27 (--full for everything back to the floor).
+[2026-11-27T10:08:16.676Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_210816
+[2026-11-27T10:08:16.676Z] Machine: home (no proxy, so this is not the container)
+[2026-11-27T10:08:16.677Z] Venues this run: morgan, orsay, moma, brit
+[2026-11-27T10:08:16.678Z] 
+[2026-11-27T10:08:16.678Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:16.679Z]   PACING — her machine
+[2026-11-27T10:08:16.679Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:16.680Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-11-27T10:08:16.682Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-11-27T10:08:16.683Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-11-27T10:08:16.685Z]   In the Chrome you opened and left open, in a tab of its own (mode B): morgan, orsay, moma, brit
+[2026-11-27T10:08:16.709Z]   morgan: behind Cloudflare, which refused us at cincinnati (BLOCKED_CHALLENGE) on Fri, 27 Nov, 7:16 pm Sydney. Quiet period until Sat, 28 Nov, 7:16 pm Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-11-27T10:08:16.710Z]   orsay: behind Cloudflare, which refused us at cincinnati (BLOCKED_CHALLENGE) on Fri, 27 Nov, 7:16 pm Sydney. Quiet period until Sat, 28 Nov, 7:16 pm Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-11-27T10:08:16.712Z]   moma: behind Cloudflare, which refused us at cincinnati (BLOCKED_CHALLENGE) on Fri, 27 Nov, 7:16 pm Sydney. Quiet period until Sat, 28 Nov, 7:16 pm Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-11-27T10:08:16.713Z]   brit: behind Cloudflare, which refused us at cincinnati (BLOCKED_CHALLENGE) on Fri, 27 Nov, 7:16 pm Sydney. Quiet period until Sat, 28 Nov, 7:16 pm Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-11-27T10:08:16.715Z]   Venues this run: morgan, orsay, moma, brit
+[2026-11-27T10:08:16.715Z] Proxy: (none — direct egress assumed)
+[2026-11-27T10:08:16.716Z]   Expected on an ordinary machine; Chromium will connect directly.
+[2026-11-27T10:08:16.716Z]   In a Claude Code container this means every venue will fail to load.
+[2026-11-27T10:08:16.717Z] Chromium: /home/awen/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+[2026-11-27T10:08:17.142Z] Running 0 venue(s) headless, 0 at a time (one page at a time within each venue)
+[2026-11-27T10:08:17.143Z] Running 4 venue(s) in a visible Chrome, one after another: morgan, orsay, moma, brit
+[2026-11-27T10:08:17.499Z] [morgan] 
+[2026-11-27T10:08:17.500Z] [morgan] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:17.500Z] [morgan]   MORGAN — Morgan Library & Museum, New York
+[2026-11-27T10:08:17.500Z] [morgan] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:17.502Z] [morgan]   Fetching current: https://www.themorgan.org/exhibitions/current
+[2026-11-27T10:08:17.739Z] [morgan]   robots.txt (www.themorgan.org, read now): states no delay, 0 path(s) off-limits
+[2026-11-27T10:08:17.743Z] [morgan]   paced: request 1 via Cloudflare
+[2026-11-27T10:08:17.964Z] [morgan]   Cloudflare OBJECTED (BLOCKED_CHALLENGE) on request 1 of morgan, after 0 clean page(s) here and 0 in the lane.
+[2026-11-27T10:08:17.964Z] [morgan]   The Cloudflare lane is STOPPED for the rest of this run. Nothing more is asked of any site behind it.
+[2026-11-27T10:08:17.966Z] [morgan]   BLOCKED (BLOCKED_CHALLENGE): https://www.themorgan.org/exhibitions/current
+[2026-11-27T10:08:17.967Z] [morgan]   FAILED current — BLOCKED_CHALLENGE
+[2026-11-27T10:08:17.969Z] [morgan]   Fetching upcoming: https://www.themorgan.org/exhibitions/upcoming
+[2026-11-27T10:08:17.970Z] [morgan]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.themorgan.org/exhibitions/upcoming
+[2026-11-27T10:08:17.970Z] [morgan]   FAILED upcoming — LANE_STOPPED
+[2026-11-27T10:08:17.970Z] [morgan]   Fetching past 2025-2026: https://www.themorgan.org/exhibitions/past/2025-2026
+[2026-11-27T10:08:17.971Z] [morgan]   FAILED past 2025-2026 — LANE_STOPPED
+[2026-11-27T10:08:17.972Z] [morgan]   Fetching past 2024-2025: https://www.themorgan.org/exhibitions/past/2024-2025
+[2026-11-27T10:08:17.972Z] [morgan]   FAILED past 2024-2025 — LANE_STOPPED
+[2026-11-27T10:08:17.972Z] [morgan]   Fetching past 2023-2024: https://www.themorgan.org/exhibitions/past/2023-2024
+[2026-11-27T10:08:17.972Z] [morgan]   FAILED past 2023-2024 — LANE_STOPPED
+[2026-11-27T10:08:17.976Z] [morgan]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-11-27T10:08:17.980Z] [morgan]   → 0 exhibitions, 0 with curatorial text → morgan.csv
+[2026-11-27T10:08:18.156Z] [orsay] 
+[2026-11-27T10:08:18.156Z] [orsay] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:18.156Z] [orsay]   ORSAY — Musée d'Orsay, Paris
+[2026-11-27T10:08:18.156Z] [orsay] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:18.156Z] [orsay]   Fetching current/upcoming: https://www.musee-orsay.fr/en/program/whats-on/exhibitions
+[2026-11-27T10:08:19.128Z] [orsay]   robots.txt (www.musee-orsay.fr, read now): states no delay, 32 path(s) off-limits
+[2026-11-27T10:08:19.129Z] [orsay]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.musee-orsay.fr/en/program/whats-on/exhibitions
+[2026-11-27T10:08:19.130Z] [orsay]   FAILED current/upcoming — LANE_STOPPED
+[2026-11-27T10:08:19.130Z] [orsay]   Fetching past: https://www.musee-orsay.fr/en/ressources/expositions-passees
+[2026-11-27T10:08:19.132Z] [orsay]   FAILED past — LANE_STOPPED
+[2026-11-27T10:08:19.133Z] [orsay]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-11-27T10:08:19.133Z] [orsay]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-11-27T10:08:19.211Z] [moma] 
+[2026-11-27T10:08:19.211Z] [moma] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:19.211Z] [moma]   MOMA — Museum of Modern Art, New York
+[2026-11-27T10:08:19.211Z] [moma] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:19.211Z] [moma]   Fetching current/upcoming: https://www.moma.org/calendar/exhibitions
+[2026-11-27T10:08:19.666Z] [moma]   robots.txt (www.moma.org, read now): states no delay, 20 path(s) off-limits
+[2026-11-27T10:08:19.667Z] [moma]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.moma.org/calendar/exhibitions
+[2026-11-27T10:08:19.667Z] [moma]   FAILED current/upcoming — LANE_STOPPED
+[2026-11-27T10:08:19.668Z] [moma]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-11-27T10:08:19.669Z] [moma]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-11-27T10:08:19.769Z] [brit] 
+[2026-11-27T10:08:19.770Z] [brit] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:19.770Z] [brit]   BRIT — The British Museum, London
+[2026-11-27T10:08:19.770Z] [brit] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:19.770Z] [brit]   Fetching current/upcoming: https://www.britishmuseum.org/exhibitions-events?whats_on_event_type=Exhibition&whats_on_event_type=Experience&whats_on_when=2026-11-27TO2027-12-31
+[2026-11-27T10:08:20.178Z] [brit]   robots.txt (www.britishmuseum.org, read now): asks 20s between requests, 24 path(s) off-limits — pages at least 20s apart
+[2026-11-27T10:08:20.179Z] [brit]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.britishmuseum.org/exhibitions-events?whats_on_event_type=Exhibition&whats_on_event_type=Experience&whats_on_when=2026-11-27TO2027-12-31
+[2026-11-27T10:08:20.179Z] [brit]   FAILED current/upcoming — LANE_STOPPED
+[2026-11-27T10:08:20.179Z] [brit]   Fetching past: https://www.britishmuseum.org/exhibitions-events/past-exhibitions
+[2026-11-27T10:08:40.195Z] [brit]   FAILED past — LANE_STOPPED
+[2026-11-27T10:08:40.197Z] [brit]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-11-27T10:08:40.197Z] [brit]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-11-27T10:08:41.353Z] 
+[2026-11-27T10:08:41.353Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:41.353Z]   QC — faulty rows and exceptions
+[2026-11-27T10:08:41.353Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:41.354Z]   No faulty rows: every row has a title and a known venue code.
+[2026-11-27T10:08:41.354Z]   1 exception(s) against the last run that had each venue:
+[2026-11-27T10:08:41.354Z]     morgan: returned NO exhibitions — 39 in run_2026-09-30_160740. Marker rows only now.
+[2026-11-27T10:08:41.354Z] 
+[2026-11-27T10:08:41.354Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:41.354Z]   SWEEP COMPLETE — SUMMARY
+[2026-11-27T10:08:41.354Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:41.354Z]   MORGAN: 0 exhibitions | 0 with text | 5 page(s) blocked/empty
+[2026-11-27T10:08:41.354Z]   ORSAY: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-11-27T10:08:41.354Z]   MOMA: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-11-27T10:08:41.354Z]   BRIT: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-11-27T10:08:41.354Z] 
+[2026-11-27T10:08:41.354Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:41.354Z]   PACING — where each gatekeeper got to
+[2026-11-27T10:08:41.354Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:41.355Z]   Cloudflare: morgan, orsay, moma, brit — 0 clean page(s)
+[2026-11-27T10:08:41.355Z]     STOPPED at morgan, its request 1, BLOCKED_CHALLENGE, 0 min into the lane
+[2026-11-27T10:08:41.355Z]     0 clean page(s) at morgan and 0 in the lane before it
+[2026-11-27T10:08:41.355Z]     Refused on the lane's first page: points to a block on this kind of browser (if the lane had been quiet a day).
+[2026-11-27T10:08:41.355Z]     https://www.themorgan.org/exhibitions/current
+[2026-11-27T10:08:41.356Z]     Not asked again before Sat, 28 Nov, 9:08 pm Sydney (pacing.json).
+[2026-11-27T10:08:41.357Z] 
+[2026-11-27T10:08:41.357Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:41.357Z]   COVERAGE — every link accounted for
+[2026-11-27T10:08:41.357Z] ────────────────────────────────────────────────────────────
+[2026-11-27T10:08:41.357Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-11-27T10:08:41.357Z]   -----------------------------------------------------------------------------------------------
+[2026-11-27T10:08:41.357Z]   (no listing pages were read)
+[2026-11-27T10:08:41.357Z] 
+[2026-11-27T10:08:41.357Z]   seen      = links matching the venue's selector on that page
+[2026-11-27T10:08:41.357Z]   nav       = site navigation and filter links, not exhibitions
+[2026-11-27T10:08:41.357Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-11-27T10:08:41.358Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-11-27T10:08:41.358Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-11-27T10:08:41.358Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-11-27T10:08:41.358Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-11-27T10:08:41.358Z] 
+[2026-11-27T10:08:41.358Z] Network bridge: 0 requests served, 0 handed back from files already fetched (not asked again), 0 skipped (image/media/font), 0 failed
+[2026-11-27T10:08:41.358Z] 
+[2026-11-27T10:08:41.359Z] Run directory:   /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_210816
+[2026-11-27T10:08:41.359Z] Cumulative CSV:  /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_210816/sweep.csv  (5 rows — morgan:5)
+[2026-11-27T10:08:41.359Z] Log written to:  /home/awen/Cat-Search-Project/scraper/output/run_2026-11-27_210816/log_2026-11-27_210816.txt
+[2026-11-27T10:08:41.360Z] Not yet in this run: met, ng, rijks, acq, lgd, borghese, frick, menil, va, louvre, capo, uffizi, brera, orsay, mam, mad, ashmolean, jacquemart, khm, artic, moma, brit, dellav, tate-modern, tate-britain, wallace, cincinnati
+[2026-11-27T10:08:41.360Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-11-27T10:08:41.360Z] No de-duplication is applied — see passThrough.

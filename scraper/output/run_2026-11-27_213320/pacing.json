@@ -1,0 +1,29 @@
+{
+  "machine": "home",
+  "savedAt": "2026-11-27T10:58:06.114Z",
+  "paceSeconds": 30,
+  "gatekeepers": {
+    "met": "Vercel",
+    "mad": "site:madparis.fr"
+  },
+  "lanes": {
+    "Vercel": {
+      "venues": [
+        "met"
+      ],
+      "clean": 51,
+      "firstAt": "2026-11-27T10:33:22.610Z",
+      "lastAt": "2026-11-27T10:58:05.981Z",
+      "stopped": null
+    },
+    "site:madparis.fr": {
+      "venues": [
+        "mad"
+      ],
+      "clean": 10,
+      "firstAt": "2026-11-27T10:33:24.379Z",
+      "lastAt": "2026-11-27T10:37:55.649Z",
+      "stopped": null
+    }
+  }
+}

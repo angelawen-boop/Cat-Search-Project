@@ -1,0 +1,19 @@
+{
+  "machine": "home",
+  "savedAt": "2026-11-27T10:22:34.503Z",
+  "paceSeconds": 30,
+  "gatekeepers": {
+    "morgan": "Cloudflare"
+  },
+  "lanes": {
+    "Cloudflare": {
+      "venues": [
+        "morgan"
+      ],
+      "clean": 21,
+      "firstAt": "2026-11-27T10:11:43.518Z",
+      "lastAt": "2026-11-27T10:22:34.335Z",
+      "stopped": null
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "machine": "home",
+  "savedAt": "2026-11-27T10:08:40.198Z",
+  "paceSeconds": 30,
+  "gatekeepers": {
+    "morgan": "Cloudflare"
+  },
+  "lanes": {
+    "Cloudflare": {
+      "venues": [
+        "morgan",
+        "orsay",
+        "moma",
+        "brit"
+      ],
+      "clean": 0,
+      "firstAt": "2026-11-27T10:08:17.743Z",
+      "lastAt": "2026-11-27T10:08:17.963Z",
+      "stopped": {
+        "venue": "morgan",
+        "url": "https://www.themorgan.org/exhibitions/current",
+        "reason": "BLOCKED_CHALLENGE",
+        "at": "2026-11-27T10:08:17.963Z",
+        "venuePage": 1,
+        "venueCleanBefore": 0,
+        "laneCleanBefore": 0,
+        "minutesIntoLane": 0
+      }
+    }
+  }
+}
