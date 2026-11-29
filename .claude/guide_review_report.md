@@ -1,42 +1,46 @@
 ## Guide review
 
-**All 44 documents read and checked.**
+**All 58 documents read and checked.**
 
 | Step | Problems |
 |---|---|
 | 1. Mechanical check – paths, pointers, index, section order | ✓ |
 | 2. Facts against the repo – app version, branch table, run folders, names the docs mention | ✓ |
-| 3. Open work – trunk, §2.2 | ✓ |
-| 4. Lessons – trunk, §4.1 | ✓ |
+| 3. Open work – trunk, §2.2 | 1 finished item removed — see What changed |
+| 4. Lessons – trunk, §4.1 | 1 merged — see What changed |
 | 5. Lean trunk | ✓ |
 | 6. Lean side docs | ✓ |
-| 7. Redundancies – duplicates, diaries, overturned rules | 3 diaries fixed; 8 out-of-date rules fixed — see What changed |
+| 7. Redundancies – duplicates, diaries, overturned rules | 4 diaries fixed; 8 out-of-date rules fixed — see What changed |
 | 8. Contradictions | 8 fixed — see What changed |
-| 9. Untraceable lines | 1 question for you — see Needs you |
+| 9. Untraceable lines | ✓ |
 | 10. Nothing lost – decisions, wording and lessons kept | ✓ |
-| 11. Budgets | 2 over their limit — see Needs you |
+| 11. Budgets | 6 over their limit — see Needs you |
 
 ### What changed
 
-- **the main guide** — The main guide repeated detail kept in the scraper, period and manual-import docs; those passages are now one-line pointers, and finished catalogue items are cut to their result.
-- **the main guide** — The Detroit search fault was still listed as open; the main guide now says it is fixed and reaches your app at your next publish.
-- **add by link** — The manual-import doc typed out every venue's card and chip names, and several no longer matched what the app uses; it now points to the venue list in the code instead.
-- **add by link** — Renaming a venue is now described as your venue review page, filed in at each publish, instead of the old rename page.
-- **add by link** — Test reference numbers that cluttered the manual-import doc were taken out; they are still findable in the tests.
-- **app** — The app doc said a list of publisher websites was turned down; it now says the list is on your roadmap and the short list stays until then.
-- **app** — The app doc now holds the Search button's position, the Art Watch name and the counts line, which had only been written in the version log.
-- **branches** — The branch list now names every restructure branch that exists, including the venue-fix and test branches it had missed.
-- **catalogue versions** — The finished Museum of Modern Art shop case is cut to its result and what is still unproven, and the short-name search fault is marked fixed, live at your next publish.
-- **compression** — The compression doc now holds the few running rules the scraper doc kept a second copy of, so they live in one place.
-- **compression** — The compression doc said the gallery list was copied in two places; it now says the one list in the code's venue register is used by both.
-- **doc rules** — The doc rules now describe the guide review as its two parts, and a pointer to a missing section now points to the testing doc.
-- **library** — The purchase-tracking doc gave a different store limit from the scalability doc; it now points there, where the limits are kept once.
-- **publishing** — The publishing doc's long version-by-version log is cut to what is live and a short list of where each version's decisions now live.
-- **restructure** — The restructure doc's diary of finished layers and items is cut to their results, keeping every decision, the noted faults and what is left to do.
-- …and 4 smaller changes — ask and I will list them.
+- **the main guide** — The main guide said four venues behind the bot check are swept cleanly from your laptop; it now says all six, since the Menil and Cincinnati joined them.
+- **the main guide** — The standing facts named the version numbers at which Budapest and its shop went live; they now just say both are live, the versions being in the publishing doc.
+- **the main guide** — The Hammershøi check sat twice in open work, once as a lookup-log read and once as a check for you; it is now one log read, so it no longer needs you.
+- **the main guide** — The line saying which version is live repeated where the app's name and each version's changes are kept; it is now one short line with two pointers.
+- **add by link** — The manual-import doc still counted her venues as twenty-eight in four places; since Budapest joined they are twenty-nine, as the main guide says.
+- **app** — The app doc still named the old time chips on the buying row; it now names the two new ones, under six months and six to twelve months.
+- **app** — The app doc listed the venues with no shop and the blocked shops twice each; each list is now kept once, with a pointer from the other place.
+- **branches** — The branch list said the Budapest branch was waiting to be placed; it was merged and is live, and every restructure branch is now named.
+- **branches** — Six branches merged long ago each had their own row saying the same thing; they now share one row that keeps what each brought.
+- **compression** — The compression doc and the scraper doc each said the other holds the compression rules; the compression doc now says it holds them all.
+- **compression** — The compression doc said some helpers could start without asking you; that permission was withdrawn, and it now says every one asks.
+- **library** — The purchase-tracking doc counted her venues as twenty-eight; it now says twenty-nine.
+- **publishing** — The publishing doc still described a time chip that the latest version removed; that line is gone.
+- **publishing** — The publishing doc's oldest three version entries are cut to one short line pointing where their decisions now live.
+- **publishing** — Three short Budapest-era version entries are folded into one paragraph.
+- …and 9 smaller changes — ask and I will list them.
 
 ### Needs you
 
-1. **the main guide** — The main guide still waits on your live Hammershøi check from the version 41 search test page; is that check still wanted, or did later search work overtake it?
-2. **add by link** is 382 lines and its limit is 300. after a second look: On a second look a sentence broken by the test-number removal was mended; the rest is dense design text with its decisions, each written once. Raise its limit to 400, or have it rewritten more deeply?
-3. **restructure** is 254 lines and its limit is 80. after a second look: On a second look three passages of the restructure doc were tightened; the rest is the live plan, her decisions and the checks a resuming session needs. Raise its limit to 300, or have it rewritten more deeply?
+1. **the main guide** — Open work still queues tests for two scraper choices (the museum shop notices and the Wallace displays), but your test plan adds new tests only for opening, saving and import; which stands?
+2. **the main guide** is 665 lines and its limit is 600. after a second look: On a second look the duplicated Hammershøi check is one item and the live-version line is shorter. Raise its limit to 700, or have it rewritten more deeply?
+3. **add by link** is 394 lines and its limit is 300. after a second look: On a second look the venue count was stale in four places and now matches the main guide. Raise its limit to 400, or have it rewritten more deeply?
+4. **app** is 669 lines and its limit is 600. after a second look: On a second look two lists were each written twice and now live once. Raise its limit to 700, or have it rewritten more deeply?
+5. **publishing** is 56 lines and its limit is 50. after a second look: On a second look the three smallest version entries share a paragraph. Raise its limit to 100, or have it rewritten more deeply?
+6. **restructure** is 218 lines and its limit is 80. after a second look: On a second look the finished steps moved next to the rest of what was done. Raise its limit to 250, or have it rewritten more deeply?
+7. **testing** is 129 lines and its limit is 100. It is her hard-wired rule for watched test runs, written once and already tight, and every clause is something the hook enforces. Raise its limit to 150, or have it rewritten more deeply?
