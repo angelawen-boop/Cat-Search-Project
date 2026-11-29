@@ -9,7 +9,7 @@ The app handles unreadable links itself; no scraper-side reader. Why it exists: 
 **Why code first:** code is plainly right or plainly wrong, while Claude needs instructions and checking and can make
 things up; and many pages need a headless browser Claude cannot run. So code does the work and Claude is the backup for
 what code cannot do — never start by handing a job to Claude. Where the line falls depends on what the text arrives as:
-1. **A venue the app already knows** (the 28, or a link venue a session has fixed): code, by the shared rules and that
+1. **A venue the app already knows** (the 29, or a link venue a session has fixed): code, by the shared rules and that
    venue's own. This bucket grows with every fix.
 2. **A venue never seen, by Links or Pages:** code, today. About half need a session's fix (title or dates misread);
    each fix adds a shared or venue rule. **Her option to flip it:** if the fixes never end or the code becomes a
@@ -26,7 +26,7 @@ what code cannot do — never start by handing a job to Claude. Where the line f
 - **Import opens ONE small pop-up, nothing added to the page** (her design): **CSV · Links** (and **Pages**, **Paste**, below), a small
   **Cancel**. Links = the box and **Read**, with a progress bar; links separated any way; a repeat read once. The review opens
   when reading ends; the pop-up waits under it if a link failed.
-- **Then the shop screen** (her design): with a card going in from a venue outside her 28 whose shop is unconfirmed, the
+- **Then the shop screen** (her design): with a card going in from a venue outside her 29 whose shop is unconfirmed, the
   review's last button is **Next** → one card per such venue: **Confirm · Look again · No shop · Add**, always that order.
   **Add** (her ask) opens an empty box; her link, taken on Enter or on leaving the box, is the confirmed section (Escape
   closes it; words that are not a link are not taken); its search is worked out at the venue's first lookup. Only a
@@ -144,7 +144,7 @@ passed it because a venue whose right answer is "no books section" (`shop: null`
 shelf under Books, as confirmed. **The standing check is strict** (one right answer per venue): `docs/shop_check.json`,
 `docs/testing.md`. Evidence: `docs/link_pages/shop_search/`.
 
-**Shelf AND whole-shop search, as the 28 (her decision).** A search is kept only if it finds a book the finder saw
+**Shelf AND whole-shop search, as the 29 (her decision).** A search is kept only if it finds a book the finder saw
 (`proveShopSearch`). **Three fallbacks, every venue** (her decision): a book whose price sits a few lines
 below its title link (not a button, not an empty basket); Shopware's two searches (`search?search=`, `search?sSearch=`) in a second
 call; the book found in the results by its title when its address differs — only on a page for that book alone (a page that ignores
@@ -386,7 +386,7 @@ A last resort (her decision): a show so old its venue's page is gone, read off a
 - **The general reader does not yet work at** acq, rijks, borghese, louvre, uffizi, mam, mad, ashmolean, artic, brit, dellav.
   **Her choice: only acq, louvre, artic and brit get work**; the others may never come into play. A page printing no year
   comes in undated with the sweep's note (R15) — never "current year", which would misdate archives.
-- **A link from one of the 28 files under that venue**, known by its site (`VENUE_SITES`, written into the page by the join; the
+- **A link from one of the 29 files under that venue**, known by its site (`VENUE_SITES`, written into the page by the join; the
   Tates by path). A new venue's shop is looked for once per Read, never once per link.
 - **Claude reads relevant passages, not the first N characters** (`pickPassages`); a link labelled "catalog" onto the venue's shop
   in web results is taken in code (`catalogueLinkOn`). Titles from a page title: the show is the first part of a barred title, a

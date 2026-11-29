@@ -39,7 +39,7 @@ Confirmed by her on real files, not only by fixtures.
   coming back is correct.** Never propose remembering rejections.
 - **Buy next** (her design): on a Yes card, a dot left of the star, drawn
   to the star's measured size (`starInk`) — hollow off, red on. Leaving Yes clears
-  it. Acquiring row: Wanted · Owned · Buy next · 3+ mos · 6+ mos · Has catalogue · No catalogue · Digital catalogue (her order, 56.1). **No count
+  it. Acquiring row: Wanted · Owned · Buy next · <6 mos · 6-12 mos · Has catalogue · No catalogue · Digital catalogue (her order, 56.1). **No count
   anywhere.** **Her order** (her design): in the Buy next view she holds a card
   (touch ~0.45s, a buzz on Android where the page is allowed one) or presses it
   (mouse) and drags it; a swipe before the hold scrolls; buttons and links keep
@@ -281,7 +281,7 @@ Each replaced a real failure. Card wording is in the code.
   the design working. A ticket is never a catalogue (`isTicketLink`); a web-found shop
   link is opened before it is filed (`confirmShopLink`).
 - **Not in the shop** reads "Not in the museum shop — shop link opens the general store."
-  at every venue with a shop. A venue with none (`borghese`, `capo`, `dellav`, `uffizi`) reads only
+  at every venue with a shop. A venue with none ("Shop addresses" below) reads only
   "Venue has no shop.", grey, no shop link, no Re-check; its lookup goes straight to the
   web. **Booko** (last buy link; no "AU" on any bookseller button, her decision) is `booko.au/<isbn>`, else its title search.
 - **Read in code before Claude:** a book's link on a shelf (`bookLinkOnShelf`: the one
@@ -369,8 +369,8 @@ a venue is recognised as a publisher, and named, under either.
   in the same call — five covers MAD's 68 books. Menil and Morgan answer
   `?page=2`; Tate's `?sz=96` serves all at once. C-026 to C-031.
 - **A venue blocked for sweeping says nothing about its shop** — moma, brit,
-  morgan, met and artic shops all answered the reader first time. KHM and MAM
-  are the blocked shops.
+  morgan, met and artic shops all answered the reader first time; the blocked shops
+  are under "A blocked shop says so" above.
 - **Budapest (`mfab`)** — its shop's shelf and search were read live through Parallel before they were written in (her
   ask: a swept venue's shop is checked at intake, not at her first lookup). Each language edition is its own book page,
   with its language and ISBN. The search finds the edition whose title matches the words searched — the English one for

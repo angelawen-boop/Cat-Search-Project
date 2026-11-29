@@ -115,10 +115,8 @@ run by hand and the variable that lets a proof run its test.
 - **The lock itself:** each refusal above, a failed proof never recorded, a proof whose test changed while it ran
   never recorded, and the hook's refusals.
 
-**On the current code** (before her next test page): the three checks and the guard pass; the side-by-side check
-against the page before the words list (`ea19b70`), with the Links read live, is identical — the words list and the
-housekeeping changed nothing she sees, stores or sends. Her test page covers only what a machine cannot reach: her
-Claude, her Parallel searches, her store.
+**What a test page is for:** only what a machine cannot reach — her Claude, her Parallel searches, her store. (The side-by-side
+check against `ea19b70`, the Links read live, proved the words list and the housekeeping changed nothing she sees, stores or sends.)
 
 ## How the suites are built
 

@@ -137,14 +137,13 @@ read from the marker rows — why the last attempt brought nothing. When the two
 **Every venue has returned rows at least once.** **`ashmolean` is no longer swept** — added by link only (her decision;
 `docs/venues.md`).
 
-**Menil and Cincinnati refuse the container since 19 Nov** — both Cloudflare bot protection, newly switched on (still
-refused at the first page on 27 Nov). **Both moved to her laptop and settled headed (her decision)** — each one's first headed sweep was clean, every page
-answered (`docs/sweep_records/`; `docs/sweep_operation.md`, "Headed venues").
+**Access and pace — settled for the six Cloudflare venues:** paced sweeps from her laptop, in a visible Chrome on a profile
+she has browsed in, are clean at all six (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`). **Menil and
+Cincinnati refuse the container since 19 Nov** — both Cloudflare bot protection, newly switched on (still refused at the
+first page on 27 Nov); **both moved to her laptop and settled headed (her decision)** — each one's first headed sweep was
+clean, every page answered (`docs/sweep_records/`).
 
-**Access and pace — settled for the four Cloudflare venues:** paced sweeps from her laptop, in a visible Chrome on a profile
-she has browsed in, are clean at all four (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`).
-
-**Budapest (`mfab`), her addition: live in her app at 60.1; its shop's shelf and search, checked live, at 60.2.** The
+**Budapest (`mfab`), her addition, is live in her app, its shop's shelf and search checked live.** The
 shelf's two limits she accepted: `docs/app.md`, "Shop addresses". Container venue. Its one-time first sweep back to 2010 is
 ready for her to import (`scraper/output/run_2026-11-28_114802/sweep_compressed.csv`; `docs/venues.md`).
 
@@ -170,14 +169,7 @@ Everything not listed here is finished. Do not reopen a closed item without a ne
 
 #### 2.2.1 The restructure — finished, live in her app at 60
 
-The app is feature parts under `app/` that a session can read whole; the main screen is the order of its pieces
-(`docs/restructure.md`: how it is laid out, the rules any later change to the screen follows, the checks). Her test
-rounds passed. **Her app runs 61.2** (61.1–61.2: the Closing Window is every wanted show closed in the last 12 months, its count filters the list, its chips "<6 mos" and "6-12 mos"; 61: assumed dates, §2.2.18; 60 plus Budapest and its shop, the Potential quarantines heading, and periods labelled before the import review opens; 59.2's work: the rebuilt screen, the Theme chip's count, the venue scrubber for
-the Occ groups, "Still in the museum shop.", the fixes after item 4, the Uffizi's shop removed, the words list — every
-sentence she sees, written once — and the housekeeping). **The checks are proven** — each by planted faults,
-and run on the current code — and locked in code: no test is used until proven at its version (`docs/testing.md`, "Proven
-checks"; a session's plan, not her decision). Her 59.2 test round passed; 60 is published and the leftover venue record cleared — nothing left. Her venue review page,
-permanent, refreshed and filed at each publish: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
+Layout, rules and checks: `docs/restructure.md`; her venue review page, refreshed at each publish: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
 
 #### 2.2.2 Fixes not yet checked in the cases they were written for
 
@@ -216,7 +208,8 @@ noting issues as she uses it, for a later debugging session.
   section", then "Publisher" (right). Cause unproven (a different candidate page, the page empty — `pageIsShell`, or the read judging a
   page differently); read its lookup-log record (gone once 50 newer lookups have run).
 - **OPEN — 40.10's fixes, unchecked in the app.** Read the lookup log for her lookups since: *Hammershøi* (Jacquemart-André) finds *Hammershøi : le
-  maître de la peinture danoise*, ISBN 978-9462302495; *Watteau* no longer reads the shop as blocked; *Canaletto - Guardi*'s English
+  maître de la peinture danoise*, ISBN 978-9462302495, and, since 41.1's edition read sees every result, the English edition
+  from the library record 978-0847899289 (WL-060); *Watteau* no longer reads the shop as blocked; *Canaletto - Guardi*'s English
   line names the publisher's page; a MoMA lookup still reads its shop as blocked under the whole-page test.
 - **OPEN — 42.6–42.9 fixes (Hubert Robert at NGA and the Louvre, Vasari) — read the lookup log for her re-runs:** a catalogue found with no title or
   ISBN goes on to the facts round, a reply holding two answers takes Claude's last, and the English-edition and versions rebuild
@@ -228,8 +221,6 @@ noting issues as she uses it, for a later debugging session.
   "Confirm save?" (49.1) are live; her use confirms. **OPEN:** a slight stickiness left after "Save now"
   — she watches it; if it persists, run Save's two store reads at once (her decision). Whether to clear old Cloud Saves — `docs/scalability.md`; agree with her before building.
 
-- **Catalogue-search rebuild: published on the test page (41.1).** Open: her live check of Hammershøi — the edition read now
-  sees every result, so the library record (978-0847899289) that came tenth should give the English edition (WL-060).
 - **Then:** the comment tidy for the rest of `scraper/`, and tests for two scraper decisions — MoMA's visitor notices
   dropped; the Wallace keeps displays and trails.
 
@@ -483,9 +474,9 @@ Each line came from a real failure. Details are in git history and `docs/`.
   weeks while its entry kept the shop, so every lookup searched a shop of souvenirs. **Name things by looking them up** — a
   venue known only by its code was written around ("the second of your Italian venues"), not named.
 - **A new piece of work gets its own new test page — never publish over an old one, or change its store, without her yes**
-  (a session put an import change on the restructure test page, title and all; it had to be put back).
-- **A test page has no read-only lock (her decision)** — no real ledger is at stake, and the lock shut her out of her own
-  test. Every `--test-page` build drops it (`build/build_app.js`); only her app keeps it.
+  (a session put an import change on the restructure test page, title and all; it had to be put back). **A test page has
+  no read-only lock (her decision)** — no real ledger is at stake, and the lock shut her out of her own test; every
+  `--test-page` build drops it (`build/build_app.js`); only her app keeps it.
 - **Capability on one machine is not on both** (pacing was laptop-only), and "the shared path is built" is not "every venue is ready" — say it per venue.
 
 ### 4.2 Rejected — do not re-propose
@@ -549,7 +540,7 @@ bot-blocked, so Pages and Paste only) is a fact about that venue, never a limit 
 > restating `capabilities` must restate all four; omitting it carries them
 > forward. **Renaming the connector means restating them.**
 
-**Live: 61.2 in her app (§2.2.1, §2.2.18)** (the app is named **Art Watch** on screen since 57; the header's big line is unchanged), with the cloud ledger (merged at 46). What each recent version changed is in
+**Live: 61.2 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
 `docs/publishing.md`, "What is live now".
 
 #### The mental model, load-bearing

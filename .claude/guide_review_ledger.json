@@ -1,135 +1,135 @@
 {
   "status": "editor_done",
   "phase": "editor_done",
-  "baseCommit": "b8f1779097eed0ec1342cf6c16943261c346cabd",
-  "startedAt": "2026-11-17T22:51:40.469Z",
+  "baseCommit": "95ab8102b79e6853cd9c3f54409695f93a5fb948",
+  "startedAt": "2026-11-29T20:57:52.338Z",
   "stamps": {
     "0": {
-      "at": "2026-11-17T22:55:44.313Z",
+      "at": "2026-11-29T20:57:58.532Z",
       "info": ""
     },
     "5": {
-      "at": "2026-11-17T22:56:08.795Z",
+      "at": "2026-11-29T20:58:18.252Z",
       "info": ""
     },
     "6": {
-      "at": "2026-11-17T22:56:38.300Z",
+      "at": "2026-11-29T20:58:25.132Z",
       "info": ""
     },
     "7": {
-      "at": "2026-11-17T22:57:05.429Z",
-      "info": "5 diaries fixed; 4 out-of-date rules fixed — see What changed"
+      "at": "2026-11-29T21:00:39.333Z",
+      "info": "4 diaries fixed; 8 out-of-date rules fixed — see What changed"
     },
     "10": {
-      "at": "2026-11-17T22:57:19.084Z",
+      "at": "2026-11-29T21:00:43.876Z",
       "info": ""
     }
   },
   "files": {
     "CLAUDE.md": {
-      "linesBefore": 643,
+      "linesBefore": 674,
       "probes": [
         {
-          "line": 165,
-          "text": "#### 2.2.1 The restructure — cut and on `main`, not yet on her app (her decision)"
+          "line": 175,
+          "text": "rounds passed. **Her app runs 61.2** (61.1–61.2: the Closing Window is every wanted show closed in the last 12 months, its count filters the list, its chips \"<6 mos\" and \"6-12 mos\"; 61: assumed dates, §2.2.18; 60 plus Budapest and its shop, the Potential quarantines heading, and periods labelled before the import review opens; 59.2's work: the rebuilt screen, the Theme chip's count, the venue scrubber for"
         },
         {
-          "line": 315,
-          "text": "**App** — the page, how it saves, and how it scales"
+          "line": 330,
+          "text": "## 3. Where the rest lives"
         },
         {
-          "line": 468,
-          "text": "- **The intake:** bulk-approve. In-app field editing. Confirm-and-continue past undecided cards. Remembering rejections."
+          "line": 489,
+          "text": "- **Capability on one machine is not on both** (pacing was laptop-only), and \"the shared path is built\" is not \"every venue is ready\" — say it per venue."
         },
         {
-          "line": 642,
+          "line": 673,
           "text": "  she searched from, as she left it (`docs/app.md`, \"Search selected words\")."
         }
       ],
       "diagnosis": "mixed",
-      "finding": "Open work listed the words list and housekeeping as still to do though both are done; two closed items (the catalogue blocks, the short-name search) still sat in open work.",
+      "finding": "Open work kept a finished item (the restructure) with a long recap of every version since; the standing facts said four venues behind the bot check where the side docs say six, and carried version numbers; two test-page lessons sat apart.",
       "action": "fixed",
-      "overturned": "The plan-to-60 line (words list and housekeeping still to do) was overturned by the commits that did them.",
-      "contradictions": "none found",
+      "overturned": "The four-venue access line was overtaken when the Menil and Cincinnati joined the headed venues.",
+      "contradictions": "The queued tests for two scraper decisions disagree with her test plan, which adds new tests only for the core areas; asked.",
       "plain": [
-        "The restructure entry said the words list and housekeeping were still to do; it now says both are done and only the publish and the clean-up of the old venue record are left.",
-        "Two finished items (the catalogue blocks and the short-name search fix) were still listed as open work; they are gone.",
-        "The Belvedere item and two rejected ideas carried their full evidence; the evidence now lives in the side docs and the guide keeps a short line pointing there.",
-        "The failing shop-check item pointed to a heading that does not exist; it now points to the testing doc."
+        "The finished app reorganisation sat in the open-work list with a long recap of every version since; it is now one line pointing to where that lives.",
+        "The main guide said four venues behind the bot check are swept cleanly from your laptop; it now says all six, since the Menil and Cincinnati joined them.",
+        "The standing facts named the version numbers at which Budapest and its shop went live; they now just say both are live, the versions being in the publishing doc.",
+        "Two separate lessons about test pages now sit together as one, keeping both points: a new piece of work gets its own test page, and a test page has no read-only lock.",
+        "The Hammershøi check sat twice in open work, once as a lookup-log read and once as a check for you; it is now one log read, so it no longer needs you.",
+        "The line saying which version is live repeated where the app's name and each version's changes are kept; it is now one short line with two pointers."
       ],
-      "dropped": {
-        "¶ **Done — the catalogue blocks, live at": "A finished item cut from open work; her call (done unless she finds bugs) is kept in the catalogue versions doc's status line."
-      },
       "pass2": {
-        "note": "Moved the Belvedere evidence and two rejected ideas' evidence to the side docs, and cut a dated aside about the Uffizi."
-      }
+        "note": "On a second look the duplicated Hammershøi check is one item and the live-version line is shorter."
+      },
+      "askHer": "Open work still queues tests for two scraper choices (the museum shop notices and the Wallace displays), but your test plan adds new tests only for opening, saving and import; which stands?"
     },
     "docs/add_by_link.md": {
-      "linesBefore": 389,
+      "linesBefore": 394,
       "probes": [
         {
-          "line": 99,
-          "text": "(her words: you go out for capsicum; if you can't find it you are looking in the wrong place, or it doesn't exist). Steps:"
+          "line": 100,
+          "text": "1. **Search** \"<long museum name> shop exhibition catalogues\". A result is taken at once only if its own name carries both a"
         },
         {
-          "line": 197,
+          "line": 200,
           "text": "  Never its dates, site name or another spelling. A heading of generic words, the site's name, or sharing no word with the page"
         },
         {
-          "line": 289,
-          "text": "  line never reaches Claude (`skip`); shop.skd.museum sells tickets and gifts only → she answers **No shop** once."
+          "line": 293,
+          "text": "- **Dresden** (`occ-gemaeldegalerie-skd-museum`, her decision): title is the heading after \"Active page:\" (`titleAfter`); dates day first; the site"
         },
         {
-          "line": 388,
+          "line": 393,
           "text": "  bar inside the show's name is kept."
         }
       ],
       "diagnosis": "dense",
-      "finding": "Dense, considered text; two stray \"Tests\" words left at paragraph ends, one pointer to a heading that no longer exists, a version stamp, and one line saying a page with no year fails while the reader rules and the code bring it in undated with a note.",
+      "finding": "Read in full against the repo: current, nothing duplicated or overturned found, and its text is already compressed to decisions and evidence.",
       "action": "fixed",
-      "overturned": "\"A page printing no year still fails\" — overturned by the shared no-dates rule.",
-      "contradictions": "The no-year line contradicted rule R15 and the Pages section.",
+      "overturned": "none",
+      "contradictions": "It counted 28 venues while the main guide counts 29 since Budapest; fixed.",
       "leanNote": "The design and every rule of Add by link, Pages and Paste, with her venue link rules; the venue facts themselves live in the register in code, so nothing here is a second copy of them.",
       "plain": [
-        "One line said a page with no year fails, while the rules above it bring it in undated with a note; it now says the same as the rules.",
-        "A pointer to a heading that no longer exists now points to the venue register section, and two stray words left at paragraph ends are gone.",
-        "The Belvedere gap now carries its cause here, moved from the main guide."
+        "The manual-import doc still counted her venues as twenty-eight in four places; since Budapest joined they are twenty-nine, as the main guide says."
       ],
       "pass2": {
-        "note": "Took in the Belvedere gap's cause from the main guide; the rest is her venue rules and design, already dense."
+        "note": "On a second look the venue count was stale in four places and now matches the main guide."
       }
     },
     "docs/app.md": {
-      "linesBefore": 642,
+      "linesBefore": 669,
       "probes": [
         {
-          "line": 151,
-          "text": "into `pieces` under the 256 KiB cap. Nothing shows on the page; the panel is"
+          "line": 159,
+          "text": "`english:false` venues \"…, publisher and English edition…\"), \"Looking for the"
         },
         {
-          "line": 299,
-          "text": "  connector returns excerpts, and small print was missed (the Met's *Musical"
+          "line": 315,
+          "text": "  auto-reload off). The built-in keyless \"Parallel Search\" cannot be removed; a second"
         },
         {
-          "line": 473,
-          "text": "- **Date ladder:** just opened → on now → dates unclear → announced → closed"
+          "line": 492,
+          "text": "86 already matching ledger = 320 entries considered for import"
         },
         {
-          "line": 639,
-          "text": "  A Re-check that finds a book newly on the shelf now also saves \"Now in the museum shop.\" on every path. C-079c,"
+          "line": 668,
+          "text": "  compressed pieces (a 352-row ledger is one piece) and reads back identical."
         }
       ],
-      "diagnosis": "mixed",
-      "finding": "A section appended at the end (Theme chip count, venue scrubber, Still in the shop) instead of being put where those features are described; the lookup-log reading steps repeated from the guide; a no-shop venue list missing the Uffizi; a version stamp on a decision; two duplicated passages about the facts round and blocked shops; model history repeated from the compression doc.",
-      "action": "moved",
-      "overturned": "none",
-      "contradictions": "The two no-shop lists disagreed about the Uffizi.",
+      "diagnosis": "dense",
+      "finding": "Dense evidence doc, read in full; one line still named the old buying-row time chips that version 61.2 replaced. The rest is considered and compressed.",
+      "action": "fixed",
+      "overturned": "The Acquiring row chips three-plus and six-plus months were replaced at 61.2 by under six and six to twelve months.",
+      "contradictions": "",
       "leanNote": "Evidence and her decisions behind the app: lookup, saving, intake, quarantine, sweep log, cloud screen. The appended section is now in its proper places; nothing belongs elsewhere.",
       "plain": [
-        "A section tacked onto the end about the theme counts, the venue scrubber and \"Still in the museum shop\" now sits with the sorting and re-check parts it belongs to.",
-        "The list of venues with no shop left out the Uffizi in one place; both lists now include it.",
-        "Passages repeated elsewhere (how to read the lookup log, the facts round, blocked shops, model history) are cut to pointers."
-      ]
+        "The app doc still named the old time chips on the buying row; it now names the two new ones, under six months and six to twelve months.",
+        "The app doc listed the venues with no shop and the blocked shops twice each; each list is now kept once, with a pointer from the other place."
+      ],
+      "pass2": {
+        "note": "On a second look two lists were each written twice and now live once."
+      }
     },
     "docs/artic_pages/README.md": {
       "linesBefore": 29,
@@ -155,9 +155,8 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/ashmolean_pages/raw/README.md": {
       "linesBefore": 16,
@@ -183,9 +182,8 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/borghese_pages/README.md": {
       "linesBefore": 9,
@@ -211,67 +209,73 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/branches.md": {
-      "linesBefore": 43,
+      "linesBefore": 45,
       "probes": [
         {
-          "line": 16,
-          "text": "| `claude/period-sort` | The Period sort trial — merged into `main` at 51; kept as history |"
+          "line": 17,
+          "text": "| `claude/paste-import` | The Paste trial at 50.x — rebuilt on `main` by hand (54), not merged; kept as history |"
         },
         {
-          "line": 25,
-          "text": "| `claude/met-connection-experiments` | Abandoned — do not merge |"
+          "line": 26,
+          "text": "| `claude/playwright-scraper-prototype-z68iko` | Abandoned — merging it would undo the current scraper |"
         },
         {
-          "line": 34,
+          "line": 36,
           "text": "- **The waiting session** commits locally, pushes nothing and does not ask about"
         },
         {
-          "line": 42,
+          "line": 44,
           "text": "  the work is on `main`."
         }
       ],
-      "diagnosis": "clean",
-      "finding": "A branch table; one merged branch (the price fix) missing from the list.",
+      "diagnosis": "mixed",
+      "finding": "The Budapest branch was listed as waiting off the main line although merged and live; the restructure branches were named only by a pattern, so no reader could check them.",
       "action": "fixed",
-      "overturned": "none",
-      "contradictions": "none",
+      "overturned": "Budapest kept off main until placed in her order — overtaken: merged at 60.1.",
+      "contradictions": "",
       "leanNote": "The branch table and holding a push for another session; a reference list, not a dump.",
+      "deadOk": {
+        "send_message": "Cross-session messaging tool of Claude Code, outside the repo.",
+        "list_sessions": "Cross-session listing tool of Claude Code, outside the repo."
+      },
       "plain": [
-        "One merged branch was missing from the table and the restructure branches were one very long line; the branch is added and the line is short."
-      ]
+        "The branch list said the Budapest branch was waiting to be placed; it was merged and is live, and every restructure branch is now named.",
+        "Six branches merged long ago each had their own row saying the same thing; they now share one row that keeps what each brought."
+      ],
+      "pass2": {
+        "note": "On a second look the branches merged and kept as history share one row."
+      }
     },
     "docs/brera_pages/README.md": {
-      "linesBefore": 7,
+      "linesBefore": 10,
       "probes": [
-        {
-          "line": 3,
-          "text": "- `giovanni_agostino_da_lodi_an_itinerant_painter_…html` — her save of 5 Oct 2026."
-        },
         {
           "line": 4,
           "text": "  A bold \"Comitato scientifico: …\" label, then a line break, then the real text,"
         },
         {
-          "line": 5,
-          "text": "  all in one paragraph. The recipe skips that label (`descriptionSkip`). Test:"
-        },
-        {
           "line": 6,
           "text": "  `description_pages_oct.js`."
+        },
+        {
+          "line": 8,
+          "text": "  labels hold their line break INSIDE the bold (`<strong>When<br></strong>`), so the"
+        },
+        {
+          "line": 9,
+          "text": "  stop label was never seen and hours reached the row. Test: `sweep_nov_pages.js`."
         }
       ],
       "diagnosis": "clean",
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/catalogue_versions.md": {
       "linesBefore": 130,
@@ -294,72 +298,68 @@
         }
       ],
       "diagnosis": "dense",
-      "finding": "Dense design record; one line said the short-name search fix was live \"at her next publish\" though it went live at 59.",
-      "action": "fixed",
+      "finding": "Read in full against the repo: current, nothing duplicated or overturned found, and its text is already compressed to decisions and evidence.",
+      "action": "none",
       "overturned": "none",
-      "contradictions": "none",
+      "contradictions": "",
       "leanNote": "The catalogue-versions design, her agreed cases and the open search rebuild; belongs nowhere else.",
-      "plain": [
-        "It said the short-name search fix would go live at her next publish; it now says it went live at 59."
-      ]
+      "deadOk": {
+        "otherBooks": "Lives on the parked branch (its Cat_Watch.jsx), as the doc says."
+      }
     },
     "docs/cincinnati_pages/README.md": {
-      "linesBefore": 25,
+      "linesBefore": 34,
       "probes": [
         {
-          "line": 6,
-          "text": "asks no wait and rules out none of these addresses."
+          "line": 10,
+          "text": "| `current.html` | `/art/exhibitions/` | 2 cards — her count |"
         },
         {
-          "line": 13,
-          "text": "| `archive_2025.html`, `archive_2024.html` | `/exhibition-archive/<year>/` | 14; 12 of which 9 inside the lookback, one (Venice) on another host |"
+          "line": 19,
+          "text": "- `show_archive_discovering_ansel_adams.html`, `show_archive_modern_and_contemporary_craft.html`"
         },
         {
-          "line": 20,
-          "text": "  — her saves of 5 Oct 2026; both rows came back as picture captions. Craft sets"
+          "line": 26,
+          "text": "- `special_features.html` — her save of 27 Nov 2026 (the museum's Special Features page,"
         },
         {
-          "line": 24,
-          "text": "  organiser/catalogue-sales sentences (`dropSentence`). CI-022–024."
+          "line": 33,
+          "text": "Fixture for the 27 Nov pages: `scraper/fixtures/sweep_nov27_pages.js`."
         }
       ],
       "diagnosis": "clean",
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/cloud_storage.md": {
       "linesBefore": 45,
       "probes": [
         {
           "line": 11,
-          "text": "cloud save\" and Load, and Save asks before writing fewer exhibitions than the"
+          "text": "cloud holds (EI-001–007; `docs/app.md` §9); a roll-back's safety copy names the save by its"
         },
         {
-          "line": 21,
-          "text": "  app's store when the cloud ledger went live there (a page reads only its own store)."
+          "line": 22,
+          "text": "**Saving:** one **Save** button → a description, \"Also save a copy to cloud\""
         },
         {
           "line": 33,
-          "text": "ledger): a save writes new pieces and switches one record last, so a save cut off"
+          "text": "anywhere leaves the last complete ledger; a damaged or missing piece is refused;"
         },
         {
           "line": 43,
-          "text": "`cloud_two_copies.js`, TC-001–010."
+          "text": "build drops it (`build/build_app.js`)."
         }
       ],
-      "diagnosis": "clean",
-      "finding": "Compact; one aside about how the version was once shown is history.",
-      "action": "fixed",
+      "diagnosis": "dense",
+      "finding": "Read in full against the repo: current, nothing duplicated or overturned found, and its text is already compressed to decisions and evidence.",
+      "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "How the cloud ledger saves and stays safe; the screen wording lives in the app doc, pointed to.",
-      "plain": [
-        "A side note about how a version number was once shown is cut."
-      ]
+      "contradictions": "",
+      "leanNote": "How the cloud ledger saves and stays safe; the screen wording lives in the app doc, pointed to."
     },
     "docs/code-review.md": {
       "linesBefore": 33,
@@ -385,38 +385,38 @@
       "finding": "A table of findings and decisions, already compressed; dates name when each fix landed, which is the record.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Every code review finding and its decision, so a reviewer is not answered twice.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Every code review finding and its decision, so a reviewer is not answered twice."
     },
     "docs/compression.md": {
-      "linesBefore": 144,
+      "linesBefore": 145,
       "probes": [
         {
-          "line": 36,
-          "text": "  venue writes something real. A MISSING answer stops everything."
+          "line": 37,
+          "text": "- **Identical text within one file is asked once** (`groupIdenticalRaw`), or two"
         },
         {
-          "line": 74,
-          "text": "## Length and shape — from her data"
+          "line": 76,
+          "text": "Her 110 seed summaries: minimum 3 words, **median 6**, maximum 10, all ending"
         },
         {
-          "line": 113,
+          "line": 114,
           "text": "  enforced:** `--check` and `--apply` refuse a missing, over-length or malformed"
         },
         {
-          "line": 143,
+          "line": 144,
           "text": "- A word-overlap threshold in code deciding whether a change matters."
         }
       ],
-      "diagnosis": "dense",
-      "finding": "Signed-off design; a \"compressed on\" date in the header is history.",
+      "diagnosis": "mixed",
+      "finding": "Its opening pointed to the scraper doc for the rules while the scraper doc points here; the sub-agent hook was described as allowing some sub-agents without asking, which the code withdrew.",
       "action": "fixed",
-      "overturned": "none",
-      "contradictions": "none",
+      "overturned": "The standing sub-agent permission in the hook was withdrawn in the code; the doc still described it.",
+      "contradictions": "",
       "leanNote": "The compression design, model choice and evidence; the running rules point here from the scraper doc.",
       "plain": [
-        "A date saying when the doc was last shortened is cut."
+        "The compression doc and the scraper doc each said the other holds the compression rules; the compression doc now says it holds them all.",
+        "The compression doc said some helpers could start without asking you; that permission was withdrawn, and it now says every one asks."
       ]
     },
     "docs/doc_rules.md": {
@@ -443,9 +443,8 @@
       "finding": "The rules for editing; current and consistent with the review skills.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "How to edit the guide and docs and how to write code comments; nothing here belongs elsewhere.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "How to edit the guide and docs and how to write code comments; nothing here belongs elsewhere."
     },
     "docs/import-repair-320.md": {
       "linesBefore": 63,
@@ -467,71 +466,66 @@
           "text": "first so the new venue codes were known."
         }
       ],
-      "diagnosis": "history",
-      "finding": "A record of how two imported files were built, kept as evidence by design; header date is history.",
-      "action": "fixed",
+      "diagnosis": "clean",
+      "finding": "Read in full against the repo: current, nothing duplicated or overturned found, and its text is already compressed to decisions and evidence.",
+      "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "A record of how her first big import files were built, kept as evidence for those files only.",
-      "plain": [
-        "A date saying when the doc was last shortened is cut."
-      ]
+      "contradictions": "",
+      "leanNote": "A record of how her first big import files were built, kept as evidence for those files only."
     },
     "docs/import_csv.md": {
-      "linesBefore": 78,
+      "linesBefore": 82,
       "probes": [
         {
           "line": 23,
           "text": "- **The test is on the end date, never the start date.**"
         },
         {
-          "line": 42,
-          "text": "- The guard spans a **whole venue**, not one page."
+          "line": 43,
+          "text": "- **Only scheme and host are lowercased.** Paths are case-sensitive; folding them"
         },
         {
-          "line": 60,
-          "text": "Bad: `NO_END_DATE: kept, lookback unverified`"
+          "line": 63,
+          "text": "(`shownOnlyNote`, read back by `shownInNote`); change both together."
         },
         {
-          "line": 76,
+          "line": 80,
           "text": "this one alone. `stitch` and `compress` carry it untouched."
         }
       ],
-      "diagnosis": "clean",
+      "diagnosis": "dense",
       "finding": "The import csv rules, compressed, no duplicates beyond the guide pointer.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "The import csv rules: columns, lookback, never de-duplicate, notes, sweep time. The one home for them.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "The import csv rules: columns, lookback, never de-duplicate, notes, sweep time. The one home for them."
     },
     "docs/khm_pages/README.md": {
-      "linesBefore": 12,
+      "linesBefore": 19,
       "probes": [
-        {
-          "line": 5,
-          "text": "- `head_and_shoulders_coins_in_fashion.html` — the page says \"since 11. November"
-        },
         {
           "line": 7,
           "text": "  a full stop. Fixed in `scraper/dates.js` (with a year only); DS-001."
         },
         {
-          "line": 9,
-          "text": "  only \"until 14 March 2027\"; the opening date is no longer published. The row"
+          "line": 12,
+          "text": "- `bernini_painter_and_sculptor.html`, `toni_r_toivonen_last_impressions.html` — read"
         },
         {
-          "line": 11,
-          "text": "- `upcoming.html` — the upcoming listing; both shows are linked from it."
+          "line": 15,
+          "text": "  reached the row. Test: `sweep_nov_pages.js`."
+        },
+        {
+          "line": 18,
+          "text": "  read nothing from October. Test: `khm_season_pages.js`."
         }
       ],
       "diagnosis": "clean",
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/ledger_2026-09-24/README.md": {
       "linesBefore": 10,
@@ -557,9 +551,31 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
+    },
+    "docs/lgd_pages/README.md": {
+      "linesBefore": 6,
+      "probes": [
+        {
+          "line": 3,
+          "text": "- `yves_klein_and_the_tangible_world.html` — read live 19 Nov 2026. A weekly"
+        },
+        {
+          "line": 4,
+          "text": "  activation time (\"every Thursday and Saturday from 2 pm to 6 pm\") is opening hours;"
+        },
+        {
+          "line": 5,
+          "text": "  dropped by sentence, its caveat with it. Test: `sweep_nov_pages.js`."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "One saved Lévy Gorvy Dayan page and what it settled (weekly hours dropped by sentence); short, current, nothing duplicated.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A saved-pages README: what each saved page settled for the recipe and its test. Nothing in it belongs elsewhere."
     },
     "docs/library.md": {
       "linesBefore": 101,
@@ -581,13 +597,16 @@
           "text": "- Later, maybe: what the catalogue costs now on AbeBooks against what she paid."
         }
       ],
-      "diagnosis": "clean",
+      "diagnosis": "dense",
       "finding": "A future-feature design with her open questions, compact.",
-      "action": "none",
+      "action": "fixed",
       "overturned": "none",
-      "contradictions": "none",
+      "contradictions": "",
       "leanNote": "Purchase tracking, a future feature: her wants, the agreed design and open questions.",
-      "plain": []
+      "plain": [
+        "The purchase-tracking doc counted her venues as twenty-eight; it now says twenty-nine."
+      ],
+      "pass2": {}
     },
     "docs/link_pages/README.md": {
       "linesBefore": 50,
@@ -613,37 +632,62 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/listing_pages/README.md": {
-      "linesBefore": 13,
+      "linesBefore": 15,
       "probes": [
         {
           "line": 4,
           "text": "cards are not read as listings. Tested by `scraper/fixtures/listing_pages.js`."
         },
         {
-          "line": 8,
-          "text": "| `frick_current.mhtml` | Current/upcoming cards in `.paragraph-cards-layout__cards`; below them a \"Past\" section of the three latest closed shows |"
-        },
-        {
-          "line": 10,
-          "text": "| `wallace_current.mhtml` | Listing in `.c-body-promos`. Header menu carries three past shows; \"Discover more\" promo at the foot |"
+          "line": 9,
+          "text": "| `frick_past.mhtml` | Clean: every link in the listing, two or three per card. Newest first |"
         },
         {
           "line": 12,
           "text": "| `brera_current.mhtml`, `brera_archive.mhtml` | Both clean, in `#mostre-archive-list`, two links per card. The archive genuinely lists shows still running |"
+        },
+        {
+          "line": 14,
+          "text": "| `wallace_current_2026-11.html` | Read live 19 Nov 2026. `.c-body-promos` is gone; the current grid is `.section-listing`, like the past page. Test: `sweep_nov_pages.js` |"
         }
       ],
       "diagnosis": "clean",
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
+    },
+    "docs/menil_pages/README.md": {
+      "linesBefore": 12,
+      "probes": [
+        {
+          "line": 3,
+          "text": "Kept by the 27 Nov home run (headed, her laptop) and copied here as test pages."
+        },
+        {
+          "line": 7,
+          "text": "| `macagy.html` | The funders' paragraph sits under a \"Support\" heading; its middle initial (\"John W. Johnson\") split it, so half a donor list was kept. The text now stops at that heading (`descriptionUntil`). N27-01 |"
+        },
+        {
+          "line": 9,
+          "text": "| `kallat.html` | The curator credit opens a paragraph that runs on about the Wall Drawing Series; the whole paragraph goes, the show's own text stays. N27-03 |"
+        },
+        {
+          "line": 11,
+          "text": "Fixture: `scraper/fixtures/sweep_nov27_pages.js`."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "Three Menil show pages from the 27 Nov home run and what each settled (Support heading, curator credits); short, current and matches the venue doc.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A saved-pages README: what each saved page settled for the recipe and its test. Nothing in it belongs elsewhere."
     },
     "docs/met_pages/README.md": {
       "linesBefore": 11,
@@ -669,39 +713,62 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
-    "docs/moma_pages/README.md": {
-      "linesBefore": 69,
+    "docs/mfab_pages/README.md": {
+      "linesBefore": 11,
       "probes": [
         {
-          "line": 21,
-          "text": "  (\"Organized by…\", \"… is organized by…\", \"We are grateful…\") on all four"
+          "line": 3,
+          "text": "Read headless from the container, every page answered (Cloudflare in front, no challenge). Saved as rendered HTML."
         },
         {
-          "line": 34,
+          "line": 7,
+          "text": "| `listing_2026-11-27.html` | One page holds the current show and every past year back to 2010 (older years hidden behind a toggle, already in the page). No upcoming section. Year headings misfile some shows: read each card's own dates |"
+        },
+        {
+          "line": 8,
+          "text": "| `show_*.html` | Every temporary show inside the lookback, one permanent-collection page, and one show from most years 2010–2023 (the older layouts). Each: title, a \"floor - dates\" line, full curatorial text. Junk to strip: ticket buttons, opening-days notes, picture captions, curator and sponsor lines, \"Recommended exhibitions\" |"
+        },
+        {
+          "line": 10,
+          "text": "Three show-page layouts over the years, all read by one recipe (`mfab`); the test is `scraper/fixtures/mfab_pages.js`."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "Budapest's pages saved at intake and what they settled (one listing to 2010, three page layouts, junk to strip); short and current.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A saved-pages README: what each saved page settled for the recipe and its test. Nothing in it belongs elsewhere."
+    },
+    "docs/moma_pages/README.md": {
+      "linesBefore": 68,
+      "probes": [
+        {
+          "line": 20,
+          "text": "  their own dates. Its LAST paragraph is the credit"
+        },
+        {
+          "line": 33,
           "text": "- **No JSON-LD anywhere**, so the engine's structured-data-first path finds"
         },
         {
-          "line": 51,
+          "line": 50,
           "text": "Art Lab: Imagination         Ongoing from Oct 19"
         },
         {
-          "line": 68,
+          "line": 67,
           "text": "decision — no more pages saved by hand). Images stripped; the page text is whole."
         }
       ],
-      "diagnosis": "diary",
-      "finding": "Two \"corrected on / superseded on\" notes narrated how a finding changed instead of stating it.",
-      "action": "fixed",
+      "diagnosis": "clean",
+      "finding": "Read in full against the repo: current, nothing duplicated or overturned found, and its text is already compressed to decisions and evidence.",
+      "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": [
-        "Two notes saying a finding was corrected or superseded on a given day now just state what is true."
-      ]
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/morgan_pages/README.md": {
       "linesBefore": 54,
@@ -727,55 +794,53 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/ng_pages/README.md": {
-      "linesBefore": 8,
+      "linesBefore": 10,
       "probes": [
         {
-          "line": 3,
-          "text": "- `renoir_and_love.html`, `van_eyck_the_portraits.html` — her saves of 5 Oct 2026."
-        },
-        {
-          "line": 5,
-          "text": "  classed \"description\" won the shared ladder's `[class*=\"description\"] p` rung."
+          "line": 4,
+          "text": "  The 5 Oct sweep read each as one catalogue sales line: a catalogue promo panel"
         },
         {
           "line": 6,
           "text": "  The recipe now names the real block (`.exhibition-info .body-text`) and drops"
         },
         {
-          "line": 7,
-          "text": "  the \"Exhibition organised by…\" credit. Test: `description_pages_oct.js`."
+          "line": 8,
+          "text": "- `zurbaran.html` — read live 19 Nov 2026. Ends \"Tickets are required. The exhibition"
+        },
+        {
+          "line": 9,
+          "text": "  is organised by …\" — both dropped. Test: `sweep_nov_pages.js`."
         }
       ],
       "diagnosis": "clean",
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/periods.md": {
-      "linesBefore": 84,
+      "linesBefore": 86,
       "probes": [
         {
           "line": 27,
           "text": "- **The list's order is her centre-of-gravity rule:** Italy first only where two periods compete (Northern Renaissance after Early,"
         },
         {
-          "line": 46,
-          "text": "  ruler of every period in view at once, rows 15.5px apart, nothing scrolling inside; the picked name bulges in place (18px, bold, dark"
+          "line": 47,
+          "text": "  pill) on a pale panel as wide as its widest name bulged; sliding picks, lifting jumps to its divider; a swipe that moves first is an"
         },
         {
-          "line": 65,
-          "text": "  (told to Claude and added in code; her decision; PS-019). A decorative-arts show naming its kinds gets each kind's theme. Interior was"
+          "line": 66,
+          "text": "  dropped (her decision). **Chips under Venue**, her names and order: Fashion & Jewellery (two labels, one chip) · Architecture ·"
         },
         {
-          "line": 83,
+          "line": 85,
           "text": "  or how many were not and why; each Label, import labelling and Relabel is one lookup-log record."
         }
       ],
@@ -783,12 +848,14 @@
       "finding": "Dense rules for the Period sort with her decisions; no diary.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
+      "contradictions": "",
       "leanNote": "The Period sort: her design, the period order and labelling rules. The one home for them.",
-      "plain": []
+      "deadOk": {
+        "PERIOD_VENUES": "Named on purpose as removed at stage 3; git history holds it."
+      }
     },
     "docs/publishing.md": {
-      "linesBefore": 61,
+      "linesBefore": 68,
       "probes": [
         {
           "line": 15,
@@ -796,119 +863,122 @@
         },
         {
           "line": 32,
-          "text": "59.2: one letter fold, one price rule, the Uffizi searched under its Italian name, the Prado's and V&A's link rules"
+          "text": "exactly the count (her ask). Wanted shows closed over a year have no chip."
         },
         {
-          "line": 46,
-          "text": "  and Moderna Museet's card names (`docs/add_by_link.md`, \"Venue link rules\")."
+          "line": 50,
+          "text": "**60.1** — Budapest (`mfab`) as a swept venue, chip after KHM; a quarantined show its venue moves stays out (`docs/app.md` §4)."
         },
         {
-          "line": 59,
-          "text": "The version-by-version text is in git (`git log -p -- docs/publishing.md`). The search work after 43 is on `parked`,"
-        }
-      ],
-      "diagnosis": "diary",
-      "finding": "A version-by-version log back to version 46.",
-      "action": "compressed",
-      "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "How to number, build and publish, and what is live now; old version-by-version text cut to pointers.",
-      "plain": [
-        "The version-by-version list going back to 46 is cut to the last three versions, with the rest pointing to each area's doc."
-      ]
-    },
-    "docs/restructure.md": {
-      "linesBefore": 257,
-      "probes": [
-        {
-          "line": 71,
-          "text": "**The rules of a cut — they hold for any later change to the screen:**"
-        },
-        {
-          "line": 131,
-          "text": "  from the register at each publish, her entries filed in then."
-        },
-        {
-          "line": 193,
-          "text": "  and the galleries: an amount with its currency, cents or none; never a zero total, a price filter, a"
-        },
-        {
-          "line": 256,
-          "text": "  live page is an earlier build of this same page, then send again (refused once as unchanged), then again."
-        }
-      ],
-      "diagnosis": "mixed",
-      "finding": "Finished work narrated (the fixes after item 4 in full, what was done item by item); the plan still listing housekeeping as to do; a publishing lesson duplicated from the publishing doc; a \"Left alone\" list duplicated in the audit.",
-      "action": "compressed",
-      "overturned": "The housekeeping step was overturned by its own commits.",
-      "contradictions": "none",
-      "leanNote": "How the app is laid out in parts, the rules for any change to the screen, the checks, her test rounds and what is left before 60.",
-      "plain": [
-        "The full story of finished work is cut to its results with pointers, and the plan now marks housekeeping as done.",
-        "A publishing tip that the publishing doc also gave now lives only there.",
-        "A sentence about where the quarantine lives repeated another doc and is gone; the long list of what the screen check walks through is left to the check itself."
-      ],
-      "pass2": {
-        "note": "Cut a repeated sentence about the quarantine and the long list of what the screen check walks through."
-      }
-    },
-    "docs/restructure/duplicates.md": {
-      "linesBefore": 79,
-      "probes": [
-        {
-          "line": 22,
-          "text": "  fixtures (store_unread.js 19×, add_by_link.js 17×)."
-        },
-        {
-          "line": 40,
-          "text": "  every import, saved, never shown (the sweep log replaced it)."
-        },
-        {
-          "line": 57,
-          "text": "  reads the edition, the card line the row. Her ledger is never changed (her decision): both copies stay."
-        },
-        {
-          "line": 77,
-          "text": "the app; swept-venue addresses (`exBase`/`listUrl`, 5 venues) agree with the scraper's and are a"
+          "line": 67,
+          "text": "docs/publishing.md`). The search work after 43 is on `parked`, her decision."
         }
       ],
       "diagnosis": "history",
-      "finding": "Every finding listed in full though all are fixed; pointed to a section (\"This run\") that no longer exists.",
+      "finding": "A version-by-version log down to 58, and the 61.1 entry still described a chip that 61.2 removed.",
+      "action": "compressed",
+      "overturned": "The 61.1 note on the six-plus months chip was overtaken by 61.2, which replaced the chip.",
+      "contradictions": "",
+      "leanNote": "How to number, build and publish, and what is live now; old version-by-version text cut to pointers.",
+      "plain": [
+        "The publishing doc still described a time chip that the latest version removed; that line is gone.",
+        "The publishing doc's oldest three version entries are cut to one short line pointing where their decisions now live.",
+        "Three short Budapest-era version entries are folded into one paragraph."
+      ],
+      "pass2": {
+        "note": "On a second look the three smallest version entries share a paragraph."
+      }
+    },
+    "docs/restructure.md": {
+      "linesBefore": 228,
+      "probes": [
+        {
+          "line": 64,
+          "text": "- A piece is a component at the top level of its file. It is handed the values it shows, the look as one"
+        },
+        {
+          "line": 117,
+          "text": "  `venues/occasional`, works at once, and is filed into the register at the next publish, whatever it is"
+        },
+        {
+          "line": 173,
+          "text": "real fork, or a fix that could not be found — in a few plain lines."
+        },
+        {
+          "line": 227,
+          "text": "  its name with or without the addition."
+        }
+      ],
+      "diagnosis": "diary",
+      "finding": "The plan to 60 was kept as a step-by-step diary of finished items next to a separate paragraph about the fixes after item 4, repeating it.",
       "action": "compressed",
       "overturned": "none",
-      "contradictions": "none",
+      "contradictions": "",
+      "leanNote": "How the app is laid out in parts, the rules for any change to the screen, the checks, her test rounds and what is left before 60.",
+      "plain": [
+        "The restructure doc's diary of finished steps toward version 60 is now one short numbered list of what was done, with every decision kept.",
+        "The record of finished steps now sits right after what the reorganisation did, instead of in the middle of the working rules."
+      ],
+      "pass2": {
+        "note": "On a second look the finished steps moved next to the rest of what was done."
+      }
+    },
+    "docs/restructure/duplicates.md": {
+      "linesBefore": 29,
+      "probes": [
+        {
+          "line": 7,
+          "text": "\"Topic:\" note, readers and sweep-log merge (4D), `scraper/keys.js` for the address key, letter fold and show ID, one"
+        },
+        {
+          "line": 15,
+          "text": "  \"with\"): her ledger is never changed, so both copies stay; the version block reads the edition, the card line the row."
+        },
+        {
+          "line": 22,
+          "text": "## Checked and not duplicated"
+        },
+        {
+          "line": 28,
+          "text": "5 venues) agree with the scraper's and are a narrower fact (D9)."
+        }
+      ],
+      "diagnosis": "history",
+      "finding": "Said a leftover venue record would be cleared after the next publish; it was cleared after 60, and the section it pointed to was renamed.",
+      "action": "fixed",
+      "overturned": "The one-time clear was still described as future; done after 60.",
+      "contradictions": "",
       "leanNote": "The audit behind the one-copy work, now cut to what was done, what stays on purpose and what was checked.",
       "plain": [
-        "The list of every duplicate found, all now fixed, is cut to what was done, what stays on purpose and what was checked."
+        "The duplicates record said a leftover venue record was still to be cleared; it was cleared after version 60, and it now says so."
       ]
     },
     "docs/rijks_pages/README.md": {
-      "linesBefore": 16,
+      "linesBefore": 19,
       "probes": [
         {
-          "line": 6,
-          "text": "- `draw`, `in_the_rijksmuseum_print_cabinets`, `document_netherlands_new_energy`,"
+          "line": 7,
+          "text": "  `document_nederland_tina_farifteh` — each page now carries only the short text"
         },
         {
-          "line": 9,
-          "text": "- `carel_visser` — the page's text is now short lines around a video; the sweep"
-        },
-        {
-          "line": 12,
-          "text": "- `women_on_paper`, `clara_and_crawly_creatures` — ~20 KB shells with no text:"
+          "line": 11,
+          "text": "  got less is unproven."
         },
         {
           "line": 15,
           "text": "  writes the summary in English."
+        },
+        {
+          "line": 18,
+          "text": "  the sentence rule missed. Test: `sweep_nov_pages.js`."
         }
       ],
       "diagnosis": "clean",
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/scalability.md": {
       "linesBefore": 74,
@@ -930,13 +1000,12 @@
           "text": "   saves plus one a month after that."
         }
       ],
-      "diagnosis": "clean",
+      "diagnosis": "dense",
       "finding": "Measured facts and her decisions; one open item that the guide also carries with its backstory.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Measured growth limits and the parked choices for when the ledger is large.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Measured growth limits and the parked choices for when the ledger is large."
     },
     "docs/scraper-verification-2026-09-12.md": {
       "linesBefore": 54,
@@ -958,47 +1027,44 @@
           "text": "- **Her count is the only check that can say \"your number is wrong.\"**"
         }
       ],
-      "diagnosis": "history",
-      "finding": "Her venue review, a record kept by design; header date is history.",
-      "action": "fixed",
+      "diagnosis": "clean",
+      "finding": "Read in full against the repo: current, nothing duplicated or overturned found, and its text is already compressed to decisions and evidence.",
+      "action": "none",
       "overturned": "none",
-      "contradictions": "none",
+      "contradictions": "",
       "leanNote": "Her own review of the original venues against the live sites — a record she asked to keep.",
       "placeOk": {
         "Per venue": {
           "quote": "| `frick` | 10 (0 current, 3 upcoming, 7 past) | Nothing.",
           "why": "Her own per-venue findings and counts on the day she checked; the scraper doc holds the rules that came of them."
         }
-      },
-      "plain": [
-        "A date saying when the doc was last shortened is cut."
-      ]
+      }
     },
     "docs/scraper.md": {
-      "linesBefore": 460,
+      "linesBefore": 459,
       "probes": [
         {
-          "line": 114,
-          "text": "10 set 2026 - 22 nov 2026               Italian three-letter months"
+          "line": 115,
+          "text": "Du 2 mars au 19 mai 2024                French \"du … au …\", \"1er\" (Chantilly; DS-008)"
         },
         {
-          "line": 215,
-          "text": "  the full text gave the same teaser in substance; raising it would send every long row back for a model review."
+          "line": 216,
+          "text": "- Tested on saved pages: `summary_pages.js` and the per-venue `*_pages.js`."
         },
         {
-          "line": 339,
-          "text": "## 12. Her rules for wiring a venue"
+          "line": 343,
+          "text": "**When the container reaches the site in full, the session does the legwork first (her decision):** it saves"
         },
         {
-          "line": 459,
+          "line": 458,
           "text": "   \"van\", \"de\", \"di\" stay small mid-name, CT-001). A change of capitals is a Change card (her decision)."
         }
       ],
       "diagnosis": "dense",
-      "finding": "Dense, considered evidence; a dated story about one sweep day and a one-row table.",
-      "action": "compressed",
+      "finding": "Read in full against the repo: current, nothing duplicated or overturned found, and its text is already compressed to decisions and evidence.",
+      "action": "none",
       "overturned": "none",
-      "contradictions": "none",
+      "contradictions": "",
       "leanNote": "The scraper evidence and design, section by section; the guide and code cite its section numbers.",
       "placeOk": {
         "6. The engine / recipe split": {
@@ -1009,10 +1075,7 @@
           "quote": "1. **Nothing filters out non-exhibitions generally** — only URL shape.",
           "why": "The general limits of the engine; the venues doc holds each venue's own case, not the general limit."
         }
-      },
-      "plain": [
-        "A dated story about one sweep day is cut to its lesson, and a one-row table is now a sentence."
-      ]
+      }
     },
     "docs/search_engines.md": {
       "linesBefore": 58,
@@ -1035,14 +1098,15 @@
         }
       ],
       "diagnosis": "clean",
-      "finding": "Future options with findings; one pointer to the lessons not naming the guide.",
-      "action": "fixed",
+      "finding": "Read in full against the repo: current, nothing duplicated or overturned found, and its text is already compressed to decisions and evidence.",
+      "action": "none",
       "overturned": "none",
-      "contradictions": "none",
+      "contradictions": "",
       "leanNote": "Future options for a different search source and what was found about each.",
-      "plain": [
-        "A pointer to the lessons now says it means the main guide."
-      ]
+      "deadOk": {
+        "max_results": "Parallel's own search setting, outside the repo.",
+        "advanced_settings.max_results": "Parallel's own connector setting, outside the repo."
+      }
     },
     "docs/shop_pages/README.md": {
       "linesBefore": 25,
@@ -1068,9 +1132,8 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/store_backup_2026-09-21/README.md": {
       "linesBefore": 21,
@@ -1096,9 +1159,8 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/store_backup_2026-11-06/README.md": {
       "linesBefore": 6,
@@ -1120,97 +1182,388 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/sweep_operation.md": {
       "linesBefore": 210,
       "probes": [
         {
           "line": 55,
-          "text": "    log_<stamp>.txt                one per invocation"
+          "text": "    sweep.csv                      all of them"
         },
         {
           "line": 107,
-          "text": "3. `node scraper/sweep_prototype.js <venue>` (add `--ignore-cooldown` inside the"
+          "text": "2. `node scraper/probe_headed.js open`, browse the venue a minute, let any check"
         },
         {
-          "line": 158,
-          "text": "exists. Do not use it and do not build on it.**"
+          "line": 159,
+          "text": "- **It reuses program files and stylesheets the site lets be kept**, once per"
         },
         {
           "line": 208,
           "text": "the grouping; the same report for container and home runs; unchanged venues"
         }
       ],
-      "diagnosis": "duplicate",
-      "finding": "The network bridge explained twice (here and in the scraper doc).",
-      "action": "compressed",
-      "overturned": "none",
-      "contradictions": "none",
+      "diagnosis": "mixed",
+      "finding": "Mode B was said to be clean at four venues while six are headed and the logs show the two new ones clean in mode B; the one-venue machine check had dropped out of the text.",
+      "action": "fixed",
+      "overturned": "Clean at all four — overtaken by the Menil and Cincinnati headed runs, clean in mode B.",
+      "contradictions": "",
       "leanNote": "How to run a sweep: commands, files, machines, pacing, robots, handover, the monthly routine. The bridge story now points to the scraper doc.",
       "plain": [
-        "The explanation of the network bridge was written here and in the scraper doc; this one now points there."
+        "The sweep doc said the visible-browser sweep was clean at four venues; the logs show the Menil and Cincinnati clean the same way, so it now says six.",
+        "The sweep doc no longer named the check that says which machine sweeps one venue; it names it again beside the one for the whole list."
       ]
     },
-    "docs/tate_pages/README.md": {
-      "linesBefore": 16,
+    "docs/sweep_records/2026-11-19_container_1_report.md": {
+      "linesBefore": 60,
       "probes": [
         {
-          "line": 5,
-          "text": "  reached the description. Both Tates now treat those blocks as noise"
+          "line": 21,
+          "text": "1. **Five venues brought nothing.**"
         },
         {
+          "line": 33,
+          "text": "3. **The Wallace's current shows are gone.**"
+        },
+        {
+          "line": 46,
+          "text": "     (tate-modern, new this run), Art Now: Hylozoic/Desires (tate-britain); hours — Yves Klein and the Tangible World"
+        },
+        {
+          "line": 59,
+          "text": "Next: your home sweep, then stitch and compress."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "A filed sweep record (report, plan or close), written once and never rewritten by the filing cabinet's own design; read in full, it is a dated record of one run, so its run-specific facts are correct as history.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A run record in the filing cabinet; it belongs exactly where it is.",
+      "smellOk": {
+        "runOn": {
+          "quote": "ng 27 → 30: Collected; Frankenthaler and Bassano",
+          "why": "A filed run report, kept exactly as she was given it; the filing cabinet never rewrites a filed part."
+        }
+      }
+    },
+    "docs/sweep_records/2026-11-19_container_2_plan.md": {
+      "linesBefore": 39,
+      "probes": [
+        {
+          "line": 11,
+          "text": "## Tentative conclusions"
+        },
+        {
+          "line": 23,
+          "text": "1. **Louvre:** read the shows at their new address (`/en/what-s-on/exhibitions/`)."
+        },
+        {
+          "line": 29,
+          "text": "6. **Rijksmuseum funder lines:** the credit sentence with the show's name in the middle (*Drawing!*, *Metamorphoses*,"
+        },
+        {
+          "line": 38,
+          "text": "- **Her home sweep** is not a monthly fixture: it comes when she decides (none this month, the second month running)."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "A filed sweep record (report, plan or close), written once and never rewritten by the filing cabinet's own design; read in full, it is a dated record of one run, so its run-specific facts are correct as history.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A run record in the filing cabinet; it belongs exactly where it is."
+    },
+    "docs/sweep_records/2026-11-19_container_3_close.md": {
+      "linesBefore": 43,
+      "probes": [
+        {
+          "line": 11,
+          "text": "- **Wallace:** the current shows read from the new grid; the header menu stays out."
+        },
+        {
+          "line": 20,
+          "text": "  - Tate's funders and commission credits"
+        },
+        {
+          "line": 32,
+          "text": "- **Filing cabinet:** `docs/sweep_records/`, three files per run; the guide points here."
+        },
+        {
+          "line": 42,
+          "text": "  - every fix above holds live"
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "A filed sweep record (report, plan or close), written once and never rewritten by the filing cabinet's own design; read in full, it is a dated record of one run, so its run-specific facts are correct as history.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A run record in the filing cabinet; it belongs exactly where it is."
+    },
+    "docs/sweep_records/2026-11-27_home_1_report.md": {
+      "linesBefore": 32,
+      "probes": [
+        {
+          "line": 11,
+          "text": "| 9. Others | • Cloudflare let every page through: none refused, no bot check<br>• Shows closed before 27 May not read (routine sweep); still counted, so the count holds |"
+        },
+        {
+          "line": 19,
+          "text": "     (\"John W. Johnson\"). The first half was dropped as funder text; the second half holds no funder wording, so it"
+        },
+        {
+          "line": 24,
+          "text": "## Carried from last run"
+        },
+        {
+          "line": 31,
+          "text": "Next: Cincinnati's trial, then stitch and compress, once the faults are fixed."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "A filed sweep record (report, plan or close), written once and never rewritten by the filing cabinet's own design; read in full, it is a dated record of one run, so its run-specific facts are correct as history.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A run record in the filing cabinet; it belongs exactly where it is."
+    },
+    "docs/sweep_records/2026-11-27_home_2_plan.md": {
+      "linesBefore": 30,
+      "probes": [
+        {
+          "line": 10,
+          "text": "## Tentative conclusions"
+        },
+        {
+          "line": 18,
+          "text": "  Jermayne MacAgy ends \"Johnson; Dillon Kyle and Sam Lasseter; … and the City of Houston through Houston Arts"
+        },
+        {
+          "line": 22,
+          "text": "  Proposed: a Menil recipe rule — the description stops at the page's \"Support\" heading (every Menil show page has"
+        },
+        {
+          "line": 29,
+          "text": "  Cincinnati's headless refusal; Cincinnati's own was held). Raised with her as a fact; no change agreed."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "A filed sweep record (report, plan or close), written once and never rewritten by the filing cabinet's own design; read in full, it is a dated record of one run, so its run-specific facts are correct as history.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A run record in the filing cabinet; it belongs exactly where it is."
+    },
+    "docs/sweep_records/2026-11-27_home_cincinnati_1_report.md": {
+      "linesBefore": 51,
+      "probes": [
+        {
+          "line": 18,
+          "text": "   - **What:** Tamary Kudita: African Victorian and Birds of Paradise ends \"This special feature is made possible by the"
+        },
+        {
+          "line": 28,
+          "text": "   - **Fix:** a Cincinnati recipe rule dropping a closing \"Curated by …\" sentence; same test and correction as Fault 1."
+        },
+        {
+          "line": 37,
+          "text": "## Menil — found on a second read of its run"
+        },
+        {
+          "line": 50,
+          "text": "Next: stitch and compress, once the faults are fixed."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "A filed sweep record (report, plan or close), written once and never rewritten by the filing cabinet's own design; read in full, it is a dated record of one run, so its run-specific facts are correct as history.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A run record in the filing cabinet; it belongs exactly where it is."
+    },
+    "docs/sweep_records/2026-11-27_home_cincinnati_2_plan.md": {
+      "linesBefore": 28,
+      "probes": [
+        {
           "line": 9,
-          "text": "  20 cards a page; page 1 carries \"Load 1 more\" (`data-ajax-type=\"load-more\"`,"
+          "text": "## Tentative conclusions"
+        },
+        {
+          "line": 17,
+          "text": "1. **Junk text.** Menil: the text stops at the page's \"Support\" heading; the curator-credit paragraph goes."
+        },
+        {
+          "line": 20,
+          "text": "2. **Cincinnati: special features never rows (her decision).** The sweep reads the Special Features page and keeps the"
+        },
+        {
+          "line": 23,
+          "text": "3. **Quarantine holds a moved show** (app): also matched on venue + title. Built and tested; published only when she says."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "A filed sweep record (report, plan or close), written once and never rewritten by the filing cabinet's own design; read in full, it is a dated record of one run, so its run-specific facts are correct as history.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A run record in the filing cabinet; it belongs exactly where it is."
+    },
+    "docs/sweep_records/2026-11-27_home_cincinnati_3_close.md": {
+      "linesBefore": 27,
+      "probes": [
+        {
+          "line": 8,
+          "text": "- **Cincinnati:** a \"Curated by …\" paragraph and a \"…is made possible by…\" sentence go (N27-04–05). Longing corrected."
+        },
+        {
+          "line": 13,
+          "text": "  the Weston Collection taken out (the last two already in her quarantine). QC lists those two as UNEXPLAINED: the"
+        },
+        {
+          "line": 18,
+          "text": "## Changed in the instructions"
+        },
+        {
+          "line": 26,
+          "text": "- Think Big was named to her as a special feature without evidence; it is not on the list and stays a row."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "A filed sweep record (report, plan or close), written once and never rewritten by the filing cabinet's own design; read in full, it is a dated record of one run, so its run-specific facts are correct as history.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "A run record in the filing cabinet; it belongs exactly where it is.",
+      "deadOk": {
+        "quarantineKeys": "A filed run record, never rewritten; the live rule since is in the app doc."
+      }
+    },
+    "docs/sweep_records/README.md": {
+      "linesBefore": 23,
+      "probes": [
+        {
+          "line": 6,
+          "text": "## The files — three per run, each written once"
         },
         {
           "line": 12,
-          "text": "  Test: `listing_pages.js`, LP-tate-britain."
+          "text": "| `<date>_<pile>_3_close.md` | The session, at its end | What was fixed and tested, what changed in the instructions, what is still open — short bullets |"
         },
         {
-          "line": 15,
-          "text": "  the other pull-downs — why the 15 Oct run's text is shorter than 5 Oct's."
+          "line": 18,
+          "text": "## How the next run uses it"
+        },
+        {
+          "line": 22,
+          "text": "hold in the case it was written for."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "The filing cabinet's README: three files per run, what each holds, and how the next run's QC uses them; short, current, no duplicate of the guide.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "Says what it is for in its first lines; nothing in it belongs elsewhere."
+    },
+    "docs/tate_pages/README.md": {
+      "linesBefore": 19,
+      "probes": [
+        {
+          "line": 6,
+          "text": "  (`TATE_NOISE`). Test: `description_pages_oct.js`."
+        },
+        {
+          "line": 10,
+          "text": "  fetching `page=2`), page 2 holds Whistler alone and no button. `page=3` is dead"
+        },
+        {
+          "line": 14,
+          "text": "  the artist's CV sits in a \"Biography\" pull-down, which `TATE_NOISE` drops with"
+        },
+        {
+          "line": 18,
+          "text": "  \"… supported by …\"); `TATE_CREDIT` drops it. Test: `sweep_nov_pages.js`."
         }
       ],
       "diagnosis": "clean",
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
-    "docs/testing.md": {
-      "linesBefore": 77,
+    "docs/test_restructure.md": {
+      "linesBefore": 43,
       "probes": [
         {
-          "line": 23,
-          "text": "Every run goes through `scraper/run_tests.js` (one suite: `--only <part of its command>`; expected time: `--estimate`): it prints the"
+          "line": 15,
+          "text": "2. **The tests already proven are kept**: the build checks (`join_guard`, `structure_check`, `fact_check`,"
         },
         {
-          "line": 41,
-          "text": "run. About five calls a venue on the free Parallel server (her key is not in the environment). **After a fix: only the venues that fix"
+          "line": 24,
+          "text": "6. **The rules for new tests, kept light:**"
         },
         {
-          "line": 58,
-          "text": "rule. A rule the reader cannot see is held by an offline test (AL-031, the date tests). **From a script:** the free Parallel server"
+          "line": 33,
+          "text": "   list tests, the scraper's paperwork tests, and the tests of the test machinery."
         },
         {
-          "line": 76,
-          "text": "`error TS1[0-9]{3}[^0-9]`."
+          "line": 42,
+          "text": "and §2.2.6's failing suites are brought in line with it."
         }
       ],
       "diagnosis": "clean",
-      "finding": "Current rules for running tests; no duplicates.",
-      "action": "fixed",
+      "finding": "Her agreed plan for the tests (keep a proven core, retire the rest), not yet built; one statement of the plan, the guide points here and keeps no copy.",
+      "action": "none",
       "overturned": "none",
-      "contradictions": "none",
+      "contradictions": "",
+      "leanNote": "Says what it is for in its first lines; nothing in it belongs elsewhere.",
+      "placeOk": {
+        "The plan": {
+          "quote": "2. **The tests already proven are kept**: the build checks",
+          "why": "The shared words are the names of the checks; this doc says which tests she keeps or retires, the restructure doc what each check does — different facts."
+        }
+      }
+    },
+    "docs/testing.md": {
+      "linesBefore": 131,
+      "probes": [
+        {
+          "line": 38,
+          "text": "## The shop finder's standing check"
+        },
+        {
+          "line": 70,
+          "text": "**Catalogue search — `docs/lookup_proof_cards.json`**, her nine agreed cases, checked against her own live lookups: save the lookup"
+        },
+        {
+          "line": 101,
+          "text": "  entry not on the list; a test writing out an entry's words."
+        },
+        {
+          "line": 130,
+          "text": "`error TS1[0-9]{3}[^0-9]`."
+        }
+      ],
+      "diagnosis": "history",
+      "finding": "A paragraph described the checks as passing on the code before her next test page, a moment long past; it is now what a test page is for, with the proof kept.",
+      "action": "compressed",
+      "overturned": "The before-her-next-test-page statement was overtaken by her 59.2 round and 60.",
+      "contradictions": "",
       "leanNote": "Which tests to run, watched runs, failures, the live proof pages and how suites are built.",
       "plain": [
-        "The four venues where the live shop check misses, and how a refused proof page is counted, were only in the restructure story I cut; they now sit with the checks they belong to."
-      ]
+        "The testing doc described the checks as they stood before a test round now long past; it now says what a test page is for and keeps the proof."
+      ],
+      "pass2": {
+        "nothingMore": {
+          "quote": "Every run goes through `scraper/run_tests.js` (one suite: `--only <part of its command>`; expected time: `--estimate`)",
+          "line": 23,
+          "why": "It is her hard-wired rule for watched test runs, written once and already tight, and every clause is something the hook enforces."
+        }
+      }
     },
     "docs/themes.md": {
       "linesBefore": 69,
@@ -1236,9 +1589,8 @@
       "finding": "Her brief, her decisions and the prototype as built; compact, current, nothing repeated elsewhere.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "The Themes brief and the Theme Shelf prototype as built.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "The Themes brief and the Theme Shelf prototype as built."
     },
     "docs/title_case_pages/README.md": {
       "linesBefore": 28,
@@ -1264,9 +1616,31 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
+    },
+    "docs/uffizi_pages/README.md": {
+      "linesBefore": 6,
+      "probes": [
+        {
+          "line": 3,
+          "text": "- `magnifico_1492.html` — read live 19 Nov 2026. Ticket prices inside the text (\"18"
+        },
+        {
+          "line": 4,
+          "text": "  euros\", \"15-euro ticket\", \"tickets online\"); dropped by sentence. Test:"
+        },
+        {
+          "line": 5,
+          "text": "  `sweep_nov_pages.js`."
+        }
+      ],
+      "diagnosis": "clean",
+      "finding": "One saved Uffizi page and what it settled (ticket prices dropped by sentence); short and current.",
+      "action": "none",
+      "overturned": "none",
+      "contradictions": "",
+      "leanNote": "Says what it is for in its first lines; nothing in it belongs elsewhere."
     },
     "docs/va_pages/README.md": {
       "linesBefore": 11,
@@ -1292,39 +1666,40 @@
       "finding": "A note on pages she saved: what each page settled, dated by the save. Evidence beside the pages, already short; nothing stale found.",
       "action": "none",
       "overturned": "none",
-      "contradictions": "none",
-      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages.",
-      "plain": []
+      "contradictions": "",
+      "leanNote": "Notes on pages she saved for one venue or tool: what each page settled. Evidence only, belongs beside the pages."
     },
     "docs/venues.md": {
-      "linesBefore": 259,
+      "linesBefore": 260,
       "probes": [
         {
-          "line": 64,
-          "text": "| Gatekeeper | Looks like | Venues |"
+          "line": 63,
+          "text": "person opening the site in an ordinary browser."
         },
         {
           "line": 125,
-          "text": "  a file, even a wrong one. *Giovanni Bellini's \"Pietà\" Restored*: the listing's"
+          "text": "- **Morgan** `run_2026-09-30_160740`: 39 of 39. The 15:38 run (superseded)"
         },
         {
           "line": 193,
-          "text": "- **Titles typed in capitals everywhere** (her saves, `docs/borghese_pages/`): code writes"
+          "text": "- Site moved to `galleriaborghese.cultura.gov.it`; down 8–11 Sep for everyone."
         },
         {
-          "line": 258,
+          "line": 259,
           "text": "sites that build their pages with JavaScript look empty to a tool that doesn't run it."
         }
       ],
-      "diagnosis": "mixed",
-      "finding": "One line said the Morgan Bellini page is not opened, while the code and the Morgan notes open it; a leftover parenthesis repeating the Met exclusion.",
+      "diagnosis": "dense",
+      "finding": "Per-venue table of her decisions, dense; the British Museum, Budapest and Cincinnati rows had grown run-on with asides.",
       "action": "fixed",
-      "overturned": "The Bellini line was overturned by the rule to open a page when the listing has no description.",
-      "contradictions": "The Bellini line contradicted the Morgan row and the Morgan pages notes.",
+      "overturned": "none",
+      "contradictions": "",
       "leanNote": "Her decisions and evidence for each venue; current yields come from a script, not here.",
+      "deadOk": {
+        "Cat_Watch_Sweeper_Brief_v2.docx": "A Word file kept in docs beside this doc, not code."
+      },
       "plain": [
-        "One line said the Morgan's Bellini page is not opened, but the scraper opens it because its listing has only a caption; the line now says so.",
-        "A leftover note repeating the Met exclusion is cut."
+        "Three rows in the venue table had grown long with asides; they are trimmed, with her counts and decisions unchanged."
       ]
     }
   },
@@ -1369,6 +1744,10 @@
       "verdict": "",
       "evidence": ""
     },
+    "2.2.19": {
+      "verdict": "",
+      "evidence": ""
+    },
     "2.2.6": {
       "verdict": "",
       "evidence": ""
@@ -1403,9 +1782,9 @@
       "kind": "open",
       "reason": "Heading for the open work."
     },
-    "2.2.1 The restructure — cut and on `main`, not yet on her app (her decision)": {
-      "kind": "open",
-      "reason": "What is left before 60 and where the plan lives."
+    "2.2.1 The restructure — finished, live in her app at 60": {
+      "kind": "pointer",
+      "reason": "Finished work cut to one line pointing to the restructure doc and her venue review page."
     },
     "2.2.2 Fixes not yet checked in the cases they were written for": {
       "kind": "open",
@@ -1442,6 +1821,10 @@
     "2.2.18 Queued — her asks": {
       "kind": "open",
       "reason": "Her queued asks and a known fault."
+    },
+    "2.2.19 The tests — keep a proven core, retire the rest (her decision, not yet built)": {
+      "kind": "open",
+      "reason": "Her agreed test plan, not yet built, with the lock bypasses she allowed; detail in the test plan doc."
     },
     "2.2.6 Tests that failed — recorded, not investigated": {
       "kind": "open",
@@ -1522,9 +1905,13 @@
   "fyi": [],
   "pass": 2,
   "sentBack": {
-    "CLAUDE.md": "cccf2a449f9e0c38ace8a73f53918c30e80a3e4c940b34b194ce44f1a17441ec",
-    "docs/add_by_link.md": "fe05378da19af112bf51e3646c71968fdf077d9d72b86afaa84cdbdb4ed28686",
-    "docs/restructure.md": "6e1a2c5d955bc00779c00acf069df3f7fcf970e9cdf5280c5020af852893d4c2"
+    "CLAUDE.md": "f4a3d18727cb461b5b92d076f5ff750f99be10d54a397eb4674ba157baec010f",
+    "docs/add_by_link.md": "3ba00b23d587c969a5b599545b79a046e3c5c8f943294e73e7299a834addc34b",
+    "docs/app.md": "6d5b69ac40b7517363939f8576cab612431aff184b9d1597e483bc4bd05d45f4",
+    "docs/branches.md": "5b20b3f425bfe8e196d0beb433b8937ccc439342cf16f91676142857cf0631ea",
+    "docs/publishing.md": "c8c65321a5033dfa6a7756cc181d0218c7b5702a8e37d017c69ff070722d8998",
+    "docs/restructure.md": "8ed4a76b1ee8915029088db27f1b854a8f9327b9161b54ee1f8415f95b9d636a",
+    "docs/testing.md": "38d9e72a3f31ff7fcab2f0e4b6e5402a9bc368213adfe12f7e8e98420df62fac"
   },
-  "finishedAt": "2026-11-17T22:58:52.488Z"
+  "finishedAt": "2026-11-29T21:02:24.726Z"
 }

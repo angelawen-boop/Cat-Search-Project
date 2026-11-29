@@ -29,7 +29,7 @@ Tate, bought in its American edition from Yale.
   on nothing. The card carries one line back: "Bought … · see in Library".
 - **The link is by the card's `id`, never its title** (titles change on a
   rename). An exhibition no longer in the ledger says so; no dead button.
-- **A book with no tracked exhibition** (a venue outside the 28, a show before
+- **A book with no tracked exhibition** (a venue outside the 29, a show before
   July 2024) sits on the shelf with no Exhibition button.
 
 ## The purchase record

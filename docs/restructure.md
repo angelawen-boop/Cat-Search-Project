@@ -32,6 +32,27 @@ for the sweep file; `scraper/keys.js` for the web-address key, the letter fold a
 `docs/restructure/duplicates.md`). The main screen went from about 1,770 lines to about 200: 37 small pieces, seven hook
 groups, and the order of the pieces.
 
+## Done — the plan to 60 (her decisions), in order
+
+1. **The fixes after item 4, merged as 59.2:** one letter fold (`foldLetters`; `docs/app.md`, "Why each rule exists"; proved
+   on her ledger and quarantine by `build/keys_compare.js`: every stored key and starter ID unchanged), one price rule
+   (`docs/add_by_link.md`, "The shop finder"; proved live by `build/price_compare.js`), the Uffizi searched under its
+   Italian name, the Prado's and the V&A's link rules (`docs/add_by_link.md`, "Venue link rules"); then the Uffizi's shop
+   taken out of its entry. The live shop checks miss at four venues, the same under the code before (CLAUDE.md §2.2.6).
+2. **The words list** (below); the side-by-side check came out identical.
+3. **Housekeeping:** the new-ID suffix written once; a memory never read removed; the quarantine stored outside its state
+   updater; the Save panel's "File name:" preview and Save sharing one rule; `placement.json` up to date. **The checks
+   proven** by planted faults and locked in code — a session's plan, in place of the tools' own proofs she stopped
+   (`docs/testing.md`, "Proven checks").
+4. **Her 59.2 test page** (the page only, no checklist — her ask) **passed**. "Venue has no shop." shows only beside a
+   found book; a card with no catalogue says "No catalogue found".
+5. **60 published to her app** (no venue waiting to be filed; the Christie's press record not filed, its site being
+   Christie's own entry), then **the one-time clear** of that record in `venues/occasional` (backup
+   `docs/store_backup_2026-11-06/`).
+
+**Left alone on purpose (her decision — different jobs, not duplicates):** compression's looser address
+key; the sweep-diff's fold; the publisher step's own address strip.
+
 ## How the app is laid out now
 
 **Levels — a part may not name a part above it:** foundations → connections → saving and logs → the
@@ -171,37 +192,6 @@ already does the same job, and a test key the world has moved on from; a side ef
 the fix without it is found; "nothing is failing" is no reason to leave two rules. She is asked only for taste or her own
 data (a sentence on screen, what a venue keeps, a name she chose), anything touching her ledger or store, publishing, a
 real fork, or a fix that could not be found — in a few plain lines.
-
-**The fixes after item 4 (59.2, done):** one letter fold (`foldLetters`; `docs/app.md`, "Why each rule exists"; proved on
-her ledger and quarantine by `build/keys_compare.js`: every stored key and starter ID unchanged), one price rule
-(`docs/add_by_link.md`, "The shop finder"; proved live by `build/price_compare.js`), the Uffizi searched under its Italian
-name, the Prado's and the V&A's link rules (`docs/add_by_link.md`, "Venue link rules"). The live shop checks miss at four
-venues, the same under the code before (CLAUDE.md §2.2.6).
-
-## What is left — the plan to 60 (her decisions)
-
-In this order; nothing runs beside another.
-
-1. **Done — the fixes merged as 59.2**, her test round on the test page passed; the Uffizi's shop taken out of its
-   entry after it (on `main` only).
-2. **Done — the words list** ("The words list" above); the side-by-side check came out identical.
-3. **Done — housekeeping:** the new-ID suffix written once; a memory written and never read removed; the quarantine
-   stored outside its state updater; the Save panel's "File name:" preview and Save sharing one rule; `placement.json`
-   brought up to date; the docs over their size budget (the guide review).
-   **Done — the checks proven** (a session's plan, in place of the tools' own proofs she stopped): the migration's
-   tools removed; the three checks, the hand-edit guard and the rewritten side-by-side check each proven by planted
-   faults; the lock in code (`docs/testing.md`, "Proven checks"); all of them run on the current code.
-4. **Done — her test page for 59.2, published** (her store's three records copied in, her ledger decoded,
-   `test_page_check.js` passing; the ledger and the latest sweep file sent to her). She asked for the page only, no
-   checklist. Her round on it **passed** (the Uffizi item's expected line was wrong: a card with no catalogue
-   says "No catalogue found"; "Venue has no shop." shows only beside a found book).
-5. **Done — 60 published to her real app** (no venue was waiting to be filed; the Christie's press record was
-   not filed, its site being Christie's own entry).
-6. **Done — the one-time clear** of the leftover Christie's press record in `venues/occasional`, after her app
-   opened on 60 (backup `docs/store_backup_2026-11-06/`). **The restructure is finished.**
-
-**Left alone on purpose (her decision — different jobs, not duplicates):** compression's looser address
-key; the sweep-diff's fold; the publisher step's own address strip.
 
 ## Who does what, when more of this is done (her decisions)
 
