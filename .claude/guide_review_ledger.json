@@ -88,7 +88,7 @@
       "pass2": {
         "note": "On a second look the duplicated Hammershøi check is one item and the live-version line is shorter."
       },
-      "askHer": "Open work still queues tests for two scraper choices (MoMA's visitor notices dropped, the Wallace keeping its displays), but your test plan adds new tests only for opening, saving and import; which stands?"
+      "askHer": "Open work still queues tests for two scraper choices (the Museum of Modern Art's visitor notices dropped, the Wallace keeping its displays), but your test plan adds new tests only for opening, saving and import; which stands?"
     },
     "docs/add_by_link.md": {
       "linesBefore": 394,
@@ -1941,7 +1941,7 @@
     "docs/restructure.md": "8ed4a76b1ee8915029088db27f1b854a8f9327b9161b54ee1f8415f95b9d636a",
     "docs/testing.md": "38d9e72a3f31ff7fcab2f0e4b6e5402a9bc368213adfe12f7e8e98420df62fac"
   },
-  "finishedAt": "2026-11-29T21:03:09.959Z",
+  "finishedAt": "2026-11-29T21:03:36.902Z",
   "hBase": "f3a91bd68c0c834455930ee30722bd343c44be44",
   "hProbes": {
     "CLAUDE.md": [
