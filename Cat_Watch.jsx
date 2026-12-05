@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "61.2";
+const APP_VERSION = "61.3";
 // Not words: the date of this version.
 const APP_VERSION_DATE = "28 Nov 2026";
 
@@ -46,7 +46,7 @@ const VENUES = [
     shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
-    filed: { addedAt: "2026-10-09T13:32:40.150Z", aka: ["NGA"], city: "Washington, DC", confirmed: true, country: "United States", english: true, finder: 3, foundBy: "a search", host: "www.nga.gov", id: "occ-nga-gov", name: "National Gallery of Art", pageShop: "https://shop.nga.gov/", shelfKind: "catalogues", shop: "found", shopCatalogues: "https://shop.nga.gov/collections/books-exhibition-catalogs", shopHome: "https://shop.nga.gov/", shopSearch: "https://shop.nga.gov/search?q=", turnedDown: [], why: null } },
+    filed: { addedAt: "2026-10-09T13:32:40.150Z", aka: ["NGA"], city: "Washington, DC", confirmed: true, country: "United States", english: true, finder: 3, foundBy: "a search", gallery: false, host: "www.nga.gov", id: "occ-nga-gov", name: "National Gallery of Art", pageShop: "https://shop.nga.gov/", shelfKind: "catalogues", shop: "found", shopCatalogues: "https://shop.nga.gov/collections/books-exhibition-catalogs", shopHome: "https://shop.nga.gov/", shopSearch: "https://shop.nga.gov/search?q=", short: "NG Washington", turnedDown: [], why: null } },
 
   // The whole Publications shelf: the Frick files some show books outside "Exhibition catalogues" (her finding).
   { id: "frick", kind: "swept",
@@ -551,6 +551,15 @@ const VENUES = [
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T13:05:23.753Z", aka: ["Pace", "PaceWildenstein"], city: "New York", confirmed: true, country: "United States", english: true, englishPicked: false, finder: 3, foundBy: "the shop's lists", gallery: true, host: "www.pacegallery.com", id: "occ-pacegallery-com", name: "Pace Gallery", pageShop: "https://shop.pacegallery.com/", searchRule: 2, shelfKind: "books", shop: "found", shopAdded: false, shopCatalogues: "https://shop.pacegallery.com/collections/publications", shopEnglishUnread: null, shopHome: "https://shop.pacegallery.com/", shopSearch: "https://shop.pacegallery.com/search?q=", short: "Pace New York", turnedDown: [], why: null } },
 
+  // Its show headings join artist, title and dates with hidden marks: tidied (her decision; hiddenJoiners).
+  { id: "occ-cheimread-com", kind: "manual",
+    names: { card: "Cheim & Read", chip: null, group: null, full: "Cheim & Read", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "New York", country: "United States", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: { hiddenJoiners: true }, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T12:48:42.297Z", aka: [], city: "New York", confirmed: true, country: "United States", english: true, englishPicked: false, finder: 3, foundBy: "her link", gallery: true, host: "cheimread.com", id: "occ-cheimread-com", name: "Cheim & Read", pageShop: "", searchRule: 2, shelfKind: null, shop: "found", shopAdded: true, shopCatalogues: "https://cheimread.com/publications/", shopEnglishUnread: null, shopHome: "https://cheimread.com/", shopSearch: null, short: "Cheim & Read", turnedDown: [], why: null } },
+
   // NGV writes two-digit years ("4 Sep 26 – 31 Jan 27").
   { id: "occ-ngv-vic-gov-au", kind: "manual",
     names: { card: "National Gallery Victoria", chip: null, group: null, full: "National Gallery of Victoria", inEnglish: null, aka: [], replaced: [], hers: true },
@@ -616,6 +625,22 @@ const VENUES = [
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T13:26:10.388Z", aka: [], city: "St Albans", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, gallery: false, host: "www.stalbansmuseums.org.uk", id: "occ-stalbansmuseums-org-uk", name: "St Albans Museum + Gallery", pageShop: "http://maltingsshoppingcentre.co.uk/", searchRule: 2, shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "St Albans Museum + Gallery", turnedDown: [], why: null } },
+
+  { id: "occ-fruitmarket-co-uk", kind: "manual",
+    names: { card: "Fruitmarket Edinburgh", chip: null, group: null, full: "The Fruitmarket Gallery", inEnglish: null, aka: ["Fruitmarket"], replaced: [], hers: false },
+    city: "Edinburgh", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T12:43:44.793Z", aka: ["Fruitmarket"], city: "Edinburgh", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's list of sections", gallery: false, host: "www.fruitmarket.co.uk", id: "occ-fruitmarket-co-uk", name: "The Fruitmarket Gallery", pageShop: "https://www.fruitmarket.co.uk/shop/", searchRule: 2, shelfKind: "publications", shop: "found", shopAdded: false, shopCatalogues: "https://fruitmarketbookshop.myshopify.com/collections/fruitmarket-titles", shopEnglishUnread: null, shopHome: "https://fruitmarketbookshop.myshopify.com/", shopSearch: "https://fruitmarketbookshop.myshopify.com/search?q=", short: "Fruitmarket Edinburgh", turnedDown: [], why: null } },
+
+  { id: "occ-hauserwirth-com", kind: "manual",
+    names: { card: "Hauser & Wirth London", chip: null, group: null, full: "Hauser & Wirth", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "London", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T06:22:14.038Z", aka: [], city: "London", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's lists", gallery: true, host: "www.hauserwirth.com", id: "occ-hauserwirth-com", name: "Hauser & Wirth", pageShop: "https://shop.hauserwirth.com/collections/editions/", searchRule: 2, shelfKind: "books", shop: "found", shopAdded: false, shopCatalogues: "https://shop.hauserwirth.com/collections/exhibition-related-books-1", shopEnglishUnread: null, shopHome: "https://shop.hauserwirth.com/", shopSearch: "https://shop.hauserwirth.com/search?q=", short: "Hauser & Wirth London", turnedDown: [], why: null } },
 
   { id: "occ-hlmd-de", kind: "manual",
     names: { card: "Darmstadt Landesmuseum", chip: null, group: null, full: "Hessisches Landesmuseum Darmstadt", inEnglish: null, aka: ["HLMD"], replaced: [], hers: false },
@@ -931,7 +956,7 @@ const VENUES = [
 
 // When her review page's names were last filed: a name she typed before this is already in the
 // entries above (or was replaced by a later word of hers), so a publish files only newer ones.
-const NAMES_FILED_AT = "2026-11-28T01:26:57.185Z";
+const NAMES_FILED_AT = "2026-12-05T00:50:02.158Z";
 return VENUES;
 })();
 // THE WORDS LIST (her decision): every sentence the app shows her, written once, here. Every place
@@ -3425,6 +3450,9 @@ function finishName(pg){
   if(lr&&lr.titleDrop){ const b=base.replace(lr.titleDrop,"").trim()||base; if(b!==base)rule("titleDrop"); base=b; }
   // Quotation marks round the whole name (linkRead.unquote; "Mostra “Rothko a Firenze”").
   if(lr&&lr.unquote){ const b=base.replace(/^[“"«‘']\s*(.+?)\s*[”"»’']$/u,"$1"); if(b!==base)rule("unquote"); base=b; }
+  // A venue whose heading joins artist, title and dates with marks it hides from view (linkRead.hiddenJoiners;
+  // Cheim & Read: "Louise Bourgeois : Spiral ,"): the colon closed up, the dangling comma dropped (her decision).
+  if(lr&&lr.hiddenJoiners){ const b=base.replace(/\s+:\s*/g,": ").replace(/\s*,\s*$/,"").trim()||base; if(b!==base)rule("hiddenJoiners"); base=b; }
   // A doubled colon is the venue's typo (NGA, Souvenirs of the Gilded Age).
   if(/\s*:{2,}/.test(base)){ base=base.replace(/\s*:{2,}/g,":"); rule("doubled-colon"); }
   // HTML codes the site left in its heading are decoded, as in the rest of the page ("S&eacute;rusier", Łazienki).

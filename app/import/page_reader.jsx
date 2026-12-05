@@ -596,6 +596,9 @@ function finishName(pg){
   if(lr&&lr.titleDrop){ const b=base.replace(lr.titleDrop,"").trim()||base; if(b!==base)rule("titleDrop"); base=b; }
   // Quotation marks round the whole name (linkRead.unquote; "Mostra “Rothko a Firenze”").
   if(lr&&lr.unquote){ const b=base.replace(/^[“"«‘']\s*(.+?)\s*[”"»’']$/u,"$1"); if(b!==base)rule("unquote"); base=b; }
+  // A venue whose heading joins artist, title and dates with marks it hides from view (linkRead.hiddenJoiners;
+  // Cheim & Read: "Louise Bourgeois : Spiral ,"): the colon closed up, the dangling comma dropped (her decision).
+  if(lr&&lr.hiddenJoiners){ const b=base.replace(/\s+:\s*/g,": ").replace(/\s*,\s*$/,"").trim()||base; if(b!==base)rule("hiddenJoiners"); base=b; }
   // A doubled colon is the venue's typo (NGA, Souvenirs of the Gilded Age).
   if(/\s*:{2,}/.test(base)){ base=base.replace(/\s*:{2,}/g,":"); rule("doubled-colon"); }
   // HTML codes the site left in its heading are decoded, as in the rest of the page ("S&eacute;rusier", Łazienki).

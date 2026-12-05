@@ -27,7 +27,10 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 61.2 in her app** — the Closing Window is now every Yes-wanted show closed in the last 12 months (was
+**Live: 61.3 in her app** — Cheim & Read's titles lose the hidden joining marks its pages carry: "Louise Bourgeois:
+Spiral", not "Louise Bourgeois : Spiral ," (her decision; `hiddenJoiners`, `docs/add_by_link.md`).
+
+**61.2** — the Closing Window is now every Yes-wanted show closed in the last 12 months (was
 3–12); the chips "<6 mos" (closed 0–6 months) and "6-12 mos" (6–12) replace "3+ mos" and "6+ mos", so together they show
 exactly the count (her ask). Wanted shows closed over a year have no chip.
 

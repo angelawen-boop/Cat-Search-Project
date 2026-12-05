@@ -259,6 +259,9 @@ venue's rule is that venue's** (her decision). Below: the rules, and her decisio
   seasons, never the show's dates (`datesUntil`, AL-096).
 - **MoMA** (`moma`): a space typed before a comma ("Toyo Ito , SANAA") is dropped, so the heading wins over the
   events list's repeat (her decision: MoMA only; `spaceBeforeComma`).
+- **Cheim & Read** (`occ-cheimread-com`): its heading joins artist, title and dates with a colon and a comma hidden from view,
+  which the page's text keeps ("Louise Bourgeois : Spiral ,"): the colon closed up, the end comma dropped; the pipes of a
+  group show's heading are shown on the page, so kept (her decision: this venue only; `hiddenJoiners`).
 - **Galerie de la Présidence** (`occ-presidence-fr`): " : Exhibition" leaves its show headings (her decision; `titleDrop`).
   **Tate library**: Claude is handed the record's Summary (`from`, `fromLast`).
 - **San Marco**: lookups search "Museo di San Marco"; titles are the press-release headline's first
