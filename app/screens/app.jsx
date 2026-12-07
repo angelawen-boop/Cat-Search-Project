@@ -121,14 +121,14 @@ export default function App(){
   // The scrubber's periods: the view's groups in order, each with its first card's place.
   const scrubGroups=useMemo(()=>periodView?scrubGroupsOf(view,periodView,byArtist):venueScrubGroupsOf(view,venueScrub),[view,periodView,byArtist,venueScrub]);
   const themeCount=useMemo(()=>themeCounts(rows,filters,sort,byArtist),[rows,byArtist,sortBy,filters,pinTouched,refreshTouched,dateReversed]);
-  const{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom,drawThrough}=useListDrawing(view,viewToken,scrubGroups);
+  const{drawLimit,drawFrom,moreRef,aboveRef,showTop,jumpToPeriod,jumpToBottom,returnToTop,drawAround,drawnAround}=useListDrawing(view,viewToken,scrubGroups,lib.side==="front");
   // A book's arrow (her design; docs/library.md): the card closes; a filter hiding the exhibition is cleared and the
-  // list drawn down to it, then the page turns and lands on its card.
+  // few cards around it drawn (not every card above it: the page sat blank mid-turn), then the page turns and lands.
   const[goEx,setGoEx]=useState(null);
   const goToExhibition=id=>{ lib.closeBook(); if(!view.some(r=>r.id===id))clearFilters(); setGoEx(id); };
   useEffect(()=>{ if(!goEx)return; const i=view.findIndex(r=>r.id===goEx);
-    if(i>=drawLimit){ drawThrough(i); return; }
-    setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit]);
+    if(i>=0&&!drawnAround(i)){ drawAround(i); return; }
+    setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit,drawFrom]);
   // The way back (her design): an owned card's arrow turns to its book on the shelf. The cards on the shelf, and the
   // arrow's action held still so the cards need not redraw.
   const shelfIds=useMemo(()=>new Set(books.filter(b=>!b.hidden).map(b=>b.rowId)),[books]);
@@ -198,7 +198,7 @@ export default function App(){
         <ShowingRow ui={ui} filters={filters} toggleWatchedOnly={toggleWatchedOnly} toggleDismissedOnly={toggleDismissedOnly} toggleLabelledOnly={toggleLabelledOnly} toggleShowAll={toggleShowAll} clearFilters={clearFilters}/>
       </div>
 
-      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef} shelfIds={shelfIds} goShelf={goShelf}/>
+      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} drawFrom={drawFrom} aboveRef={aboveRef} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef} shelfIds={shelfIds} goShelf={goShelf}/>
       <ToolsRow ui={ui} requestReset={requestReset} labelLedger={labelLedger} toggleResetCards={toggleResetCards} toggleCloudSaves={toggleCloudSaves} toggleQuarantine={toggleQuarantine}/>
       <CloudSaves ui={ui} showSnaps={showSnaps} snaps={snaps} snapWhy={snapWhy} snapBusy={snapBusy} downloadSnapshot={downloadSnapshot} requestRollback={requestRollback}/>
       <ResetAndQuarantine ui={ui} rows={rows} showIgnored={showIgnored} ignored={ignored} ignoredByVenue={ignoredByVenue} quarWhy={quarWhy} showResetCards={showResetCards} resetQuery={resetQuery} typeResetQuery={typeResetQuery} askResetCard={askResetCard} releaseFromQuarantine={releaseFromQuarantine}/>
@@ -206,7 +206,7 @@ export default function App(){
       </div></div>
       {lib.side==="front"&&scrubGroups.length>0&&<PeriodScrubber groups={scrubGroups} C={C} onJump={jumpToPeriod}/>}
       <SelectedWordsButton ui={ui} selPick={selPick} searchPick={searchPick}/>
-      <JumpButtons ui={ui} showTop={showTop} undo={undo} jumpToBottom={lib.side==="front"?jumpToBottom:()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}/>
+      <JumpButtons ui={ui} showTop={showTop} undo={undo} returnToTop={lib.side==="front"?returnToTop:()=>window.scrollTo({top:0,behavior:"smooth"})} jumpToBottom={lib.side==="front"?jumpToBottom:()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}/>
       <UndoBar ui={ui} undo={undo} undoDismiss={undoDismiss}/>
       <BookBox ui={ui} lib={lib} goToExhibition={goToExhibition}/>
       {/* The import pop-up (her design; docs/add_by_link.md): CSV and Links, and a small

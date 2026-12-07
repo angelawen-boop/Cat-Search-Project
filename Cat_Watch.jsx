@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "62.7";
+const APP_VERSION = "62.8";
 // Not words: the date of this version.
 const APP_VERSION_DATE = "7 Dec 2026";
 
@@ -9693,6 +9693,8 @@ function PeriodScrubber({groups,C,onJump}){
 
 // How many ledger cards are drawn at first, and how many more as she scrolls.
 const DRAW_STEP=200;
+// A book's arrow: the cards drawn before and after its exhibition, and how many more come at a time either way.
+const LAND_BEFORE=4, LAND_AFTER=12, LAND_STEP=30;
 // The card's link buttons (Museum shop, Publisher, the bookstores), in a palette's colours.
 const linkButton=C=>({fontSize:11,fontWeight:500,color:C.ink,background:C.card,border:"1px solid "+C.rule,borderRadius:3,padding:"4px 9px",textDecoration:"none",display:"inline-block",whiteSpace:"nowrap"});
 // A pattern from the words list with a link or bold words in a gap (sayParts).
@@ -10474,12 +10476,13 @@ function ShowingRow({ui,filters,toggleWatchedOnly,toggleDismissedOnly,toggleLabe
   );
 }
 // The list of cards: the empty state, the period and band dividers, each card (and the Buy next drag wrapper) and the "more" marker.
-function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,cardState,dragOn,drag,startDrag,cardAct,moreRef,shelfIds,goShelf}){
+function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,drawFrom,aboveRef,cardState,dragOn,drag,startDrag,cardAct,moreRef,shelfIds,goShelf}){
   const{C,TH,chip,pBtn,lnk}=ui;
   const{sortBy,pinTouched,refreshTouched}=sort;
   const{busyId,busy,rechecking,lookLabel,recheckSaid,relabelId,digitalBox,openCards}=cardState;
   return(
       <div data-card-list="1" style={{maxWidth:760,margin:"0 auto",display:"flex",flexDirection:"column",gap:10}}>
+        {drawFrom>0&&<div ref={aboveRef} style={{height:1}}/>}
         {view.length===0&&<div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,padding:18,fontSize:12.5,color:C.soft}}>{W.nothingMatches}</div>}
         {(()=>{
           const pinnedCount=pinTouched&&!bnOnly?view.filter(x=>refreshTouched.includes(x.id)).length:0;
@@ -10497,7 +10500,8 @@ function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,
           };
           const BAND_LABEL={add_this:W.bandThisImport,add_earlier:W.bandEarlierImports,seed:W.bandOriginalSet,ed_this:W.bandThisImportsEdits,ed_earlier:W.bandEarlierEdits,ed_never:W.bandNeverEdited,lab_this:W.bandThisLabelling,lab_earlier:W.bandEarlierLabellings,lab_stage1:W.bandStage1,lab_never:W.bandNotLabelled};
           const bandDivider=(txt,pk)=><div data-period={pk} style={{display:"flex",alignItems:"center",gap:8,margin:"2px 2px",color:C.soft}}><div style={{flex:1,height:1,background:C.rule}}/><span style={{fontSize:9.5,letterSpacing:"0.1em",textTransform:"uppercase"}}>{txt}</span><div style={{flex:1,height:1,background:C.rule}}/></div>;
-          return view.slice(0,drawLimit).map((r,i)=>{
+          return view.slice(drawFrom,drawLimit).map((r,j)=>{
+          const i=drawFrom+j;
           const brk=(pinTouched&&pinnedCount>0&&pinnedCount<view.length&&i===pinnedCount)?bandDivider(W.bandRestOfList):null;
           let header=null;
           if(periodView&&(i===0||periodOf(view[i-1],byArtist)!==periodOf(r,byArtist)))header=bandDivider(PERIOD_NAME[periodOf(r,byArtist)],periodOf(r,byArtist));
@@ -10512,7 +10516,7 @@ function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,
           // The lifted card follows the finger; the cards it passes slide aside by its height.
           let ds={userSelect:"none",WebkitUserSelect:"none",WebkitTouchCallout:"none",cursor:"grab"};
           if(drag&&r.id===drag.id)ds={...ds,position:"relative",zIndex:5,transform:"translateY("+drag.dy+"px) scale(1.02)",boxShadow:"0 6px 18px rgba(0,0,0,0.28)",borderRadius:5,cursor:"grabbing"};
-          else if(drag){const j=i<drag.from?i:i-1,f=j<drag.to?j:j+1;ds={...ds,transform:"translateY("+((f-i)*(drag.h+10))+"px)",transition:"transform 150ms ease"};}
+          else if(drag){const k=j<drag.from?j:j-1,f=k<drag.to?k:k+1;ds={...ds,transform:"translateY("+((f-j)*(drag.h+10))+"px)",transition:"transform 150ms ease"};}
           return <div key={r.id} data-buynext={r.id} onMouseDown={e=>startDrag(e,r.id)} onTouchStart={e=>startDrag(e,r.id)} onContextMenu={e=>e.preventDefault()} style={ds}>{card}</div>;
         });})()}
         {view.length>drawLimit&&<div ref={moreRef} style={{height:1}}/>}
@@ -10530,11 +10534,11 @@ function SelectedWordsButton({ui,selPick,searchPick}){
   </>);
 }
 // Return to top and Jump to bottom, shown once she has scrolled down.
-function JumpButtons({ui,showTop,undo,jumpToBottom}){
+function JumpButtons({ui,showTop,undo,returnToTop,jumpToBottom}){
   const{C}=ui;
   return(<>
       {showTop&&(<>
-        <button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label={W.returnToTop}
+        <button onClick={returnToTop} aria-label={W.returnToTop}
           style={{position:"fixed",bottom:undo?64:20,left:"50%",transform:"translateX(calc(-100% - 5px))",zIndex:998,width:38,height:38,borderRadius:"50%",background:C.card,border:"1px solid "+C.rule,color:C.ink,fontSize:16,lineHeight:1,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}}>{"\u2191"}</button>
         <button onClick={jumpToBottom} aria-label={W.jumpToBottom}
           style={{position:"fixed",bottom:undo?64:20,left:"50%",transform:"translateX(5px)",zIndex:998,width:38,height:38,borderRadius:"50%",background:C.card,border:"1px solid "+C.rule,color:C.ink,fontSize:16,lineHeight:1,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}}>{"\u2193"}</button>
@@ -11249,24 +11253,45 @@ function useFilters(){
     toggleWatchedOnly,toggleDismissedOnly,toggleLabelledOnly,toggleShowAll,searchFor,ledgerLoaded,importApplied};
 }
 // Memory and effects of drawing the list a stretch at a time. It takes the list, the token that changes when
-// a filter or the sort does, and the scrubber's groups; it hands back what the layout draws from and the two jumps.
-function useListDrawing(view,viewToken,scrubGroups){
+// a filter or the sort does, the scrubber's groups and whether the exhibitions side is showing; it hands back what
+// the layout draws from and the jumps.
+function useListDrawing(view,viewToken,scrubGroups,onFront){
   const[showTop,setShowTop]=useState(false); // show the return-to-top button once scrolled down
   useEffect(()=>{const onScroll=()=>setShowTop(window.scrollY>400);window.addEventListener("scroll",onScroll,{passive:true});onScroll();return()=>window.removeEventListener("scroll",onScroll);},[]);
   // DRAWN AS SHE SCROLLS: the first DRAW_STEP cards, then DRAW_STEP more each time the end
   // of the drawn list nears the screen. A new filter, sort or search starts again from the
   // top (viewToken). Jump to bottom draws the rest first. No IntersectionObserver → all.
-  const[drawn,setDrawn]=useState({token:null,n:DRAW_STEP});
-  const drawLimit=typeof IntersectionObserver==="undefined"?Infinity:drawn.token===viewToken?drawn.n:DRAW_STEP;
-  const moreRef=useRef(null);
-  const wantBottom=useRef(false);
+  // A book's arrow draws only a few cards around its exhibition (`from`, `small`): drawing every card above it
+  // held the page blank mid-turn (her video). The rest come LAND_STEP at a time as she scrolls either way.
+  const[drawn,setDrawn]=useState({token:null,n:DRAW_STEP,from:0,small:false});
+  const mine=drawn.token===viewToken;
+  const drawLimit=typeof IntersectionObserver==="undefined"?Infinity:mine?drawn.n:DRAW_STEP;
+  const drawFrom=typeof IntersectionObserver==="undefined"||!mine?0:drawn.from;
+  const step=mine&&drawn.small?LAND_STEP:DRAW_STEP;
+  const moreRef=useRef(null), aboveRef=useRef(null);
   useEffect(()=>{
     const el=moreRef.current;
     if(!el)return;
-    const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting))setDrawn({token:viewToken,n:drawLimit+DRAW_STEP}); },{rootMargin:"1500px 0px"});
+    const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting))setDrawn(d=>({...d,token:viewToken,n:drawLimit+step,from:drawFrom})); },{rootMargin:"1500px 0px"});
     io.observe(el);
     return()=>io.disconnect();
-  },[viewToken,drawLimit,view.length]);
+  },[viewToken,drawLimit,drawFrom,step,view.length,onFront]);
+  // Cards drawn in above the screen: the card she was looking at is held where it was on the screen. Measured by
+  // offsetTop, which the page's turn does not move, less the scroll, which a browser's own anchoring may have moved.
+  const anchor=useRef(null);
+  useEffect(()=>{
+    const el=aboveRef.current;
+    if(!el)return;
+    const io=new IntersectionObserver(es=>{ if(!es.some(e=>e.isIntersecting))return;
+      const first=el.parentElement.querySelector("[data-ex-id]");
+      anchor.current=first?{el:first,at:first.offsetTop-window.scrollY}:null;
+      setDrawn(d=>({...d,token:viewToken,n:drawLimit,from:Math.max(0,drawFrom-LAND_STEP),small:drawFrom-LAND_STEP>0})); },{rootMargin:"1500px 0px"});
+    io.observe(el);
+    return()=>io.disconnect();
+  },[viewToken,drawLimit,drawFrom,onFront]);
+  React.useLayoutEffect(()=>{ const a=anchor.current; if(!a)return; anchor.current=null;
+    if(a.el.isConnected){ const d=a.el.offsetTop-window.scrollY-a.at; if(Math.abs(d)>0.5)window.scrollBy(0,d); } },[drawFrom]);
+  const wantBottom=useRef(false);
   useEffect(()=>{ if(wantBottom.current){ wantBottom.current=false; window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"}); } });
   const wantPeriod=useRef(null);
   const scrollToPeriod=k=>{
@@ -11276,16 +11301,23 @@ function useListDrawing(view,viewToken,scrubGroups){
   useEffect(()=>{ if(wantPeriod.current){ const k=wantPeriod.current; wantPeriod.current=null; scrollToPeriod(k); } });
   const jumpToPeriod=useCallback(k=>{
     const x=scrubGroups.find(g=>g.key===k); if(!x)return;
-    if(x.at>=drawLimit){ wantPeriod.current=k; setDrawn({token:viewToken,n:x.at+DRAW_STEP}); }
+    if(x.at>=drawLimit||x.at<drawFrom){ wantPeriod.current=k; setDrawn({token:viewToken,n:Math.max(drawLimit,x.at+DRAW_STEP),from:Math.min(drawFrom,x.at),small:false}); }
     else scrollToPeriod(k);
-  },[scrubGroups,drawLimit,viewToken]);
+  },[scrubGroups,drawLimit,drawFrom,viewToken]);
   const jumpToBottom=()=>{
-    if(view.length>drawLimit){ wantBottom.current=true; setDrawn({token:viewToken,n:Infinity}); }
+    if(view.length>drawLimit){ wantBottom.current=true; setDrawn({token:viewToken,n:Infinity,from:drawFrom,small:false}); }
     else window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"});
   };
-  // Draws the list down to the i-th card (a book's arrow going to its exhibition).
-  const drawThrough=useCallback(i=>setDrawn({token:viewToken,n:Math.max(drawLimit,i+DRAW_STEP)}),[viewToken,drawLimit]);
-  return{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom,drawThrough};
+  // Return to top: with the top of the list not drawn (after a book's arrow), the list starts again from its top.
+  const returnToTop=()=>{
+    if(drawFrom>0){ setDrawn({token:viewToken,n:DRAW_STEP,from:0,small:false}); requestAnimationFrame(()=>window.scrollTo({top:0})); }
+    else window.scrollTo({top:0,behavior:"smooth"});
+  };
+  // A book's arrow going to its exhibition, the i-th card: the few cards around it, and whether they are drawn.
+  const around=i=>({from:Math.max(0,i-LAND_BEFORE),n:i+LAND_AFTER});
+  const drawAround=useCallback(i=>{ const w=around(i); setDrawn({token:viewToken,n:w.n,from:w.from,small:true}); },[viewToken]);
+  const drawnAround=i=>{ const w=around(i); return drawFrom===w.from&&drawLimit===w.n; };
+  return{drawLimit,drawFrom,moreRef,aboveRef,showTop,jumpToPeriod,jumpToBottom,returnToTop,drawAround,drawnAround};
 }
 // Drag to reorder in the Buy next view. It is handed whether dragging is on and the action that records a
 // move; it hands back the card being dragged and the gesture's start.
@@ -12201,14 +12233,14 @@ export default function App(){
   // The scrubber's periods: the view's groups in order, each with its first card's place.
   const scrubGroups=useMemo(()=>periodView?scrubGroupsOf(view,periodView,byArtist):venueScrubGroupsOf(view,venueScrub),[view,periodView,byArtist,venueScrub]);
   const themeCount=useMemo(()=>themeCounts(rows,filters,sort,byArtist),[rows,byArtist,sortBy,filters,pinTouched,refreshTouched,dateReversed]);
-  const{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom,drawThrough}=useListDrawing(view,viewToken,scrubGroups);
+  const{drawLimit,drawFrom,moreRef,aboveRef,showTop,jumpToPeriod,jumpToBottom,returnToTop,drawAround,drawnAround}=useListDrawing(view,viewToken,scrubGroups,lib.side==="front");
   // A book's arrow (her design; docs/library.md): the card closes; a filter hiding the exhibition is cleared and the
-  // list drawn down to it, then the page turns and lands on its card.
+  // few cards around it drawn (not every card above it: the page sat blank mid-turn), then the page turns and lands.
   const[goEx,setGoEx]=useState(null);
   const goToExhibition=id=>{ lib.closeBook(); if(!view.some(r=>r.id===id))clearFilters(); setGoEx(id); };
   useEffect(()=>{ if(!goEx)return; const i=view.findIndex(r=>r.id===goEx);
-    if(i>=drawLimit){ drawThrough(i); return; }
-    setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit]);
+    if(i>=0&&!drawnAround(i)){ drawAround(i); return; }
+    setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit,drawFrom]);
   // The way back (her design): an owned card's arrow turns to its book on the shelf. The cards on the shelf, and the
   // arrow's action held still so the cards need not redraw.
   const shelfIds=useMemo(()=>new Set(books.filter(b=>!b.hidden).map(b=>b.rowId)),[books]);
@@ -12278,7 +12310,7 @@ export default function App(){
         <ShowingRow ui={ui} filters={filters} toggleWatchedOnly={toggleWatchedOnly} toggleDismissedOnly={toggleDismissedOnly} toggleLabelledOnly={toggleLabelledOnly} toggleShowAll={toggleShowAll} clearFilters={clearFilters}/>
       </div>
 
-      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef} shelfIds={shelfIds} goShelf={goShelf}/>
+      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} drawFrom={drawFrom} aboveRef={aboveRef} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef} shelfIds={shelfIds} goShelf={goShelf}/>
       <ToolsRow ui={ui} requestReset={requestReset} labelLedger={labelLedger} toggleResetCards={toggleResetCards} toggleCloudSaves={toggleCloudSaves} toggleQuarantine={toggleQuarantine}/>
       <CloudSaves ui={ui} showSnaps={showSnaps} snaps={snaps} snapWhy={snapWhy} snapBusy={snapBusy} downloadSnapshot={downloadSnapshot} requestRollback={requestRollback}/>
       <ResetAndQuarantine ui={ui} rows={rows} showIgnored={showIgnored} ignored={ignored} ignoredByVenue={ignoredByVenue} quarWhy={quarWhy} showResetCards={showResetCards} resetQuery={resetQuery} typeResetQuery={typeResetQuery} askResetCard={askResetCard} releaseFromQuarantine={releaseFromQuarantine}/>
@@ -12286,7 +12318,7 @@ export default function App(){
       </div></div>
       {lib.side==="front"&&scrubGroups.length>0&&<PeriodScrubber groups={scrubGroups} C={C} onJump={jumpToPeriod}/>}
       <SelectedWordsButton ui={ui} selPick={selPick} searchPick={searchPick}/>
-      <JumpButtons ui={ui} showTop={showTop} undo={undo} jumpToBottom={lib.side==="front"?jumpToBottom:()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}/>
+      <JumpButtons ui={ui} showTop={showTop} undo={undo} returnToTop={lib.side==="front"?returnToTop:()=>window.scrollTo({top:0,behavior:"smooth"})} jumpToBottom={lib.side==="front"?jumpToBottom:()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}/>
       <UndoBar ui={ui} undo={undo} undoDismiss={undoDismiss}/>
       <BookBox ui={ui} lib={lib} goToExhibition={goToExhibition}/>
       {/* The import pop-up (her design; docs/add_by_link.md): CSV and Links, and a small
@@ -12694,7 +12726,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
   // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
-  // `land` (a card's or a book's id, from an arrow): the side opens with it second on the screen, the card or row of
+  // `land` (a card's id, or a show's books' ids, from an arrow): the side opens with it second on the screen, the card or row of
   // covers before it at the top (her ask; first, it is at the top), and marks it briefly in `ink`; a tall card before
   // it gives way, so it is never below the middle. Places are measured with the side laid flat: measured mid-turn they
   // came out wrong.
@@ -12704,20 +12736,21 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     if(turning.current)return;
     const to=side==="front"?"back":"front", st=stageRef.current, sd=sideRef.current;
     scrollAt.current[side]=window.scrollY;
-    let hit=null;
+    let hit=[];
     const place=()=>{ let y=scrollAt.current[to]||0;
       const key=to==="front"?"data-ex-id":"data-book-id";
-      const el=land?document.querySelector("["+key+"=\""+CSS.escape(land)+"\"]"):null;
-      if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
-        const top=el.getBoundingClientRect().top, above=[...document.querySelectorAll("["+key+"]")].map(x=>x.getBoundingClientRect().top).filter(v=>v<top-1);
+      const ids=land?[].concat(land):[];
+      const els=[...document.querySelectorAll("["+key+"]")].filter(x=>ids.includes(x.getAttribute(key)));
+      if(els.length){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
+        const top=Math.min(...els.map(x=>x.getBoundingClientRect().top)), above=[...document.querySelectorAll("["+key+"]")].map(x=>x.getBoundingClientRect().top).filter(v=>v<top-1);
         y=window.scrollY+(above.length?Math.max(Math.max(...above),top-window.innerHeight/2):top)-8;
-        if(sd)sd.style.transform=t; hit=el; }
+        if(sd)sd.style.transform=t; hit=els; }
       window.scrollTo(0,y); };
     // A card is outlined at its edge; a book's cover and title a little outside theirs.
-    const mark=()=>{ const el=hit; if(!el)return;
+    const mark=()=>hit.forEach(el=>{
       if(to==="front"){ el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink; setTimeout(()=>{ el.style.boxShadow=""; },1600); return; }
       el.style.transition=MARK_FADE_BOOK; el.style.outlineOffset="4px"; el.style.outline=MARK_LINE+ink;
-      setTimeout(()=>{ el.style.outlineColor="transparent"; setTimeout(()=>{ el.style.outline=""; },650); },1600); };
+      setTimeout(()=>{ el.style.outlineColor="transparent"; setTimeout(()=>{ el.style.outline=""; },650); },1600); });
     const swap=()=>{ setSide(to); requestAnimationFrame(()=>{ place(); mark(); }); };
     let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
     if(reduce||!st||!sd){ swap(); return; }
@@ -12733,15 +12766,15 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     },250);
   }
 
-  // An exhibition card's arrow (her design): the shelf in Grid, by Bought, newest first; a theme chip hiding the book
-  // turned off; it lands on the book the catalogue search found, or, with none, the first she added (her decision).
+  // An exhibition card's arrow (her design): the shelf in Grid; a theme chip hiding the book turned off. One book:
+  // by Bought, newest first, landing on it. Two or more: by Period, where one show's books sit together, landing on
+  // them all (her decision).
   function goToBook(rowId,ink){
     const mine=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!mine.length||side!=="front")return;
-    const b=mine.find(x=>!x.extra)||[...mine].sort((x,y)=>String(x.addedAt||"").localeCompare(String(y.addedAt||"")))[0];
     const r=rowsById.get(rowId);
-    setView("grid"); setSort("bought"); setRev(false);
+    setView("grid"); setSort(mine.length>1?"period":"bought"); setRev(false);
     if(themeF.size&&r&&!themeMatch(r,themeF))setThemeF(new Set());
-    turn(b.id,ink);
+    turn(mine.map(x=>x.id),ink);
   }
 
   // Grid opens sorted by Bought, newest first; List by Period, oldest first (her decision).

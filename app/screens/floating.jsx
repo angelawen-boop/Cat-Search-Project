@@ -14,11 +14,11 @@ function SelectedWordsButton({ui,selPick,searchPick}){
 //@piece JumpButtons
 
 // Return to top and Jump to bottom, shown once she has scrolled down.
-function JumpButtons({ui,showTop,undo,jumpToBottom}){
+function JumpButtons({ui,showTop,undo,returnToTop,jumpToBottom}){
   const{C}=ui;
   return(<>
       {showTop&&(<>
-        <button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label={W.returnToTop}
+        <button onClick={returnToTop} aria-label={W.returnToTop}
           style={{position:"fixed",bottom:undo?64:20,left:"50%",transform:"translateX(calc(-100% - 5px))",zIndex:998,width:38,height:38,borderRadius:"50%",background:C.card,border:"1px solid "+C.rule,color:C.ink,fontSize:16,lineHeight:1,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}}>{"\u2191"}</button>
         <button onClick={jumpToBottom} aria-label={W.jumpToBottom}
           style={{position:"fixed",bottom:undo?64:20,left:"50%",transform:"translateX(5px)",zIndex:998,width:38,height:38,borderRadius:"50%",background:C.card,border:"1px solid "+C.rule,color:C.ink,fontSize:16,lineHeight:1,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}}>{"\u2193"}</button>

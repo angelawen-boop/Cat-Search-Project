@@ -29,7 +29,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
   // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
-  // `land` (a card's or a book's id, from an arrow): the side opens with it second on the screen, the card or row of
+  // `land` (a card's id, or a show's books' ids, from an arrow): the side opens with it second on the screen, the card or row of
   // covers before it at the top (her ask; first, it is at the top), and marks it briefly in `ink`; a tall card before
   // it gives way, so it is never below the middle. Places are measured with the side laid flat: measured mid-turn they
   // came out wrong.
@@ -39,20 +39,21 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     if(turning.current)return;
     const to=side==="front"?"back":"front", st=stageRef.current, sd=sideRef.current;
     scrollAt.current[side]=window.scrollY;
-    let hit=null;
+    let hit=[];
     const place=()=>{ let y=scrollAt.current[to]||0;
       const key=to==="front"?"data-ex-id":"data-book-id";
-      const el=land?document.querySelector("["+key+"=\""+CSS.escape(land)+"\"]"):null;
-      if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
-        const top=el.getBoundingClientRect().top, above=[...document.querySelectorAll("["+key+"]")].map(x=>x.getBoundingClientRect().top).filter(v=>v<top-1);
+      const ids=land?[].concat(land):[];
+      const els=[...document.querySelectorAll("["+key+"]")].filter(x=>ids.includes(x.getAttribute(key)));
+      if(els.length){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
+        const top=Math.min(...els.map(x=>x.getBoundingClientRect().top)), above=[...document.querySelectorAll("["+key+"]")].map(x=>x.getBoundingClientRect().top).filter(v=>v<top-1);
         y=window.scrollY+(above.length?Math.max(Math.max(...above),top-window.innerHeight/2):top)-8;
-        if(sd)sd.style.transform=t; hit=el; }
+        if(sd)sd.style.transform=t; hit=els; }
       window.scrollTo(0,y); };
     // A card is outlined at its edge; a book's cover and title a little outside theirs.
-    const mark=()=>{ const el=hit; if(!el)return;
+    const mark=()=>hit.forEach(el=>{
       if(to==="front"){ el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink; setTimeout(()=>{ el.style.boxShadow=""; },1600); return; }
       el.style.transition=MARK_FADE_BOOK; el.style.outlineOffset="4px"; el.style.outline=MARK_LINE+ink;
-      setTimeout(()=>{ el.style.outlineColor="transparent"; setTimeout(()=>{ el.style.outline=""; },650); },1600); };
+      setTimeout(()=>{ el.style.outlineColor="transparent"; setTimeout(()=>{ el.style.outline=""; },650); },1600); });
     const swap=()=>{ setSide(to); requestAnimationFrame(()=>{ place(); mark(); }); };
     let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
     if(reduce||!st||!sd){ swap(); return; }
@@ -68,15 +69,15 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     },250);
   }
 
-  // An exhibition card's arrow (her design): the shelf in Grid, by Bought, newest first; a theme chip hiding the book
-  // turned off; it lands on the book the catalogue search found, or, with none, the first she added (her decision).
+  // An exhibition card's arrow (her design): the shelf in Grid; a theme chip hiding the book turned off. One book:
+  // by Bought, newest first, landing on it. Two or more: by Period, where one show's books sit together, landing on
+  // them all (her decision).
   function goToBook(rowId,ink){
     const mine=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!mine.length||side!=="front")return;
-    const b=mine.find(x=>!x.extra)||[...mine].sort((x,y)=>String(x.addedAt||"").localeCompare(String(y.addedAt||"")))[0];
     const r=rowsById.get(rowId);
-    setView("grid"); setSort("bought"); setRev(false);
+    setView("grid"); setSort(mine.length>1?"period":"bought"); setRev(false);
     if(themeF.size&&r&&!themeMatch(r,themeF))setThemeF(new Set());
-    turn(b.id,ink);
+    turn(mine.map(x=>x.id),ink);
   }
 
   // Grid opens sorted by Bought, newest first; List by Period, oldest first (her decision).

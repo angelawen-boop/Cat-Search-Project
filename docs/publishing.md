@@ -29,7 +29,11 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62.7 in her app** — the arrow centred on the title's capitals; the same arrow on an owned card goes to its book
+**Live: 62.8 in her app** — a book's arrow to its exhibition draws only the cards around it, so the page no longer
+sits blank mid-turn; an exhibition with two or more books lands on the shelf by Period, all its books outlined
+(`docs/library.md`).
+
+**62.7** — the arrow centred on the title's capitals; the same arrow on an owned card goes to its book
 on the shelf (Grid, by Bought, the search's book outlined); the Period sort keeps one exhibition's books side by side
 (`docs/library.md`).
 

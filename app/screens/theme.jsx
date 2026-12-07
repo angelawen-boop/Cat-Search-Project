@@ -28,6 +28,8 @@ const PALETTES={
 
 // How many ledger cards are drawn at first, and how many more as she scrolls.
 const DRAW_STEP=200;
+// A book's arrow: the cards drawn before and after its exhibition, and how many more come at a time either way.
+const LAND_BEFORE=4, LAND_AFTER=12, LAND_STEP=30;
 //@piece linkButton
 
 // The card's link buttons (Museum shop, Publisher, the bookstores), in a palette's colours.

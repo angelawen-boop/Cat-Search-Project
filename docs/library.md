@@ -81,22 +81,25 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   (declared first — itself a republish — then the build published).
 - **In-app editing of purchase details:** her yes; the rejected in-app field editing is for exhibition data only.
 
-## Go to the exhibition and back, and shop links on owned cards (62.5–62.7)
+## Go to the exhibition and back, and shop links on owned cards (62.5–62.8)
 
 - **Go to the exhibition (her design):** an arrow going into a card (her pick, "C", of four tried on the mockup
   https://claude.ai/artifact/Wb6xwADgyvji6DU6U5xoef) at the right of the book card's Exhibition section, its foot on
   the title's first line, centred on its capitals (her ask, 62.7: set on the baseline it looked raised); the title wraps beside it; venue and run each on their own line. Tapped: the card closes, a
-  filter hiding the exhibition is cleared, the list is drawn down to it, the page turns and lands with its card second on
+  filter hiding the exhibition is cleared, only a few cards around it are drawn (62.8: drawing every card above it held
+  the page blank mid-turn, her video; the rest come a few dozen at a time as she scrolls either way, the card she is
+  looking at held still; Return to top starts the list again from its top), the page turns and lands with its card second on
   the screen, the card before it at the top (her ask, 62.6; a tall card before it gives way so the card is never below
   the middle; first in the list, it is at the top), outlined briefly in the app's green. The card's place is measured with the page laid flat: measured
   mid-turn it landed in the wrong place (the mockup's fault, fixed before the app). `goToExhibition` (App),
-  `turn(land)` (`use_library.jsx`), `drawThrough` (`use_list_drawing.jsx`), `GoIcon`.
+  `turn(land)` (`use_library.jsx`), `drawAround` (`use_list_drawing.jsx`), `GoIcon`.
 - **Back to the book (her design, 62.7):** the same arrow, same size, on an owned card that has a book on the shelf, at
   the right of the Want-the-catalogue row (Catalogue keeps its place: beside the arrow it sits in a box taking the rest
-  of its line). Tapped: the shelf turns up in Grid, by Bought, newest first; a theme chip hiding the book is turned
-  off; it lands with the book's row second on the screen and outlines that one book, a little outside its cover and
-  title: the book the catalogue search found, or, with none, the first she added (her decision — two books of one show
-  bought far apart cannot both be outlined on one screen). `goToBook`, `goShelf`, `shelfIds`.
+  of its line). Tapped: the shelf turns up in Grid; a theme chip hiding the book is turned off; it lands with the
+  book's row second on the screen, outlined a little outside its cover and title. One book: by Bought, newest first.
+  Two or more (her decision, 62.8): by Period, where one show's books sit together, all of them outlined (by Bought
+  they can sit too far apart for one screen). The shelf stays in that sort until she changes it. `goToBook`,
+  `goShelf`, `shelfIds`.
 - **Period sort keeps one exhibition's books side by side** (her ask, 62.7; `shelfBooks`). Bought and Price keep each
   book in its own place.
 - **Owned cards keep every buy link (her ask):** an Acquired card shows the same links (Amazon, AbeBooks…) as an
