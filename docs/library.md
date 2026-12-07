@@ -1,6 +1,6 @@
 # Library — purchase tracking
 
-**Live in her app at 62.1 (7 Dec 2026), built from the mockup she approved; covers as picture files built, awaiting her go to publish.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
+**Live in her app at 62.1 (7 Dec 2026), built from the mockup she approved; covers as picture files since 62.2.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
 (source `docs/library_mockup/`: `index.html`, `data.json` — her 15 Acquired cards and five Wanted ones, read from her cloud
 ledger — and `covers/`). Earlier Library designs were dropped (her decision): start from this doc, not git history.
 
@@ -73,11 +73,11 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   storage (the `assets` capability); the store keeps one record per book, `covers/<book id>` = `{asset: <file id>}`,
   shown from `/_blob/<file id>`. Her photo is shrunk and saved as a JPEG at Save; a replaced or deleted book's old file
   is removed. Never a picture written out as text.
-- **Built, not yet published (she said wait):** the first 62 kept covers as text in the store (`{img}`). The covers she
+- **Moved at 62.2:** the first 62 kept covers as text in the store (`{img}`). The covers she
   owned (fetched once by a session from the ISBNs; Venice's Canaletto had none) and her own photos are held that way
   now. At the first Library opening after this build, the page turns each back into its JPEG file, byte for byte, and
-  points its record at the file (`coversMove`), never from a read-only copy. **To publish:** declare `assets` with the
-  four existing capabilities (declare first — that is itself a republish), then publish the build.
+  points its record at the file (`coversMove`), never from a read-only copy. Her app declares `assets` with the four others
+  (declared first — itself a republish — then the build published).
 - **In-app editing of purchase details:** her yes; the rejected in-app field editing is for exhibition data only.
 
 ## Not yet discussed

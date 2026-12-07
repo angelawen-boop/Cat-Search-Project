@@ -297,9 +297,8 @@ for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_
 
 #### 2.2.20 Library (purchase tracking) — live at 62, her use confirms
 
-Her design, as built, and what is left: `docs/library.md` — read it before any Library work. **OPEN — covers as real
-picture files: built on main, NOT published (she is in the app; publish only on her say).** Publishing needs the
-`assets` capability declared first, with the four kept (`docs/library.md`, "As built").
+Her design, as built, and what is left: `docs/library.md` — read it before any Library work. Covers are real picture
+files since 62.2; the covers held as text move to files at her first Library opening on 62.2 (`docs/library.md`).
 
 #### 2.2.6 Tests that failed — recorded, not investigated
 
@@ -546,14 +545,14 @@ bot-blocked, so Pages and Paste only) is a fact about that venue, never a limit 
 > ### https://claude.ai/artifact/E2WjpRgr4W5eSzYtxyfrt5
 >
 > **Republish to THAT url** or a new page is created and hers stops updating;
-> from a session that did not publish it, pass it as `url`. It carries **four
+> from a session that did not publish it, pass it as `url`. It carries **five
 > capabilities**, each load-bearing: `downloads` (Export), `mcp` (her **Parallel
 > Search Key** connector, by name), `sample` (Claude reading what the connector found), `db`
-> (the sweep log, quarantine and lookup log — they survive a Reset). A publish
-> restating `capabilities` must restate all four; omitting it carries them
+> (the sweep log, quarantine and lookup log — they survive a Reset), `assets` (the Library's
+> cover pictures, as files). A publish restating `capabilities` must restate all five; omitting it carries them
 > forward. **Renaming the connector means restating them.**
 
-**Live: 62.1 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
+**Live: 62.2 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
 `docs/publishing.md`, "What is live now".
 
 #### The mental model, load-bearing

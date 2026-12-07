@@ -27,7 +27,9 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62.1 in her app** — the purchase form's money line: Book $, GST (10% or 15%, added to the total) and Shipping as three equal boxes, the total always at the right (`docs/library.md`).
+**Live: 62.2 in her app** — Library covers kept as real JPEG files in the page's file storage (the `assets` capability, declared with the four), the covers held as text moved to files at her first Library opening (`docs/library.md`).
+
+**62.1** — the purchase form's money line: Book $, GST (10% or 15%, added to the total) and Shipping as three equal boxes, the total always at the right (`docs/library.md`).
 
 **62** — the Library (`docs/library.md`): the shelf icon beside the title turns the page over to the
 books she owns; Acquired on a card opens the purchase form. Before it, at the same number, the title is "Art Watch" alone, in the big lettering (the "Before it goes out of print"
