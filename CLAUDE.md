@@ -295,6 +295,14 @@ she had the lock bypassed (her decision): the two venue-order tests' fingerprint
 for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_by_link.js`, `add_by_page.js` and
 `add_by_paste.js` at 60.4 (short labelling waits, as the period tests have).
 
+#### 2.2.20 Library (purchase tracking) — mockup, her review
+
+Her design: the page under the title turns over to a Library of the books she owns — Grid and List, sorted by Period,
+Date bought or Price, one book card with Edit in place. Mockup on her ledger's books, design, words awaiting her yes and
+what is not yet discussed: `docs/library.md` — read it before any Library work. **OPEN:** move the card's Edit to where
+she drew it (right-aligned at the bottom of the cover-and-title block, above the Exhibition line), then her next review.
+Nothing built in the app until she says.
+
 #### 2.2.6 Tests that failed — recorded, not investigated
 
 A session records each failing suite here and does not investigate it (`docs/testing.md`).
@@ -369,7 +377,7 @@ behind such a link. Read the one for the work in hand.
 
 | File | What is in it | Read it when |
 |---|---|---|
-| `docs/library.md` | Purchase tracking — on her roadmap (§6) | Any purchase-tracking work |
+| `docs/library.md`, `docs/library_mockup/` | The Library (purchase tracking): her design, the mockup and its source, what is still open (§2.2.20) | Any Library work |
 | `docs/themes.md` | Themes — art books by theme: her brief and decisions, and the Theme Shelf prototype as built | Any Themes work |
 | `docs/periods.md` | The Period sort: her design, the period list and its order, the theme labels, every rule Claude follows | Any Period work |
 
@@ -477,6 +485,9 @@ Each line came from a real failure. Details are in git history and `docs/`.
   (a session put an import change on the restructure test page, title and all; it had to be put back). **A test page has
   no read-only lock (her decision)** — no real ledger is at stake, and the lock shut her out of her own test; every
   `--test-page` build drops it (`build/build_app.js`); only her app keeps it.
+- **A drawing she sends is read where its line ends, never guessed or traded for tidiness** — her arrow to a card's
+  corner was twice put somewhere else (Library Edit button). **Check how a screen reads before it goes to her** —
+  separators, repeats, spacing, alignment — not only that it works; her app's controls copied, never drawn afresh.
 - **Capability on one machine is not on both** (pacing was laptop-only), and "the shared path is built" is not "every venue is ready" — say it per venue.
 
 ### 4.2 Rejected — do not re-propose
@@ -658,7 +669,5 @@ Ideas not yet built — none is open work, and none is proposed unless she raise
   `docs/search_engines.md`: more results on her keyed connector, another engine (Exa, Tavily, Brave, Firecrawl…), Google's
   Gemini with search grounding. Nothing built until she says.
 - **Google Drive backup by button** — on the table, never automatic; through a Google Drive connector (`docs/app.md`).
-- **Roadmap — purchase tracking** (her ask; `docs/library.md`). Not the Theme Shelf. Open, hers: a Library tab, the card
-  flipping to show its purchases on the back with an all-purchases view, or both.
 - **Roadmap — Search selected words gets a Back** (her ask): after the results show, Back returns her to the screen and spot
   she searched from, as she left it (`docs/app.md`, "Search selected words").

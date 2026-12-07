@@ -1,100 +1,58 @@
-# Library — purchase tracking (future consideration)
+# Library — purchase tracking
 
-**On her roadmap (her ask). Not open work until she says build.** This adds fields to the ledger, so build it on one
-branch only. It is not the Theme Shelf.
+**Her design, being shaped on a mockup; not built in the app.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
+(source `docs/library_mockup/`: `index.html`, `data.json` — her 15 Acquired cards and five Wanted ones, read from her cloud
+ledger — and `covers/`). Earlier Library designs were dropped (her decision): start from this doc, not git history.
 
-**Open, hers — where it lives:** the design below has a separate Library tab. She has since raised a second shape: the
-card flips over to show its purchases on the back, plus an aggregate view of every purchase — or both. Settle with
-her before building.
+## Her brief
 
-## What she wants
+Not a digital library: she enjoys the physical books. A plain record of which books she has, when bought, where from and for
+how much, with covers small so she can see at a glance what they are. Nothing glossy, no spending charts, no reading notes.
 
-A record of the catalogues she buys: date of purchase, where from (museum
-shop, Amazon, etc.), hard or soft cover, price, ISBN. The ISBN of the copy
-she BUYS can differ from the one the lookup found — a British show printed by
-Tate, bought in its American edition from Yale.
+## Her design so far
 
-## The design as agreed
+- **Where it lives:** the back of the page. A shelf icon (three books, one leaning; weight "C": 22px, 1px line, the app's
+  `soft` grey) sits right of the "Art Watch" title, on the title's baseline. Tapping it turns everything UNDER the title
+  over, front (exhibitions) to back (Library): a flat swing on the screen's vertical centre line, like a tabletop mirror;
+  the title and icon stay still. Each side keeps its scroll place. Reduce-motion: a plain switch.
+- **Toolbar on the back:** Load, Save, Light/Dark (Import stays on the front only).
+- **Rows:** View — Grid | List. Sort — Period | Date bought | Price (total with postage; cheapest first, arrow ↑; tap
+  again reverses). Date bought stays the default sort. Theme — every theme chip the front has.
+- **Grid:** cover thumbnails centred in their spaces, title under, nothing else. Period sort shows the period dividers.
+- **List:** no labels (her decision). Book title; venue; "Date bought • $price • where from".
+- **One book card** (a pop-up in the app's confirm-box style), opened alike from a cover, a list line or a purchase on an
+  exhibition card; Close returns her exactly where she was. Cover and title top-aligned with space between; sections
+  Exhibition (its title; "venue • run"), Book (publisher; ISBN; language • binding), Bought ("date • where from •
+  condition"; then "$book price", with "• Postage $x • Total $y" only once postage is entered).
+- **Edit — NOT YET WHERE SHE ASKED:** it goes right-aligned at the bottom of the cover-and-title block, just above the
+  line that opens Exhibition. The mockup still has it under the title.
+- **Edit turns the card into the form in place.** One form always: Change cover (her photo, shrunk); Edition (the
+  versions the catalogue search found, each filling the boxes below, or "Another edition"); Title, Publisher, ISBN (10
+  or 13 digits with a valid check digit, shown `xxx-xxxxxxxxxx`), Language under ISBN; Binding and Condition as two
+  drop-downs on one line; Bought (shown month first, no arrow); From (plain box, past sellers offered under it as she
+  types); Book $ and Postage $ side by side, Total shown once postage is entered. Save, Cancel, Remove.
+- **Separators:** "•" between pieces of information, never commas. Dates month first ("Jun 14, 2024") in the Library.
+  Money in Australian dollars, shown "$" only.
+- **A purchase is its own record tied to an exhibition card** (by the card's `id`): an exhibition can hold several
+  (her case: a catalogue plus a small restoration volume from the same show). "Add a book" on an owned exhibition card
+  adds one not found by the search. Tapping Acquired on a card opens the form.
+- **Left out for now (her decision):** books with no exhibition in Art Watch — to avoid it becoming her whole library;
+  she looks again once her exhibition-linked books are in.
 
-- **A separate Library tab**, purchases first. The exhibition tab stays as it
-  is. Her framing: when she wants to review what she has bought and see
-  patterns, exhibition-by-exhibition is the wrong shape.
-- **Three views:** Shelf (cover grid, like Kindle's library), List (compact,
-  sortable by date, venue, publisher, price), Patterns (spend by month,
-  seller, publisher; hard vs soft; per currency).
-- **A Wanted shelf** — her "v good idea": every card marked Acquiring: Yes and
-  not yet bought, shown as greyed covers.
-- **Each book has "Exhibition →"**, jumping to its card and opening it. If
-  filters would hide the card, the jump clears them or says so — never lands
-  on nothing. The card carries one line back: "Bought … · see in Library".
-- **The link is by the card's `id`, never its title** (titles change on a
-  rename). An exhibition no longer in the ledger says so; no dead button.
-- **A book with no tracked exhibition** (a venue outside the 29, a show before
-  July 2024) sits on the shelf with no Exhibition button.
+## Words on screen awaiting her yes
 
-## The purchase record
+Grid, List, Period, Date bought, Price, Exhibition, Book, Bought, Close, Edit, Change cover, Edition, Another edition,
+Title, Publisher, ISBN, Language, Binding, Hardcover, Paperback, Condition, New, Second-hand, From, Book $, Postage $,
+"Total $…", Save, Cancel, Remove, Add a book, "That ISBN isn't a valid ISBN.", "The book needs a title."
 
-- **Its own ISBN**, separate from the lookup's `isbn13`. Neither overwrites the
-  other. Displayed `xxx-xxxxxxxxxx`.
-- **More than one purchase per exhibition** (two editions, a second copy).
-- Date defaults to today; ISBN pre-filled from the lookup; source and cover
-  type as chips (Museum shop / Amazon / AbeBooks / Publisher / Bookshop /
-  Other; Hard / Soft); currency remembers the last one used.
-- **Price stored as paid, in its own currency, never converted.** Totals per
-  currency.
-- **Existing Acquired rows** get empty purchase records, filled when she likes.
+## Not yet discussed — before building
 
-## Data safety
-
-- Purchases are hers and derivable from nothing — they live in the ledger
-  (her file and the cloud saves), per the three containers (CLAUDE.md §5.1).
-- A sweep Import must never touch them.
-- The safety-snapshot comparison before Load / Reset must count them as a
-  difference.
-- Each of these needs a fixture.
-
-## Covers — tested 27 Sep
-
-Test page, separate from Art Watch, kept by her choice:
-**https://claude.ai/artifact/S7aB8Q1S26S4xnhT9WDDAH** (source:
-`docs/library_cover_test.html`; store holds one sample cover and one picture
-she added).
-
-| Question | Result, on her screen |
-|---|---|
-| A cover loaded by address from another website (Open Library) | **NO** — the page blocks pictures from other hosts (platform rule, confirmed) |
-| A cover a session saved into the page's store | **YES** |
-| A picture she adds, shrunk and saved to the store | **YES**, and it survives a reload |
-
-- **Covers live in the page's store, beside the live ledger** — her
-  preference. One cover per store document; the store's limits are in
-  `docs/scalability.md`.
-- **Both test pictures were blurry.** Box 2 because Open Library's copy is
-  5 KB; box 3 because the test shrinks to 400 px wide — a sharp screen needs
-  about double. A sharp cover is estimated at 60–120 KB, unmeasured.
-- **Whether exported ledger files carry covers** is undecided (it would make
-  them much larger).
-
-### Where covers come from — unsettled
-
-She has ideas of her own; ask her before choosing.
-
-- **Open Library** had no cover for the ledger's one ISBN (*Hidden Faces*,
-  978-1588397751) nor for the Rijksmuseum's 2023 *Vermeer* catalogue.
-  Coverage of exhibition catalogues looks thin.
-- **Google Books** refused without a key (keyless quota 0 from the
-  container). A free key would open it; coverage untested.
-- **The museum shop's product page** almost always shows the cover — a guess
-  at the best source, unproven.
-- The page cannot fetch a picture itself, so a cover reaches the store either
-  from a session (fetch, then write to the store) or from her adding one.
-
-## Still open, hers
-
-- Postage as its own field, or inside the price.
-- Paste an order-confirmation email → the model reads out price, date, seller,
-  ISBN as plain strings; code writes the record; she confirms. Wanted or not.
-- In-app field editing is on the rejected list (CLAUDE.md §4.2). That decision was about
-  exhibition data, which is fixed at the source; purchase data has no source
-  but her. Confirm with her that the decision does not cover this.
-- Later, maybe: what the catalogue costs now on AbeBooks against what she paid.
+- **Data safety:** purchases and her covers are hers and derivable from nothing, so they live with the ledger (her file
+  and the cloud saves, CLAUDE.md §5.1); a sweep Import never touches them; the safety-snapshot comparison counts them.
+  Each needs a fixture.
+- **Covers in the app:** a page cannot load a picture from another site, so a cover must be saved into the page's store
+  (one per document; limits in `docs/scalability.md`) — by a session that fetches it, or by her photo. Whether exported
+  ledger files carry covers is undecided. Free cover sources are thin for exhibition catalogues and return placeholder
+  "no image" pictures, which must be rejected; the mockup's covers came from Open Library and Amazon's image server.
+- **In-app field editing** is on the rejected list (CLAUDE.md §4.2) for exhibition data; purchase data has no source but
+  her — confirm the decision does not cover it.
