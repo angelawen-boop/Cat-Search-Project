@@ -80,6 +80,18 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   (declared first — itself a republish — then the build published).
 - **In-app editing of purchase details:** her yes; the rejected in-app field editing is for exhibition data only.
 
+## Queued — go to the exhibition, and shop links on owned cards
+
+- **Go to the exhibition (her ask, 7 Dec 2026):** an arrow on the shelf book card, at the right of the Exhibition
+  section level with the exhibition's title (her drawing); the title wraps beside it; venue and run each on their own
+  line. Tapped: the card closes, the page turns to the front and lands on that exhibition's card, marked briefly; a
+  filter hiding the card must be cleared first, and the list drawn down to it. Mockup with four arrows to choose from
+  (three drawn, and the exhibition card's own ↗), plus 45 exhibitions from her 24 Sep ledger with no book:
+  **https://claude.ai/artifact/Wb6xwADgyvji6DU6U5xoef** (source `docs/library_jump_mockup/`; covers served from
+  `docs/library_mockup/covers/`). Awaiting her pick of arrow.
+- **Owned cards keep every shop link (her ask):** an Acquired card shows the same buy links (Amazon, AbeBooks…) as an
+  unbought one, not only the shop and publisher. Built into the app together with the arrow (her decision).
+
 ## Not yet discussed
 
 - Books with no exhibition in Art Watch (left out for now, above).

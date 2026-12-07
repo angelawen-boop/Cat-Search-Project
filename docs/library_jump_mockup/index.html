@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art Watch Library Jump Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Art Watch's own, copied one for one — a mockup of a screen inside her app.
+   IDEA: the page below the title is a card; front exhibitions, back her books.
+   PICTURE: her own covers, small.
+   COLOUR and TYPE: the app's two palettes, sizes and controls; Fraunces titles, Inter text.
+   LAYOUT: the app's 760px column. */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-text-size-adjust:100%}
+body.dark{--bg:#1A1815;--card:#232019;--ink:#EDE8E0;--soft:#A8A29A;--rule:#3A352E;--action:#5E9E85;--accent:#E2735A;--title:#A13823;--owned:#B79BE0;--muted:#6A645C;--drawer:#2A2620;--body:#D6D0C6;--panel:#262219;--ownedBg:#2B2136;--okEdge:#4E9B80;--onAction:#12100E;--scrim:rgba(0,0,0,0.6);--tierInk:#5E9E85;--urgent:#F08A70}
+body.light{--bg:#E8E4DE;--card:#F5F2ED;--ink:#1E1B18;--soft:#78736C;--rule:#CBC5BB;--action:#2D4A3F;--accent:#A13823;--title:#A13823;--owned:#7B5EA7;--muted:#B5AFA6;--drawer:#DDD8D0;--body:#3D3730;--panel:#ECE8E1;--ownedBg:#EDE5F5;--okEdge:#2D6B5A;--onAction:#fff;--scrim:rgba(20,18,16,0.45);--tierInk:#2D4A3F;--urgent:#A13823}
+button{font-family:inherit}
+.mock{position:relative;z-index:60;max-width:760px;margin:10px auto 0;padding:7px 10px;border:1px dashed var(--rule);border-radius:5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--soft)}
+.mock b{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:9px;margin-right:2px}
+.top{padding:20px 16px 0}
+.titlerow{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+h1{font-family:'Fraunces',Georgia,serif;font-size:36px;line-height:1;font-weight:500;margin:0;letter-spacing:-0.02em}
+h1 span{color:var(--title)}
+.flipbtn{background:none;border:none;cursor:pointer;padding:4px;margin:0 -4px 0 0;line-height:0;border-radius:4px}
+.flipbtn svg{display:block}
+.flipbtn:focus-visible{outline:2px solid var(--action)}
+.stage{padding:0 16px 80px}
+.side{max-width:760px;margin:0 auto}
+.tools{margin-top:14px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.sBtn{padding:5px 12px;border-radius:4px;border:1px solid var(--rule);background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer}
+.pBtn{padding:5px 12px;border-radius:4px;border:none;background:var(--action);color:var(--onAction);font-size:11px;font-weight:500;cursor:pointer}
+.sweep{margin-top:22px;font-size:10.5px;color:var(--soft);display:flex;gap:12px}
+.counts{margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);display:flex;gap:14px;font-size:10.5px;color:var(--soft);flex-wrap:wrap;align-items:center}
+.counts b{color:var(--ink)}
+.rows{margin:14px 0 12px;display:flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.lab{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-right:2px}
+.chip{padding:4px 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--onAction)}
+.list{display:flex;flex-direction:column;gap:10px}
+article.card{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--owned);border-radius:5px;padding:12px 14px}
+article.card.want{border-left-color:var(--tierInk)}
+.ven{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.tag{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--owned);background:var(--ownedBg);padding:2px 7px;border-radius:3px}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+h3{font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.2;font-weight:500;margin:5px 0 0;letter-spacing:-0.01em}
+h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;font-weight:400}
+.dates{font-size:11px;color:var(--soft);margin:3px 0 6px}
+.sum{font-size:12.5px;line-height:1.5;margin:0 0 8px;color:var(--body)}
+.crow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--rule)}
+.crow .lab{letter-spacing:.1em}
+.catbtn{margin-left:auto;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
+/* the light separator between facts on one line */
+.dot{color:var(--soft);padding:0 .4em;font-weight:400}
+/* the Library */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px 14px}
+.cell{background:none;border:none;padding:0;cursor:pointer;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:6px}
+.cv{aspect-ratio:5/7;display:flex;align-items:center;justify-content:center}
+.cv img{max-width:100%;max-height:100%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.blank{width:100%;height:100%;background:var(--card);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;padding:8px;font-family:'Fraunces',Georgia,serif;font-size:11px;line-height:1.25;color:var(--soft);text-align:center;overflow:hidden}
+.ct{font-family:'Fraunces',Georgia,serif;font-size:12px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.div{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:2px 2px;color:var(--soft)}
+.div i{flex:1;height:1px;background:var(--rule)}
+.div span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.line{background:var(--card);border:1px solid var(--rule);border-radius:5px;display:flex;gap:12px;padding:10px 12px;align-items:center;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.thumb{width:44px;flex:none;aspect-ratio:5/7;display:flex;align-items:center}
+.thumb img{width:100%;display:block;box-shadow:0 1px 2px rgba(0,0,0,.35)}
+.thumb .blank{font-size:7px;padding:3px}
+.lb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lt{font-family:'Fraunces',Georgia,serif;font-size:15px;line-height:1.25;font-weight:500}
+.lx{font-size:11px;color:var(--soft);line-height:1.4}
+.lp{font-size:11px;color:var(--body)}
+.jump{position:fixed;bottom:20px;left:50%;z-index:30;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--rule);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
+/* the book card and its form — the app's confirm box */
+.scrim{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;padding:16px;z-index:50}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:8px;width:100%;max-width:420px;max-height:90vh;overflow:auto;padding:18px 20px;box-shadow:0 6px 24px rgba(0,0,0,0.25)}
+.bhead{display:flex;gap:20px;align-items:flex-start;margin-bottom:12px}
+.bside{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+/* on the book card, Edit sits at the right, level with the foot of the cover */
+.bside.cardside{flex:1;align-self:stretch;justify-content:space-between}
+.bside.cardside .pBtn{align-self:flex-end}
+.bcov{width:84px;flex:none;aspect-ratio:5/7;display:flex;align-items:flex-start}
+.bcov img{width:100%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.btitle{font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-0.01em;margin:-4px 0 0}
+.sec{padding-top:9px;margin-top:9px;border-top:1px solid var(--rule)}
+.sec .lab{display:block;margin-bottom:4px}
+.sv{font-size:12.5px;line-height:1.5;color:var(--body)}
+.addbook{display:block;margin:6px 0 0 auto;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
+.box.small{max-width:280px}
+.ask{font-size:13px;line-height:1.5;color:var(--ink)}
+.ask p{margin:0}
+.ask p+p{margin-top:6px;color:var(--body);font-size:12.5px}
+.sv .ex{font-family:'Fraunces',Georgia,serif;font-size:14px;color:var(--ink)}
+/* the exhibition's title wraps beside the arrow that goes to its card; venue and run each on their own line */
+.exrow{display:flex;gap:12px;align-items:flex-start}
+.exrow .exw{flex:1;min-width:0}
+.go{flex:none;background:none;border:none;cursor:pointer;padding:2px;margin:-2px -2px 0 0;color:var(--action);line-height:0;border-radius:4px}
+.go svg{display:block}
+.go.glyph{line-height:1;font-size:13px;font-weight:400;padding:2px 2px}
+.go:focus-visible{outline:2px solid var(--action)}
+article.card{transition:box-shadow 600ms ease}
+article.card.landed{box-shadow:0 0 0 2px var(--action)}
+.bar{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:16px}
+.bar .rm{margin-right:auto;background:none;border:none;color:var(--soft);font-size:11px;text-decoration:underline;cursor:pointer;padding:0}
+.f{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.f .lab{display:block}
+.in{padding:5px 8px;font-size:12.5px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);font-family:inherit;width:100%;line-height:1.45}
+.in:focus{outline:none;border-color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Book $ and Postage $ narrow, the total on the same line at the right */
+.post{display:flex;gap:8px;align-items:center}
+.post .in{flex:1;min-width:0}
+.post .total{flex:none;margin:0;white-space:nowrap}
+.total{font-size:11px;color:var(--soft);margin-top:4px}
+/* a drop-down: the field opens a short list just under itself */
+.dd{position:relative}
+.dd-b{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;cursor:pointer}
+.dd-b svg{flex:none;transition:transform 120ms ease}
+.dd-b[aria-expanded="true"]{border-color:var(--soft)}
+.dd-b[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dd-m{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:5;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:3px 0;box-shadow:0 4px 14px rgba(0,0,0,0.22);display:flex;flex-direction:column;max-height:212px;overflow:auto}
+.dd-o{background:none;border:none;text-align:left;padding:0 8px;height:34px;font-size:12.5px;color:var(--body);cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.dd-o{gap:6px;flex:none}
+.dd-o.on{color:var(--ink)}
+.tick{flex:none;display:block}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{display:flex;gap:8px;align-items:baseline;text-align:left;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer}
+.opt.on{border-color:var(--action);color:var(--ink)}
+.opt .tick{align-self:center;margin-left:auto}
+.opt .n{white-space:nowrap;flex:none}
+.datebox{position:relative}
+.datebox input[type=date]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.err{margin-top:10px;padding:7px 11px;border:1px solid var(--urgent);border-radius:4px;font-size:11.5px;color:var(--urgent)}
+.covrow{display:flex;gap:10px;align-items:center}
+.covrow .bcov{width:44px}
+.covrow .blank{font-size:7px;padding:3px}
+@media (prefers-reduced-motion:reduce){.side{transition:none!important}}
+</style>
+</head>
+<body class="dark">
+<div class="mock" id="mock"></div>
+<div class="top"><div class="titlerow"><h1>Art<span> Watch</span></h1><button class="flipbtn" id="flipbtn" data-flip="1" aria-label="Library"></button></div></div>
+<div class="stage" id="stage"><div class="side" id="side"></div></div>
+<div id="jumps"></div>
+<div id="modal"></div>
+<input type="file" id="coverfile" accept="image/*" style="display:none">
+<script>
+{
+const PERIODS=[["antiquity","Antiquity"],["medieval","Byzantine and Early Medieval"],["gothic","Gothic"],["intlgothic","International Gothic"],["earlyren","Early Renaissance"],["northern","Northern Renaissance"],["tudor","Tudor / Stuart Britain"],["highren","High Renaissance"],["venetian","Venetian Renaissance"],["mannerism","Mannerism"],["baroque","Italian Baroque"],["flemish","Flemish Baroque"],["dutch","Dutch Golden Age"],["spanish","Spanish Golden Age"],["classicism","French Classicism"],["rococo","Rococo"],["latevenetian","Late Venetian"],["georgian","Georgian Britain"],["neoclassicism","Neoclassicism"],["romanticism","Romanticism"],["realism","Realism"],["impressionism","Impressionism"],["postimp","Post-Impressionism"],["belleepoque","Belle Époque and Aestheticism"],["symbolism","Symbolism and Art Nouveau"],["victorian","Victorian Britain"],["american19","19th-century America"],["general19","General 19th Century"],["earlymodern","Early Modernism"],["surrealism","Surrealism / Dada"],["interwarmod","Interwar Modernism"],["americanmod","American Modernism"],["postwareu","Postwar Europe"],["abex","Abstract Expressionism"],["postwaram","Postwar America"],["pop","Pop Art and Minimalism"],["general20","General 20th Century"],["contemporary","Contemporary"],["surveys","Surveys"],["mischistoric","Miscellaneous Historic"],["miscmodern","Miscellaneous Modern"],["nonwestern","Non-Western Art"]];
+const PRANK=Object.fromEntries(PERIODS.map((p,i)=>[p[0],i])),PNAME=Object.fromEntries(PERIODS);
+const THEME_CHIPS=[["fashion","Fashion & Jewellery"],["architecture","Architecture"],["sculpture","Sculpture"],["animals","Animals"],["nature","Nature"],["photography","Photography"],["dechard","Decorative – Hard"],["decsoft","Decorative – Soft"],["books","Books"],["exthemes","Ex-themes"]];
+const CHIP_OF={fashion:"fashion",jewellery:"fashion",architecture:"architecture",capriccio:"architecture",veduta:"architecture",sculpture:"sculpture",animals:"animals",nature:"nature",photography:"photography",dechard:"dechard",decsoft:"decsoft",books:"books"};
+const VENUE_CHIPS=["The Met","NG UK","NG Washington","Frick","Morgan","Artic","Menil","Acquavella","Levy","Mia","Cincinnati","Yale CBA","British Museum","Tate Britain","Wallace","V&A","NG Scotland","Louvre","Orsay","Jacquemart","Chantilly","MAD Paris","Rijks","KHM","Budapest","Prado","Munich","Berlin","Dresden","Frankfurt","Uffizi","Accademia","Borghese","Brera","Capo","Cini","MoMA","Tate Modern","MAM Paris","Occ - US","Occ - Europe"];
+const COVERS=new Set(["9780300285468","9780300286571","9780847845941","9781588391131","9781588397751","9781588398055","9781857095371","9781857095678","9781857097160","9781917055024","9788874611522","9789464941920","9789493416543","9781857097276","9781917055109","9781917055376"]);
+// Sample purchases, one per owned card, made up for the mockup: date, seller, book $, postage $ (blank: none), new or second-hand.
+const SAMPLE={
+ "met-spectrumofdesiremiddleages":["2025-11-04","The Met Store","96.40","22.00","new"],
+ "rijks-metamorphoses":["2026-03-02","Rijksmuseum shop","78.75","18.00","new"],
+ "frick-vermeersloveletters":["2025-07-10","Booktopia","72.50","","new"],
+ "artic-leemillerfearless":["2026-11-21","Readings","89.99","","new"],
+ "met-sienatheriseofpainting13001350":["2024-12-02","National Gallery shop","82.20","22.00","new"],
+ "met-hiddenfacescoveredportraitsoftherenaissance":["2024-06-14","The Met Store","62.30","19.00","new"],
+ "ng-venicecanalettoandhisrivals":["2025-09-19","AbeBooks","28.80","18.00","used"],
+ "ng-turnerinspiredinthelightofclaude":["2025-09-19","AbeBooks","20.15","18.00","used"],
+ "ng-vermeerandmusictheartofloveandleisure":["2026-01-08","eBay","17.00","12.00","used"],
+ "occ-nationalgalleries-org-gwenjohnstrangebeauties":["2026-10-30","National Galleries Scotland shop","70.60","22.00","new"],
+ "occ-chateaudechantilly-fr-lestresrichesheuresduducdeberry":["2025-08-22","Hannibal Books","118.00","24.00","new"],
+ "met-byzantiumfaithandpower12611557":["2026-04-11","AbeBooks","44.90","20.00","used"],
+ "occ-palazzostrozzi-org-dechiricomaxernstmagrittebalthusalookintotheinvisi":["2026-02-17","AbeBooks","35.40","20.00","used"],
+ "tate-modern-traceyeminasecondlife":["2026-04-03","Tate shop","76.50","22.00","new"],
+ "occ-palazzostrozzi-org-fraangelico":["2025-12-12","Marsilio Arte","105.70","26.00","new"]};
+const shelfIcon=size=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="var(--soft)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="3.5" height="14"/><rect x="7.5" y="3" width="3.5" height="16"/><path d="M12.6 6.3l3.3-1.1 4.4 13.2-3.3 1.1z"/><path d="M2 21h20"/></svg>';
+const CHEV='<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--soft)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>';
+// The separator between facts on one line: a small middle dot, never a heavy bullet. Joins text that is already escaped.
+const TICK='<svg class="tick" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="var(--action)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>';
+const DOT='<span class="dot">·</span>';
+// The four arrows to try for "go to this exhibition's card": three drawn, and the exhibition card's own ↗.
+const svgA=(d,w)=>'<svg width="'+(w||18)+'" height="'+(w||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+const ARROWS={
+ a:{name:"A",html:svgA('<path d="M4 12h15"/><path d="M14 7l5 5-5 5"/>')},
+ b:{name:"B",html:svgA('<path d="M20 19v-6a5 5 0 0 0-5-5H4"/><path d="M8.5 3.5L4 8l4.5 4.5"/>')},
+ c:{name:"C",html:svgA('<rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/>')},
+ d:{name:"↗",html:"↗",glyph:true}};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=d=>{if(!d)return null;const x=new Date(d+"T00:00:00");return isNaN(x)?null:x;};
+const fd=d=>{const x=pd(d);return x?MON[x.getMonth()]+" "+x.getDate()+", "+x.getFullYear():"";};
+const fdDay=d=>{const x=pd(d);return x?x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear():"";};
+const rangeCard=r=>{const a=fdDay(r.start),b=fdDay(r.end);return a&&b?a+" — "+b:b?"Until "+b:a?"From "+a:"Dates unknown";};
+const runFull=r=>{const a=fd(r.start),b=fd(r.end);return a&&b?a+" – "+b:b?"until "+b:a?"from "+a:"";};
+const isbnShow=i=>i&&i.length===13?i.slice(0,3)+"-"+i.slice(3):i||"";
+const money=v=>{const n=Number(v);return v!==""&&v!=null&&isFinite(n)?"$"+n.toFixed(2):"";};
+const hasPost=p=>p.post!==""&&p.post!=null&&Number(p.post)>0;
+const totalOf=p=>p.price===""&&!hasPost(p)?null:(Number(p.price)||0)+(hasPost(p)?Number(p.post):0);
+const condWord=c=>c==="used"?"Used":c==="new"?"New":"";
+// The sellers she buys from most, first in the From list after "+ Add"; her own entries follow.
+const SELLERS=["Amazon","AbeBooks","Alibris"];
+const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());};
+const isbnOk=s=>{if(/^\d{13}$/.test(s)){let t=0;for(let i=0;i<12;i++)t+=(+s[i])*(i%2?3:1);return (10-t%10)%10===+s[12];}
+  if(/^\d{9}[\dX]$/.test(s)){let t=0;for(let i=0;i<9;i++)t+=(10-i)*(+s[i]);t+=s[9]==="X"?10:+s[9];return t%11===0;}return false;};
+const to13=s=>{if(s.length!==10)return s;const b="978"+s.slice(0,9);let t=0;for(let i=0;i<12;i++)t+=(+b[i])*(i%2?3:1);return b+((10-t%10)%10);};
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+let ROWS=[],BY={};
+const KEY="aw-library-jump-mockup-1";
+let S={side:"front",theme:"dark",view:"grid",sort:"bought",rev:false,themeF:[],buys:null,acq:{},covers:{},arrow:"a"};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s,side:"front"};}catch(e){}};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({arrow:S.arrow,theme:S.theme,view:S.view,sort:S.sort,rev:S.rev,themeF:S.themeF,buys:S.buys,acq:S.acq,covers:S.covers}));}catch(e){}};
+const acqOf=r=>S.acq[r.id]||r.acq;
+const scrollAt={front:0,back:0};
+
+// The editions the catalogue search found for an exhibition, with what it learned of each.
+function edsOf(r){const out=[],seen=new Set();for(const e of [{isbn:r.isbn},...(r.eds||[])]){if(!e.isbn||seen.has(e.isbn))continue;seen.add(e.isbn);const f=(r.eds||[]).find(x=>x.isbn===e.isbn)||{};out.push({isbn:e.isbn,title:f.title||r.cat||r.title,pub:f.pub||r.pub||"",lang:f.lang||"",binding:cap(f.binding||"")});}return out;}
+// A purchase keeps its own copy of the book's facts: found by the search, then hers to change.
+// Covers: the books already owned carry covers a session fetched once; a new purchase has none until her photo.
+const seed=()=>{let n=0;return ROWS.filter(r=>r.acq==="acquired").map(r=>{const s=SAMPLE[r.id]||[today(),"","","","new"];const e=edsOf(r)[0]||{isbn:"",title:r.cat||r.title,pub:"",lang:"",binding:""};return{pid:"p"+(++n),rowId:r.id,extra:false,found:e.isbn||null,ed:{...e},cov:COVERS.has(e.isbn)?"covers/"+e.isbn+".jpg":null,date:s[0],from:s[1],price:s[2],post:s[3],cond:s[4]};});};
+function book(p){const r=BY[p.rowId],e=p.ed||{};return{...p,r,bt:e.title||r.cat||r.title,pub:e.pub||"",lang:e.lang||"",binding:e.binding||"",isbn:e.isbn||"",total:totalOf(p)};}
+const coverOf=p=>S.covers[p.pid]||p.cov||null;
+const coverHtml=x=>coverOf(x)?'<img src="'+esc(coverOf(x))+'" alt="">':'<div class="blank">'+esc(x.bt)+'</div>';
+// The short purchase line, in the list and on an exhibition card: date bought · price · where from.
+const buyLine=x=>[fd(x.date),x.total!=null?money(x.total):"",x.from].filter(Boolean).map(esc).join(DOT);
+function themeChipsOf(r){const c=new Set((r.themes||[]).map(t=>CHIP_OF[t]).filter(Boolean));if(!c.size&&r.period)c.add("exthemes");return c;}
+function shelf(){
+  let b=(S.buys||[]).filter(p=>!p.hidden).map(book);
+  if(S.themeF.length)b=b.filter(x=>{const c=themeChipsOf(x.r);return S.themeF.some(k=>c.has(k));});
+  const byTitle=(x,y)=>x.bt.localeCompare(y.bt);
+  if(S.sort==="bought")b.sort((x,y)=>(y.date||"").localeCompare(x.date||"")||byTitle(x,y));
+  else if(S.sort==="price")b.sort((x,y)=>(x.total??Infinity)-(y.total??Infinity)||byTitle(x,y));
+  else b.sort((x,y)=>(PRANK[x.r.period]??99)-(PRANK[y.r.period]??99)||(x.r.start||"").localeCompare(y.r.start||"")||byTitle(x,y));
+  if(S.rev)b.reverse();
+  return b;
+}
+
+function mockBar(){document.getElementById("mock").innerHTML='<b>Mockup</b><span>Arrow</span>'+Object.entries(ARROWS).map(([k,a])=>'<button class="chip'+(S.arrow===k?' on':'')+'" data-arrow="'+k+'">'+a.name+'</button>').join("")+'<button class="chip" data-reset="1" style="margin-left:auto">Reset</button>';}
+function drawIcon(){const b=document.getElementById("flipbtn");b.innerHTML=shelfIcon(22);b.setAttribute("aria-label",S.side==="back"?"Exhibitions":"Library");}
+function tools(){
+  return '<div class="tools"><button class="sBtn">Load</button><button class="pBtn">Save</button><button class="sBtn" data-theme="1" style="margin-left:auto;padding:5px 9px">'+(S.theme==="dark"?"☀ Light":"☽ Dark")+'</button>'+(S.side==="front"?'<button class="sBtn">Import</button>':'')+'</div>';
+}
+function front(){
+  const row=(lab,arr,on)=>'<div class="row"><span class="lab">'+lab+'</span>'+arr.map(x=>'<button class="chip'+(on&&on.includes(x)?' on':'')+'">'+esc(x)+'</button>').join("")+'</div>';
+  let h=tools()+'<div class="sweep"><span>Last sweep: Nov 19, 2026</span><u>Details</u></div>'+
+    '<div class="counts"><span><b>'+ROWS.filter(r=>r.watching).length+'</b> Watched</span><span><b>'+ROWS.filter(r=>acqOf(r)==="yes").length+'</b> Wanted</span><span><b style="color:var(--owned)">'+ROWS.filter(r=>acqOf(r)==="acquired").length+'</b> Owned</span><span style="margin-left:auto;font-size:16px">🔍</span></div>'+
+    '<div class="rows">'+row("Sort",["Date ↓","Venue","Period","Recently added","Recently edited","Recently labelled"],["Date ↓"])+row("When",["Current","Past","Announced","Recently opened"])+row("Venue",VENUE_CHIPS)+row("Theme",THEME_CHIPS.map(t=>t[1]))+row("Acquiring?",["Wanted","Owned","Buy next","<6 mos","6-12 mos","Has catalogue","No catalogue","Digital catalogue"],["Wanted","Owned"])+row("Showing",["Watched","Dismissed","Recently labelled","Show all"])+'<div class="row"><button class="chip" style="color:var(--muted);border-color:var(--muted)">Clear all</button></div></div><div class="list">';
+  for(const r of [...ROWS].sort((a,b)=>(b.end||"").localeCompare(a.end||""))){
+    const a=acqOf(r),own=a==="acquired";
+    h+='<article class="card'+(own?'':' want')+'" data-ex="'+esc(r.id)+'"><div class="ctop"><span class="ven">'+esc(r.venue)+'</span>'+(own?'<span class="tag">Owned</span>':'')+'</div>'+
+      '<h3>'+esc(r.title)+(r.exUrl?'<a href="'+esc(r.exUrl)+'" target="_blank" rel="noopener">↗</a>':'')+'</h3><div class="dates">'+esc(rangeCard(r))+'</div>'+(r.summary?'<p class="sum">'+esc(r.summary)+'</p>':'')+
+      '<div class="crow"><span class="lab">Want the catalogue?</span>'+["yes","no","acquired"].map(k=>'<button class="chip'+(a===k?' on':'')+'" data-acq="'+k+'" data-row="'+esc(r.id)+'">'+({yes:"Yes",no:"No",acquired:"Acquired"})[k]+'</button>').join("")+'<button class="catbtn">✓ Catalogue</button></div>';
+    h+='</article>';
+  }
+  return h+'</div>';
+}
+function back(){
+  const b=shelf(),arrow=k=>S.sort!==k?"":(k==="price")!==S.rev?" ↑":" ↓";
+  const sc=(k,l)=>'<button class="chip'+(S.sort===k?' on':'')+'" data-sort="'+k+'">'+l+arrow(k)+'</button>';
+  let h=tools()+'<div class="rows">'+
+   '<div class="row"><span class="lab">View</span><button class="chip'+(S.view==="grid"?' on':'')+'" data-view="grid">Grid</button><button class="chip'+(S.view==="list"?' on':'')+'" data-view="list">List</button></div>'+
+   '<div class="row"><span class="lab">Sort</span>'+sc("period","Period")+sc("bought","Bought")+sc("price","Price")+'</div>'+
+   '<div class="row"><span class="lab">Theme</span>'+THEME_CHIPS.map(([k,l])=>'<button class="chip'+(S.themeF.includes(k)?' on':'')+'" data-tf="'+k+'">'+esc(l)+'</button>').join("")+'</div></div>';
+  if(!b.length)return h+'<div style="background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:18px;font-size:12.5px;color:var(--soft)">Nothing matches those filters.</div>';
+  const divs=(x,i)=>S.sort==="period"&&(i===0||b[i-1].r.period!==x.r.period)?'<div class="div"><i></i><span>'+esc(PNAME[x.r.period]||"Not labelled")+'</span><i></i></div>':"";
+  if(S.view==="grid")return h+'<div class="grid">'+b.map((x,i)=>divs(x,i)+'<button class="cell" data-card="'+x.pid+'"><div class="cv">'+coverHtml(x)+'</div><div class="ct">'+esc(x.bt)+'</div></button>').join("")+'</div>';
+  return h+'<div class="list">'+b.map((x,i)=>divs(x,i)+'<button class="line" data-card="'+x.pid+'"><div class="thumb">'+coverHtml(x)+'</div><div class="lb"><div class="lt">'+esc(x.bt)+'</div><div class="lx">'+esc(x.r.venue)+'</div><div class="lp">'+buyLine(x)+'</div></div></button>').join("")+'</div>';
+}
+function draw(){
+  document.body.className=S.theme;mockBar();drawIcon();
+  document.getElementById("side").innerHTML=S.side==="front"?front():back();
+  jumps();
+}
+function jumps(){
+  document.getElementById("jumps").innerHTML=scrollY>400?'<button class="jump" data-top="1" aria-label="Back to top" style="transform:translateX(calc(-100% - 5px))">↑</button><button class="jump" data-bottom="1" aria-label="Jump to bottom" style="transform:translateX(5px)">↓</button>':"";
+}
+addEventListener("scroll",()=>{const on=scrollY>400,has=!!document.querySelector(".jump");if(on!==has)jumps();},{passive:true});
+
+// THE BOOK CARD — one card, from the grid or the list; Edit turns it into the form in place.
+let M=null; // {mode:"card"|"edit"|"ask", pid, F}
+function openCard(pid){M={mode:"card",pid};drawModal();}
+function closeModal(){M=null;drawModal();}
+function drawModal(){
+  const m=document.getElementById("modal");
+  if(!M){m.innerHTML="";document.body.style.overflow="";return;}
+  document.body.style.overflow="hidden";
+  // A redraw inside the same card keeps its scroll, so opening a drop-down never jumps the form to the top.
+  const old=m.querySelector(".box"),top=old?old.scrollTop:0;
+  m.innerHTML='<div class="scrim" data-scrim="1"><div class="box'+(M.mode==="ask"&&M.ask.kind==="remove"?' small':'')+'" role="dialog" aria-modal="true">'+(M.mode==="card"?cardHtml():M.mode==="ask"?askHtml():formHtml())+'</div></div>';
+  if(old)m.querySelector(".box").scrollTop=top;
+}
+function cardHtml(){
+  const x=book(S.buys.find(p=>p.pid===M.pid)),r=x.r;
+  // Bought: "date · $78.75 · $96.75 shipped" (just the price when there was no postage), then where from, then "Used" on its own line (New is not shown).
+  const price=hasPost(x)?(x.price!==""?esc(money(x.price))+DOT:"")+esc(money(x.total))+" all in":x.price!==""?esc(money(x.price)):"";
+  const bought=[[esc(fd(x.date)),price].filter(Boolean).join(DOT),esc(x.from),x.cond==="used"?"Used":""].filter(Boolean).join("<br>");
+  // Book: only the facts that are known; English is assumed and never shown, no stand-in marks for the missing ones.
+  const bk=[esc(x.pub),x.isbn?"ISBN "+esc(isbnShow(x.isbn)):"",[/^english$/i.test(x.lang.trim())?"":x.lang,x.binding].filter(Boolean).map(esc).join(DOT)].filter(Boolean).join("<br>");
+  return '<div class="bhead"><div class="bcov">'+coverHtml(x)+'</div><div class="bside cardside"><h2 class="btitle">'+esc(x.bt)+'</h2><button class="pBtn" data-edit="1">Edit</button></div></div>'+
+   '<div class="sec"><span class="lab">Exhibition</span><div class="sv"><div class="exrow"><div class="exw"><div class="ex">'+esc(r.title)+'</div>'+[r.venue,runFull(r)].filter(Boolean).map(v=>'<div>'+esc(v)+'</div>').join("")+'</div>'+
+   '<button class="go'+(ARROWS[S.arrow].glyph?' glyph':'')+'" data-go="'+esc(r.id)+'" aria-label="Go to exhibition">'+ARROWS[S.arrow].html+'</button></div><button class="addbook" data-add="'+esc(r.id)+'">Add another book</button></div></div>'+
+   (bk?'<div class="sec"><span class="lab">Book</span><div class="sv">'+bk+'</div></div>':'')+
+   (bought?'<div class="sec"><span class="lab">Bought</span><div class="sv">'+bought+'</div></div>':'')+
+   '<div class="bar"><button class="sBtn" data-close="1">Close</button></div>';
+}
+function startEdit(p,isNew){
+  const r=BY[p.rowId];
+  const ed=p.ed||(p.extra?{isbn:"",title:"",pub:"",lang:"",binding:""}:(edsOf(r)[0]||{isbn:"",title:r.cat||r.title,pub:"",lang:"",binding:""}));
+  M={mode:"edit",pid:isNew?null:p.pid,back:p.back||null,F:{rowId:p.rowId,cov:p.cov||null,extra:!!p.extra,found:p.extra?null:(p.found!==undefined?p.found:ed.isbn||null),ed:{isbn:ed.isbn||"",title:ed.title||"",pub:ed.pub||"",lang:ed.lang||"",binding:ed.binding||"Hardcover"},date:p.date||today(),from:p.from||"",price:p.price||"",post:p.post||"",cond:p.cond||"new",cover:S.covers[p.pid]||null,err:null,open:null}};
+  drawModal();
+}
+// A drop-down: the field shows the choice; tapped, a short list opens just under it, in the card.
+function dd(key,opts,v,add){
+  const open=M.F.open===key,cur=opts.find(o=>o[0]===v);
+  return '<div class="dd"><button type="button" class="in dd-b" data-dd="'+key+'" aria-haspopup="listbox" aria-expanded="'+open+'"><span>'+(cur?esc(cur[1]):'&nbsp;')+'</span>'+CHEV+'</button>'+
+   (open?'<div class="dd-m" role="listbox">'+(add?'<button type="button" role="option" class="dd-o" data-ddk="'+key+'" data-ddv="" data-ddadd="1">+ Add</button>':'')+opts.map(([k,l])=>'<button type="button" role="option" class="dd-o'+(k===v?' on':'')+'" aria-selected="'+(k===v)+'" data-ddk="'+key+'" data-ddv="'+esc(k)+'">'+esc(l)+(k===v?TICK:'')+'</button>').join("")+'</div>':'')+'</div>';
+}
+function formHtml(){
+  const F=M.F,r=BY[F.rowId],found=F.extra?[]:edsOf(r);
+  const head=F.extra?F.ed.title:(F.ed.title||r.cat||r.title),cv=F.cover||F.cov;
+  const coverNow=cv?'<img src="'+esc(cv)+'" alt="">':'<div class="blank">'+esc(head)+'</div>';
+  const sellers=[...new Set((S.buys||[]).map(p=>p.from).filter(Boolean))].sort();
+  const fromOpts=[...SELLERS,...sellers.filter(x=>!SELLERS.includes(x)),...(F.from&&!F.fromNew&&!SELLERS.includes(F.from)&&!sellers.includes(F.from)?[F.from]:[])].map(x=>[x,x]);
+  return '<div class="bhead"><div class="bcov">'+coverNow+'</div><div class="bside"><h2 class="btitle">'+esc(head)+'</h2><button class="sBtn" data-cover="1">Change cover</button></div></div>'+
+   (found.length?'<div class="f"><span class="lab">Edition</span><div class="opts">'+found.map(e=>'<button class="opt'+(F.found===e.isbn?' on':'')+'" data-pick="'+esc(e.isbn)+'"><span class="n">'+esc(isbnShow(e.isbn))+'</span><span>'+([e.lang,e.binding].filter(Boolean).map(esc).join(DOT)||esc(e.title))+'</span>'+(F.found===e.isbn?TICK:'')+'</button>').join("")+'<button class="opt'+(F.found===null?' on':'')+'" data-pick="">+ Add'+(F.found===null?TICK:'')+'</button></div></div>':'')+
+   '<div class="f"><span class="lab">Title</span><input class="in" id="o_title" value="'+esc(F.ed.title)+'"></div>'+
+   '<div class="f"><span class="lab">ISBN</span><input class="in" id="o_isbn" inputmode="numeric" maxlength="14" value="'+esc(isbnShow(F.ed.isbn))+'"></div>'+
+   '<div class="two"><div class="f"><span class="lab">Publisher</span><input class="in" id="o_pub" value="'+esc(F.ed.pub)+'"></div><div class="f"><span class="lab">Language</span><input class="in" id="o_lang" value="'+esc(F.ed.lang)+'"></div></div>'+
+   '<div class="two"><div class="f"><span class="lab">Binding</span>'+dd("bind",[["Hardcover","Hardcover"],["Paperback","Paperback"]],F.ed.binding)+'</div><div class="f"><span class="lab">Condition</span>'+dd("cond",[["new","New"],["used","Used"]],F.cond)+'</div></div>'+
+   '<div class="two"><div class="f"><span class="lab">Bought</span><div class="datebox"><div class="in">'+esc(fd(F.date))+'&nbsp;</div><input type="date" id="f_date" value="'+esc(F.date)+'" aria-label="Bought"></div></div>'+
+   '<div class="f"><span class="lab">From</span>'+(F.fromNew?'<input class="in" id="f_from" value="'+esc(F.from)+'" autocomplete="off">':dd("from",fromOpts,F.from,true))+'</div></div>'+
+   '<div class="two"><div class="f"><span class="lab">Book $</span><input class="in" id="f_price" inputmode="decimal" value="'+esc(F.price)+'"></div><div class="f"><span class="lab">Postage $</span><div class="post"><input class="in" id="f_post" inputmode="decimal" value="'+esc(F.post)+'"><span class="total" id="f_total">'+formTotal()+'</span></div></div></div>'+
+   (F.err?'<div class="err">'+esc(F.err)+'</div>':'')+
+   '<div class="bar">'+(M.pid?'<button class="rm" data-remove="1">Delete</button>':'')+'<button class="sBtn" data-cancel="1">Cancel</button><button class="pBtn" data-save="1">Save</button></div>';
+}
+// The on-screen checks: before a book is deleted, and before an owned exhibition stops being owned.
+function askHtml(){
+  const a=M.ask,n=a.kind==="unown"?S.buys.filter(p=>p.rowId===a.row&&!p.hidden).length:0;
+  const words=a.kind==="remove"?["Permanently delete this book?"]:
+    ["Not acquired after all?",n>1?"These books will be hidden from your shelf. Tap Acquired again to bring back the entries.":"This book will be hidden from your shelf. Tap Acquired again to bring back the entry."];
+  return '<div class="ask">'+words.map(w=>'<p>'+esc(w)+'</p>').join("")+'</div><div class="bar"><button class="sBtn" data-no="1">Cancel</button><button class="pBtn" data-yes="1">Confirm</button></div>';
+}
+const formTotal=()=>hasPost(M.F)?"Total "+money((Number(M.F.price)||0)+Number(M.F.post)):"";
+function readForm(){
+  if(!M||M.mode!=="edit")return;const F=M.F,v=id=>{const e=document.getElementById(id);return e?e.value:undefined;};
+  const t=v("o_title"),p=v("o_pub"),i=v("o_isbn"),l=v("o_lang"),f=v("f_from"),a=v("f_price"),b=v("f_post"),d=v("f_date");
+  if(t!==undefined)F.ed.title=t; if(p!==undefined)F.ed.pub=p; if(l!==undefined)F.ed.lang=l;
+  if(i!==undefined)F.ed.isbn=i.toUpperCase().replace(/[^0-9X]/g,"");
+  if(f!==undefined)F.from=f; if(a!==undefined)F.price=a.replace(/[^0-9.]/g,""); if(b!==undefined)F.post=b.replace(/[^0-9.]/g,""); if(d)F.date=d;
+}
+function saveForm(){
+  readForm();const F=M.F;
+  if(F.ed.isbn&&!isbnOk(F.ed.isbn)){F.err="That ISBN isn't a valid ISBN.";drawModal();return;}
+  if(!F.ed.title.trim()){F.err="The book needs a title.";drawModal();return;}
+  const ed={isbn:F.ed.isbn?to13(F.ed.isbn):"",title:F.ed.title.trim(),pub:F.ed.pub.trim(),lang:F.ed.lang.trim(),binding:F.ed.binding};
+  const p={pid:M.pid||("p"+Date.now()),rowId:F.rowId,extra:F.extra,found:F.found,ed,cov:F.cov,date:F.date,from:F.from.trim(),price:F.price,post:F.post,cond:F.cond};
+  const i=S.buys.findIndex(x=>x.pid===p.pid);if(i>=0)S.buys[i]=p;else S.buys.push(p);
+  if(F.cover)S.covers[p.pid]=F.cover;
+  S.acq[F.rowId]="acquired";keep();M={mode:"card",pid:p.pid};drawModal();draw();
+}
+// Her own photo, shrunk to the size a cover is shown at before it is kept.
+document.getElementById("coverfile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||!M||M.mode!=="edit")return;
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const k=Math.min(1,480/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);readForm();M.F.cover=c.toDataURL("image/jpeg",0.82);drawModal();};
+  img.src=u;
+});
+
+// THE TURN — the title stays; the page under it swings on the screen's centre line, like a mirror on a stand.
+let turning=false;
+function flip(toId){
+  if(turning)return;turning=true;
+  const st=document.getElementById("stage"),sd=document.getElementById("side"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scrollAt[S.side]=scrollY;
+  // Going to one exhibition: the front opens at that card, a little below the top, and marks it briefly.
+  const land=()=>{const el=toId&&document.querySelector('article.card[data-ex="'+CSS.escape(toId)+'"]');if(!el)return null;scrollTo(0,el.getBoundingClientRect().top+scrollY-8);return el;};
+  const mark=el=>{if(!el)return;el.classList.add("landed");setTimeout(()=>el.classList.remove("landed"),1600);};
+  let hit=null;
+  const swap=()=>{S.side=S.side==="front"?"back":"front";draw();scrollTo(0,scrollAt[S.side]||0);hit=land();};
+  if(reduce){swap();mark(hit);turning=false;return;}
+  const aim=()=>{const y=scrollY+innerHeight/2-(st.getBoundingClientRect().top+scrollY);st.style.perspective="2400px";st.style.overflow="hidden";st.style.perspectiveOrigin="50% "+y+"px";sd.style.transformOrigin="50% "+y+"px";};
+  aim();sd.style.transition="transform 240ms ease-in";sd.style.transform="rotateY(90deg)";
+  setTimeout(()=>{
+    sd.style.transition="none";swap();aim();sd.style.transform="rotateY(-90deg)";void sd.offsetWidth;
+    sd.style.transition="transform 240ms ease-out";sd.style.transform="rotateY(0deg)";
+    setTimeout(()=>{sd.style.transition="";sd.style.transform="";st.style.perspective="";st.style.overflow="";turning=false;mark(hit);},260);
+  },250);
+}
+
+document.addEventListener("input",e=>{
+  if(!M||M.mode!=="edit")return;
+  if(e.target.id==="f_price"||e.target.id==="f_post"){readForm();document.getElementById("f_total").textContent=formTotal();}
+  if(e.target.id==="o_isbn"){const d=e.target.value.toUpperCase().replace(/[^0-9X]/g,"").slice(0,13);e.target.value=d.length===13?d.slice(0,3)+"-"+d.slice(3):d;}
+  if(e.target.id==="o_title"){readForm();const h=document.querySelector(".box .btitle");if(h)h.textContent=M.F.extra?M.F.ed.title:(M.F.ed.title||BY[M.F.rowId].cat||BY[M.F.rowId].title);}
+});
+document.addEventListener("change",e=>{if(e.target.id==="f_date"&&M){readForm();drawModal();}});
+document.addEventListener("click",e=>{
+  // A tap anywhere outside an open drop-down closes it, and does nothing else.
+  if(M&&M.mode==="edit"&&M.F.open&&!e.target.closest(".dd")){readForm();M.F.open=null;drawModal();return;}
+  if(e.target.dataset&&e.target.dataset.scrim){if(M&&M.mode==="card")closeModal();else if(M&&M.mode==="ask"){M=M.prev||null;drawModal();}return;}
+  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.reset){S.buys=seed();S.acq={};S.covers={};S.themeF=[];keep();draw();if(M){M=null;drawModal();}return;}
+  if(d.flip){flip();return;}
+  if(d.arrow){S.arrow=d.arrow;keep();mockBar();if(M&&M.mode==="card")drawModal();return;}
+  if(d.go){const id=d.go;closeModal();flip(id);return;}
+  if(d.theme){S.theme=S.theme==="dark"?"light":"dark";keep();draw();return;}
+  if(d.top){scrollTo({top:0,behavior:"smooth"});return;}
+  if(d.bottom){scrollTo({top:document.body.scrollHeight,behavior:"smooth"});return;}
+  // Grid opens sorted by Bought, newest first; List by Period, oldest first.
+  if(d.view){S.view=d.view;S.sort=d.view==="grid"?"bought":"period";S.rev=false;keep();draw();return;}
+  if(d.sort){if(S.sort===d.sort)S.rev=!S.rev;else{S.sort=d.sort;S.rev=false;}keep();draw();return;}
+  if(d.tf){const k=d.tf;S.themeF=S.themeF.includes(k)?S.themeF.filter(x=>x!==k):[...S.themeF,k];keep();draw();return;}
+  if(d.card){openCard(d.card);return;}
+  if(d.add){startEdit({rowId:d.add,extra:true,back:M&&M.pid},true);return;}
+  // Acquired opens the form, or brings back the books hidden when the card stopped being owned.
+  if(d.acq){const r=BY[d.row],own=acqOf(r)==="acquired";
+    if(d.acq==="acquired"){if(own)return;const hid=S.buys.filter(p=>p.rowId===r.id&&p.hidden);
+      if(hid.length){hid.forEach(p=>delete p.hidden);S.acq[r.id]="acquired";keep();draw();}else startEdit({rowId:r.id},true);return;}
+    if(own&&S.buys.some(p=>p.rowId===r.id&&!p.hidden)){M={mode:"ask",ask:{kind:"unown",row:r.id,to:d.acq}};drawModal();return;}
+    S.acq[r.id]=acqOf(r)===d.acq?null:d.acq;keep();draw();return;}
+  if(!M)return;
+  if(d.close){closeModal();return;}
+  if(d.edit){startEdit(S.buys.find(p=>p.pid===M.pid),false);return;}
+  if(d.dd){readForm();M.F.open=M.F.open===d.dd?null:d.dd;drawModal();return;}
+  if(d.ddk){readForm();const F=M.F;if(d.ddk==="bind")F.ed.binding=d.ddv;else if(d.ddk==="cond")F.cond=d.ddv;else if(d.ddadd){F.fromNew=true;F.from="";}else F.from=d.ddv;F.open=null;drawModal();if(F.fromNew&&d.ddadd)document.getElementById("f_from").focus();return;}
+  if(d.pick!==undefined){readForm();const F=M.F;if(d.pick){const e=edsOf(BY[F.rowId]).find(x=>x.isbn===d.pick);F.found=d.pick;F.ed={...e,binding:e.binding||"Hardcover"};}else{F.found=null;F.ed={isbn:"",title:"",pub:"",lang:"",binding:"Hardcover"};}F.err=null;drawModal();return;}
+  if(d.cover){readForm();document.getElementById("coverfile").click();return;}
+  if(d.save){saveForm();return;}
+  if(d.cancel){M=M.pid||M.back?{mode:"card",pid:M.pid||M.back}:null;drawModal();return;}
+  if(d.remove){readForm();M={mode:"ask",ask:{kind:"remove"},prev:M};drawModal();return;}
+  if(d.no){M=M.prev||null;drawModal();return;}
+  if(d.yes){const a=M.ask;
+    if(a.kind==="remove"){const pid=M.prev.pid,rid=M.prev.F.rowId;S.buys=S.buys.filter(x=>x.pid!==pid);delete S.covers[pid];if(!S.buys.some(x=>x.rowId===rid))S.acq[rid]="yes";}
+    else{S.buys.forEach(p=>{if(p.rowId===a.row)p.hidden=true;});S.acq[a.row]=a.to;}
+    keep();closeModal();draw();return;}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&M){if(M.mode==="ask")M=M.prev||null;else if(M.mode==="edit"&&M.F.open){readForm();M.F.open=null;}else if(M.mode==="edit"&&M.pid)M={mode:"card",pid:M.pid};else M=null;drawModal();}});
+document.addEventListener("click",e=>{const di=e.target.closest(".datebox");if(di){const i=di.querySelector("input");try{i.showPicker();}catch(x){}}},true);
+
+fetch("data.json").then(r=>r.json()).then(rows=>{
+  ROWS=rows;BY=Object.fromEntries(rows.map(r=>[r.id,r]));
+  load();if(!S.buys)S.buys=seed();
+  draw();
+}).catch(()=>{document.getElementById("side").textContent="The mockup's data could not be read.";});
+}
+</script>
+</body>
+</html>

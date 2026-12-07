@@ -297,7 +297,9 @@ for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_
 
 #### 2.2.20 Library (purchase tracking) — live at 62, her use confirms
 
-Her design, as built, and what is left: `docs/library.md` — read it before any Library work. Covers are real picture
+Her design, as built, and what is left: `docs/library.md` — read it before any Library work.
+**Queued — go to the exhibition from a shelf book, and owned cards keep every shop link:** mockup published, her pick
+of arrow awaited; both go into the app together (her decision; `docs/library.md`, "Queued"). Covers are real picture
 files since 62.2; the covers held as text move to files at her first Library opening on 62.2 (`docs/library.md`).
 
 #### 2.2.6 Tests that failed — recorded, not investigated
