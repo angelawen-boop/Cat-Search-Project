@@ -97,7 +97,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     setM({mode:"edit",id:b?b.id:null,back:back||null,F:{rowId:row.id,extra:!!(extra||(b&&b.extra)),eds,
       pick:b?(b.pick??null):(eds[0]?eds[0].isbn:null),
       title:base.title||"",isbn:fmtIsbn(base.isbn)||base.isbn||"",publisher:base.publisher||"",lang:base.lang||"",binding:base.binding||"hardcover",
-      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?(b.gst==="10"?"all":b.gst)||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
+      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?(b.gst==="10"?"all":b.gst)||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",notes:b?b.notes||"":"",
       cover:null,err:null,open:null}});
   }
   const editBook=()=>{ const b=books.find(x=>x.id===M.id); if(b)startEdit(b); };
@@ -128,7 +128,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     if(!F.title.trim()){ setM({...M,F:{...F,err:W.bookNeedsTitle}}); return; }
     const now=new Date().toISOString(), old=M.id?books.find(x=>x.id===M.id):null;
     const b={...(old||{}),id:M.id||newBookId(),rowId:F.rowId,extra:F.extra,pick:F.pick,title:F.title.trim(),isbn:isbn.isbn,publisher:F.publisher.trim(),
-      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,
+      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,notes:F.notes.trim(),
       ...(old?{editedAt:now}:{addedAt:now})};
     const row=rowsById.get(F.rowId);
     commitBooks(markBookSave(books,b),row&&row.acquiring!=="acquired"?markAcquiring(rows,F.rowId,"acquired"):null);

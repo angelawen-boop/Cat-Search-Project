@@ -1660,6 +1660,7 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   softCover:"Soft cover",
   hardCover:"Hard cover",
   bookPostage:"Shipping",
+  bookNotes:"Notes",
   bookTotalIs:"Total {total}",
   bookDelete:"Delete",
   bookIsbnBad:"That ISBN isn\u2019t a valid ISBN.",
@@ -12641,6 +12642,7 @@ function BookBox({ui,lib,goToExhibition}){
       </div></div>
       {bk.length>0&&<div style={sec}><span style={lab}>{W.bookBook}</span><div style={sv}>{bk.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
       {bought.length>0&&<div style={sec}><span style={lab}>{W.sortBought}</span><div style={sv}>{bought.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
+      {b.notes&&<div style={sec}><span style={lab}>{W.bookNotes}</span><div style={{...sv,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{b.notes}</div></div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}><button onClick={lib.closeBook} style={sBtn}>{W.bookClose}</button></div>
     </>;
   }else{
@@ -12686,6 +12688,9 @@ function BookBox({ui,lib,goToExhibition}){
         {/* As wide as "Total $000.00", so the boxes keep their size from total to total under $1,000. */}
         <span style={{whiteSpace:"nowrap",textAlign:"right",minWidth:"6.6em",fontVariantNumeric:"tabular-nums",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
       </div>
+      {/* Notes: a box two lines tall to start, the text wrapping inside it; it grows with the text, never scrolling. */}
+      <div style={f}><span style={lab}>{W.bookNotes}</span><textarea style={{...inp,resize:"none",overflow:"hidden",minHeight:"calc(2.9em + 12px)",display:"block"}} rows={2} value={F.notes}
+        ref={t=>{ if(t){ t.style.height="auto"; t.style.height=t.scrollHeight+2+"px"; } }} onChange={e=>lib.typeField("notes",e.target.value)}/></div>
       {F.err&&<div style={{marginTop:10,padding:"7px 11px",border:"1px solid "+C.accent,borderRadius:4,fontSize:11.5,color:C.accent}}>{F.err}</div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}>
         {M.id&&<button onClick={lib.deleteBook} style={{marginRight:"auto",background:"none",border:"none",color:C.soft,fontSize:11,textDecoration:"underline",cursor:"pointer",padding:0}}>{W.bookDelete}</button>}
@@ -12795,7 +12800,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     setM({mode:"edit",id:b?b.id:null,back:back||null,F:{rowId:row.id,extra:!!(extra||(b&&b.extra)),eds,
       pick:b?(b.pick??null):(eds[0]?eds[0].isbn:null),
       title:base.title||"",isbn:fmtIsbn(base.isbn)||base.isbn||"",publisher:base.publisher||"",lang:base.lang||"",binding:base.binding||"hardcover",
-      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?(b.gst==="10"?"all":b.gst)||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
+      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?(b.gst==="10"?"all":b.gst)||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",notes:b?b.notes||"":"",
       cover:null,err:null,open:null}});
   }
   const editBook=()=>{ const b=books.find(x=>x.id===M.id); if(b)startEdit(b); };
@@ -12826,7 +12831,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     if(!F.title.trim()){ setM({...M,F:{...F,err:W.bookNeedsTitle}}); return; }
     const now=new Date().toISOString(), old=M.id?books.find(x=>x.id===M.id):null;
     const b={...(old||{}),id:M.id||newBookId(),rowId:F.rowId,extra:F.extra,pick:F.pick,title:F.title.trim(),isbn:isbn.isbn,publisher:F.publisher.trim(),
-      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,
+      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,notes:F.notes.trim(),
       ...(old?{editedAt:now}:{addedAt:now})};
     const row=rowsById.get(F.rowId);
     commitBooks(markBookSave(books,b),row&&row.acquiring!=="acquired"?markAcquiring(rows,F.rowId,"acquired"):null);

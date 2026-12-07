@@ -702,6 +702,7 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   softCover:"Soft cover",
   hardCover:"Hard cover",
   bookPostage:"Shipping",
+  bookNotes:"Notes",
   bookTotalIs:"Total {total}",
   bookDelete:"Delete",
   bookIsbnBad:"That ISBN isn\u2019t a valid ISBN.",

@@ -162,6 +162,7 @@ function BookBox({ui,lib,goToExhibition}){
       </div></div>
       {bk.length>0&&<div style={sec}><span style={lab}>{W.bookBook}</span><div style={sv}>{bk.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
       {bought.length>0&&<div style={sec}><span style={lab}>{W.sortBought}</span><div style={sv}>{bought.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
+      {b.notes&&<div style={sec}><span style={lab}>{W.bookNotes}</span><div style={{...sv,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{b.notes}</div></div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}><button onClick={lib.closeBook} style={sBtn}>{W.bookClose}</button></div>
     </>;
   }else{
@@ -207,6 +208,9 @@ function BookBox({ui,lib,goToExhibition}){
         {/* As wide as "Total $000.00", so the boxes keep their size from total to total under $1,000. */}
         <span style={{whiteSpace:"nowrap",textAlign:"right",minWidth:"6.6em",fontVariantNumeric:"tabular-nums",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
       </div>
+      {/* Notes: a box two lines tall to start, the text wrapping inside it; it grows with the text, never scrolling. */}
+      <div style={f}><span style={lab}>{W.bookNotes}</span><textarea style={{...inp,resize:"none",overflow:"hidden",minHeight:"calc(2.9em + 12px)",display:"block"}} rows={2} value={F.notes}
+        ref={t=>{ if(t){ t.style.height="auto"; t.style.height=t.scrollHeight+2+"px"; } }} onChange={e=>lib.typeField("notes",e.target.value)}/></div>
       {F.err&&<div style={{marginTop:10,padding:"7px 11px",border:"1px solid "+C.accent,borderRadius:4,fontSize:11.5,color:C.accent}}>{F.err}</div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}>
         {M.id&&<button onClick={lib.deleteBook} style={{marginRight:"auto",background:"none",border:"none",color:C.soft,fontSize:11,textDecoration:"underline",cursor:"pointer",padding:0}}>{W.bookDelete}</button>}
