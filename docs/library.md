@@ -24,8 +24,9 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 - **One book card** (a pop-up in the app's confirm-box style), opened from a cover or a list line; Close returns her
   exactly where she was. Cover and title top-aligned with space between; sections
   Exhibition (its title; "venue · run"), Book (publisher; ISBN; language · binding; only the facts known, no dash
-  for a missing one), Bought (two lines: "date · $book price", or "date · $book price · $total shipped" once
-  postage is entered; then "where from · New or Second-hand").
+  for a missing one), Bought ("date · $book price", or "date · $book price · $total shipped" once
+  postage is entered; then where from; then "Used" on its own line). Hardcover and New are assumed and never shown on
+  the card (her decision) — only Paperback and Used are; in the form Binding starts at Hardcover.
 - **Edit** is right-aligned at the bottom of the cover-and-title block, level with the foot of the cover, just above
   the line that opens Exhibition (done 7 Dec 2026).
 - **Edit turns the card into the form in place.** One form always: Change cover (her photo, shrunk); Edition (the
@@ -33,8 +34,8 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   green with a small tick at the right, never solid black); Title; ISBN (10 or 13 digits with a valid check digit, shown
   `xxx-xxxxxxxxxx`); Publisher and Language on one line; Binding and Condition as two
   drop-downs on one line (real drop-downs: a short list opens just under the field, in the card, never the phone's
-  full pop-up; the chosen word has a small tick at the right, not bold); Bought (shown month first, no arrow) and From (plain box, past sellers offered under it as she
-  types) on one line; Book $ and Postage $ on the same two columns as the boxes above, Postage giving up room, with "Total $…" on the same line at the right once postage is
+  full pop-up; the chosen word has a small tick at the right, not bold); Bought (shown month first, no arrow) and From (a drop-down: Amazon, AbeBooks, Alibris, then her own past sellers,
+  then "+ Add" for a new one, typed in; nothing offered as she types) on one line; Book $ and Postage $ on the same two columns as the boxes above, Postage giving up room, with "Total $…" on the same line at the right once postage is
   entered. Save, Cancel, Remove.
 - **Separators:** a small, light middle dot "·" (the `soft` grey) between pieces of information, never commas and never
   the heavy bullet "•". Dates month first ("Jun 14, 2024") in the Library.
@@ -44,11 +45,12 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 - **A purchase is its own record tied to an exhibition card** (by the card's `id`), keeping its own copy of the book's
   facts: a later search never changes them. The exhibition's title, venue and dates are read live from the card.
 - **A second, different book from the same show** (her case: a catalogue plus a restoration volume): "Add another
-  book" in the Exhibition section of a shelf book's card opens a blank form — no Edition list, no title — and makes
+  book", right-aligned in the Exhibition section of a shelf book's card opens a blank form — no Edition list, no title — and makes
   a separate entry. The form's "+ Add" stays for "my edition isn't listed".
-- **Remove asks first**, on screen, then deletes for good. When the last book of an exhibition goes, its card returns
+- **Delete asks first**, on screen ("Permanently delete this book?", Cancel / Confirm), then deletes for good. When the last book of an exhibition goes, its card returns
   to Wanted.
-- **Turning an owned card to Yes or No asks first**, then hides its books (kept, not deleted); tapping Acquired again
+- **Turning an owned card to Yes or No asks first** ("Not acquired after all?" / "This book will be hidden from your
+  shelf. Tap Acquired again to bring back the entry.", Cancel / Confirm), then hides its books (kept, not deleted); tapping Acquired again
   brings them back with all their details instead of opening a new form.
 - **Covers live in the page's store, not in her ledger or its export (her decision)** — the ledger stays text. Lost
   covers are re-fetched by a session from the ISBNs on the shelf. A new purchase shows a blank tile with its title until
@@ -60,11 +62,9 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 ## Words on screen awaiting her yes
 
 Grid, List, Period, Bought, Price, Exhibition, Book, Bought, Close, Edit, Change cover, Edition, + Add,
-Title, Publisher, ISBN, Language, Binding, Hardcover, Paperback, Condition, New, Second-hand, From, Book $, Postage $,
-"Total $…", Save, Cancel, Remove, Add another book, "That ISBN isn't a valid ISBN.", "The book needs a title.",
-"Delete this book completely?" / "Its details and cover will be gone for good." / Delete,
-"Not acquired after all?" / "Its book will be hidden from your shelf. Tap Acquired again to bring it back." (two or
-more: "Its 2 books will be hidden … bring them back.") / Hide
+Title, Publisher, ISBN, Language, Binding, Hardcover, Paperback, Condition, New, Used, From, Book $, Postage $,
+"Total $…", Save, Cancel, Add another book, "That ISBN isn't a valid ISBN.", "The book needs a title.",
+the plural unown line "These books will be hidden from your shelf. Tap Acquired again to bring back the entries."
 
 ## Not yet discussed — before building
 
@@ -72,8 +72,8 @@ more: "Its 2 books will be hidden … bring them back.") / Hide
   and the cloud saves, CLAUDE.md §5.1); a sweep Import never touches them; the safety-snapshot comparison counts them.
   Each needs a fixture.
 - **Covers in the app:** a page cannot load a picture from another site, so a cover must be saved into the page's store
-  (one per document; limits in `docs/scalability.md`) — by a session that fetches it, or by her photo. Whether the
-  app's own Claude call could find a cover by ISBN and bring the picture in is her open question, untested. Free cover sources are thin for exhibition catalogues and return placeholder
+  (one per document; limits in `docs/scalability.md`) — by a session that fetches it, or by her photo. A Claude call
+  fetching the cover is dropped (her decision). Free cover sources are thin for exhibition catalogues and return placeholder
   "no image" pictures, which must be rejected; the mockup's covers came from Open Library and Amazon's image server.
 - **In-app field editing** is on the rejected list (CLAUDE.md §4.2) for exhibition data; purchase data has no source but
   her — confirm the decision does not cover it.
