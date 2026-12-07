@@ -298,7 +298,7 @@ for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_
 #### 2.2.20 Library (purchase tracking) — mockup, her review
 
 Her design: the page under the title turns over to a Library of the books she owns — Grid and List, sorted by Period,
-Date bought or Price, one book card with Edit in place. Mockup on her ledger's books, design, words awaiting her yes and
+Bought or Price, one book card with Edit in place. Mockup on her ledger's books, design, words awaiting her yes and
 what is not yet discussed: `docs/library.md` — read it before any Library work. **OPEN:** her next review.
 Nothing built in the app until she says.
 
