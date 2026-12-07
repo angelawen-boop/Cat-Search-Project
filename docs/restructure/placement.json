@@ -799,7 +799,10 @@
   "useLibrary": "screens/use_library.jsx",
   "TURN_IN": "screens/use_library.jsx",
   "TURN_OUT": "screens/use_library.jsx",
-  "COVER_SEED": "ledger/library.jsx",
-  "coversSeedMissing": "ledger/library.jsx"
+  "coverSrc": "ledger/library.jsx",
+  "coversMove": "ledger/library.jsx",
+  "fileUpload": "connections/store.jsx",
+  "fileDelete": "connections/store.jsx",
+  "coverFileOf": "ledger/library.jsx"
  }
 }

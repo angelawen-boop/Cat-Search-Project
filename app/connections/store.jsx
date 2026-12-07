@@ -105,6 +105,25 @@ async function storeDelete(path,o){
   const db=await storeWritable(o);
   await storeRef(db,path).delete();
 }
+//@piece fileUpload
+
+// THE FILE STORAGE'S DOOR — picture files (covers) kept by the page, beside the store; the same refusals as a store
+// write. Returns the file's id.
+async function fileUpload(blob){
+  const a=await useCap("assets");
+  if(!a)throw storeNo("no_store");
+  if(cloudReadOnly)throw storeNo("read_only");
+  const r=await a.upload(blob,{type:"image/jpeg"});
+  return r.id;
+}
+//@piece fileDelete
+
+async function fileDelete(id){
+  const a=await useCap("assets");
+  if(!a)throw storeNo("no_store");
+  if(cloudReadOnly)throw storeNo("read_only");
+  await a.delete(id);
+}
 //@piece storeWritable
 
 // The store for a write, or the rule that refuses it.
