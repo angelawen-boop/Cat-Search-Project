@@ -101,7 +101,7 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .in:focus{outline:none;border-color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* Book $ and Postage $ narrow, the total on the same line at the right */
-.money{display:grid;grid-template-columns:92px 92px 1fr;gap:8px}
+.money{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
 .in.tot{border-color:transparent;background:none;padding-left:0;padding-right:0;text-align:right;color:var(--soft);white-space:nowrap}
 /* a drop-down: the field opens a short list just under itself */
 .dd{position:relative}
@@ -111,11 +111,13 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .dd-b[aria-expanded="true"] svg{transform:rotate(180deg)}
 .dd-m{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:5;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:3px 0;box-shadow:0 4px 14px rgba(0,0,0,0.22);display:flex;flex-direction:column}
 .dd-o{background:none;border:none;text-align:left;padding:0 8px;height:34px;font-size:12.5px;color:var(--body);cursor:pointer;display:flex;align-items:center;justify-content:space-between}
-.dd-o.on{color:var(--ink);font-weight:500}
+.dd-o{justify-content:flex-start;gap:6px}
+.dd-o.on{color:var(--ink)}
+.tick{flex:none;display:block}
 .opts{display:flex;flex-direction:column;gap:4px}
 .opt{display:flex;gap:8px;align-items:baseline;text-align:left;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer}
-.opt.on{border-color:var(--ink);background:var(--ink);color:var(--onAction)}
-.opt.on .dot{color:inherit}
+.opt.on{border-color:var(--action);color:var(--ink)}
+.opt .tick{align-self:center}
 .opt .n{white-space:nowrap;flex:none}
 .sugg{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
 .datebox{position:relative}
@@ -162,6 +164,7 @@ const SAMPLE={
 const shelfIcon=size=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="var(--soft)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="3.5" height="14"/><rect x="7.5" y="3" width="3.5" height="16"/><path d="M12.6 6.3l3.3-1.1 4.4 13.2-3.3 1.1z"/><path d="M2 21h20"/></svg>';
 const CHEV='<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--soft)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>';
 // The separator between facts on one line: a small middle dot, never a heavy bullet. Joins text that is already escaped.
+const TICK='<svg class="tick" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="var(--action)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>';
 const DOT='<span class="dot">·</span>';
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -234,7 +237,7 @@ function back(){
   const sc=(k,l)=>'<button class="chip'+(S.sort===k?' on':'')+'" data-sort="'+k+'">'+l+arrow(k)+'</button>';
   let h=tools()+'<div class="rows">'+
    '<div class="row"><span class="lab">View</span><button class="chip'+(S.view==="grid"?' on':'')+'" data-view="grid">Grid</button><button class="chip'+(S.view==="list"?' on':'')+'" data-view="list">List</button></div>'+
-   '<div class="row"><span class="lab">Sort</span>'+sc("period","Period")+sc("bought","Date bought")+sc("price","Price")+'</div>'+
+   '<div class="row"><span class="lab">Sort</span>'+sc("period","Period")+sc("bought","Bought")+sc("price","Price")+'</div>'+
    '<div class="row"><span class="lab">Theme</span>'+THEME_CHIPS.map(([k,l])=>'<button class="chip'+(S.themeF.includes(k)?' on':'')+'" data-tf="'+k+'">'+esc(l)+'</button>').join("")+'</div></div>';
   if(!b.length)return h+'<div style="background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:18px;font-size:12.5px;color:var(--soft)">Nothing matches those filters.</div>';
   const divs=(x,i)=>S.sort==="period"&&(i===0||b[i-1].r.period!==x.r.period)?'<div class="div"><i></i><span>'+esc(PNAME[x.r.period]||"Not labelled")+'</span><i></i></div>':"";
@@ -266,10 +269,9 @@ function drawModal(){
 }
 function cardHtml(){
   const x=book(S.buys.find(p=>p.pid===M.pid)),r=x.r;
-  // Bought: date · where from, then New or Second-hand, then the price ("$78.75 · $96.75 shipped" when there was postage).
-  const where=[fd(x.date),x.from].filter(Boolean).map(esc).join(DOT);
+  // Bought: "date · $78.75 · $96.75 shipped" (just the price when there was no postage), then "where from · New or Second-hand".
   const price=hasPost(x)?(x.price!==""?esc(money(x.price))+DOT:"")+esc(money(x.total))+" shipped":x.price!==""?esc(money(x.price)):"";
-  const bought=[where,esc(condWord(x.cond)),price].filter(Boolean).join("<br>");
+  const bought=[[esc(fd(x.date)),price].filter(Boolean).join(DOT),[x.from,condWord(x.cond)].filter(Boolean).map(esc).join(DOT)].filter(Boolean).join("<br>");
   // Book: only the facts that are known, no stand-in marks for the missing ones.
   const bk=[esc(x.pub),x.isbn?"ISBN "+esc(isbnShow(x.isbn)):"",[x.lang,x.binding].filter(Boolean).map(esc).join(DOT)].filter(Boolean).join("<br>");
   return '<div class="bhead"><div class="bcov">'+coverHtml(x)+'</div><div class="bside cardside"><h2 class="btitle">'+esc(x.bt)+'</h2><button class="pBtn" data-edit="1">Edit</button></div></div>'+
@@ -288,7 +290,7 @@ function startEdit(p,isNew){
 function dd(key,opts,v){
   const open=M.F.open===key,cur=opts.find(o=>o[0]===v);
   return '<div class="dd"><button type="button" class="in dd-b" data-dd="'+key+'" aria-haspopup="listbox" aria-expanded="'+open+'"><span>'+(cur?esc(cur[1]):'&nbsp;')+'</span>'+CHEV+'</button>'+
-   (open?'<div class="dd-m" role="listbox">'+opts.map(([k,l])=>'<button type="button" role="option" class="dd-o'+(k===v?' on':'')+'" aria-selected="'+(k===v)+'" data-ddk="'+key+'" data-ddv="'+esc(k)+'">'+esc(l)+'</button>').join("")+'</div>':'')+'</div>';
+   (open?'<div class="dd-m" role="listbox">'+opts.map(([k,l])=>'<button type="button" role="option" class="dd-o'+(k===v?' on':'')+'" aria-selected="'+(k===v)+'" data-ddk="'+key+'" data-ddv="'+esc(k)+'">'+esc(l)+(k===v?TICK:'')+'</button>').join("")+'</div>':'')+'</div>';
 }
 function formHtml(){
   const F=M.F,r=BY[F.rowId],found=F.extra?[]:edsOf(r);
@@ -296,14 +298,13 @@ function formHtml(){
   const sellers=[...new Set((S.buys||[]).map(p=>p.from).filter(Boolean))].sort();
   const q=F.from.trim().toLowerCase(),sugg=q?sellers.filter(s=>s.toLowerCase().includes(q)&&s.toLowerCase()!==q).slice(0,5):[];
   return '<div class="bhead"><div class="bcov">'+coverNow+'</div><div class="bside"><h2 class="btitle">'+esc(F.ed.title||r.cat||r.title)+'</h2><button class="sBtn" data-cover="1">Change cover</button></div></div>'+
-   (found.length?'<div class="f"><span class="lab">Edition</span><div class="opts">'+found.map(e=>'<button class="opt'+(F.found===e.isbn?' on':'')+'" data-pick="'+esc(e.isbn)+'"><span class="n">'+esc(isbnShow(e.isbn))+'</span><span>'+([e.lang,e.binding].filter(Boolean).map(esc).join(DOT)||esc(e.title))+'</span></button>').join("")+'<button class="opt'+(F.found===null?' on':'')+'" data-pick="">Another edition</button></div></div>':'')+
+   (found.length?'<div class="f"><span class="lab">Edition</span><div class="opts">'+found.map(e=>'<button class="opt'+(F.found===e.isbn?' on':'')+'" data-pick="'+esc(e.isbn)+'"><span class="n">'+esc(isbnShow(e.isbn))+'</span><span>'+([e.lang,e.binding].filter(Boolean).map(esc).join(DOT)||esc(e.title))+'</span>'+(F.found===e.isbn?TICK:'')+'</button>').join("")+'<button class="opt'+(F.found===null?' on':'')+'" data-pick="">+ Add'+(F.found===null?TICK:'')+'</button></div></div>':'')+
    '<div class="f"><span class="lab">Title</span><input class="in" id="o_title" value="'+esc(F.ed.title)+'"></div>'+
-   '<div class="f"><span class="lab">Publisher</span><input class="in" id="o_pub" value="'+esc(F.ed.pub)+'"></div>'+
    '<div class="f"><span class="lab">ISBN</span><input class="in" id="o_isbn" inputmode="numeric" maxlength="14" value="'+esc(isbnShow(F.ed.isbn))+'"></div>'+
-   '<div class="f"><span class="lab">Language</span><input class="in" id="o_lang" value="'+esc(F.ed.lang)+'"></div>'+
+   '<div class="two"><div class="f"><span class="lab">Publisher</span><input class="in" id="o_pub" value="'+esc(F.ed.pub)+'"></div><div class="f"><span class="lab">Language</span><input class="in" id="o_lang" value="'+esc(F.ed.lang)+'"></div></div>'+
    '<div class="two"><div class="f"><span class="lab">Binding</span>'+dd("bind",[["Hardcover","Hardcover"],["Paperback","Paperback"]],F.ed.binding)+'</div><div class="f"><span class="lab">Condition</span>'+dd("cond",[["new","New"],["used","Second-hand"]],F.cond)+'</div></div>'+
-   '<div class="f"><span class="lab">Bought</span><div class="datebox"><div class="in">'+esc(fd(F.date))+'&nbsp;</div><input type="date" id="f_date" value="'+esc(F.date)+'" aria-label="Bought"></div></div>'+
-   '<div class="f"><span class="lab">From</span><input class="in" id="f_from" value="'+esc(F.from)+'" autocomplete="off">'+(sugg.length?'<div class="sugg">'+sugg.map(s=>'<button class="chip" data-seller="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div>':'')+'</div>'+
+   '<div class="two"><div class="f"><span class="lab">Bought</span><div class="datebox"><div class="in">'+esc(fd(F.date))+'&nbsp;</div><input type="date" id="f_date" value="'+esc(F.date)+'" aria-label="Bought"></div></div>'+
+   '<div class="f"><span class="lab">From</span><input class="in" id="f_from" value="'+esc(F.from)+'" autocomplete="off">'+(sugg.length?'<div class="sugg">'+sugg.map(s=>'<button class="chip" data-seller="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div>':'')+'</div></div>'+
    '<div class="money"><div class="f"><span class="lab">Book $</span><input class="in" id="f_price" inputmode="decimal" value="'+esc(F.price)+'"></div><div class="f"><span class="lab">Postage $</span><input class="in" id="f_post" inputmode="decimal" value="'+esc(F.post)+'"></div><div class="f"><span class="lab">&nbsp;</span><div class="in tot" id="f_total">'+(formTotal()||'&nbsp;')+'</div></div></div>'+
    (F.err?'<div class="err">'+esc(F.err)+'</div>':'')+
    '<div class="bar">'+(M.pid?'<button class="rm" data-remove="1">Remove</button>':'')+'<button class="sBtn" data-cancel="1">Cancel</button><button class="pBtn" data-save="1">Save</button></div>';
@@ -369,7 +370,8 @@ document.addEventListener("click",e=>{
   if(d.theme){S.theme=S.theme==="dark"?"light":"dark";keep();draw();return;}
   if(d.top){scrollTo({top:0,behavior:"smooth"});return;}
   if(d.bottom){scrollTo({top:document.body.scrollHeight,behavior:"smooth"});return;}
-  if(d.view){S.view=d.view;keep();draw();return;}
+  // Grid opens sorted by Bought, newest first; List by Period, oldest first.
+  if(d.view){S.view=d.view;S.sort=d.view==="grid"?"bought":"period";S.rev=false;keep();draw();return;}
   if(d.sort){if(S.sort===d.sort)S.rev=!S.rev;else{S.sort=d.sort;S.rev=false;}keep();draw();return;}
   if(d.tf){const k=d.tf;S.themeF=S.themeF.includes(k)?S.themeF.filter(x=>x!==k):[...S.themeF,k];keep();draw();return;}
   if(d.card){openCard(d.card);return;}

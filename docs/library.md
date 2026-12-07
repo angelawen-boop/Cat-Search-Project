@@ -16,23 +16,25 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   over, front (exhibitions) to back (Library): a flat swing on the screen's vertical centre line, like a tabletop mirror;
   the title and icon stay still. Each side keeps its scroll place. Reduce-motion: a plain switch.
 - **Toolbar on the back:** Load, Save, Light/Dark (Import stays on the front only).
-- **Rows:** View — Grid | List. Sort — Period | Date bought | Price (total with postage; cheapest first, arrow ↑; tap
-  again reverses). Date bought stays the default sort. Theme — every theme chip the front has.
+- **Rows:** View — Grid | List. Sort — Period | Bought | Price (total with postage; cheapest first, arrow ↑; tap
+  again reverses). Choosing Grid sorts by Bought, newest first; choosing List sorts by Period, oldest first (Byzantine
+  before Gothic). Bought is the sort the page opens with. Theme — every theme chip the front has.
 - **Grid:** cover thumbnails centred in their spaces, title under, nothing else. Period sort shows the period dividers.
 - **List:** no labels (her decision). Book title; venue; "Date bought · $price · where from".
 - **One book card** (a pop-up in the app's confirm-box style), opened alike from a cover, a list line or a purchase on an
   exhibition card; Close returns her exactly where she was. Cover and title top-aligned with space between; sections
   Exhibition (its title; "venue · run"), Book (publisher; ISBN; language · binding; only the facts known, no dash
-  for a missing one), Bought (three lines: "date · where from"; New or Second-hand; "$book price", or
-  "$book price · $total shipped" once postage is entered).
+  for a missing one), Bought (two lines: "date · $book price", or "date · $book price · $total shipped" once
+  postage is entered; then "where from · New or Second-hand").
 - **Edit** is right-aligned at the bottom of the cover-and-title block, level with the foot of the cover, just above
   the line that opens Exhibition (done 7 Dec 2026).
 - **Edit turns the card into the form in place.** One form always: Change cover (her photo, shrunk); Edition (the
-  versions the catalogue search found, each filling the boxes below, or "Another edition"); Title, Publisher, ISBN (10
-  or 13 digits with a valid check digit, shown `xxx-xxxxxxxxxx`), Language under ISBN; Binding and Condition as two
+  versions the catalogue search found, each filling the boxes below, or "+ Add"; the chosen one outlined in the app's
+  green with a small tick, never solid black); Title; ISBN (10 or 13 digits with a valid check digit, shown
+  `xxx-xxxxxxxxxx`); Publisher and Language on one line; Binding and Condition as two
   drop-downs on one line (real drop-downs: a short list opens just under the field, in the card, never the phone's
-  full pop-up); Bought (shown month first, no arrow); From (plain box, past sellers offered under it as she
-  types); Book $ and Postage $ narrow, side by side, with "Total $…" on the same line at the right once postage is
+  full pop-up; the chosen word has a small tick beside it, not bold); Bought (shown month first, no arrow) and From (plain box, past sellers offered under it as she
+  types) on one line; Book $ and Postage $ side by side, as wide as the room left, with "Total $…" on the same line at the right once postage is
   entered. Save, Cancel, Remove.
 - **Separators:** a small, light middle dot "·" (the `soft` grey) between pieces of information, never commas and never
   the heavy bullet "•". Dates month first ("Jun 14, 2024") in the Library.
@@ -45,7 +47,7 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 
 ## Words on screen awaiting her yes
 
-Grid, List, Period, Date bought, Price, Exhibition, Book, Bought, Close, Edit, Change cover, Edition, Another edition,
+Grid, List, Period, Bought, Price, Exhibition, Book, Bought, Close, Edit, Change cover, Edition, + Add,
 Title, Publisher, ISBN, Language, Binding, Hardcover, Paperback, Condition, New, Second-hand, From, Book $, Postage $,
 "Total $…", Save, Cancel, Remove, Add a book, "That ISBN isn't a valid ISBN.", "The book needs a title."
 
