@@ -774,6 +774,7 @@
   "bookMoney",
   "bookHasPostage",
   "bookGstRates",
+  "bookPriceShown",
   "bookTotal",
   "bookDollars",
   "bookDate",

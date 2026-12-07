@@ -94,7 +94,7 @@ function BookDrop({C,inp,name,opts,value,open,add,clear,cap,lib}){
   return(<div style={{position:"relative"}}>
     <button type="button" onClick={()=>lib.toggleDrop(name)} aria-haspopup="listbox" aria-expanded={open}
       style={{...inp,display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,textAlign:"left",cursor:"pointer",borderColor:open?C.soft:C.rule,textTransform:cap?"capitalize":"none",...(clear?{gap:2,paddingRight:5}:{})}}>
-      <span style={{whiteSpace:"nowrap",overflow:"hidden"}}>{(o=>o[2]||o[1])(opts.find(o=>o[0]===value)||[null," "])}</span>{CHEVRON(C,open)}</button>
+      <span style={{whiteSpace:"nowrap",overflow:"hidden",textTransform:clear?"capitalize":undefined}}>{(o=>o[2]||o[1])(opts.find(o=>o[0]===value)||[null," "])}</span>{CHEVRON(C,open)}</button>
     {open&&<div role="listbox" style={{position:"absolute",left:clear?"auto":0,right:0,minWidth:clear?"max-content":undefined,...(clear?{bottom:"calc(100% + 3px)"}:{top:"calc(100% + 3px)"}),zIndex:5,background:C.card,border:"1px solid "+C.rule,borderRadius:4,padding:"3px 0",boxShadow:"0 4px 14px rgba(0,0,0,0.22)",display:"flex",flexDirection:"column",maxHeight:212,overflow:"auto"}}>
       {[...(add?[[null,W.plusAdd]]:[]),...(clear?[["",W.clear]]:[]),...opts].map(([k,l])=><button key={String(k)} type="button" role="option" aria-selected={k===value} onClick={()=>lib.pickDrop(name,k)}
         style={{flex:"none",background:"none",border:"none",textAlign:"left",padding:"0 8px",height:34,fontSize:12.5,color:clear&&k===""?C.soft:k===value?C.ink:C.body,cursor:"pointer",textTransform:cap?"capitalize":"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:6}}>{l}{k===value&&k!==null&&k!==""?TICK(C):null}</button>)}
@@ -123,9 +123,9 @@ function BookBox({ui,lib}){
     const b=lib.books.find(x=>x.id===M.id), r=b&&lib.rowsById.get(b.rowId);
     if(!b||!r)return null;
     const total=bookTotal(b);
-    // Bought: "date · $78.75 · $96.75 shipped" (the price alone with no GST or shipping), then where from, then "Used" on
+    // Bought: "date · $86.63 · $106.43 all in" (the book with its GST, then the total; the price alone with no GST or shipping), then where from, then "Used" on
     // its own line; New is not shown (her decision).
-    const price=bookHasPostage(b)?dotted(C,[bookDollars(bookMoney(b.price)),say(W.bookShipped,{total:bookDollars(total)})]):bookDollars(bookMoney(b.price));
+    const price=bookHasPostage(b)?dotted(C,[bookDollars(bookPriceShown(b)),say(W.bookShipped,{total:bookDollars(total)})]):bookDollars(bookMoney(b.price));
     const line1=dotted(C,[bookDate(b.date),price]);
     const bk=[b.publisher,b.isbn?W.isbnLabel+(fmtIsbn(b.isbn)||b.isbn):"",dotted(C,[bookLangShown(b.lang),bookBindingWord(b.binding)])].filter(x=>Array.isArray(x)?x.length:x);
     const bought=[bookDate(b.date)||bookMoney(b.price)!==null?line1:null,b.from||null,b.cond==="used"?W.condUsed:null].filter(Boolean);
@@ -173,7 +173,7 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookLanguage}</span><input style={inp} value={F.lang} onChange={e=>lib.typeField("lang",e.target.value)}/></div>
       </div>
       <div style={two}>
-        <div style={f}><span style={lab}>{W.bookBinding}</span><BookDrop C={C} inp={inp} lib={lib} name="binding" open={F.open==="binding"} value={F.binding} opts={[["hardcover",W.hardcover],["paperback",W.softCover]]}/></div>
+        <div style={f}><span style={lab}>{W.bookBinding}</span><BookDrop C={C} inp={inp} lib={lib} name="binding" open={F.open==="binding"} value={F.binding} opts={[["hardcover",W.hardCover],["paperback",W.softCover]]}/></div>
         <div style={f}><span style={lab}>{W.bookCondition}</span><BookDrop C={C} inp={inp} lib={lib} name="cond" cap open={F.open==="cond"} value={F.cond} opts={[["new",W.condNew],["used",W.condUsed]]}/></div>
       </div>
       <div style={two}>
@@ -183,7 +183,7 @@ function BookBox({ui,lib}){
           :<BookDrop C={C} inp={inp} lib={lib} name="from" open={F.open==="from"} value={F.from} add opts={bookSellers(lib.books,F.from).map(s=>[s,s])}/>}</div>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto",gap:8,alignItems:"end"}}>
-        <div style={f}><span style={lab}>{W.bookPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
+        <div style={f}><span style={lab}>{W.sortPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
         <div style={f}><span style={lab}>{W.bookPostage}</span><input style={inp} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/></div>
         <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst||""} clear opts={bookGstRates}/></div>
         {/* As wide as "Total $000.00", so the boxes keep their size from total to total under $1,000. */}

@@ -55,8 +55,16 @@ const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||!!b.gst;
 
 // The GST choices (her ask; sellers charge it differently): 10% on the book price, or 10% on the book and its
 // shipping. "Clear" empties the choice.
-// Each: [value, its words in the list, its word in the narrow box].
-const bookGstRates=[["book",W.gstBook,W.gstBookShort],["all",W.gstAll,W.gstAllShort]];
+// Each: [value, its words in the list, its word in the narrow box ("book", shown capitalised)].
+const bookGstRates=[["book",W.gstBook,W.bookBook],["all",W.gstAll,W.gstAllShort]];
+//@piece bookPriceShown
+
+// The book's price as the card shows it: with its 10% GST when GST is chosen (either way, the book carries it).
+function bookPriceShown(b){
+  const p=bookMoney(b.price);
+  if(p===null)return null;
+  return b.gst==="book"||b.gst==="all"?Math.round(p*110)/100:p;
+}
 //@piece bookTotal
 
 // The total: book price and shipping (stored as `postage`), plus GST as chosen, to the cent; null when none is known.
@@ -91,8 +99,8 @@ function bookRun(row){
 const bookLangShown=l=>/^\s*english\s*$/i.test(String(l||""))?"":String(l||"").trim();
 //@piece bookBindingWord
 
-// On the shelf a paperback is "Soft cover" (her ask), the stored value still "paperback".
-const bookBindingWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.softCover:"";
+// On the shelf "Hard cover" and "Soft cover" (her ask), the stored value still "paperback".
+const bookBindingWord=b=>b==="hardcover"?W.hardCover:b==="paperback"?W.softCover:"";
 //@piece bookEditionWord
 
 // An edition's binding in the catalogue search's own words, so the form's edition list matches it (her ask).
