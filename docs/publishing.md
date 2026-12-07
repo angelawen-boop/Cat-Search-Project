@@ -19,8 +19,10 @@ else. **Built on `main` for publishing, it first files the venues waiting in the
 (docs/restructure.md, "The venue register"): it stops until the session has read the store's `venues/occasional` and the
 venue review page's `names` into files (it prints the two reads), then files both into
 `venues/register.js`, joins, runs the fact check, and rebuilds the venue review page
-(`build/dist/venue_review.html`, published to her review page). When anything was filed it prints the
-one-line FYI for her. `--local`: a build to check only, never published, files nothing. Built on `main` it prints the steps for her app; built on `claude/ledger-cloud` it sets the
+(`build/dist/venue_review.html`). **The review page is republished only when it differs from the page last published**
+(her decision: no venue step on a publish that changes nothing about venues); the fingerprint of the live one is
+`build/venue_review.published`, recorded by `node build/venue_review.js --published` after it is published. When
+anything was filed it prints the one-line FYI for her. `--local`: a build to check only, never published, files nothing. Built on `main` it prints the steps for her app; built on `claude/ledger-cloud` it sets the
 retired test page's title instead. No read first. A session's first publish is refused as not
 viewed — sometimes with a saved copy to read in full first (prove by script that it is an earlier build of this same
 page) — then once more as resent unchanged; the next goes through. Later ones go straight through.

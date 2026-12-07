@@ -169,7 +169,7 @@ Everything not listed here is finished. Do not reopen a closed item without a ne
 
 #### 2.2.1 The restructure — finished, live in her app at 60
 
-Layout, rules and checks: `docs/restructure.md`; her venue review page, refreshed at each publish: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
+Layout, rules and checks: `docs/restructure.md`; her venue review page, republished only when a publish changes it: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
 
 #### 2.2.2 Fixes not yet checked in the cases they were written for
 

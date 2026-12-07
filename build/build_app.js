@@ -84,6 +84,7 @@ try { gitBranch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { c
 const STORE_OF = { app: 'https://claude.ai/artifact/E2WjpRgr4W5eSzYtxyfrt5', test: 'https://claude.ai/artifact/Ju1pKP84Gi3VNL1b2SULc5' };
 const REVIEW = require('./venue_review.js');
 const filedLines = [];
+let reviewChanged = false;
 // `--local`: a build for checking only (list_timing.js), never published; it files nothing.
 const localOnly = args.includes('--local');
 if (gitBranch === 'main' && !shellFrom && !localOnly) {
@@ -115,6 +116,7 @@ if (gitBranch === 'main' && !shellFrom && !localOnly) {
   const fc = spawnSync('node', [path.join(__dirname, 'fact_check.js')], { encoding: 'utf8' });
   if (fc.status !== 0) die('the fact check fails after filing:\n' + (fc.stdout || fc.stderr).trim());
   REVIEW.build();
+  reviewChanged = REVIEW.changed();
 }
 
 // Cat_Watch.jsx must be what the parts in app/ join to, or the build stops (docs/restructure.md).
@@ -247,9 +249,16 @@ console.log('  3. Send the same file again. Refused as "identical content ... re
 console.log('     expected. Send it once more and it goes through.');
 console.log('  4. Push ' + branch + '. If anything else happens, update these lines.');
 console.log('');
-console.log('  5. Publish build/dist/venue_review.html to ' + REVIEW.REVIEW_PAGE + ' (her venue review page,');
-console.log('     its list rebuilt from the register). Commit and push venues/register.js with the page.');
 const filedVenues = filedLines.filter(l => !/: not filed/.test(l));
+// The venue review page is republished only when it differs from the page last published (docs/publishing.md).
+if (reviewChanged) {
+  console.log('  5. Publish build/dist/venue_review.html to ' + REVIEW.REVIEW_PAGE + ' (her venue review page,');
+  console.log('     its list rebuilt from the register), then run node build/venue_review.js --published.');
+  console.log('     Commit and push build/venue_review.published' + (filedVenues.length ? ' and venues/register.js.' : '.'));
+} else {
+  console.log('  5. The venue review page is unchanged: do not publish it, and say nothing about it.'
+    + (filedVenues.length ? ' Commit and push venues/register.js.' : ''));
+}
 console.log('  6. Tell her, in one line: ' + (filedVenues.length
   ? '"FYI: your latest venue info from the store is now in the code too."'
   : 'nothing (no venue was waiting to be filed).'));

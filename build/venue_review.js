@@ -4,15 +4,21 @@
  *
  *   node build/venue_review.js      writes build/dist/venue_review.html
  *
+ *   node build/venue_review.js --published   records the built page as the one now live (after publishing it)
+ *
  * Every venue's card name, chip, full names, city and country, with a box for her name; what she types
  * is kept in that page's own store (`names/<id>`) and filed into the register at the next publish
- * (build/build_app.js). Run by build_app.js at every publish, so the list is never older than the code.
+ * (build/build_app.js). Rebuilt by build_app.js at every publish; republished only when it differs from the
+ * page last published, whose fingerprint is build/venue_review.published (docs/publishing.md).
  */
 'use strict';
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const REVIEW_PAGE = 'https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J';
+const OUT = path.join(__dirname, 'dist', 'venue_review.html');
+const PUBLISHED = path.join(__dirname, 'venue_review.published');
 
 function rows() {
   delete require.cache[require.resolve(path.join(ROOT, 'venues', 'register.js'))];
@@ -26,11 +32,22 @@ function rows() {
 
 function build() {
   const t = fs.readFileSync(path.join(__dirname, 'venue_review_template.html'), 'utf8');
-  const out = path.join(__dirname, 'dist', 'venue_review.html');
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, t.replace('/*VENUES*/[]', JSON.stringify(rows())).replace('/*PICKS*/[]', '[]'));
-  return out;
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, t.replace('/*VENUES*/[]', JSON.stringify(rows())).replace('/*PICKS*/[]', '[]'));
+  return OUT;
 }
 
-module.exports = { build, rows, REVIEW_PAGE };
-if (require.main === module) console.log('venue review page: ' + path.relative(process.cwd(), build()) + ', ' + rows().length + ' venues.');
+// The built page's fingerprint, and whether it differs from the page last published.
+const fingerprint = () => crypto.createHash('sha256').update(fs.readFileSync(OUT)).digest('hex');
+const lastPublished = () => fs.existsSync(PUBLISHED) ? fs.readFileSync(PUBLISHED, 'utf8').trim() : '';
+const changed = () => fingerprint() !== lastPublished();
+
+module.exports = { build, rows, changed, REVIEW_PAGE };
+if (require.main === module) {
+  if (process.argv.includes('--published')) {
+    if (!fs.existsSync(OUT)) { console.error('no built page to record: run node build/build_app.js first'); process.exit(1); }
+    fs.writeFileSync(PUBLISHED, fingerprint() + '\n');
+    console.log('recorded build/venue_review.published: the venue review page as now live.');
+  } else console.log('venue review page: ' + path.relative(process.cwd(), build()) + ', ' + rows().length + ' venues'
+    + (changed() ? ', changed since last published.' : ', the same as the page last published.'));
+}
