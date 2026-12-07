@@ -64,7 +64,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     setM({mode:"edit",id:b?b.id:null,back:back||null,F:{rowId:row.id,extra:!!(extra||(b&&b.extra)),eds,
       pick:b?(b.pick??null):(eds[0]?eds[0].isbn:null),
       title:base.title||"",isbn:fmtIsbn(base.isbn)||base.isbn||"",publisher:base.publisher||"",lang:base.lang||"",binding:base.binding||"hardcover",
-      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?b.gst||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
+      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?(b.gst==="10"?"all":b.gst)||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
       cover:null,err:null,open:null}});
   }
   const editBook=()=>{ const b=books.find(x=>x.id===M.id); if(b)startEdit(b); };

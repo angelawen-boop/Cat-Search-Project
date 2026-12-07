@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "62.2";
+const APP_VERSION = "62.3";
 // Not words: the date of this version.
 const APP_VERSION_DATE = "7 Dec 2026";
 
@@ -1653,7 +1653,10 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   bookSeller:"From",
   bookPrice:"Book $",
   bookGst:"GST",
-  gstNone:"None",
+  gstBook:"10% on book price",
+  gstAll:"10% on book and shipping",
+  gstBookShort:"Book only",
+  gstAllShort:"Both",
   softCover:"Soft cover",
   bookPostage:"Shipping",
   bookTotalIs:"Total {total}",
@@ -12324,16 +12327,18 @@ const newBookId=()=>"b"+Date.now().toString(36)+Math.random().toString(36).slice
 // A price as typed ("78.75"), as a number; null when none.
 const bookMoney=v=>{ const s=String(v??"").trim(); if(!s)return null; const n=Number(s); return isFinite(n)?n:null; };
 // GST chosen or shipping entered: the card then shows the total as well as the book's price.
-const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||(bookMoney(b.gst)||0)>0;
-// The GST choices, a percentage of the book and its shipping (her ask: 10% or 15%); "None" clears a choice.
-const bookGstRates=["10","15"];
-// The total: book price and shipping (stored as `postage`), plus the chosen GST percentage on both, to the cent;
-// null when none is known.
+const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||!!b.gst;
+// The GST choices (her ask; sellers charge it differently): 10% on the book price, or 10% on the book and its
+// shipping. "Clear" empties the choice.
+// Each: [value, its words in the list, its word in the narrow box].
+const bookGstRates=[["book",W.gstBook,W.gstBookShort],["all",W.gstAll,W.gstAllShort]];
+// The total: book price and shipping (stored as `postage`), plus GST as chosen, to the cent; null when none is known.
+// A book saved at 62.1 holds a percentage on both ("10" or "15").
 function bookTotal(b){
-  const p=bookMoney(b.price);
-  if(p===null&&!bookHasPostage(b))return null;
-  const sub=(p||0)+(bookMoney(b.postage)||0);
-  return Math.round(sub*(1+(bookMoney(b.gst)||0)/100)*100)/100;
+  const p=bookMoney(b.price)||0, s=bookMoney(b.postage)||0;
+  if(bookMoney(b.price)===null&&!bookHasPostage(b))return null;
+  const g=b.gst==="book"?p*0.1:b.gst==="all"?(p+s)*0.1:(p+s)*(bookMoney(b.gst)||0)/100;
+  return Math.round((p+s+g)*100)/100;
 }
 const bookDollars=n=>n===null||n===undefined?"":"$"+Number(n).toFixed(2);
 // A Library date, month first ("Jun 14, 2024").
@@ -12351,6 +12356,8 @@ function bookRun(row){
 const bookLangShown=l=>/^\s*english\s*$/i.test(String(l||""))?"":String(l||"").trim();
 // On the shelf a paperback is "Soft cover" (her ask), the stored value still "paperback".
 const bookBindingWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.softCover:"";
+// An edition's binding in the catalogue search's own words, so the form's edition list matches it (her ask).
+const bookEditionWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.paperback:"";
 // The ISBN as typed: empty is allowed; otherwise a 10 or 13 with a valid check digit, kept as 13.
 function bookIsbn(typed){
   const d=String(typed||"").toUpperCase().replace(/[^0-9X]/g,"");
@@ -12511,14 +12518,14 @@ function LibraryShelf({ui,lib}){
 }
 // A drop-down in the form: the field shows the choice; tapped, a short list opens just under it, in the card,
 // the chosen word with a small tick at the right. `add` puts "+ Add" first (the From list).
-function BookDrop({C,inp,name,opts,value,open,add,cap,lib}){
+function BookDrop({C,inp,name,opts,value,open,add,clear,cap,lib}){
   return(<div style={{position:"relative"}}>
     <button type="button" onClick={()=>lib.toggleDrop(name)} aria-haspopup="listbox" aria-expanded={open}
-      style={{...inp,display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,textAlign:"left",cursor:"pointer",borderColor:open?C.soft:C.rule,textTransform:cap?"capitalize":"none"}}>
-      <span>{(opts.find(o=>o[0]===value)||[null," "])[1]}</span>{CHEVRON(C,open)}</button>
-    {open&&<div role="listbox" style={{position:"absolute",left:0,right:0,top:"calc(100% + 3px)",zIndex:5,background:C.card,border:"1px solid "+C.rule,borderRadius:4,padding:"3px 0",boxShadow:"0 4px 14px rgba(0,0,0,0.22)",display:"flex",flexDirection:"column",maxHeight:212,overflow:"auto"}}>
-      {[...(add?[[null,W.plusAdd]]:[]),...opts].map(([k,l])=><button key={String(k)} type="button" role="option" aria-selected={k===value} onClick={()=>lib.pickDrop(name,k)}
-        style={{flex:"none",background:"none",border:"none",textAlign:"left",padding:"0 8px",height:34,fontSize:12.5,color:k===value?C.ink:C.body,cursor:"pointer",textTransform:cap?"capitalize":"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:6}}>{l}{k===value&&k!==null?TICK(C):null}</button>)}
+      style={{...inp,display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,textAlign:"left",cursor:"pointer",borderColor:open?C.soft:C.rule,textTransform:cap?"capitalize":"none",...(clear?{gap:2,paddingRight:5}:{})}}>
+      <span style={{whiteSpace:"nowrap",overflow:"hidden"}}>{(o=>o[2]||o[1])(opts.find(o=>o[0]===value)||[null," "])}</span>{CHEVRON(C,open)}</button>
+    {open&&<div role="listbox" style={{position:"absolute",left:clear?"auto":0,right:0,minWidth:clear?"max-content":undefined,...(clear?{bottom:"calc(100% + 3px)"}:{top:"calc(100% + 3px)"}),zIndex:5,background:C.card,border:"1px solid "+C.rule,borderRadius:4,padding:"3px 0",boxShadow:"0 4px 14px rgba(0,0,0,0.22)",display:"flex",flexDirection:"column",maxHeight:212,overflow:"auto"}}>
+      {[...(add?[[null,W.plusAdd]]:[]),...(clear?[["",W.clear]]:[]),...opts].map(([k,l])=><button key={String(k)} type="button" role="option" aria-selected={k===value} onClick={()=>lib.pickDrop(name,k)}
+        style={{flex:"none",background:"none",border:"none",textAlign:"left",padding:"0 8px",height:34,fontSize:12.5,color:clear&&k===""?C.soft:k===value?C.ink:C.body,cursor:"pointer",textTransform:cap?"capitalize":"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:6}}>{l}{k===value&&k!==null&&k!==""?TICK(C):null}</button>)}
     </div>}
   </div>);
 }
@@ -12581,7 +12588,7 @@ function BookBox({ui,lib}){
         </div>
       </div>
       {F.eds.length>0&&<div style={f}><span style={lab}>{W.bookEdition}</span><div style={{display:"flex",flexDirection:"column",gap:4}}>
-        {[...F.eds.map(e=>[e.isbn,<><span style={{whiteSpace:"nowrap",flex:"none"}}>{fmtIsbn(e.isbn)}</span><span>{dotted(C,[e.lang,bookBindingWord(e.binding)]).length?dotted(C,[e.lang,bookBindingWord(e.binding)]):e.title}</span></>]),[null,W.plusAdd]].map(([k,l])=>
+        {[...F.eds.map(e=>[e.isbn,<><span style={{whiteSpace:"nowrap",flex:"none"}}>{fmtIsbn(e.isbn)}</span><span>{dotted(C,[e.lang,bookEditionWord(e.binding)]).length?dotted(C,[e.lang,bookEditionWord(e.binding)]):e.title}</span></>]),[null,W.plusAdd]].map(([k,l])=>
           <button key={String(k)} onClick={()=>lib.pickEdition(k)} style={{display:"flex",gap:8,alignItems:"baseline",textAlign:"left",padding:"5px 8px",border:"1px solid "+(F.pick===k?C.action:C.rule),borderRadius:4,background:"transparent",color:F.pick===k?C.ink:C.soft,fontSize:11,fontWeight:500,cursor:"pointer"}}>
             {l}{F.pick===k?<span style={{alignSelf:"center",marginLeft:"auto"}}>{TICK(C)}</span>:null}</button>)}
       </div></div>}
@@ -12601,10 +12608,10 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookSeller}</span>{F.fromNew?<input style={inp} autoFocus value={F.from} onChange={e=>lib.typeField("from",e.target.value)}/>
           :<BookDrop C={C} inp={inp} lib={lib} name="from" open={F.open==="from"} value={F.from} add opts={bookSellers(lib.books,F.from).map(s=>[s,s])}/>}</div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr auto",gap:8,alignItems:"end"}}>
+      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto",gap:8,alignItems:"end"}}>
         <div style={f}><span style={lab}>{W.bookPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
         <div style={f}><span style={lab}>{W.bookPostage}</span><input style={inp} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/></div>
-        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst||""} opts={[["",W.gstNone],...bookGstRates.map(g=>[g,g+"%"])]}/></div>
+        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst||""} clear opts={bookGstRates}/></div>
         {/* As wide as "Total $000.00", so the boxes keep their size from total to total under $1,000. */}
         <span style={{whiteSpace:"nowrap",textAlign:"right",minWidth:"6.6em",fontVariantNumeric:"tabular-nums",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
       </div>
@@ -12684,7 +12691,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     setM({mode:"edit",id:b?b.id:null,back:back||null,F:{rowId:row.id,extra:!!(extra||(b&&b.extra)),eds,
       pick:b?(b.pick??null):(eds[0]?eds[0].isbn:null),
       title:base.title||"",isbn:fmtIsbn(base.isbn)||base.isbn||"",publisher:base.publisher||"",lang:base.lang||"",binding:base.binding||"hardcover",
-      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?b.gst||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
+      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?(b.gst==="10"?"all":b.gst)||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
       cover:null,err:null,open:null}});
   }
   const editBook=()=>{ const b=books.find(x=>x.id===M.id); if(b)startEdit(b); };

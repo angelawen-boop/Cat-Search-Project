@@ -780,6 +780,7 @@
   "bookRun",
   "bookLangShown",
   "bookBindingWord",
+  "bookEditionWord",
   "bookIsbn",
   "BOOK_SELLERS",
   "bookSellers",

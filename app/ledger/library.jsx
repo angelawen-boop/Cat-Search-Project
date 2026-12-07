@@ -50,20 +50,22 @@ const bookMoney=v=>{ const s=String(v??"").trim(); if(!s)return null; const n=Nu
 //@piece bookHasPostage
 
 // GST chosen or shipping entered: the card then shows the total as well as the book's price.
-const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||(bookMoney(b.gst)||0)>0;
+const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||!!b.gst;
 //@piece bookGstRates
 
-// The GST choices, a percentage of the book and its shipping (her ask: 10% or 15%); "None" clears a choice.
-const bookGstRates=["10","15"];
+// The GST choices (her ask; sellers charge it differently): 10% on the book price, or 10% on the book and its
+// shipping. "Clear" empties the choice.
+// Each: [value, its words in the list, its word in the narrow box].
+const bookGstRates=[["book",W.gstBook,W.gstBookShort],["all",W.gstAll,W.gstAllShort]];
 //@piece bookTotal
 
-// The total: book price and shipping (stored as `postage`), plus the chosen GST percentage on both, to the cent;
-// null when none is known.
+// The total: book price and shipping (stored as `postage`), plus GST as chosen, to the cent; null when none is known.
+// A book saved at 62.1 holds a percentage on both ("10" or "15").
 function bookTotal(b){
-  const p=bookMoney(b.price);
-  if(p===null&&!bookHasPostage(b))return null;
-  const sub=(p||0)+(bookMoney(b.postage)||0);
-  return Math.round(sub*(1+(bookMoney(b.gst)||0)/100)*100)/100;
+  const p=bookMoney(b.price)||0, s=bookMoney(b.postage)||0;
+  if(bookMoney(b.price)===null&&!bookHasPostage(b))return null;
+  const g=b.gst==="book"?p*0.1:b.gst==="all"?(p+s)*0.1:(p+s)*(bookMoney(b.gst)||0)/100;
+  return Math.round((p+s+g)*100)/100;
 }
 //@piece bookDollars
 
@@ -91,6 +93,10 @@ const bookLangShown=l=>/^\s*english\s*$/i.test(String(l||""))?"":String(l||"").t
 
 // On the shelf a paperback is "Soft cover" (her ask), the stored value still "paperback".
 const bookBindingWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.softCover:"";
+//@piece bookEditionWord
+
+// An edition's binding in the catalogue search's own words, so the form's edition list matches it (her ask).
+const bookEditionWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.paperback:"";
 //@piece bookIsbn
 
 // The ISBN as typed: empty is allowed; otherwise a 10 or 13 with a valid check digit, kept as 13.

@@ -27,7 +27,9 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62.2 in her app** — Library covers kept as real JPEG files in the page's file storage (the `assets` capability, declared with the four), the covers held as text moved to files at her first Library opening (`docs/library.md`).
+**Live: 62.3 in her app** — the purchase form: Shipping before GST; GST is "10% on book price" or "10% on book and shipping", with a faint Clear; Soft cover for a paperback on the shelf, the edition list keeping the search's words (`docs/library.md`).
+
+**62.2** — Library covers kept as real JPEG files in the page's file storage (the `assets` capability, declared with the four), the covers held as text moved to files at her first Library opening (`docs/library.md`).
 
 **62.1** — the purchase form's money line: Book $, GST (10% or 15%, added to the total) and Shipping as three equal boxes, the total always at the right (`docs/library.md`).
 

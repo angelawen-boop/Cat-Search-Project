@@ -90,14 +90,14 @@ function LibraryShelf({ui,lib}){
 
 // A drop-down in the form: the field shows the choice; tapped, a short list opens just under it, in the card,
 // the chosen word with a small tick at the right. `add` puts "+ Add" first (the From list).
-function BookDrop({C,inp,name,opts,value,open,add,cap,lib}){
+function BookDrop({C,inp,name,opts,value,open,add,clear,cap,lib}){
   return(<div style={{position:"relative"}}>
     <button type="button" onClick={()=>lib.toggleDrop(name)} aria-haspopup="listbox" aria-expanded={open}
-      style={{...inp,display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,textAlign:"left",cursor:"pointer",borderColor:open?C.soft:C.rule,textTransform:cap?"capitalize":"none"}}>
-      <span>{(opts.find(o=>o[0]===value)||[null," "])[1]}</span>{CHEVRON(C,open)}</button>
-    {open&&<div role="listbox" style={{position:"absolute",left:0,right:0,top:"calc(100% + 3px)",zIndex:5,background:C.card,border:"1px solid "+C.rule,borderRadius:4,padding:"3px 0",boxShadow:"0 4px 14px rgba(0,0,0,0.22)",display:"flex",flexDirection:"column",maxHeight:212,overflow:"auto"}}>
-      {[...(add?[[null,W.plusAdd]]:[]),...opts].map(([k,l])=><button key={String(k)} type="button" role="option" aria-selected={k===value} onClick={()=>lib.pickDrop(name,k)}
-        style={{flex:"none",background:"none",border:"none",textAlign:"left",padding:"0 8px",height:34,fontSize:12.5,color:k===value?C.ink:C.body,cursor:"pointer",textTransform:cap?"capitalize":"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:6}}>{l}{k===value&&k!==null?TICK(C):null}</button>)}
+      style={{...inp,display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,textAlign:"left",cursor:"pointer",borderColor:open?C.soft:C.rule,textTransform:cap?"capitalize":"none",...(clear?{gap:2,paddingRight:5}:{})}}>
+      <span style={{whiteSpace:"nowrap",overflow:"hidden"}}>{(o=>o[2]||o[1])(opts.find(o=>o[0]===value)||[null," "])}</span>{CHEVRON(C,open)}</button>
+    {open&&<div role="listbox" style={{position:"absolute",left:clear?"auto":0,right:0,minWidth:clear?"max-content":undefined,...(clear?{bottom:"calc(100% + 3px)"}:{top:"calc(100% + 3px)"}),zIndex:5,background:C.card,border:"1px solid "+C.rule,borderRadius:4,padding:"3px 0",boxShadow:"0 4px 14px rgba(0,0,0,0.22)",display:"flex",flexDirection:"column",maxHeight:212,overflow:"auto"}}>
+      {[...(add?[[null,W.plusAdd]]:[]),...(clear?[["",W.clear]]:[]),...opts].map(([k,l])=><button key={String(k)} type="button" role="option" aria-selected={k===value} onClick={()=>lib.pickDrop(name,k)}
+        style={{flex:"none",background:"none",border:"none",textAlign:"left",padding:"0 8px",height:34,fontSize:12.5,color:clear&&k===""?C.soft:k===value?C.ink:C.body,cursor:"pointer",textTransform:cap?"capitalize":"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:6}}>{l}{k===value&&k!==null&&k!==""?TICK(C):null}</button>)}
     </div>}
   </div>);
 }
@@ -162,7 +162,7 @@ function BookBox({ui,lib}){
         </div>
       </div>
       {F.eds.length>0&&<div style={f}><span style={lab}>{W.bookEdition}</span><div style={{display:"flex",flexDirection:"column",gap:4}}>
-        {[...F.eds.map(e=>[e.isbn,<><span style={{whiteSpace:"nowrap",flex:"none"}}>{fmtIsbn(e.isbn)}</span><span>{dotted(C,[e.lang,bookBindingWord(e.binding)]).length?dotted(C,[e.lang,bookBindingWord(e.binding)]):e.title}</span></>]),[null,W.plusAdd]].map(([k,l])=>
+        {[...F.eds.map(e=>[e.isbn,<><span style={{whiteSpace:"nowrap",flex:"none"}}>{fmtIsbn(e.isbn)}</span><span>{dotted(C,[e.lang,bookEditionWord(e.binding)]).length?dotted(C,[e.lang,bookEditionWord(e.binding)]):e.title}</span></>]),[null,W.plusAdd]].map(([k,l])=>
           <button key={String(k)} onClick={()=>lib.pickEdition(k)} style={{display:"flex",gap:8,alignItems:"baseline",textAlign:"left",padding:"5px 8px",border:"1px solid "+(F.pick===k?C.action:C.rule),borderRadius:4,background:"transparent",color:F.pick===k?C.ink:C.soft,fontSize:11,fontWeight:500,cursor:"pointer"}}>
             {l}{F.pick===k?<span style={{alignSelf:"center",marginLeft:"auto"}}>{TICK(C)}</span>:null}</button>)}
       </div></div>}
@@ -182,10 +182,10 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookSeller}</span>{F.fromNew?<input style={inp} autoFocus value={F.from} onChange={e=>lib.typeField("from",e.target.value)}/>
           :<BookDrop C={C} inp={inp} lib={lib} name="from" open={F.open==="from"} value={F.from} add opts={bookSellers(lib.books,F.from).map(s=>[s,s])}/>}</div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr auto",gap:8,alignItems:"end"}}>
+      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto",gap:8,alignItems:"end"}}>
         <div style={f}><span style={lab}>{W.bookPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
         <div style={f}><span style={lab}>{W.bookPostage}</span><input style={inp} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/></div>
-        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst||""} opts={[["",W.gstNone],...bookGstRates.map(g=>[g,g+"%"])]}/></div>
+        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst||""} clear opts={bookGstRates}/></div>
         {/* As wide as "Total $000.00", so the boxes keep their size from total to total under $1,000. */}
         <span style={{whiteSpace:"nowrap",textAlign:"right",minWidth:"6.6em",fontVariantNumeric:"tabular-nums",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
       </div>
