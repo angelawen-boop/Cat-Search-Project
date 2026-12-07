@@ -7,9 +7,8 @@
 // is written {name} and filled by say(). The wording sent to Claude or the web is not on this list:
 // changing it changes what the app does. Grouped by where she sees it.
 const W={  // ── the header: title, toolbar, Save panel, status lines, banners, diagnostic, sweep log, counts ──
-  appName:"Art Watch",
-  headline:"Before it goes",
-  headlineEnd:" out of print",
+  headline:"Art",
+  headlineEnd:" Watch",
   load:"Load",
   save:"Save",
   switchToLight:"Switch to light",

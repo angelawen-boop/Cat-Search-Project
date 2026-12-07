@@ -965,9 +965,8 @@ return VENUES;
 // is written {name} and filled by say(). The wording sent to Claude or the web is not on this list:
 // changing it changes what the app does. Grouped by where she sees it.
 const W={  // ── the header: title, toolbar, Save panel, status lines, banners, diagnostic, sweep log, counts ──
-  appName:"Art Watch",
-  headline:"Before it goes",
-  headlineEnd:" out of print",
+  headline:"Art",
+  headlineEnd:" Watch",
   load:"Load",
   save:"Save",
   switchToLight:"Switch to light",
@@ -9534,7 +9533,7 @@ function localReadable(iso){return fmtRefresh(iso||new Date().toISOString());}
 // set is designed, not inverted: a warm near-black ground, `soft` kept light.
 const PALETTES={
   light:{bg:"#E8E4DE",card:"#F5F2ED",ink:"#1E1B18",soft:"#78736C",rule:"#CBC5BB",
-         action:"#2D4A3F",accent:"#A13823",owned:"#7B5EA7",muted:"#B5AFA6",
+         action:"#2D4A3F",accent:"#A13823",title:"#A13823",owned:"#7B5EA7",muted:"#B5AFA6",
          drawer:"#DDD8D0",body:"#3D3730",dim:"#ECEAE6",panel:"#ECE8E1",
          warnBg:"#F7E4C4",warnEdge:"#B5791A",warnInk:"#6B4A1E",
          okBg:"#D8EAE4",okEdge:"#2D6B5A",okInk:"#1F4C40",
@@ -9542,7 +9541,7 @@ const PALETTES={
          rejectInk:"#8A6D3B",neverInk:"#7A4A4A",star:"#B8860B",buyNext:"#C0281E",onAction:"#fff",
          scrim:"rgba(20,18,16,0.45)"},
   dark: {bg:"#1A1815",card:"#232019",ink:"#EDE8E0",soft:"#A8A29A",rule:"#3A352E",
-         action:"#5E9E85",accent:"#E2735A",owned:"#B79BE0",muted:"#6A645C",
+         action:"#5E9E85",accent:"#E2735A",title:"#A13823",owned:"#B79BE0",muted:"#6A645C",
          drawer:"#2A2620",body:"#D6D0C6",dim:"#201D18",panel:"#262219",
          warnBg:"#3A2E14",warnEdge:"#C79A3E",warnInk:"#F0D9A4",
          okBg:"#16302A",okEdge:"#4E9B80",okInk:"#A6DCC6",
@@ -10122,8 +10121,7 @@ const keptPeriodSaid=(id,r)=>({id,failed:false,text:say(W.relabelledKept,{period
 function Toolbar({ui,theme,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
   const{C,sBtn,pBtn}=ui;
   return(<>
-        <div style={{fontSize:10,letterSpacing:"0.18em",textTransform:"uppercase",color:C.soft,marginBottom:4}}>{W.appName}</div>
-        <h1 style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:36,lineHeight:1,fontWeight:500,margin:0,letterSpacing:"-0.02em"}}>{W.headline}<span style={{color:C.accent}}>{W.headlineEnd}</span></h1>
+        <h1 style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:36,lineHeight:1,fontWeight:500,margin:0,letterSpacing:"-0.02em"}}>{W.headline}<span style={{color:C.title}}>{W.headlineEnd}</span></h1>
         <div style={{marginTop:14,display:"flex",flexWrap:"wrap",gap:5,alignItems:"center"}}>
           {/* Load and Import (her decision): Load opens a ledger file; Import brings in a
               sweep CSV as cards. */}
