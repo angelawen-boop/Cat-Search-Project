@@ -1,11 +1,11 @@
 //@ The title, toolbar and Save panel, the status lines and banners, the diagnostic box, the sweep-log line and the counts and search row.
 //@piece Toolbar
 
-// The title and the toolbar: Load, Save, the theme switch and Import.
-function Toolbar({ui,theme,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
-  const{C,sBtn,pBtn}=ui;
+// The toolbar: Load, Save, the theme switch and Import (Import on the front only: her design). The title is
+// TitleRow (screens/library.jsx), which stays still while the page under it turns.
+function Toolbar({ui,theme,side,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
+  const{sBtn,pBtn}=ui;
   return(<>
-        <h1 style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:36,lineHeight:1,fontWeight:500,margin:0,letterSpacing:"-0.02em"}}>{W.headline}<span style={{color:C.title}}>{W.headlineEnd}</span></h1>
         <div style={{marginTop:14,display:"flex",flexWrap:"wrap",gap:5,alignItems:"center"}}>
           {/* Load and Import (her decision): Load opens a ledger file; Import brings in a
               sweep CSV as cards. */}
@@ -16,7 +16,7 @@ function Toolbar({ui,theme,hasLedger,fileRef,refreshFileRef,requestImport,handle
               work. Says what it will DO, not what is currently on. */}
           <button onClick={toggleTheme} title={theme==="dark"?W.switchToLight:W.switchToDark}
             style={{...sBtn,marginLeft:"auto",padding:"5px 9px"}}>{theme==="dark"?W.lightButton:W.darkButton}</button>
-          <button onClick={openImportChoice} style={sBtn}>{W.importButton}</button>
+          {side!=="back"&&<button onClick={openImportChoice} style={sBtn}>{W.importButton}</button>}
           <input ref={refreshFileRef} type="file" accept=".csv,text/csv" onChange={handleRefreshFile} style={{display:"none"}}/>
         </div>
   </>);

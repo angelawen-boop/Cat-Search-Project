@@ -11,4 +11,4 @@ const APP_VERSION = "62";
 //@piece APP_VERSION_DATE
 
 // Not words: the date of this version.
-const APP_VERSION_DATE = "28 Nov 2026";
+const APP_VERSION_DATE = "7 Dec 2026";

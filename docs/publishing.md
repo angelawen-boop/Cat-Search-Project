@@ -27,7 +27,8 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62 in her app** — the title is "Art Watch" alone, in the big lettering (the "Before it goes out of print"
+**Live: 62 in her app** — the Library (`docs/library.md`): the shelf icon beside the title turns the page over to the
+books she owns; Acquired on a card opens the purchase form. Before it, at the same number, the title is "Art Watch" alone, in the big lettering (the "Before it goes out of print"
 heading and the small name above it gone); "Watch" in the light-mode red, the same in dark mode (her ask; `title` in the palettes).
 
 **61.3** — Cheim & Read's titles lose the hidden joining marks its pages carry: "Louise Bourgeois:

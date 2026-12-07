@@ -1,6 +1,6 @@
 # Library — purchase tracking
 
-**Her design, being shaped on a mockup; not built in the app.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
+**Live in her app at 62 (7 Dec 2026), built from the mockup she approved.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
 (source `docs/library_mockup/`: `index.html`, `data.json` — her 15 Acquired cards and five Wanted ones, read from her cloud
 ledger — and `covers/`). Earlier Library designs were dropped (her decision): start from this doc, not git history.
 
@@ -61,20 +61,22 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 - **Left out for now (her decision):** books with no exhibition in Art Watch — to avoid it becoming her whole library;
   she looks again once her exhibition-linked books are in.
 
-## Words on screen awaiting her yes
+## As built (62)
 
-Grid, List, Period, Bought, Price, Exhibition, Book, Bought, Close, Edit, Change cover, Edition, + Add,
-Title, Publisher, ISBN, Language, Binding, Hardcover, Paperback, Condition, New, Used, From, Book $, Postage $,
-"Total $…", Save, Cancel, Add another book, "That ISBN isn't a valid ISBN.", "The book needs a title."
+- **Code:** `app/ledger/library.jsx` (the books, seeding, shelf sort, store of covers), `app/screens/use_library.jsx` (the
+  turn, the form, Acquired on a card), `app/screens/library.jsx` (the shelf and the book card). Every word is on the words
+  list; she approved the mockup's words as the set to build.
+- **Purchases are part of the ledger** (her decision): the document's `books`, in her Export file and every Cloud Save; the
+  safety-snapshot comparison counts them. Never covers.
+- **Seeding:** a ledger with no `books` (every file and cloud copy from before 62) gets one book per Acquired card on
+  Load, from the card's catalogue, id `b-<card id>`.
+- **Covers she already owned (her decision: into the store):** the session that built the mockup fetched them once from
+  the ISBNs (Open Library, Amazon's image server); two of her books had none (Venice's Canaletto, Fra Angelico). They are
+  copied into the store by the page itself the first time the Library opens (`COVER_SEED`, `coversSeedMissing`), only for
+  a book on her shelf with no cover yet, never by a read-only copy — copying them by hand corrupted one. **Drop
+  `COVER_SEED` at a later build** once her store holds them (read the `covers` collection).
+- **In-app editing of purchase details:** her yes; the rejected in-app field editing is for exhibition data only.
 
-## Not yet discussed — before building
+## Not yet discussed
 
-- **Data safety:** purchases and her covers are hers and derivable from nothing, so they live with the ledger (her file
-  and the cloud saves, CLAUDE.md §5.1); a sweep Import never touches them; the safety-snapshot comparison counts them.
-  Each needs a fixture.
-- **Covers in the app:** a page cannot load a picture from another site, so a cover must be saved into the page's store
-  (one per document; limits in `docs/scalability.md`) — by a session that fetches it, or by her photo. A Claude call
-  fetching the cover is dropped (her decision). Free cover sources are thin for exhibition catalogues and return placeholder
-  "no image" pictures, which must be rejected; the mockup's covers came from Open Library and Amazon's image server.
-- **In-app field editing** is on the rejected list (CLAUDE.md §4.2) for exhibition data; purchase data has no source but
-  her — confirm the decision does not cover it.
+- Books with no exhibition in Art Watch (left out for now, above).

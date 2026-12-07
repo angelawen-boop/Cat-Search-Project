@@ -295,12 +295,10 @@ she had the lock bypassed (her decision): the two venue-order tests' fingerprint
 for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_by_link.js`, `add_by_page.js` and
 `add_by_paste.js` at 60.4 (short labelling waits, as the period tests have).
 
-#### 2.2.20 Library (purchase tracking) — mockup, her review
+#### 2.2.20 Library (purchase tracking) — live at 62, her use confirms
 
-Her design: the page under the title turns over to a Library of the books she owns — Grid and List, sorted by Period,
-Bought or Price, one book card with Edit in place. Mockup on her ledger's books, design, words awaiting her yes and
-what is not yet discussed: `docs/library.md` — read it before any Library work. **OPEN:** her next review.
-Nothing built in the app until she says.
+Her design, as built, and what is left: `docs/library.md` — read it before any Library work. **OPEN:** once her store
+holds the seeded covers, drop `COVER_SEED` at the next build (`docs/library.md`, "As built").
 
 #### 2.2.6 Tests that failed — recorded, not investigated
 
@@ -313,6 +311,10 @@ seconds kept). If one still fails when run alone, record it here — that is a r
 **OPEN — two locked tests check the Closing Window's old form, so fail since her asks at 61.1–61.2:** `recheck_shop.js`
 BN-002 types out the old chip words; `catalogue_lookup.js` C-157 expects a show closed under 3 months to be outside the
 window. Updating either needs a proof or her yes to re-record it unproven (as for Budapest).
+
+**OPEN — `cloud_app.js` CA-002b and CA-006d fail since the Library (62):** her test ledger has an Acquired card, so Load
+seeds a book and the cloud copy then differs from a file saved before 62 — the expected effect of seeding
+(`docs/library.md`, "As built"), not a fault seen. Updating the checks needs a proof or her yes to re-record unproven.
 
 **OPEN — the live shop checks miss at four venues** (`shop_check.js`: Berlin, the Albertina, the Belvedere;
 `gallery_shop_check.js`: White Cube), the same under the code before the price rule (the same live replies read by
