@@ -1,6 +1,6 @@
 # Library — purchase tracking
 
-**Live in her app at 62.6 (7 Dec 2026), built from the mockup she approved; covers as picture files since 62.2.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
+**Live in her app at 62.7 (7 Dec 2026), built from the mockup she approved; covers as picture files since 62.2.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
 (source `docs/library_mockup/`: `index.html`, `data.json` — her 15 Acquired cards and five Wanted ones, read from her cloud
 ledger — and `covers/`). Earlier Library designs were dropped (her decision): start from this doc, not git history.
 
@@ -81,16 +81,24 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   (declared first — itself a republish — then the build published).
 - **In-app editing of purchase details:** her yes; the rejected in-app field editing is for exhibition data only.
 
-## Go to the exhibition, and shop links on owned cards (62.5–62.6)
+## Go to the exhibition and back, and shop links on owned cards (62.5–62.7)
 
 - **Go to the exhibition (her design):** an arrow going into a card (her pick, "C", of four tried on the mockup
   https://claude.ai/artifact/Wb6xwADgyvji6DU6U5xoef) at the right of the book card's Exhibition section, its foot on
-  the title's first line (its drawn foot, line included, exactly on the baseline since 62.6); the title wraps beside it; venue and run each on their own line. Tapped: the card closes, a
+  the title's first line, centred on its capitals (her ask, 62.7: set on the baseline it looked raised); the title wraps beside it; venue and run each on their own line. Tapped: the card closes, a
   filter hiding the exhibition is cleared, the list is drawn down to it, the page turns and lands with its card second on
   the screen, the card before it at the top (her ask, 62.6; a tall card before it gives way so the card is never below
   the middle; first in the list, it is at the top), outlined briefly in the app's green. The card's place is measured with the page laid flat: measured
   mid-turn it landed in the wrong place (the mockup's fault, fixed before the app). `goToExhibition` (App),
   `turn(land)` (`use_library.jsx`), `drawThrough` (`use_list_drawing.jsx`), `GoIcon`.
+- **Back to the book (her design, 62.7):** the same arrow, same size, on an owned card that has a book on the shelf, at
+  the right of the Want-the-catalogue row (Catalogue keeps its place: beside the arrow it sits in a box taking the rest
+  of its line). Tapped: the shelf turns up in Grid, by Bought, newest first; a theme chip hiding the book is turned
+  off; it lands with the book's row second on the screen and outlines that one book, a little outside its cover and
+  title: the book the catalogue search found, or, with none, the first she added (her decision — two books of one show
+  bought far apart cannot both be outlined on one screen). `goToBook`, `goShelf`, `shelfIds`.
+- **Period sort keeps one exhibition's books side by side** (her ask, 62.7; `shelfBooks`). Bought and Price keep each
+  book in its own place.
 - **Owned cards keep every buy link (her ask):** an Acquired card shows the same links (Amazon, AbeBooks…) as an
   unbought one, to watch the price.
 - **The shelf's theme chips** are only the themes her books have, plus Ex-themes always (her ask); a chip that is on

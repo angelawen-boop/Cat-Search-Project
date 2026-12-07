@@ -28,9 +28,13 @@ const TICK=C=><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke
 const CHEVRON=(C,open)=><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={C.soft} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",transition:"transform 120ms ease",transform:open?"rotate(180deg)":"none"}}><path d="M2 3.5l3 3 3-3"/></svg>;
 //@piece GoIcon
 
-// The arrow to a book's exhibition card: an arrow going into a card (her pick, "C"). Cropped to its drawn edge, line
-// included, so its foot sits exactly on the line it is set on.
-const GoIcon=()=><svg width="18" height="13.125" viewBox="0 3.25 24 17.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none"}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
+// The arrow between a book and its exhibition card: an arrow going into a card (her pick, "C"), the same size on both
+// sides. Cropped to its drawn edge, line included; `style` places it.
+const GoIcon=({style})=><svg width="18" height="13.125" viewBox="0 3.25 24 17.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none",...style}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
+//@piece CAP_CENTRE
+
+// Not words: lowers the 13.125px arrow, set on a line, so its middle meets the middle of the line's capitals.
+const CAP_CENTRE="translateY(calc((13.125px - 1cap) / 2))";
 //@piece DOT
 
 // The separator between facts on one line: a small, light middle dot (her decision).
@@ -75,7 +79,7 @@ function LibraryShelf({ui,lib}){
     {!shelf.length?<div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,padding:18,fontSize:12.5,color:C.soft}}>{W.nothingMatches}</div>
     :view==="grid"?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(98px,1fr))",gap:"18px 14px"}}>
       {shelf.map((x,i)=><React.Fragment key={x.b.id}>{div(x,i)}
-        <button onClick={()=>lib.openBook(x.b.id)} style={{background:"none",border:"none",padding:0,cursor:"pointer",color:C.ink,textAlign:"left",display:"flex",flexDirection:"column",gap:6}}>
+        <button data-book-id={x.b.id} onClick={()=>lib.openBook(x.b.id)} style={{background:"none",border:"none",padding:0,cursor:"pointer",color:C.ink,textAlign:"left",display:"flex",flexDirection:"column",gap:6}}>
           <div style={{aspectRatio:"5/7",display:"flex",alignItems:"center",justifyContent:"center",width:"100%"}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title}/></div>
           <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:12,lineHeight:1.25,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{x.b.title}</div>
         </button></React.Fragment>)}</div>
@@ -142,8 +146,9 @@ function BookBox({ui,lib,goToExhibition}){
           <button onClick={lib.editBook} style={{...pBtn,alignSelf:"flex-end"}}>{W.bookEdit}</button>
         </div>
       </div>
-      {/* The exhibition's title wraps beside the arrow to its card, the arrow's foot on the title's first line
-          (her pick, "C"); venue and run each on their own line. */}
+      {/* The exhibition's title wraps beside the arrow to its card, the arrow centred on the capitals of the title's
+          first line (her ask): set on the line, then lowered by half of what it stands above the capitals. Venue and
+          run each on their own line. */}
       <div style={sec}><span style={lab}>{W.bookExhibition}</span><div style={sv}>
         <div style={{display:"flex",gap:12,alignItems:"baseline"}}>
           <div style={{flex:1,minWidth:0}}>
@@ -151,7 +156,7 @@ function BookBox({ui,lib,goToExhibition}){
             {(MU[r.museumId]||{}).card&&<div>{MU[r.museumId].card}</div>}
             {bookRun(r)&&<div>{bookRun(r)}</div>}
           </div>
-          <button onClick={()=>goToExhibition(r.id)} aria-label={W.goToExhibition} title={W.goToExhibition} style={{flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"0 2px",margin:"0 -2px 0 0",color:C.action}}><GoIcon/></button>
+          <button onClick={()=>goToExhibition(r.id)} aria-label={W.goToExhibition} title={W.goToExhibition} style={{flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"0 2px",margin:"0 -2px 0 0",color:C.action,fontFamily:"'Fraunces',Georgia,serif",fontSize:14}}><GoIcon style={{transform:CAP_CENTRE}}/></button>
         </div>
         <button onClick={lib.addAnother} style={{display:"block",margin:"6px 0 0 auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>{W.addAnotherBook}</button>
       </div></div>

@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "62.6";
+const APP_VERSION = "62.7";
 // Not words: the date of this version.
 const APP_VERSION_DATE = "7 Dec 2026";
 
@@ -1642,6 +1642,7 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   addAnotherBook:"Add another book",
   bookShipped:"{total} total",
   goToExhibition:"Go to exhibition",
+  goToBook:"Go to book",
   bookFrom:"from {date}",
   condUsed:"Used",
   condNew:"new",
@@ -9707,7 +9708,7 @@ function DigitalLink({r,C,lnk}){
 // ONE LEDGER CARD. Memoised: a mark redraws only the card it changed, so every prop
 // must keep its identity between renders (act, chip, pBtn, lnk, TH are held stable in App;
 // a venue's MU entry is replaced, never edited, so `mu` changes when its shop does).
-const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,rechecking,lookLabel,said,relabelling,digitalOpen,C,TH,chip,pBtn,lnk,act}){
+const LedgerCard=React.memo(function LedgerCard({r,mu,onShelf,goShelf,isOpen,isBusy,busy,rechecking,lookLabel,said,relabelling,digitalOpen,C,TH,chip,pBtn,lnk,act}){
   const t=tierFor(r),tier=TH[t],mo=moSince(r.endDate),noCat=r.looked&&r.hasCatalogue==="no",isAcq=r.acquiring==="acquired",dismissed=!r.interested;
   const searchingLabel=lookLabel||W.searching;
   // Two buttons share one busy row; only the one pressed shows progress.
@@ -9773,9 +9774,14 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
           <button onClick={()=>act("setAcq",r.id,"yes")} style={chip(r.acquiring==="yes")}>{W.yes}</button>
           <button onClick={()=>act("setAcq",r.id,"no")} style={chip(r.acquiring==="no")}>{W.no}</button>
           <button onClick={()=>act("setAcq",r.id,"acquired")} style={chip(r.acquiring==="acquired")}>{W.acquired}</button>
-          <button onClick={()=>act("toggleOpen",r.id)} style={{marginLeft:"auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>
+          {/* An owned card's arrow to its book on the shelf (her design), at the row's right; Catalogue keeps its place. */}
+          {isAcq&&onShelf&&<button onClick={()=>goShelf(r.id)} aria-label={W.goToBook} title={W.goToBook} style={{marginLeft:"auto",flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"4px 2px",color:C.action}}><GoIcon/></button>}
+          {(()=>{ const btn=<button onClick={()=>act("toggleOpen",r.id)} style={{marginLeft:"auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>
             {isOpen?W.hide:(r.looked&&r.hasCatalogue==="yes")?W.catalogueFound+(r.digitalUrl?W.plusDigital:""):(r.looked&&r.hasCatalogue==="no")?(r.digitalUrl?W.catalogueNoneDigitalOnly:W.catalogueNone):W.catalogue}
-          </button>
+          </button>;
+            // Beside the arrow, Catalogue sits in a box that takes the rest of its line, so it stays at the right
+            // whether it shares the arrow's line or drops below it.
+            return isAcq&&onShelf?<div style={{flex:"1 0 auto",display:"flex"}}>{btn}</div>:btn; })()}
         </div>
       </div>
       {isOpen&&(
@@ -10468,7 +10474,7 @@ function ShowingRow({ui,filters,toggleWatchedOnly,toggleDismissedOnly,toggleLabe
   );
 }
 // The list of cards: the empty state, the period and band dividers, each card (and the Buy next drag wrapper) and the "more" marker.
-function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,cardState,dragOn,drag,startDrag,cardAct,moreRef}){
+function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,cardState,dragOn,drag,startDrag,cardAct,moreRef,shelfIds,goShelf}){
   const{C,TH,chip,pBtn,lnk}=ui;
   const{sortBy,pinTouched,refreshTouched}=sort;
   const{busyId,busy,rechecking,lookLabel,recheckSaid,relabelId,digitalBox,openCards}=cardState;
@@ -10498,7 +10504,7 @@ function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,
           if(bandMode){const b=bandOf(r);const pb=i>0?bandOf(view[i-1]):null;if(b!==pb)header=bandDivider(BAND_LABEL[b]||"");}
           const lead=brk||header;
           const isBusy=busyId===r.id;
-          const card=<LedgerCard r={r} mu={MU[r.museumId]} isOpen={!!openCards[r.id]} isBusy={isBusy} busy={busy} rechecking={isBusy&&rechecking} lookLabel={isBusy?lookLabel:null}
+          const card=<LedgerCard r={r} mu={MU[r.museumId]} onShelf={shelfIds.has(r.id)} goShelf={goShelf} isOpen={!!openCards[r.id]} isBusy={isBusy} busy={busy} rechecking={isBusy&&rechecking} lookLabel={isBusy?lookLabel:null}
               said={recheckSaid&&recheckSaid.id===r.id?recheckSaid:null} relabelling={relabelId===r.id} digitalOpen={digitalBox===r.id} C={C} TH={TH} chip={chip} pBtn={pBtn} lnk={lnk} act={cardAct}/>;
           // The venue scrubber's mark: a venue's first card, wrapped so the scrubber can find and jump to it.
           if(venueScrub&&(i===0||view[i-1].museumId!==r.museumId))return <React.Fragment key={r.id}>{lead}<div data-period={venueScrubKey(r.museumId)}>{card}</div></React.Fragment>;
@@ -12203,6 +12209,12 @@ export default function App(){
   useEffect(()=>{ if(!goEx)return; const i=view.findIndex(r=>r.id===goEx);
     if(i>=drawLimit){ drawThrough(i); return; }
     setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit]);
+  // The way back (her design): an owned card's arrow turns to its book on the shelf. The cards on the shelf, and the
+  // arrow's action held still so the cards need not redraw.
+  const shelfIds=useMemo(()=>new Set(books.filter(b=>!b.hidden).map(b=>b.rowId)),[books]);
+  const libNow=useRef(lib); libNow.current=lib;
+  const themeNow=useRef(theme); themeNow.current=theme;
+  const goShelf=useCallback(id=>libNow.current.goToBook(id,PALETTES[themeNow.current].action),[]);
 
   const counts=useMemo(()=>listCounts(rows),[rows]);
 
@@ -12266,7 +12278,7 @@ export default function App(){
         <ShowingRow ui={ui} filters={filters} toggleWatchedOnly={toggleWatchedOnly} toggleDismissedOnly={toggleDismissedOnly} toggleLabelledOnly={toggleLabelledOnly} toggleShowAll={toggleShowAll} clearFilters={clearFilters}/>
       </div>
 
-      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef}/>
+      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef} shelfIds={shelfIds} goShelf={goShelf}/>
       <ToolsRow ui={ui} requestReset={requestReset} labelLedger={labelLedger} toggleResetCards={toggleResetCards} toggleCloudSaves={toggleCloudSaves} toggleQuarantine={toggleQuarantine}/>
       <CloudSaves ui={ui} showSnaps={showSnaps} snaps={snaps} snapWhy={snapWhy} snapBusy={snapBusy} downloadSnapshot={downloadSnapshot} requestRollback={requestRollback}/>
       <ResetAndQuarantine ui={ui} rows={rows} showIgnored={showIgnored} ignored={ignored} ignoredByVenue={ignoredByVenue} quarWhy={quarWhy} showResetCards={showResetCards} resetQuery={resetQuery} typeResetQuery={typeResetQuery} askResetCard={askResetCard} releaseFromQuarantine={releaseFromQuarantine}/>
@@ -12394,7 +12406,8 @@ function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
   const dir=rev?-1:1;
   if(sort==="price")b.sort((x,y)=>{ const a=bookTotal(x.b),c=bookTotal(y.b); return (a===null)-(c===null)||dir*((a||0)-(c||0))||byTitle(x,y); });
   else if(sort==="period")b.sort((x,y)=>{ const a=PERIOD_RANK[periodOf(x.r,byArtist)],c=PERIOD_RANK[periodOf(y.r,byArtist)];
-    return dir*((a===undefined?999:a)-(c===undefined?999:c))||dir*String(x.r.startDate||"").localeCompare(String(y.r.startDate||""))||byTitle(x,y); });
+    return dir*((a===undefined?999:a)-(c===undefined?999:c))||dir*String(x.r.startDate||"").localeCompare(String(y.r.startDate||""))
+      ||String(x.b.rowId).localeCompare(String(y.b.rowId))||byTitle(x,y); });   // one exhibition's books side by side (her ask)
   else b.sort((x,y)=>(!x.b.date)-(!y.b.date)||dir*String(y.b.date||"").localeCompare(String(x.b.date||""))||byTitle(x,y));
   return b;
 }
@@ -12477,9 +12490,11 @@ function TitleRow({ui,side,turn}){
 // The small tick beside a chosen word or edition (never solid black: her decision).
 const TICK=C=><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke={C.action} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",display:"block"}}><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>;
 const CHEVRON=(C,open)=><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={C.soft} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",transition:"transform 120ms ease",transform:open?"rotate(180deg)":"none"}}><path d="M2 3.5l3 3 3-3"/></svg>;
-// The arrow to a book's exhibition card: an arrow going into a card (her pick, "C"). Cropped to its drawn edge, line
-// included, so its foot sits exactly on the line it is set on.
-const GoIcon=()=><svg width="18" height="13.125" viewBox="0 3.25 24 17.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none"}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
+// The arrow between a book and its exhibition card: an arrow going into a card (her pick, "C"), the same size on both
+// sides. Cropped to its drawn edge, line included; `style` places it.
+const GoIcon=({style})=><svg width="18" height="13.125" viewBox="0 3.25 24 17.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none",...style}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
+// Not words: lowers the 13.125px arrow, set on a line, so its middle meets the middle of the line's capitals.
+const CAP_CENTRE="translateY(calc((13.125px - 1cap) / 2))";
 // The separator between facts on one line: a small, light middle dot (her decision).
 const DOT=C=><span style={{color:C.soft,padding:"0 .4em",fontWeight:400}}>{"·"}</span>;
 // Facts on one line, the light dot between them; nothing for a missing one.
@@ -12514,7 +12529,7 @@ function LibraryShelf({ui,lib}){
     {!shelf.length?<div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,padding:18,fontSize:12.5,color:C.soft}}>{W.nothingMatches}</div>
     :view==="grid"?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(98px,1fr))",gap:"18px 14px"}}>
       {shelf.map((x,i)=><React.Fragment key={x.b.id}>{div(x,i)}
-        <button onClick={()=>lib.openBook(x.b.id)} style={{background:"none",border:"none",padding:0,cursor:"pointer",color:C.ink,textAlign:"left",display:"flex",flexDirection:"column",gap:6}}>
+        <button data-book-id={x.b.id} onClick={()=>lib.openBook(x.b.id)} style={{background:"none",border:"none",padding:0,cursor:"pointer",color:C.ink,textAlign:"left",display:"flex",flexDirection:"column",gap:6}}>
           <div style={{aspectRatio:"5/7",display:"flex",alignItems:"center",justifyContent:"center",width:"100%"}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title}/></div>
           <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:12,lineHeight:1.25,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{x.b.title}</div>
         </button></React.Fragment>)}</div>
@@ -12577,8 +12592,9 @@ function BookBox({ui,lib,goToExhibition}){
           <button onClick={lib.editBook} style={{...pBtn,alignSelf:"flex-end"}}>{W.bookEdit}</button>
         </div>
       </div>
-      {/* The exhibition's title wraps beside the arrow to its card, the arrow's foot on the title's first line
-          (her pick, "C"); venue and run each on their own line. */}
+      {/* The exhibition's title wraps beside the arrow to its card, the arrow centred on the capitals of the title's
+          first line (her ask): set on the line, then lowered by half of what it stands above the capitals. Venue and
+          run each on their own line. */}
       <div style={sec}><span style={lab}>{W.bookExhibition}</span><div style={sv}>
         <div style={{display:"flex",gap:12,alignItems:"baseline"}}>
           <div style={{flex:1,minWidth:0}}>
@@ -12586,7 +12602,7 @@ function BookBox({ui,lib,goToExhibition}){
             {(MU[r.museumId]||{}).card&&<div>{MU[r.museumId].card}</div>}
             {bookRun(r)&&<div>{bookRun(r)}</div>}
           </div>
-          <button onClick={()=>goToExhibition(r.id)} aria-label={W.goToExhibition} title={W.goToExhibition} style={{flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"0 2px",margin:"0 -2px 0 0",color:C.action}}><GoIcon/></button>
+          <button onClick={()=>goToExhibition(r.id)} aria-label={W.goToExhibition} title={W.goToExhibition} style={{flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"0 2px",margin:"0 -2px 0 0",color:C.action,fontFamily:"'Fraunces',Georgia,serif",fontSize:14}}><GoIcon style={{transform:CAP_CENTRE}}/></button>
         </div>
         <button onClick={lib.addAnother} style={{display:"block",margin:"6px 0 0 auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>{W.addAnotherBook}</button>
       </div></div>
@@ -12678,10 +12694,10 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
   // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
-  // `land` (a card's id, from a book's arrow): the front opens with that card second on the screen, the card before it
-  // at the top (her ask; first in the list, it is at the top), and marks it briefly in `ink`; a tall card before it
-  // gives way, so the card is never below the middle. Places are measured with the side laid flat: measured mid-turn
-  // they came out wrong.
+  // `land` (a card's or a book's id, from an arrow): the side opens with it second on the screen, the card or row of
+  // covers before it at the top (her ask; first, it is at the top), and marks it briefly in `ink`; a tall card before
+  // it gives way, so it is never below the middle. Places are measured with the side laid flat: measured mid-turn they
+  // came out wrong.
   const scrollAt=useRef({front:0,back:0});
   const stageRef=useRef(null), sideRef=useRef(null), turning=useRef(false);
   function turn(land,ink){
@@ -12690,14 +12706,18 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     scrollAt.current[side]=window.scrollY;
     let hit=null;
     const place=()=>{ let y=scrollAt.current[to]||0;
-      const el=land&&to==="front"?document.querySelector("[data-ex-id=\""+CSS.escape(land)+"\"]"):null;
+      const key=to==="front"?"data-ex-id":"data-book-id";
+      const el=land?document.querySelector("["+key+"=\""+CSS.escape(land)+"\"]"):null;
       if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
-        const cards=[...document.querySelectorAll("[data-ex-id]")], prev=cards[cards.indexOf(el)-1], top=el.getBoundingClientRect().top;
-        y=window.scrollY+(prev?Math.max(prev.getBoundingClientRect().top,top-window.innerHeight/2):top)-8;
+        const top=el.getBoundingClientRect().top, above=[...document.querySelectorAll("["+key+"]")].map(x=>x.getBoundingClientRect().top).filter(v=>v<top-1);
+        y=window.scrollY+(above.length?Math.max(Math.max(...above),top-window.innerHeight/2):top)-8;
         if(sd)sd.style.transform=t; hit=el; }
       window.scrollTo(0,y); };
-    const mark=()=>{ const el=hit; if(!el)return; el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink;
-      setTimeout(()=>{ el.style.boxShadow=""; },1600); };
+    // A card is outlined at its edge; a book's cover and title a little outside theirs.
+    const mark=()=>{ const el=hit; if(!el)return;
+      if(to==="front"){ el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink; setTimeout(()=>{ el.style.boxShadow=""; },1600); return; }
+      el.style.transition=MARK_FADE_BOOK; el.style.outlineOffset="4px"; el.style.outline=MARK_LINE+ink;
+      setTimeout(()=>{ el.style.outlineColor="transparent"; setTimeout(()=>{ el.style.outline=""; },650); },1600); };
     const swap=()=>{ setSide(to); requestAnimationFrame(()=>{ place(); mark(); }); };
     let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
     if(reduce||!st||!sd){ swap(); return; }
@@ -12711,6 +12731,17 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
         sd.style.transition=TURN_OUT; sd.style.transform="rotateY(0deg)";
         setTimeout(()=>{ sd.style.transition=""; sd.style.transform=""; st.style.perspective=""; st.style.overflow=""; turning.current=false; mark(); },260); });
     },250);
+  }
+
+  // An exhibition card's arrow (her design): the shelf in Grid, by Bought, newest first; a theme chip hiding the book
+  // turned off; it lands on the book the catalogue search found, or, with none, the first she added (her decision).
+  function goToBook(rowId,ink){
+    const mine=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!mine.length||side!=="front")return;
+    const b=mine.find(x=>!x.extra)||[...mine].sort((x,y)=>String(x.addedAt||"").localeCompare(String(y.addedAt||"")))[0];
+    const r=rowsById.get(rowId);
+    setView("grid"); setSort("bought"); setRev(false);
+    if(themeF.size&&r&&!themeMatch(r,themeF))setThemeF(new Set());
+    turn(b.id,ink);
   }
 
   // Grid opens sorted by Bought, newest first; List by Period, oldest first (her decision).
@@ -12800,7 +12831,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   }
   return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,shelfThemes,rowsById,M,books,
     pickView,pickSort,toggleTheme,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
-    saveBook,cancelEdit,deleteBook,acquiredTap};
+    saveBook,cancelEdit,deleteBook,acquiredTap,goToBook};
 }
 // Not words: the turn's CSS timings.
-const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out", MARK_FADE="box-shadow 600ms ease";
+const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out", MARK_FADE="box-shadow 600ms ease", MARK_FADE_BOOK="outline-color 600ms ease", MARK_LINE="2px solid ";

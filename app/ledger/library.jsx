@@ -138,7 +138,8 @@ function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
   const dir=rev?-1:1;
   if(sort==="price")b.sort((x,y)=>{ const a=bookTotal(x.b),c=bookTotal(y.b); return (a===null)-(c===null)||dir*((a||0)-(c||0))||byTitle(x,y); });
   else if(sort==="period")b.sort((x,y)=>{ const a=PERIOD_RANK[periodOf(x.r,byArtist)],c=PERIOD_RANK[periodOf(y.r,byArtist)];
-    return dir*((a===undefined?999:a)-(c===undefined?999:c))||dir*String(x.r.startDate||"").localeCompare(String(y.r.startDate||""))||byTitle(x,y); });
+    return dir*((a===undefined?999:a)-(c===undefined?999:c))||dir*String(x.r.startDate||"").localeCompare(String(y.r.startDate||""))
+      ||String(x.b.rowId).localeCompare(String(y.b.rowId))||byTitle(x,y); });   // one exhibition's books side by side (her ask)
   else b.sort((x,y)=>(!x.b.date)-(!y.b.date)||dir*String(y.b.date||"").localeCompare(String(x.b.date||""))||byTitle(x,y));
   return b;
 }

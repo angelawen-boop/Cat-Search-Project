@@ -295,10 +295,10 @@ she had the lock bypassed (her decision): the two venue-order tests' fingerprint
 for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_by_link.js`, `add_by_page.js` and
 `add_by_paste.js` at 60.4 (short labelling waits, as the period tests have).
 
-#### 2.2.20 Library (purchase tracking) — live at 62.6, her use confirms
+#### 2.2.20 Library (purchase tracking) — live at 62.7, her use confirms
 
 Her design, as built, and what is left: `docs/library.md` — read it before any Library work.
-**Live at 62.6, her use confirms:** a shelf book's arrow to its exhibition card (landing it second on the screen), owned cards keeping every buy link,
+**Live at 62.7, her use confirms:** the arrow between a shelf book and its exhibition card, both ways (landing second on the screen); the Period sort keeping one show's books together; owned cards keeping every buy link,
 "$… total", the shelf's theme chips only for her books' themes (`docs/library.md`). Covers are real picture
 files since 62.2; the covers held as text move to files at her first Library opening on 62.2 (`docs/library.md`).
 
@@ -554,7 +554,7 @@ bot-blocked, so Pages and Paste only) is a fact about that venue, never a limit 
 > cover pictures, as files). A publish restating `capabilities` must restate all five; omitting it carries them
 > forward. **Renaming the connector means restating them.**
 
-**Live: 62.6 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
+**Live: 62.7 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
 `docs/publishing.md`, "What is live now".
 
 #### The mental model, load-bearing

@@ -29,10 +29,10 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
   // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
-  // `land` (a card's id, from a book's arrow): the front opens with that card second on the screen, the card before it
-  // at the top (her ask; first in the list, it is at the top), and marks it briefly in `ink`; a tall card before it
-  // gives way, so the card is never below the middle. Places are measured with the side laid flat: measured mid-turn
-  // they came out wrong.
+  // `land` (a card's or a book's id, from an arrow): the side opens with it second on the screen, the card or row of
+  // covers before it at the top (her ask; first, it is at the top), and marks it briefly in `ink`; a tall card before
+  // it gives way, so it is never below the middle. Places are measured with the side laid flat: measured mid-turn they
+  // came out wrong.
   const scrollAt=useRef({front:0,back:0});
   const stageRef=useRef(null), sideRef=useRef(null), turning=useRef(false);
   function turn(land,ink){
@@ -41,14 +41,18 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     scrollAt.current[side]=window.scrollY;
     let hit=null;
     const place=()=>{ let y=scrollAt.current[to]||0;
-      const el=land&&to==="front"?document.querySelector("[data-ex-id=\""+CSS.escape(land)+"\"]"):null;
+      const key=to==="front"?"data-ex-id":"data-book-id";
+      const el=land?document.querySelector("["+key+"=\""+CSS.escape(land)+"\"]"):null;
       if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
-        const cards=[...document.querySelectorAll("[data-ex-id]")], prev=cards[cards.indexOf(el)-1], top=el.getBoundingClientRect().top;
-        y=window.scrollY+(prev?Math.max(prev.getBoundingClientRect().top,top-window.innerHeight/2):top)-8;
+        const top=el.getBoundingClientRect().top, above=[...document.querySelectorAll("["+key+"]")].map(x=>x.getBoundingClientRect().top).filter(v=>v<top-1);
+        y=window.scrollY+(above.length?Math.max(Math.max(...above),top-window.innerHeight/2):top)-8;
         if(sd)sd.style.transform=t; hit=el; }
       window.scrollTo(0,y); };
-    const mark=()=>{ const el=hit; if(!el)return; el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink;
-      setTimeout(()=>{ el.style.boxShadow=""; },1600); };
+    // A card is outlined at its edge; a book's cover and title a little outside theirs.
+    const mark=()=>{ const el=hit; if(!el)return;
+      if(to==="front"){ el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink; setTimeout(()=>{ el.style.boxShadow=""; },1600); return; }
+      el.style.transition=MARK_FADE_BOOK; el.style.outlineOffset="4px"; el.style.outline=MARK_LINE+ink;
+      setTimeout(()=>{ el.style.outlineColor="transparent"; setTimeout(()=>{ el.style.outline=""; },650); },1600); };
     const swap=()=>{ setSide(to); requestAnimationFrame(()=>{ place(); mark(); }); };
     let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
     if(reduce||!st||!sd){ swap(); return; }
@@ -62,6 +66,17 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
         sd.style.transition=TURN_OUT; sd.style.transform="rotateY(0deg)";
         setTimeout(()=>{ sd.style.transition=""; sd.style.transform=""; st.style.perspective=""; st.style.overflow=""; turning.current=false; mark(); },260); });
     },250);
+  }
+
+  // An exhibition card's arrow (her design): the shelf in Grid, by Bought, newest first; a theme chip hiding the book
+  // turned off; it lands on the book the catalogue search found, or, with none, the first she added (her decision).
+  function goToBook(rowId,ink){
+    const mine=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!mine.length||side!=="front")return;
+    const b=mine.find(x=>!x.extra)||[...mine].sort((x,y)=>String(x.addedAt||"").localeCompare(String(y.addedAt||"")))[0];
+    const r=rowsById.get(rowId);
+    setView("grid"); setSort("bought"); setRev(false);
+    if(themeF.size&&r&&!themeMatch(r,themeF))setThemeF(new Set());
+    turn(b.id,ink);
   }
 
   // Grid opens sorted by Bought, newest first; List by Period, oldest first (her decision).
@@ -151,9 +166,9 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   }
   return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,shelfThemes,rowsById,M,books,
     pickView,pickSort,toggleTheme,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
-    saveBook,cancelEdit,deleteBook,acquiredTap};
+    saveBook,cancelEdit,deleteBook,acquiredTap,goToBook};
 }
 //@piece TURN_IN,TURN_OUT
 
 // Not words: the turn's CSS timings.
-const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out", MARK_FADE="box-shadow 600ms ease";
+const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out", MARK_FADE="box-shadow 600ms ease", MARK_FADE_BOOK="outline-color 600ms ease", MARK_LINE="2px solid ";
