@@ -101,8 +101,10 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .in:focus{outline:none;border-color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* Book $ and Postage $ narrow, the total on the same line at the right */
-.money{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
-.in.tot{border-color:transparent;background:none;padding-left:0;padding-right:0;text-align:right;color:var(--soft);white-space:nowrap}
+.post{display:flex;gap:8px;align-items:center}
+.post .in{flex:1;min-width:0}
+.post .total{flex:none;margin:0;white-space:nowrap}
+.total{font-size:11px;color:var(--soft);margin-top:4px}
 /* a drop-down: the field opens a short list just under itself */
 .dd{position:relative}
 .dd-b{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;cursor:pointer}
@@ -111,13 +113,13 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .dd-b[aria-expanded="true"] svg{transform:rotate(180deg)}
 .dd-m{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:5;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:3px 0;box-shadow:0 4px 14px rgba(0,0,0,0.22);display:flex;flex-direction:column}
 .dd-o{background:none;border:none;text-align:left;padding:0 8px;height:34px;font-size:12.5px;color:var(--body);cursor:pointer;display:flex;align-items:center;justify-content:space-between}
-.dd-o{justify-content:flex-start;gap:6px}
+.dd-o{gap:6px}
 .dd-o.on{color:var(--ink)}
 .tick{flex:none;display:block}
 .opts{display:flex;flex-direction:column;gap:4px}
 .opt{display:flex;gap:8px;align-items:baseline;text-align:left;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer}
 .opt.on{border-color:var(--action);color:var(--ink)}
-.opt .tick{align-self:center}
+.opt .tick{align-self:center;margin-left:auto}
 .opt .n{white-space:nowrap;flex:none}
 .sugg{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
 .datebox{position:relative}
@@ -305,7 +307,7 @@ function formHtml(){
    '<div class="two"><div class="f"><span class="lab">Binding</span>'+dd("bind",[["Hardcover","Hardcover"],["Paperback","Paperback"]],F.ed.binding)+'</div><div class="f"><span class="lab">Condition</span>'+dd("cond",[["new","New"],["used","Second-hand"]],F.cond)+'</div></div>'+
    '<div class="two"><div class="f"><span class="lab">Bought</span><div class="datebox"><div class="in">'+esc(fd(F.date))+'&nbsp;</div><input type="date" id="f_date" value="'+esc(F.date)+'" aria-label="Bought"></div></div>'+
    '<div class="f"><span class="lab">From</span><input class="in" id="f_from" value="'+esc(F.from)+'" autocomplete="off">'+(sugg.length?'<div class="sugg">'+sugg.map(s=>'<button class="chip" data-seller="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div>':'')+'</div></div>'+
-   '<div class="money"><div class="f"><span class="lab">Book $</span><input class="in" id="f_price" inputmode="decimal" value="'+esc(F.price)+'"></div><div class="f"><span class="lab">Postage $</span><input class="in" id="f_post" inputmode="decimal" value="'+esc(F.post)+'"></div><div class="f"><span class="lab">&nbsp;</span><div class="in tot" id="f_total">'+(formTotal()||'&nbsp;')+'</div></div></div>'+
+   '<div class="two"><div class="f"><span class="lab">Book $</span><input class="in" id="f_price" inputmode="decimal" value="'+esc(F.price)+'"></div><div class="f"><span class="lab">Postage $</span><div class="post"><input class="in" id="f_post" inputmode="decimal" value="'+esc(F.post)+'"><span class="total" id="f_total">'+formTotal()+'</span></div></div></div>'+
    (F.err?'<div class="err">'+esc(F.err)+'</div>':'')+
    '<div class="bar">'+(M.pid?'<button class="rm" data-remove="1">Remove</button>':'')+'<button class="sBtn" data-cancel="1">Cancel</button><button class="pBtn" data-save="1">Save</button></div>';
 }
@@ -354,7 +356,7 @@ function flip(){
 
 document.addEventListener("input",e=>{
   if(!M||M.mode!=="edit")return;
-  if(e.target.id==="f_price"||e.target.id==="f_post"){readForm();document.getElementById("f_total").innerHTML=formTotal()||"&nbsp;";}
+  if(e.target.id==="f_price"||e.target.id==="f_post"){readForm();document.getElementById("f_total").textContent=formTotal();}
   if(e.target.id==="f_from"){readForm();const pos=e.target.selectionStart;drawModal();const n=document.getElementById("f_from");n.focus();n.setSelectionRange(pos,pos);}
   if(e.target.id==="o_isbn"){const d=e.target.value.toUpperCase().replace(/[^0-9X]/g,"").slice(0,13);e.target.value=d.length===13?d.slice(0,3)+"-"+d.slice(3):d;}
   if(e.target.id==="o_title"){readForm();const h=document.querySelector(".box .btitle");if(h)h.textContent=M.F.ed.title||BY[M.F.rowId].title;}

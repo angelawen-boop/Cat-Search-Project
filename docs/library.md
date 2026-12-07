@@ -30,11 +30,11 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   the line that opens Exhibition (done 7 Dec 2026).
 - **Edit turns the card into the form in place.** One form always: Change cover (her photo, shrunk); Edition (the
   versions the catalogue search found, each filling the boxes below, or "+ Add"; the chosen one outlined in the app's
-  green with a small tick, never solid black); Title; ISBN (10 or 13 digits with a valid check digit, shown
+  green with a small tick at the right, never solid black); Title; ISBN (10 or 13 digits with a valid check digit, shown
   `xxx-xxxxxxxxxx`); Publisher and Language on one line; Binding and Condition as two
   drop-downs on one line (real drop-downs: a short list opens just under the field, in the card, never the phone's
-  full pop-up; the chosen word has a small tick beside it, not bold); Bought (shown month first, no arrow) and From (plain box, past sellers offered under it as she
-  types) on one line; Book $ and Postage $ side by side, as wide as the room left, with "Total $…" on the same line at the right once postage is
+  full pop-up; the chosen word has a small tick at the right, not bold); Bought (shown month first, no arrow) and From (plain box, past sellers offered under it as she
+  types) on one line; Book $ and Postage $ on the same two columns as the boxes above, Postage giving up room, with "Total $…" on the same line at the right once postage is
   entered. Save, Cancel, Remove.
 - **Separators:** a small, light middle dot "·" (the `soft` grey) between pieces of information, never commas and never
   the heavy bullet "•". Dates month first ("Jun 14, 2024") in the Library.
