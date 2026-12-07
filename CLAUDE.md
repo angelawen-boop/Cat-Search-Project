@@ -297,8 +297,9 @@ for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_
 
 #### 2.2.20 Library (purchase tracking) — live at 62, her use confirms
 
-Her design, as built, and what is left: `docs/library.md` — read it before any Library work. **OPEN:** once her store
-holds the seeded covers, drop `COVER_SEED` at the next build (`docs/library.md`, "As built").
+Her design, as built, and what is left: `docs/library.md` — read it before any Library work. **OPEN — covers as real
+picture files: built on main, NOT published (she is in the app; publish only on her say).** Publishing needs the
+`assets` capability declared first, with the four kept (`docs/library.md`, "As built").
 
 #### 2.2.6 Tests that failed — recorded, not investigated
 

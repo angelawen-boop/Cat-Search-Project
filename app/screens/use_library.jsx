@@ -17,11 +17,11 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const rowsById=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const byArtist=useMemo(()=>artistPeriods(rows),[rows]);
   const shelf=useMemo(()=>shelfBooks(books,rowsById,{sort,rev,themes:themeF,byArtist}),[books,rowsById,sort,rev,themeF,byArtist]);
-  // Covers are read from the store once, when the Library is first opened; the one-time seed covers missing from
-  // the store are then copied in (coversSeedMissing), never by a read-only copy.
+  // Covers are read from the store once, when the Library is first opened; any still held as text are then moved
+  // into picture files (coversMove), never by a read-only copy.
   useEffect(()=>{ if(side!=="back"||coversAsked.current)return; coversAsked.current=true;
-    coversRead().then(async c=>{ setCovers(o=>({...c,...o}));
-      if(readOnly)return; const added=await coversSeedMissing(c,books); setCovers(o=>({...added,...o})); }); },[side]);
+    coversRead().then(async({shown,toMove})=>{ setCovers(o=>({...shown,...o}));
+      if(readOnly||!toMove.length)return; const moved=await coversMove(toMove); setCovers(o=>({...o,...moved})); }); },[side]);
 
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
@@ -81,12 +81,12 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const pickEdition=isbn=>setM(m=>{ if(!m||m.mode!=="edit")return m;
     const e=isbn?m.F.eds.find(x=>x.isbn===isbn):null, f=e?bookFromEdition(e,rowsById.get(m.F.rowId)):{title:"",isbn:"",publisher:"",lang:"",binding:"hardcover"};
     return {...m,F:{...m.F,pick:isbn||null,title:f.title,isbn:fmtIsbn(f.isbn)||"",publisher:f.publisher,lang:f.lang,binding:f.binding,err:null}}; });
-  // Her photo, shrunk to the size a cover is shown at before it is kept.
+  // Her photo, shrunk to the size a cover is shown at, as a JPEG file; shown in the form until Save keeps it.
   const chooseCover=file=>{ if(!file)return;
     const img=new Image(),u=URL.createObjectURL(file);
     img.onload=()=>{ const k=Math.min(1,480/Math.max(img.width,img.height)),c=document.createElement("canvas");
       c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-      URL.revokeObjectURL(u); setF({cover:c.toDataURL("image/jpeg",0.82)}); };
+      URL.revokeObjectURL(u); c.toBlob(b=>{ if(b)setF({cover:{blob:b,url:URL.createObjectURL(b)}}); },"image/jpeg",0.82); };
     img.src=u; };
   function saveBook(){
     if(roStop())return;
@@ -99,7 +99,8 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
       ...(old?{editedAt:now}:{addedAt:now})};
     const row=rowsById.get(F.rowId);
     commitBooks(markBookSave(books,b),row&&row.acquiring!=="acquired"?markAcquiring(rows,F.rowId,"acquired"):null);
-    if(F.cover){ setCovers(c=>({...c,[b.id]:F.cover})); coverWrite(b.id,F.cover).catch(e=>showError(say(W.coverNotKept,{why:String((e&&(e.message||e.code))||e)}))); }
+    if(F.cover){ setCovers(c=>({...c,[b.id]:F.cover.url}));
+      coverWrite(b.id,F.cover.blob).then(src=>setCovers(c=>({...c,[b.id]:src}))).catch(e=>showError(say(W.coverNotKept,{why:String((e&&(e.message||e.code))||e)}))); }
     setM({mode:"card",id:b.id});
   }
   const cancelEdit=()=>setM(m=>m&&(m.id||m.back)?{mode:"card",id:m.id||m.back}:null);

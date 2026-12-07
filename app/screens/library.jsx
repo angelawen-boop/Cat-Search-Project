@@ -150,7 +150,7 @@ function BookBox({ui,lib}){
     const F=M.F, r=lib.rowsById.get(F.rowId);
     if(!r)return null;
     const head=F.extra?F.title:(F.title||r.catalogueTitle||r.title);
-    const cover=F.cover||(M.id?lib.covers[M.id]:null);
+    const cover=F.cover?F.cover.url:(M.id?lib.covers[M.id]:null);
     const total=bookHasPostage(F)?say(W.bookTotalIs,{total:bookDollars(bookTotal(F))}):"";
     body=<div onClick={e=>{ if(F.open&&!e.target.closest("[aria-haspopup],[role=listbox]"))lib.closeDrop(); }}>
       <div style={{display:"flex",gap:20,alignItems:"flex-start",marginBottom:12}}>
