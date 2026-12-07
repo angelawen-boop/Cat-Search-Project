@@ -57,6 +57,8 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .buy .bt{font-size:12.5px;font-weight:500}
 .buy .bp{font-size:11px;color:var(--soft)}
 .addbook{align-self:flex-start;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
+/* the light separator between facts on one line */
+.dot{color:var(--soft);padding:0 .4em;font-weight:400}
 /* the Library */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px 14px}
 .cell{background:none;border:none;padding:0;cursor:pointer;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:6px}
@@ -81,6 +83,9 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .box{background:var(--card);border:1px solid var(--rule);border-radius:8px;width:100%;max-width:420px;max-height:90vh;overflow:auto;padding:18px 20px;box-shadow:0 6px 24px rgba(0,0,0,0.25)}
 .bhead{display:flex;gap:20px;align-items:flex-start;margin-bottom:12px}
 .bside{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+/* on the book card, Edit sits at the right, level with the foot of the cover */
+.bside.cardside{flex:1;align-self:stretch;justify-content:space-between}
+.bside.cardside .pBtn{align-self:flex-end}
 .bcov{width:84px;flex:none;aspect-ratio:5/7;display:flex;align-items:flex-start}
 .bcov img{width:100%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .btitle{font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-0.01em;margin:-4px 0 0}
@@ -94,12 +99,23 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .f .lab{display:block}
 .in{padding:5px 8px;font-size:12.5px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);font-family:inherit;width:100%;line-height:1.45}
 .in:focus{outline:none;border-color:var(--soft)}
-select.in{height:29px;padding:4px 6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.total{font-size:11px;color:var(--soft);margin-top:4px}
+/* Book $ and Postage $ narrow, the total on the same line at the right */
+.money{display:grid;grid-template-columns:92px 92px 1fr;gap:8px}
+.in.tot{border-color:transparent;background:none;padding-left:0;padding-right:0;text-align:right;color:var(--soft);white-space:nowrap}
+/* a drop-down: the field opens a short list just under itself */
+.dd{position:relative}
+.dd-b{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;cursor:pointer}
+.dd-b svg{flex:none;transition:transform 120ms ease}
+.dd-b[aria-expanded="true"]{border-color:var(--soft)}
+.dd-b[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dd-m{position:absolute;left:0;right:0;top:calc(100% + 3px);z-index:5;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:3px 0;box-shadow:0 4px 14px rgba(0,0,0,0.22);display:flex;flex-direction:column}
+.dd-o{background:none;border:none;text-align:left;padding:0 8px;height:34px;font-size:12.5px;color:var(--body);cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.dd-o.on{color:var(--ink);font-weight:500}
 .opts{display:flex;flex-direction:column;gap:4px}
 .opt{display:flex;gap:8px;align-items:baseline;text-align:left;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer}
 .opt.on{border-color:var(--ink);background:var(--ink);color:var(--onAction)}
+.opt.on .dot{color:inherit}
 .opt .n{white-space:nowrap;flex:none}
 .sugg{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
 .datebox{position:relative}
@@ -144,7 +160,9 @@ const SAMPLE={
  "tate-modern-traceyeminasecondlife":["2026-04-03","Tate shop","76.50","22.00","new"],
  "occ-palazzostrozzi-org-fraangelico":["2025-12-12","Marsilio Arte","105.70","26.00","new"]};
 const shelfIcon=size=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="var(--soft)" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="3.5" height="14"/><rect x="7.5" y="3" width="3.5" height="16"/><path d="M12.6 6.3l3.3-1.1 4.4 13.2-3.3 1.1z"/><path d="M2 21h20"/></svg>';
-const DOT=" • ";
+const CHEV='<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--soft)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>';
+// The separator between facts on one line: a small middle dot, never a heavy bullet. Joins text that is already escaped.
+const DOT='<span class="dot">·</span>';
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=d=>{if(!d)return null;const x=new Date(d+"T00:00:00");return isNaN(x)?null:x;};
@@ -177,7 +195,7 @@ function edsOf(r){const out=[],seen=new Set();for(const e of [{isbn:r.isbn},...(
 const seed=()=>{let n=0;return ROWS.filter(r=>r.acq==="acquired").map(r=>{const s=SAMPLE[r.id]||[today(),"","","","new"];const e=edsOf(r)[0]||{isbn:"",title:r.cat||r.title,pub:"",lang:"",binding:""};return{pid:"p"+(++n),rowId:r.id,extra:false,found:e.isbn||null,ed:{...e},date:s[0],from:s[1],price:s[2],post:s[3],cond:s[4]};});};
 function book(p){const r=BY[p.rowId],e=p.ed||{};return{...p,r,bt:e.title||r.cat||r.title,pub:e.pub||"",lang:e.lang||"",binding:e.binding||"",isbn:e.isbn||"",total:totalOf(p)};}
 const coverHtml=x=>S.covers[x.pid]?'<img src="'+esc(S.covers[x.pid])+'" alt="">':COVERS.has(x.isbn)?'<img src="covers/'+esc(x.isbn)+'.jpg" alt="">':'<div class="blank">'+esc(x.bt)+'</div>';
-// The short purchase line, in the list and on an exhibition card: date bought • price • where from.
+// The short purchase line, in the list and on an exhibition card: date bought · price · where from.
 const buyLine=x=>[fd(x.date),x.total!=null?money(x.total):"",x.from].filter(Boolean).map(esc).join(DOT);
 function themeChipsOf(r){const c=new Set((r.themes||[]).map(t=>CHIP_OF[t]).filter(Boolean));if(!c.size&&r.period)c.add("exthemes");return c;}
 function shelf(){
@@ -241,50 +259,60 @@ function drawModal(){
   const m=document.getElementById("modal");
   if(!M){m.innerHTML="";document.body.style.overflow="";return;}
   document.body.style.overflow="hidden";
+  // A redraw inside the same card keeps its scroll, so opening a drop-down never jumps the form to the top.
+  const old=m.querySelector(".box"),top=old?old.scrollTop:0;
   m.innerHTML='<div class="scrim" data-scrim="1"><div class="box" role="dialog" aria-modal="true">'+(M.mode==="card"?cardHtml():formHtml())+'</div></div>';
+  if(old)m.querySelector(".box").scrollTop=top;
 }
-const dash=v=>v?esc(v):"—";
 function cardHtml(){
   const x=book(S.buys.find(p=>p.pid===M.pid)),r=x.r;
-  const line1=[fd(x.date),x.from,condWord(x.cond)].filter(Boolean).map(esc).join(DOT);
-  const line2=[x.price!==""?money(x.price):"",hasPost(x)?"Postage "+money(x.post):"",hasPost(x)?"Total "+money(x.total):""].filter(Boolean).join(DOT);
-  return '<div class="bhead"><div class="bcov">'+coverHtml(x)+'</div><div class="bside"><h2 class="btitle">'+esc(x.bt)+'</h2><button class="pBtn" data-edit="1">Edit</button></div></div>'+
+  // Bought: date · where from, then New or Second-hand, then the price ("$78.75 · $96.75 shipped" when there was postage).
+  const where=[fd(x.date),x.from].filter(Boolean).map(esc).join(DOT);
+  const price=hasPost(x)?(x.price!==""?esc(money(x.price))+DOT:"")+esc(money(x.total))+" shipped":x.price!==""?esc(money(x.price)):"";
+  const bought=[where,esc(condWord(x.cond)),price].filter(Boolean).join("<br>");
+  // Book: only the facts that are known, no stand-in marks for the missing ones.
+  const bk=[esc(x.pub),x.isbn?"ISBN "+esc(isbnShow(x.isbn)):"",[x.lang,x.binding].filter(Boolean).map(esc).join(DOT)].filter(Boolean).join("<br>");
+  return '<div class="bhead"><div class="bcov">'+coverHtml(x)+'</div><div class="bside cardside"><h2 class="btitle">'+esc(x.bt)+'</h2><button class="pBtn" data-edit="1">Edit</button></div></div>'+
    '<div class="sec"><span class="lab">Exhibition</span><div class="sv"><div class="ex">'+esc(r.title)+'</div>'+[r.venue,runFull(r)].filter(Boolean).map(esc).join(DOT)+'</div></div>'+
-   '<div class="sec"><span class="lab">Book</span><div class="sv">'+dash(x.pub)+'<br>'+(x.isbn?"ISBN "+esc(isbnShow(x.isbn)):"—")+'<br>'+([x.lang,x.binding].filter(Boolean).map(esc).join(DOT)||"—")+'</div></div>'+
-   '<div class="sec"><span class="lab">Bought</span><div class="sv">'+line1+(line2?'<br>'+esc(line2):'')+'</div></div>'+
+   (bk?'<div class="sec"><span class="lab">Book</span><div class="sv">'+bk+'</div></div>':'')+
+   (bought?'<div class="sec"><span class="lab">Bought</span><div class="sv">'+bought+'</div></div>':'')+
    '<div class="bar"><button class="sBtn" data-close="1">Close</button></div>';
 }
 function startEdit(p,isNew){
   const r=BY[p.rowId];
   const ed=p.ed||(p.extra?{isbn:"",title:"",pub:"",lang:"",binding:""}:(edsOf(r)[0]||{isbn:"",title:r.cat||r.title,pub:"",lang:"",binding:""}));
-  M={mode:"edit",pid:isNew?null:p.pid,F:{rowId:p.rowId,extra:!!p.extra,found:p.extra?null:(p.found!==undefined?p.found:ed.isbn||null),ed:{isbn:ed.isbn||"",title:ed.title||"",pub:ed.pub||"",lang:ed.lang||"",binding:ed.binding||""},date:p.date||today(),from:p.from||"",price:p.price||"",post:p.post||"",cond:p.cond||"new",cover:S.covers[p.pid]||null,err:null}};
+  M={mode:"edit",pid:isNew?null:p.pid,F:{rowId:p.rowId,extra:!!p.extra,found:p.extra?null:(p.found!==undefined?p.found:ed.isbn||null),ed:{isbn:ed.isbn||"",title:ed.title||"",pub:ed.pub||"",lang:ed.lang||"",binding:ed.binding||""},date:p.date||today(),from:p.from||"",price:p.price||"",post:p.post||"",cond:p.cond||"new",cover:S.covers[p.pid]||null,err:null,open:null}};
   drawModal();
+}
+// A drop-down: the field shows the choice; tapped, a short list opens just under it, in the card.
+function dd(key,opts,v){
+  const open=M.F.open===key,cur=opts.find(o=>o[0]===v);
+  return '<div class="dd"><button type="button" class="in dd-b" data-dd="'+key+'" aria-haspopup="listbox" aria-expanded="'+open+'"><span>'+(cur?esc(cur[1]):'&nbsp;')+'</span>'+CHEV+'</button>'+
+   (open?'<div class="dd-m" role="listbox">'+opts.map(([k,l])=>'<button type="button" role="option" class="dd-o'+(k===v?' on':'')+'" aria-selected="'+(k===v)+'" data-ddk="'+key+'" data-ddv="'+esc(k)+'">'+esc(l)+'</button>').join("")+'</div>':'')+'</div>';
 }
 function formHtml(){
   const F=M.F,r=BY[F.rowId],found=F.extra?[]:edsOf(r);
   const coverNow=F.cover?'<img src="'+esc(F.cover)+'" alt="">':COVERS.has(F.ed.isbn)?'<img src="covers/'+esc(F.ed.isbn)+'.jpg" alt="">':'<div class="blank">'+esc(F.ed.title||r.title)+'</div>';
   const sellers=[...new Set((S.buys||[]).map(p=>p.from).filter(Boolean))].sort();
   const q=F.from.trim().toLowerCase(),sugg=q?sellers.filter(s=>s.toLowerCase().includes(q)&&s.toLowerCase()!==q).slice(0,5):[];
-  const sel=(id,opts,v)=>'<select class="in" id="'+id+'">'+opts.map(([k,l])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(l)+'</option>').join("")+'</select>';
   return '<div class="bhead"><div class="bcov">'+coverNow+'</div><div class="bside"><h2 class="btitle">'+esc(F.ed.title||r.cat||r.title)+'</h2><button class="sBtn" data-cover="1">Change cover</button></div></div>'+
-   (found.length?'<div class="f"><span class="lab">Edition</span><div class="opts">'+found.map(e=>'<button class="opt'+(F.found===e.isbn?' on':'')+'" data-pick="'+esc(e.isbn)+'"><span class="n">'+esc(isbnShow(e.isbn))+'</span><span>'+esc([e.lang,e.binding].filter(Boolean).join(DOT)||e.title)+'</span></button>').join("")+'<button class="opt'+(F.found===null?' on':'')+'" data-pick="">Another edition</button></div></div>':'')+
+   (found.length?'<div class="f"><span class="lab">Edition</span><div class="opts">'+found.map(e=>'<button class="opt'+(F.found===e.isbn?' on':'')+'" data-pick="'+esc(e.isbn)+'"><span class="n">'+esc(isbnShow(e.isbn))+'</span><span>'+([e.lang,e.binding].filter(Boolean).map(esc).join(DOT)||esc(e.title))+'</span></button>').join("")+'<button class="opt'+(F.found===null?' on':'')+'" data-pick="">Another edition</button></div></div>':'')+
    '<div class="f"><span class="lab">Title</span><input class="in" id="o_title" value="'+esc(F.ed.title)+'"></div>'+
    '<div class="f"><span class="lab">Publisher</span><input class="in" id="o_pub" value="'+esc(F.ed.pub)+'"></div>'+
    '<div class="f"><span class="lab">ISBN</span><input class="in" id="o_isbn" inputmode="numeric" maxlength="14" value="'+esc(isbnShow(F.ed.isbn))+'"></div>'+
    '<div class="f"><span class="lab">Language</span><input class="in" id="o_lang" value="'+esc(F.ed.lang)+'"></div>'+
-   '<div class="two"><div class="f"><span class="lab">Binding</span>'+sel("o_bind",[["",""],["Hardcover","Hardcover"],["Paperback","Paperback"]],F.ed.binding)+'</div><div class="f"><span class="lab">Condition</span>'+sel("f_cond",[["new","New"],["used","Second-hand"]],F.cond)+'</div></div>'+
+   '<div class="two"><div class="f"><span class="lab">Binding</span>'+dd("bind",[["Hardcover","Hardcover"],["Paperback","Paperback"]],F.ed.binding)+'</div><div class="f"><span class="lab">Condition</span>'+dd("cond",[["new","New"],["used","Second-hand"]],F.cond)+'</div></div>'+
    '<div class="f"><span class="lab">Bought</span><div class="datebox"><div class="in">'+esc(fd(F.date))+'&nbsp;</div><input type="date" id="f_date" value="'+esc(F.date)+'" aria-label="Bought"></div></div>'+
    '<div class="f"><span class="lab">From</span><input class="in" id="f_from" value="'+esc(F.from)+'" autocomplete="off">'+(sugg.length?'<div class="sugg">'+sugg.map(s=>'<button class="chip" data-seller="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div>':'')+'</div>'+
-   '<div class="two"><div class="f"><span class="lab">Book $</span><input class="in" id="f_price" inputmode="decimal" value="'+esc(F.price)+'"></div><div class="f"><span class="lab">Postage $</span><input class="in" id="f_post" inputmode="decimal" value="'+esc(F.post)+'"></div></div>'+
-   '<div class="total" id="f_total">'+formTotal()+'</div>'+
+   '<div class="money"><div class="f"><span class="lab">Book $</span><input class="in" id="f_price" inputmode="decimal" value="'+esc(F.price)+'"></div><div class="f"><span class="lab">Postage $</span><input class="in" id="f_post" inputmode="decimal" value="'+esc(F.post)+'"></div><div class="f"><span class="lab">&nbsp;</span><div class="in tot" id="f_total">'+(formTotal()||'&nbsp;')+'</div></div></div>'+
    (F.err?'<div class="err">'+esc(F.err)+'</div>':'')+
    '<div class="bar">'+(M.pid?'<button class="rm" data-remove="1">Remove</button>':'')+'<button class="sBtn" data-cancel="1">Cancel</button><button class="pBtn" data-save="1">Save</button></div>';
 }
 const formTotal=()=>hasPost(M.F)?"Total "+money((Number(M.F.price)||0)+Number(M.F.post)):"";
 function readForm(){
   if(!M||M.mode!=="edit")return;const F=M.F,v=id=>{const e=document.getElementById(id);return e?e.value:undefined;};
-  const t=v("o_title"),p=v("o_pub"),i=v("o_isbn"),l=v("o_lang"),bi=v("o_bind"),c=v("f_cond"),f=v("f_from"),a=v("f_price"),b=v("f_post"),d=v("f_date");
-  if(t!==undefined)F.ed.title=t; if(p!==undefined)F.ed.pub=p; if(l!==undefined)F.ed.lang=l; if(bi!==undefined)F.ed.binding=bi; if(c!==undefined)F.cond=c;
+  const t=v("o_title"),p=v("o_pub"),i=v("o_isbn"),l=v("o_lang"),f=v("f_from"),a=v("f_price"),b=v("f_post"),d=v("f_date");
+  if(t!==undefined)F.ed.title=t; if(p!==undefined)F.ed.pub=p; if(l!==undefined)F.ed.lang=l;
   if(i!==undefined)F.ed.isbn=i.toUpperCase().replace(/[^0-9X]/g,"");
   if(f!==undefined)F.from=f; if(a!==undefined)F.price=a.replace(/[^0-9.]/g,""); if(b!==undefined)F.post=b.replace(/[^0-9.]/g,""); if(d)F.date=d;
 }
@@ -325,13 +353,15 @@ function flip(){
 
 document.addEventListener("input",e=>{
   if(!M||M.mode!=="edit")return;
-  if(e.target.id==="f_price"||e.target.id==="f_post"){readForm();document.getElementById("f_total").textContent=formTotal();}
+  if(e.target.id==="f_price"||e.target.id==="f_post"){readForm();document.getElementById("f_total").innerHTML=formTotal()||"&nbsp;";}
   if(e.target.id==="f_from"){readForm();const pos=e.target.selectionStart;drawModal();const n=document.getElementById("f_from");n.focus();n.setSelectionRange(pos,pos);}
   if(e.target.id==="o_isbn"){const d=e.target.value.toUpperCase().replace(/[^0-9X]/g,"").slice(0,13);e.target.value=d.length===13?d.slice(0,3)+"-"+d.slice(3):d;}
   if(e.target.id==="o_title"){readForm();const h=document.querySelector(".box .btitle");if(h)h.textContent=M.F.ed.title||BY[M.F.rowId].title;}
 });
 document.addEventListener("change",e=>{if(e.target.id==="f_date"&&M){readForm();drawModal();}});
 document.addEventListener("click",e=>{
+  // A tap anywhere outside an open drop-down closes it, and does nothing else.
+  if(M&&M.mode==="edit"&&M.F.open&&!e.target.closest(".dd")){readForm();M.F.open=null;drawModal();return;}
   if(e.target.dataset&&e.target.dataset.scrim){if(M&&M.mode==="card")closeModal();return;}
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
   if(d.reset){S.buys=seed();S.acq={};S.covers={};S.themeF=[];keep();draw();return;}
@@ -350,6 +380,8 @@ document.addEventListener("click",e=>{
   if(!M)return;
   if(d.close){closeModal();return;}
   if(d.edit){startEdit(S.buys.find(p=>p.pid===M.pid),false);return;}
+  if(d.dd){readForm();M.F.open=M.F.open===d.dd?null:d.dd;drawModal();return;}
+  if(d.ddk){readForm();if(d.ddk==="bind")M.F.ed.binding=d.ddv;else M.F.cond=d.ddv;M.F.open=null;drawModal();return;}
   if(d.pick!==undefined){readForm();const F=M.F;if(d.pick){const e=edsOf(BY[F.rowId]).find(x=>x.isbn===d.pick);F.found=d.pick;F.ed={...e};}else{F.found=null;F.ed={isbn:"",title:"",pub:"",lang:"",binding:""};}F.err=null;drawModal();return;}
   if(d.seller){readForm();M.F.from=d.seller;drawModal();return;}
   if(d.cover){readForm();document.getElementById("coverfile").click();return;}
@@ -357,7 +389,7 @@ document.addEventListener("click",e=>{
   if(d.cancel){M=M.pid?{mode:"card",pid:M.pid}:null;drawModal();return;}
   if(d.remove){const rid=M.F.rowId;S.buys=S.buys.filter(x=>x.pid!==M.pid);delete S.covers[M.pid];if(!S.buys.some(x=>x.rowId===rid))S.acq[rid]="yes";keep();closeModal();draw();return;}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&M){if(M.mode==="edit"&&M.pid)M={mode:"card",pid:M.pid};else M=null;drawModal();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&M){if(M.mode==="edit"&&M.F.open){readForm();M.F.open=null;}else if(M.mode==="edit"&&M.pid)M={mode:"card",pid:M.pid};else M=null;drawModal();}});
 document.addEventListener("click",e=>{const di=e.target.closest(".datebox");if(di){const i=di.querySelector("input");try{i.showPicker();}catch(x){}}},true);
 
 fetch("data.json").then(r=>r.json()).then(rows=>{

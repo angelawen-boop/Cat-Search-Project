@@ -19,19 +19,23 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 - **Rows:** View — Grid | List. Sort — Period | Date bought | Price (total with postage; cheapest first, arrow ↑; tap
   again reverses). Date bought stays the default sort. Theme — every theme chip the front has.
 - **Grid:** cover thumbnails centred in their spaces, title under, nothing else. Period sort shows the period dividers.
-- **List:** no labels (her decision). Book title; venue; "Date bought • $price • where from".
+- **List:** no labels (her decision). Book title; venue; "Date bought · $price · where from".
 - **One book card** (a pop-up in the app's confirm-box style), opened alike from a cover, a list line or a purchase on an
   exhibition card; Close returns her exactly where she was. Cover and title top-aligned with space between; sections
-  Exhibition (its title; "venue • run"), Book (publisher; ISBN; language • binding), Bought ("date • where from •
-  condition"; then "$book price", with "• Postage $x • Total $y" only once postage is entered).
-- **Edit — NOT YET WHERE SHE ASKED:** it goes right-aligned at the bottom of the cover-and-title block, just above the
-  line that opens Exhibition. The mockup still has it under the title.
+  Exhibition (its title; "venue · run"), Book (publisher; ISBN; language · binding; only the facts known, no dash
+  for a missing one), Bought (three lines: "date · where from"; New or Second-hand; "$book price", or
+  "$book price · $total shipped" once postage is entered).
+- **Edit** is right-aligned at the bottom of the cover-and-title block, level with the foot of the cover, just above
+  the line that opens Exhibition (done 7 Dec 2026).
 - **Edit turns the card into the form in place.** One form always: Change cover (her photo, shrunk); Edition (the
   versions the catalogue search found, each filling the boxes below, or "Another edition"); Title, Publisher, ISBN (10
   or 13 digits with a valid check digit, shown `xxx-xxxxxxxxxx`), Language under ISBN; Binding and Condition as two
-  drop-downs on one line; Bought (shown month first, no arrow); From (plain box, past sellers offered under it as she
-  types); Book $ and Postage $ side by side, Total shown once postage is entered. Save, Cancel, Remove.
-- **Separators:** "•" between pieces of information, never commas. Dates month first ("Jun 14, 2024") in the Library.
+  drop-downs on one line (real drop-downs: a short list opens just under the field, in the card, never the phone's
+  full pop-up); Bought (shown month first, no arrow); From (plain box, past sellers offered under it as she
+  types); Book $ and Postage $ narrow, side by side, with "Total $…" on the same line at the right once postage is
+  entered. Save, Cancel, Remove.
+- **Separators:** a small, light middle dot "·" (the `soft` grey) between pieces of information, never commas and never
+  the heavy bullet "•". Dates month first ("Jun 14, 2024") in the Library.
   Money in Australian dollars, shown "$" only.
 - **A purchase is its own record tied to an exhibition card** (by the card's `id`): an exhibition can hold several
   (her case: a catalogue plus a small restoration volume from the same show). "Add a book" on an owned exhibition card
