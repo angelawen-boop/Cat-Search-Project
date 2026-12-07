@@ -140,7 +140,8 @@ every piece and every test that lifts part of the page can name it.
   holds exactly; one that differs stays for the next publish. Where copies clashed, her name won.
 - **Conflicting or ambiguous facts go to her on one page**, never in chat: the permanent venue review
   page, https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J (store `names/<id>`, `picks/<key>`), rebuilt
-  from the register at each publish, her entries filed in then.
+  from the register at each publish and republished only when it has changed (her decision; `docs/publishing.md`),
+  her entries filed in at each publish.
 - **Her ledger is never changed (her decision) — banned outright.** No item alters, corrects or migrates
   her ledger rows or saved file. Where a duplicate sits inside her ledger, it stays.
 - Thyssen's and Acquavella's shop sections are written into the register: hard-coded answers, her decision.
