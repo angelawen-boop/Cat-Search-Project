@@ -6,47 +6,44 @@
 <title>Art Watch Library Mockup</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: Art Watch's own, copied one for one — this is a mockup of a screen inside her app.
-   IDEA: the page is a card; front exhibitions, back her books, turned over by one icon.
+/* VOICE: Art Watch's own, copied one for one — a mockup of a screen inside her app.
+   IDEA: the page below the title is a card; front exhibitions, back her books.
    PICTURE: her own covers, small.
-   COLOUR and TYPE: the app's two palettes; Fraunces titles, Inter text.
+   COLOUR and TYPE: the app's two palettes, sizes and controls; Fraunces titles, Inter text.
    LAYOUT: the app's 760px column. */
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-text-size-adjust:100%}
-body.dark{--bg:#1A1815;--card:#232019;--ink:#EDE8E0;--soft:#A8A29A;--rule:#3A352E;--action:#5E9E85;--title:#A13823;--owned:#B79BE0;--muted:#6A645C;--drawer:#2A2620;--body:#D6D0C6;--panel:#262219;--ownedBg:#2B2136;--okEdge:#4E9B80;--onAction:#12100E;--scrim:rgba(0,0,0,0.6);--star:#E0B45C;--buyNext:#F0705F;--tierInk:#5E9E85;--tierWash:#1C2B25}
-body.light{--bg:#E8E4DE;--card:#F5F2ED;--ink:#1E1B18;--soft:#78736C;--rule:#CBC5BB;--action:#2D4A3F;--title:#A13823;--owned:#7B5EA7;--muted:#B5AFA6;--drawer:#DDD8D0;--body:#3D3730;--panel:#ECE8E1;--ownedBg:#EDE5F5;--okEdge:#2D6B5A;--onAction:#fff;--scrim:rgba(20,18,16,0.45);--star:#B8860B;--buyNext:#C0281E;--tierInk:#2D4A3F;--tierWash:#DBE7E1}
+body.dark{--bg:#1A1815;--card:#232019;--ink:#EDE8E0;--soft:#A8A29A;--rule:#3A352E;--action:#5E9E85;--accent:#E2735A;--title:#A13823;--owned:#B79BE0;--muted:#6A645C;--drawer:#2A2620;--body:#D6D0C6;--panel:#262219;--ownedBg:#2B2136;--okEdge:#4E9B80;--onAction:#12100E;--scrim:rgba(0,0,0,0.6);--tierInk:#5E9E85;--urgent:#F08A70}
+body.light{--bg:#E8E4DE;--card:#F5F2ED;--ink:#1E1B18;--soft:#78736C;--rule:#CBC5BB;--action:#2D4A3F;--accent:#A13823;--title:#A13823;--owned:#7B5EA7;--muted:#B5AFA6;--drawer:#DDD8D0;--body:#3D3730;--panel:#ECE8E1;--ownedBg:#EDE5F5;--okEdge:#2D6B5A;--onAction:#fff;--scrim:rgba(20,18,16,0.45);--tierInk:#2D4A3F;--urgent:#A13823}
 button{font-family:inherit}
 .mock{max-width:760px;margin:10px auto 0;padding:7px 10px;border:1px dashed var(--rule);border-radius:5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--soft)}
 .mock b{font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:9px;margin-right:2px}
-.mock .ic{display:inline-flex;align-items:center;gap:5px}
-.stage{perspective:1600px}
-.page{padding:20px 16px 60px;transform-style:preserve-3d}
-.wrap{max-width:760px;margin:0 auto}
+.top{padding:20px 16px 0}
+.titlerow{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
 h1{font-family:'Fraunces',Georgia,serif;font-size:36px;line-height:1;font-weight:500;margin:0;letter-spacing:-0.02em}
 h1 span{color:var(--title)}
-.titlerow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.flipbtn{background:none;border:none;color:var(--ink);cursor:pointer;padding:6px;margin:-6px -6px -6px 0;line-height:0;border-radius:6px}
+.flipbtn{background:none;border:none;cursor:pointer;padding:4px;margin:0 -4px 0 0;line-height:0;border-radius:4px}
+.flipbtn svg{display:block}
 .flipbtn:focus-visible{outline:2px solid var(--action)}
+.stage{padding:0 16px 80px}
+.side{max-width:760px;margin:0 auto}
 .tools{margin-top:14px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .sBtn{padding:5px 12px;border-radius:4px;border:1px solid var(--rule);background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer}
 .pBtn{padding:5px 12px;border-radius:4px;border:none;background:var(--action);color:var(--onAction);font-size:11px;font-weight:500;cursor:pointer}
-.cloud{margin-top:6px;font-size:11px;color:var(--okEdge);font-weight:600}
 .sweep{margin-top:22px;font-size:10.5px;color:var(--soft);display:flex;gap:12px}
-.sweep u{cursor:pointer}
 .counts{margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);display:flex;gap:14px;font-size:10.5px;color:var(--soft);flex-wrap:wrap;align-items:center}
 .counts b{color:var(--ink)}
-.rows{max-width:760px;margin:14px auto 12px;display:flex;flex-direction:column;gap:5px}
+.rows{margin:14px 0 12px;display:flex;flex-direction:column;gap:5px}
 .row{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .lab{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-right:2px}
 .chip{padding:4px 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer;white-space:nowrap}
 .chip.on{border-color:var(--ink);background:var(--ink);color:var(--onAction)}
-.list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.list{display:flex;flex-direction:column;gap:10px}
 article.card{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--owned);border-radius:5px;padding:12px 14px}
 article.card.want{border-left-color:var(--tierInk)}
 .ven{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .tag{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--owned);background:var(--ownedBg);padding:2px 7px;border-radius:3px}
-.tag.want{color:var(--tierInk);background:var(--tierWash)}
 .ctop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
 h3{font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.2;font-weight:500;margin:5px 0 0;letter-spacing:-0.01em}
 h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;font-weight:400}
@@ -55,13 +52,14 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .crow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--rule)}
 .crow .lab{letter-spacing:.1em}
 .catbtn{margin-left:auto;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
-.buys{margin-top:8px;display:flex;flex-direction:column;gap:4px}
-.buy{display:flex;gap:8px;align-items:baseline;background:none;border:none;padding:2px 0;cursor:pointer;color:var(--soft);font-size:11px;text-align:left}
-.buy .bt{color:var(--ink);font-weight:500}
+.buys{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.buy{display:flex;flex-direction:column;gap:2px;background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--ink)}
+.buy .bt{font-size:12.5px;font-weight:500}
+.buy .bp{font-size:11px;color:var(--soft)}
 .addbook{align-self:flex-start;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
 /* the Library */
-.grid{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px 14px;align-items:end}
-.cell{background:none;border:none;padding:0;cursor:pointer;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:6px;align-self:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:18px 14px}
+.cell{background:none;border:none;padding:0;cursor:pointer;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:6px}
 .cv{aspect-ratio:5/7;display:flex;align-items:center;justify-content:center}
 .cv img{max-width:100%;max-height:100%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .blank{width:100%;height:100%;background:var(--card);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;padding:8px;font-family:'Fraunces',Georgia,serif;font-size:11px;line-height:1.25;color:var(--soft);text-align:center;overflow:hidden}
@@ -69,234 +67,313 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .div{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:2px 2px;color:var(--soft)}
 .div i{flex:1;height:1px;background:var(--rule)}
 .div span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
-.line{background:var(--card);border:1px solid var(--rule);border-radius:5px;display:flex;gap:12px;padding:10px 12px;align-items:flex-start;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
-.line.hi{outline:2px solid var(--action);outline-offset:1px}
-.thumb{width:44px;flex:none;aspect-ratio:5/7;display:flex;align-items:flex-end}
+.line{background:var(--card);border:1px solid var(--rule);border-radius:5px;display:flex;gap:12px;padding:10px 12px;align-items:center;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.thumb{width:44px;flex:none;aspect-ratio:5/7;display:flex;align-items:center}
 .thumb img{width:100%;display:block;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .thumb .blank{font-size:7px;padding:3px}
-.lb{flex:1;display:flex;flex-direction:column;gap:3px}
+.lb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .lt{font-family:'Fraunces',Georgia,serif;font-size:15px;line-height:1.25;font-weight:500}
 .lx{font-size:11px;color:var(--soft);line-height:1.4}
-.lp{font-size:11px;color:var(--body);display:flex;gap:6px;flex-wrap:wrap}
-.lp .dot{color:var(--muted)}
-.more{margin-top:6px;padding-top:6px;border-top:1px solid var(--rule);font-size:11px;color:var(--soft);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
-.more .edit{margin-left:auto;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:0}
-/* the purchase box */
-.scrim{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.box{background:var(--card);border:1px solid var(--rule);border-radius:6px;width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:16px}
-.box h4{font-family:'Fraunces',Georgia,serif;font-size:17px;font-weight:500;margin:0 0 12px;line-height:1.25}
-.f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
-.f label,.f .fl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.f input{padding:7px 9px;font-size:16px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);font-family:inherit;width:100%}
-.eds{display:flex;flex-direction:column;gap:5px}
-.ed{display:flex;gap:8px;align-items:baseline;text-align:left;padding:6px 9px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--soft);font-size:11.5px;cursor:pointer}
-.ed.on{border-color:var(--ink);color:var(--ink);font-weight:500}
-.ed .n{font-variant-numeric:tabular-nums;color:inherit;white-space:nowrap}
-.bar{display:flex;gap:6px;margin-top:14px;align-items:center}
-.bar .rm{margin-left:auto;background:none;border:none;color:var(--soft);font-size:11px;text-decoration:underline;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.page{transition:none!important}}
+.lp{font-size:11px;color:var(--body)}
+.jump{position:fixed;bottom:20px;left:50%;z-index:30;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--rule);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.18)}
+/* the book card and its form — the app's confirm box */
+.scrim{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:center;padding:16px;z-index:50}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:8px;width:100%;max-width:420px;max-height:90vh;overflow:auto;padding:18px 20px;box-shadow:0 6px 24px rgba(0,0,0,0.25)}
+.bhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+.bcov{width:84px;flex:none;aspect-ratio:5/7;display:flex;align-items:center}
+.bcov img{width:100%;display:block;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.btitle{font-family:'Fraunces',Georgia,serif;font-size:18px;line-height:1.2;font-weight:500;letter-spacing:-0.01em;margin:0}
+.sec{padding-top:9px;margin-top:9px;border-top:1px solid var(--rule)}
+.sec .lab{display:block;margin-bottom:4px}
+.sv{font-size:12.5px;line-height:1.5;color:var(--body)}
+.sv .ex{font-family:'Fraunces',Georgia,serif;font-size:14px;color:var(--ink)}
+.bar{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:16px}
+.bar .rm{margin-right:auto;background:none;border:none;color:var(--soft);font-size:11px;text-decoration:underline;cursor:pointer;padding:0}
+.f{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.f .lab{display:block}
+.in{padding:5px 8px;font-size:12.5px;border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--ink);font-family:inherit;width:100%;line-height:1.45}
+.in:focus{outline:none;border-color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.total{font-size:11px;color:var(--soft);margin-top:4px}
+.opts{display:flex;flex-direction:column;gap:4px}
+.opt{display:flex;gap:8px;align-items:baseline;text-align:left;padding:5px 8px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--soft);font-size:11px;font-weight:500;cursor:pointer}
+.opt.on{border-color:var(--ink);background:var(--ink);color:var(--onAction)}
+.opt .n{white-space:nowrap;flex:none}
+.sugg{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.datebox{position:relative}
+.datebox input[type=date]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.err{margin-top:10px;padding:7px 11px;border:1px solid var(--urgent);border-radius:4px;font-size:11.5px;color:var(--urgent)}
+.covrow{display:flex;gap:10px;align-items:center}
+.covrow .bcov{width:44px}
+.covrow .blank{font-size:7px;padding:3px}
+@media (prefers-reduced-motion:reduce){.side{transition:none!important}}
 </style>
 </head>
 <body class="dark">
 <div class="mock" id="mock"></div>
-<div class="stage"><div class="page" id="page"></div></div>
+<div class="top"><div class="titlerow"><h1>Art<span> Watch</span></h1><button class="flipbtn" id="flipbtn" data-flip="1" aria-label="Library"></button></div></div>
+<div class="stage" id="stage"><div class="side" id="side"></div></div>
+<div id="jumps"></div>
 <div id="modal"></div>
+<input type="file" id="coverfile" accept="image/*" style="display:none">
 <script>
 {
-const DATA_URL="data.json";
 const PERIODS=[["antiquity","Antiquity"],["medieval","Byzantine and Early Medieval"],["gothic","Gothic"],["intlgothic","International Gothic"],["earlyren","Early Renaissance"],["northern","Northern Renaissance"],["tudor","Tudor / Stuart Britain"],["highren","High Renaissance"],["venetian","Venetian Renaissance"],["mannerism","Mannerism"],["baroque","Italian Baroque"],["flemish","Flemish Baroque"],["dutch","Dutch Golden Age"],["spanish","Spanish Golden Age"],["classicism","French Classicism"],["rococo","Rococo"],["latevenetian","Late Venetian"],["georgian","Georgian Britain"],["neoclassicism","Neoclassicism"],["romanticism","Romanticism"],["realism","Realism"],["impressionism","Impressionism"],["postimp","Post-Impressionism"],["belleepoque","Belle Époque and Aestheticism"],["symbolism","Symbolism and Art Nouveau"],["victorian","Victorian Britain"],["american19","19th-century America"],["general19","General 19th Century"],["earlymodern","Early Modernism"],["surrealism","Surrealism / Dada"],["interwarmod","Interwar Modernism"],["americanmod","American Modernism"],["postwareu","Postwar Europe"],["abex","Abstract Expressionism"],["postwaram","Postwar America"],["pop","Pop Art and Minimalism"],["general20","General 20th Century"],["contemporary","Contemporary"],["surveys","Surveys"],["mischistoric","Miscellaneous Historic"],["miscmodern","Miscellaneous Modern"],["nonwestern","Non-Western Art"]];
 const PRANK=Object.fromEntries(PERIODS.map((p,i)=>[p[0],i])),PNAME=Object.fromEntries(PERIODS);
 const THEME_CHIPS=[["fashion","Fashion & Jewellery"],["architecture","Architecture"],["sculpture","Sculpture"],["animals","Animals"],["nature","Nature"],["photography","Photography"],["dechard","Decorative – Hard"],["decsoft","Decorative – Soft"],["books","Books"],["exthemes","Ex-themes"]];
 const CHIP_OF={fashion:"fashion",jewellery:"fashion",architecture:"architecture",capriccio:"architecture",veduta:"architecture",sculpture:"sculpture",animals:"animals",nature:"nature",photography:"photography",dechard:"dechard",decsoft:"decsoft",books:"books"};
 const VENUE_CHIPS=["The Met","NG UK","NG Washington","Frick","Morgan","Artic","Menil","Acquavella","Levy","Mia","Cincinnati","Yale CBA","British Museum","Tate Britain","Wallace","V&A","NG Scotland","Louvre","Orsay","Jacquemart","Chantilly","MAD Paris","Rijks","KHM","Budapest","Prado","Munich","Berlin","Dresden","Frankfurt","Uffizi","Accademia","Borghese","Brera","Capo","Cini","MoMA","Tate Modern","MAM Paris","Occ - US","Occ - Europe"];
-const COVERS=new Set(["9780300285468","9780300286571","9780847845941","9781588391131","9781588397751","9781588398055","9781857094176","9781857095371","9781857095678","9781857097160","9781917055024","9788874611522","9789464941920","9789493416543","9781857097276","9781917055109","9781917055376"]);
-// Sample purchases, one per owned card, made up for the mockup: date, seller, A$ with postage, new or second-hand.
+const COVERS=new Set(["9780300285468","9780300286571","9780847845941","9781588391131","9781588397751","9781588398055","9781857095371","9781857095678","9781857097160","9781917055024","9788874611522","9789464941920","9789493416543","9781857097276","9781917055109","9781917055376"]);
+// Sample purchases, one per owned card, made up for the mockup: date, seller, book $, postage $, new or second-hand.
 const SAMPLE={
- "met-spectrumofdesiremiddleages":["2025-11-04","The Met Store","118.40","new"],
- "rijks-metamorphoses":["2026-03-02","Rijksmuseum shop","96.75","new"],
- "frick-vermeersloveletters":["2025-07-10","Book Depository","72.50","new"],
- "artic-leemillerfearless":["2026-11-21","Readings","89.99","new"],
- "met-sienatheriseofpainting13001350":["2024-12-02","National Gallery shop","104.20","new"],
- "met-hiddenfacescoveredportraitsoftherenaissance":["2024-06-14","The Met Store","81.30","new"],
- "ng-venicecanalettoandhisrivals":["2025-09-19","AbeBooks","46.80","used"],
- "ng-turnerinspiredinthelightofclaude":["2025-09-19","AbeBooks","38.15","used"],
- "ng-vermeerandmusictheartofloveandleisure":["2026-01-08","eBay","29.00","used"],
- "occ-nationalgalleries-org-gwenjohnstrangebeauties":["2026-10-30","National Galleries Scotland shop","92.60","new"],
- "occ-chateaudechantilly-fr-lestresrichesheuresduducdeberry":["2025-08-22","Hannibal Books","142.00","new"],
- "met-byzantiumfaithandpower12611557":["2026-04-11","AbeBooks","64.90","used"],
- "occ-palazzostrozzi-org-dechiricomaxernstmagrittebalthusalookintotheinvisi":["2026-02-17","AbeBooks","55.40","used"],
- "tate-modern-traceyeminasecondlife":["2026-04-03","Tate shop","98.50","new"],
- "occ-palazzostrozzi-org-fraangelico":["2025-12-12","Marsilio Arte","131.70","new"]};
-const ICONS={
- 1:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="3.5" height="14"/><rect x="7.5" y="3" width="3.5" height="16"/><path d="M12.6 6.3l3.3-1.1 4.4 13.2-3.3 1.1z"/><path d="M2 21h20"/></svg>',
- 2:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 7c-1.6-1.4-4.6-2-8.5-2v12.5c3.9 0 6.9.6 8.5 2 1.6-1.4 4.6-2 8.5-2V5c-3.9 0-6.9.6-8.5 2z"/><path d="M12 7v12.5"/></svg>',
- 3:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 3v18"/><path d="M12.5 3v7l1.75-1.4L16 10V3"/></svg>'};
+ "met-spectrumofdesiremiddleages":["2025-11-04","The Met Store","96.40","22.00","new"],
+ "rijks-metamorphoses":["2026-03-02","Rijksmuseum shop","78.75","18.00","new"],
+ "frick-vermeersloveletters":["2025-07-10","Booktopia","72.50","0.00","new"],
+ "artic-leemillerfearless":["2026-11-21","Readings","89.99","0.00","new"],
+ "met-sienatheriseofpainting13001350":["2024-12-02","National Gallery shop","82.20","22.00","new"],
+ "met-hiddenfacescoveredportraitsoftherenaissance":["2024-06-14","The Met Store","62.30","19.00","new"],
+ "ng-venicecanalettoandhisrivals":["2025-09-19","AbeBooks","28.80","18.00","used"],
+ "ng-turnerinspiredinthelightofclaude":["2025-09-19","AbeBooks","20.15","18.00","used"],
+ "ng-vermeerandmusictheartofloveandleisure":["2026-01-08","eBay","17.00","12.00","used"],
+ "occ-nationalgalleries-org-gwenjohnstrangebeauties":["2026-10-30","National Galleries Scotland shop","70.60","22.00","new"],
+ "occ-chateaudechantilly-fr-lestresrichesheuresduducdeberry":["2025-08-22","Hannibal Books","118.00","24.00","new"],
+ "met-byzantiumfaithandpower12611557":["2026-04-11","AbeBooks","44.90","20.00","used"],
+ "occ-palazzostrozzi-org-dechiricomaxernstmagrittebalthusalookintotheinvisi":["2026-02-17","AbeBooks","35.40","20.00","used"],
+ "tate-modern-traceyeminasecondlife":["2026-04-03","Tate shop","76.50","22.00","new"],
+ "occ-palazzostrozzi-org-fraangelico":["2025-12-12","Marsilio Arte","105.70","26.00","new"]};
+// The shelf icon, and the weights to try.
+const WEIGHTS={a:{size:24,stroke:1.25,ink:"var(--ink)"},b:{size:22,stroke:1,ink:"var(--ink)"},c:{size:22,stroke:1,ink:"var(--soft)"},d:{size:20,stroke:1,ink:"var(--soft)"}};
+const shelfIcon=(size,stroke,ink)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+ink+'" stroke-width="'+stroke+'" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="3.5" height="14"/><rect x="7.5" y="3" width="3.5" height="16"/><path d="M12.6 6.3l3.3-1.1 4.4 13.2-3.3 1.1z"/><path d="M2 21h20"/></svg>';
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fd=d=>{if(!d)return "";const x=new Date(d+"T00:00:00");return isNaN(x)?d:x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear();};
-const range=r=>{const a=fd(r.start),b=fd(r.end);return a&&b?a+" — "+b:b?"Until "+b:a?"From "+a:"Dates unknown";};
-const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const pd=d=>{if(!d)return null;const x=new Date(d+"T00:00:00");return isNaN(x)?null:x;};
+const fd=d=>{const x=pd(d);return x?MON[x.getMonth()]+" "+x.getDate()+", "+x.getFullYear():"";};
+const fdDay=d=>{const x=pd(d);return x?x.getDate()+" "+MON[x.getMonth()]+" "+x.getFullYear():"";};
+const rangeCard=r=>{const a=fdDay(r.start),b=fdDay(r.end);return a&&b?a+" — "+b:b?"Until "+b:a?"From "+a:"Dates unknown";};
+// The exhibition's run as the Library shows it: months only, month first.
+const run=r=>{const a=pd(r.start),b=pd(r.end);const m=x=>MON[x.getMonth()];
+  if(a&&b)return a.getFullYear()===b.getFullYear()?(m(a)===m(b)?m(a)+" "+b.getFullYear():m(a)+" – "+m(b)+" "+b.getFullYear()):m(a)+" "+a.getFullYear()+" – "+m(b)+" "+b.getFullYear();
+  if(b)return "until "+m(b)+" "+b.getFullYear(); if(a)return "from "+m(a)+" "+a.getFullYear(); return "";};
+const runFull=r=>{const a=fd(r.start),b=fd(r.end);return a&&b?a+" – "+b:b?"until "+b:a?"from "+a:"";};
 const isbnShow=i=>i&&i.length===13?i.slice(0,3)+"-"+i.slice(3):i||"";
-const aud=v=>{const n=Number(v);return isFinite(n)&&v!==""?"A$"+n.toFixed(2):"";};
+const money=v=>{const n=Number(v);return v!==""&&v!=null&&isFinite(n)?"$"+n.toFixed(2):"";};
+const totalOf=p=>{const a=Number(p.price)||0,b=Number(p.post)||0;return (p.price===""&&p.post==="")?null:a+b;};
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());};
-const coverHtml=(isbn,title)=>COVERS.has(isbn)?'<img src="covers/'+esc(isbn)+'.jpg" alt="">':'<div class="blank">'+esc(title)+'</div>';
+const isbnOk=s=>{if(/^\d{13}$/.test(s)){let t=0;for(let i=0;i<12;i++)t+=(+s[i])*(i%2?3:1);return (10-t%10)%10===+s[12];}
+  if(/^\d{9}[\dX]$/.test(s)){let t=0;for(let i=0;i<9;i++)t+=(10-i)*(+s[i]);t+=s[9]==="X"?10:+s[9];return t%11===0;}return false;};
+const to13=s=>{if(s.length!==10)return s;const b="978"+s.slice(0,9);let t=0;for(let i=0;i<12;i++)t+=(+b[i])*(i%2?3:1);return b+((10-t%10)%10);};
 
 let ROWS=[],BY={};
-const KEY="aw-library-mockup-1";
-let S={side:"front",icon:1,theme:"dark",view:"covers",sort:"bought",rev:false,themeF:[],buys:null,acq:{},open:null,hi:null};
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s,open:null,hi:null,side:"front"};}catch(e){}};
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({icon:S.icon,theme:S.theme,view:S.view,sort:S.sort,rev:S.rev,themeF:S.themeF,buys:S.buys,acq:S.acq}));}catch(e){}};
-const seed=()=>{let n=0;return ROWS.filter(r=>r.acq==="acquired").map(r=>{const s=SAMPLE[r.id]||[today(),"","","new"];return{pid:"p"+(++n),rowId:r.id,isbn:r.isbn,title:null,pub:null,date:s[0],from:s[1],paid:s[2],cond:s[3]};});};
+const KEY="aw-library-mockup-2";
+let S={side:"front",weight:"c",theme:"dark",view:"grid",sort:"bought",rev:false,themeF:[],buys:null,acq:{},covers:{}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s,side:"front"};}catch(e){}};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({weight:S.weight,theme:S.theme,view:S.view,sort:S.sort,rev:S.rev,themeF:S.themeF,buys:S.buys,acq:S.acq,covers:S.covers}));}catch(e){}};
+const seed=()=>{let n=0;return ROWS.filter(r=>r.acq==="acquired").map(r=>{const s=SAMPLE[r.id]||[today(),"","","","new"];return{pid:"p"+(++n),rowId:r.id,ed:{isbn:r.isbn},extra:false,date:s[0],from:s[1],price:s[2],post:s[3],cond:s[4]};});};
 const acqOf=r=>S.acq[r.id]||r.acq;
 const scrollAt={front:0,back:0};
 
-// What a purchase is, joined to its exhibition.
+// The edition a purchase names: one the search found, or her own.
+function edsOf(r){const out=[],seen=new Set();for(const e of [{isbn:r.isbn,title:r.cat,pub:r.pub,lang:"",binding:""},...(r.eds||[])]){if(!e.isbn||seen.has(e.isbn))continue;seen.add(e.isbn);const f=(r.eds||[]).find(x=>x.isbn===e.isbn)||e;out.push({isbn:e.isbn,title:f.title||r.cat,pub:f.pub||r.pub,lang:f.lang||"",binding:f.binding||""});}return out;}
 function book(p){
-  const r=BY[p.rowId];let title=p.title,pub=p.pub;
-  if(!title){const e=(r.eds||[]).find(e=>e.isbn===p.isbn);title=e?e.title:(p.isbn===r.isbn?r.cat:r.cat)||r.title;pub=e?e.pub:r.pub;}
-  return{...p,bt:title,bp:pub,r};
+  const r=BY[p.rowId];let e=p.ed||{};
+  if(!e.own&&!p.extra){const f=edsOf(r).find(x=>x.isbn===e.isbn);if(f)e={...f};}
+  return{...p,r,bt:e.title||r.cat||r.title,pub:e.pub||"",lang:e.lang||"",binding:e.binding||"",isbn:e.isbn||"",total:totalOf(p)};
 }
+const coverHtml=x=>S.covers[x.pid]?'<img src="'+esc(S.covers[x.pid])+'" alt="">':COVERS.has(x.isbn)?'<img src="covers/'+esc(x.isbn)+'.jpg" alt="">':'<div class="blank">'+esc(x.bt)+'</div>';
+const buyLine=x=>[fd(x.date),x.total!=null?money(x.total):"",x.from].filter(Boolean).map(esc).join(" · ");
 function themeChipsOf(r){const c=new Set((r.themes||[]).map(t=>CHIP_OF[t]).filter(Boolean));if(!c.size&&r.period)c.add("exthemes");return c;}
 function shelf(){
   let b=(S.buys||[]).map(book).filter(x=>acqOf(x.r)==="acquired");
   if(S.themeF.length)b=b.filter(x=>{const c=themeChipsOf(x.r);return S.themeF.some(k=>c.has(k));});
-  if(S.sort==="bought"){b.sort((x,y)=>(y.date||"").localeCompare(x.date||"")||x.bt.localeCompare(y.bt));if(S.rev)b.reverse();}
-  else{b.sort((x,y)=>(PRANK[x.r.period]??99)-(PRANK[y.r.period]??99)||(x.r.start||"").localeCompare(y.r.start||"")||x.bt.localeCompare(y.bt));if(S.rev)b.reverse();}
+  const byTitle=(x,y)=>x.bt.localeCompare(y.bt);
+  if(S.sort==="bought")b.sort((x,y)=>(y.date||"").localeCompare(x.date||"")||byTitle(x,y));
+  else if(S.sort==="price")b.sort((x,y)=>(y.total??-1)-(x.total??-1)||byTitle(x,y));
+  else b.sort((x,y)=>(PRANK[x.r.period]??99)-(PRANK[y.r.period]??99)||(x.r.start||"").localeCompare(y.r.start||"")||byTitle(x,y));
+  if(S.rev)b.reverse();
   return b;
 }
 
 function mockBar(){
-  document.getElementById("mock").innerHTML='<b>Mockup</b><span>Icon</span>'+[1,2,3].map(k=>'<button class="chip'+(S.icon===k?' on':'')+'" data-icon="'+k+'"><span class="ic">'+ICONS[k].replace(/width="26" height="26"/,'width="14" height="14"')+k+'</span></button>').join("")+'<span style="margin-left:6px">Purchase details are samples</span><button class="chip" data-reset="1" style="margin-left:auto">Reset</button>';
+  document.getElementById("mock").innerHTML='<b>Mockup</b><span>Icon</span>'+Object.entries(WEIGHTS).map(([k,w])=>'<button class="chip'+(S.weight===k?' on':'')+'" data-weight="'+k+'" style="display:inline-flex;align-items:center;gap:5px">'+shelfIcon(14,w.stroke,"currentColor")+k.toUpperCase()+'</button>').join("")+'<span style="margin-left:6px">Purchase details are samples</span><button class="chip" data-reset="1" style="margin-left:auto">Reset</button>';
 }
-function header(){
-  const back=S.side==="back";
-  return '<header class="wrap" style="margin-bottom:14px"><div class="titlerow"><h1>Art<span> Watch</span></h1><button class="flipbtn" data-flip="1" aria-label="'+(back?"Exhibitions":"Library")+'" title="'+(back?"Exhibitions":"Library")+'">'+ICONS[S.icon]+'</button></div>'+
-   (back?'<div class="tools"><button class="pBtn">Save</button></div>'
-   :'<div class="tools"><button class="sBtn">Load</button><button class="pBtn">Save</button><button class="sBtn" data-theme="1" style="margin-left:auto;padding:5px 9px">'+(S.theme==="dark"?"☀ Light":"☽ Dark")+'</button><button class="sBtn">Import</button></div>'+
-    '<div class="sweep"><span>Last sweep: Nov 19, 2026</span><u>Details</u></div>'+
-    '<div class="counts"><span><b>'+ROWS.filter(r=>r.watching).length+'</b> Watched</span><span><b>'+ROWS.filter(r=>acqOf(r)==="yes").length+'</b> Wanted</span><span><b style="color:var(--owned)">'+ROWS.filter(r=>acqOf(r)==="acquired").length+'</b> Owned</span><span style="margin-left:auto;font-size:16px">🔍</span></div>')+'</header>';
+function drawIcon(){const w=WEIGHTS[S.weight];const b=document.getElementById("flipbtn");b.innerHTML=shelfIcon(w.size,w.stroke,w.ink);b.setAttribute("aria-label",S.side==="back"?"Exhibitions":"Library");}
+function tools(){
+  const tb='<button class="sBtn" data-theme="1" style="margin-left:auto;padding:5px 9px">'+(S.theme==="dark"?"☀ Light":"☽ Dark")+'</button>';
+  return '<div class="tools"><button class="sBtn">Load</button><button class="pBtn">Save</button>'+tb+(S.side==="front"?'<button class="sBtn">Import</button>':'')+'</div>';
 }
 function front(){
   const row=(lab,arr,on)=>'<div class="row"><span class="lab">'+lab+'</span>'+arr.map(x=>'<button class="chip'+(on&&on.includes(x)?' on':'')+'">'+esc(x)+'</button>').join("")+'</div>';
-  let h=header()+'<div class="rows">'+row("Sort",["Date ↓","Venue","Period","Recently added","Recently edited","Recently labelled"],["Date ↓"])+row("When",["Current","Past","Announced","Recently opened"])+row("Venue",VENUE_CHIPS)+row("Theme",THEME_CHIPS.map(t=>t[1]))+row("Acquiring?",["Wanted","Owned","Buy next","<6 mos","6-12 mos","Has catalogue","No catalogue","Digital catalogue"],["Wanted","Owned"])+row("Showing",["Watched","Dismissed","Recently labelled","Show all"])+'<div class="row"><button class="chip" style="color:var(--muted);border-color:var(--muted)">Clear all</button></div></div><div class="list">';
-  const rows=[...ROWS].sort((a,b)=>(b.end||"").localeCompare(a.end||""));
-  for(const r of rows){
+  let h=tools()+'<div class="sweep"><span>Last sweep: Nov 19, 2026</span><u>Details</u></div>'+
+    '<div class="counts"><span><b>'+ROWS.filter(r=>r.watching).length+'</b> Watched</span><span><b>'+ROWS.filter(r=>acqOf(r)==="yes").length+'</b> Wanted</span><span><b style="color:var(--owned)">'+ROWS.filter(r=>acqOf(r)==="acquired").length+'</b> Owned</span><span style="margin-left:auto;font-size:16px">🔍</span></div>'+
+    '<div class="rows">'+row("Sort",["Date ↓","Venue","Period","Recently added","Recently edited","Recently labelled"],["Date ↓"])+row("When",["Current","Past","Announced","Recently opened"])+row("Venue",VENUE_CHIPS)+row("Theme",THEME_CHIPS.map(t=>t[1]))+row("Acquiring?",["Wanted","Owned","Buy next","<6 mos","6-12 mos","Has catalogue","No catalogue","Digital catalogue"],["Wanted","Owned"])+row("Showing",["Watched","Dismissed","Recently labelled","Show all"])+'<div class="row"><button class="chip" style="color:var(--muted);border-color:var(--muted)">Clear all</button></div></div><div class="list">';
+  for(const r of [...ROWS].sort((a,b)=>(b.end||"").localeCompare(a.end||""))){
     const a=acqOf(r),own=a==="acquired";
-    const buys=(S.buys||[]).filter(p=>p.rowId===r.id).map(book);
     h+='<article class="card'+(own?'':' want')+'"><div class="ctop"><span class="ven">'+esc(r.venue)+'</span>'+(own?'<span class="tag">Owned</span>':'')+'</div>'+
-      '<h3>'+esc(r.title)+(r.exUrl?'<a href="'+esc(r.exUrl)+'" target="_blank" rel="noopener">↗</a>':'')+'</h3><div class="dates">'+esc(range(r))+'</div>'+(r.summary?'<p class="sum">'+esc(r.summary)+'</p>':'')+
+      '<h3>'+esc(r.title)+(r.exUrl?'<a href="'+esc(r.exUrl)+'" target="_blank" rel="noopener">↗</a>':'')+'</h3><div class="dates">'+esc(rangeCard(r))+'</div>'+(r.summary?'<p class="sum">'+esc(r.summary)+'</p>':'')+
       '<div class="crow"><span class="lab">Want the catalogue?</span>'+["yes","no","acquired"].map(k=>'<button class="chip'+(a===k?' on':'')+'" data-acq="'+k+'" data-row="'+esc(r.id)+'">'+({yes:"Yes",no:"No",acquired:"Acquired"})[k]+'</button>').join("")+'<button class="catbtn">✓ Catalogue</button></div>';
-    if(own){
-      h+='<div class="buys">'+buys.map(b=>'<button class="buy" data-edit="'+b.pid+'"><span class="bt">'+esc(b.bt)+'</span><span>'+[fd(b.date),b.from,aud(b.paid)].filter(Boolean).map(esc).join(" · ")+'</span></button>').join("")+'<button class="addbook" data-add="'+esc(r.id)+'">Add a book</button></div>';
-    }
+    if(own)h+='<div class="buys">'+(S.buys||[]).filter(p=>p.rowId===r.id).map(book).map(x=>'<button class="buy" data-card="'+x.pid+'"><span class="bt">'+esc(x.bt)+'</span><span class="bp">'+buyLine(x)+'</span></button>').join("")+'<button class="addbook" data-add="'+esc(r.id)+'">Add a book</button></div>';
     h+='</article>';
   }
   return h+'</div>';
 }
 function back(){
-  const b=shelf();
-  let h=header()+'<div class="rows">'+
-   '<div class="row"><span class="lab">View</span><button class="chip'+(S.view==="covers"?' on':'')+'" data-view="covers">Covers</button><button class="chip'+(S.view==="list"?' on':'')+'" data-view="list">List</button></div>'+
-   '<div class="row"><span class="lab">Sort</span><button class="chip'+(S.sort==="bought"?' on':'')+'" data-sort="bought">Bought'+(S.sort==="bought"?(S.rev?" ↑":" ↓"):"")+'</button><button class="chip'+(S.sort==="period"?' on':'')+'" data-sort="period">Period'+(S.sort==="period"?(S.rev?" ↑":" ↓"):"")+'</button></div>'+
+  const b=shelf(),arrow=k=>S.sort===k?(S.rev?" ↑":" ↓"):"";
+  let h=tools()+'<div class="rows">'+
+   '<div class="row"><span class="lab">View</span><button class="chip'+(S.view==="grid"?' on':'')+'" data-view="grid">Grid</button><button class="chip'+(S.view==="list"?' on':'')+'" data-view="list">List</button></div>'+
+   '<div class="row"><span class="lab">Sort</span><button class="chip'+(S.sort==="bought"?' on':'')+'" data-sort="bought">Date bought'+arrow("bought")+'</button><button class="chip'+(S.sort==="period"?' on':'')+'" data-sort="period">Period'+arrow("period")+'</button><button class="chip'+(S.sort==="price"?' on':'')+'" data-sort="price">Price'+arrow("price")+'</button></div>'+
    '<div class="row"><span class="lab">Theme</span>'+THEME_CHIPS.map(([k,l])=>'<button class="chip'+(S.themeF.includes(k)?' on':'')+'" data-tf="'+k+'">'+esc(l)+'</button>').join("")+'</div></div>';
-  if(!b.length)return h+'<div class="list"><div style="background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:18px;font-size:12.5px;color:var(--soft)">Nothing matches those filters.</div></div>';
+  if(!b.length)return h+'<div style="background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:18px;font-size:12.5px;color:var(--soft)">Nothing matches those filters.</div>';
   const divs=(x,i)=>S.sort==="period"&&(i===0||b[i-1].r.period!==x.r.period)?'<div class="div"><i></i><span>'+esc(PNAME[x.r.period]||"Not labelled")+'</span><i></i></div>':"";
-  if(S.view==="covers"){
-    h+='<div class="grid">'+b.map((x,i)=>divs(x,i)+'<button class="cell" data-go="'+x.pid+'"><div class="cv">'+coverHtml(x.isbn,x.bt)+'</div><div class="ct">'+esc(x.bt)+'</div></button>').join("")+'</div>';
-  }else{
-    h+='<div class="list">'+b.map((x,i)=>divs(x,i)+'<div class="line'+(S.hi===x.pid?' hi':'')+'" id="L'+x.pid+'" data-open="'+x.pid+'" role="button" tabindex="0"><div class="thumb">'+coverHtml(x.isbn,x.bt)+'</div><div class="lb"><div class="lt">'+esc(x.bt)+'</div><div class="lx">'+(norm(x.r.title)===norm(x.bt)?'':esc(x.r.title)+' · ')+esc(x.r.venue)+'</div><div class="lp">'+[fd(x.date),x.from,aud(x.paid),x.cond==="used"?"Second-hand":x.cond==="new"?"New":""].filter(Boolean).map(esc).join('<span class="dot">·</span>')+'</div>'+
-      (S.open===x.pid?'<div class="more"><span>ISBN '+esc(isbnShow(x.isbn))+'</span>'+(x.bp?'<span>'+esc(x.bp)+'</span>':'')+'<button class="edit" data-edit="'+x.pid+'">Edit</button></div>':'')+'</div></div>').join("")+'</div>';
-  }
-  return h;
+  if(S.view==="grid")return h+'<div class="grid">'+b.map((x,i)=>divs(x,i)+'<button class="cell" data-card="'+x.pid+'"><div class="cv">'+coverHtml(x)+'</div><div class="ct">'+esc(x.bt)+'</div></button>').join("")+'</div>';
+  return h+'<div class="list">'+b.map((x,i)=>divs(x,i)+'<button class="line" data-card="'+x.pid+'"><div class="thumb">'+coverHtml(x)+'</div><div class="lb"><div class="lt">'+esc(x.bt)+'</div><div class="lx">'+esc(x.r.venue)+(run(x.r)?', '+esc(run(x.r)):'')+'</div><div class="lp">'+buyLine(x)+'</div></div></button>').join("")+'</div>';
 }
 function draw(){
-  document.body.className=S.theme;mockBar();
-  document.getElementById("page").innerHTML=S.side==="front"?front():back();
+  document.body.className=S.theme;mockBar();drawIcon();
+  document.getElementById("side").innerHTML=S.side==="front"?front():back();
+  jumps();
 }
+function jumps(){
+  const j=document.getElementById("jumps");
+  j.innerHTML=scrollY>400?'<button class="jump" data-top="1" aria-label="Back to top" style="transform:translateX(calc(-100% - 5px))">↑</button><button class="jump" data-bottom="1" aria-label="Jump to bottom" style="transform:translateX(5px)">↓</button>':"";
+}
+addEventListener("scroll",()=>{const on=scrollY>400,has=!!document.querySelector(".jump");if(on!==has)jumps();},{passive:true});
 
-// The purchase box: a new purchase, an edit, or a second book on the same exhibition.
-let F=null;
-function openForm(f){F=f;drawForm();}
-function drawForm(){
+// THE BOOK CARD — one card, opened from the grid, the list or an exhibition card; Edit turns it into the form.
+let M=null; // {mode:"card"|"edit", pid, F}
+function openCard(pid){M={mode:"card",pid};drawModal();}
+function closeModal(){M=null;drawModal();}
+function drawModal(){
   const m=document.getElementById("modal");
-  if(!F){m.innerHTML="";return;}
-  const r=BY[F.rowId],extra=F.extra;
-  const eds=[];if(!extra){const seen=new Set();for(const e of [{isbn:r.isbn,title:r.cat,lang:"",binding:""},...(r.eds||[])]){if(!e.isbn||seen.has(e.isbn))continue;seen.add(e.isbn);eds.push(e);}}
-  const known=eds.some(e=>e.isbn===F.isbn);
-  m.innerHTML='<div class="scrim" data-close="1"><div class="box" role="dialog" aria-modal="true"><h4>'+esc(extra?(F.title||r.title):r.cat||r.title)+'</h4>'+
-   (extra?'<div class="f"><label for="ft">Title</label><input id="ft" value="'+esc(F.title||"")+'"></div><div class="f"><label for="fp">Publisher</label><input id="fp" value="'+esc(F.pub||"")+'"></div><div class="f"><label for="fi">ISBN</label><input id="fi" inputmode="numeric" value="'+esc(F.isbn||"")+'"></div>'
-   :'<div class="f"><span class="fl">Edition</span><div class="eds">'+eds.map(e=>'<button class="ed'+(F.isbn===e.isbn?' on':'')+'" data-ed="'+esc(e.isbn)+'"><span class="n">'+esc(isbnShow(e.isbn))+'</span><span>'+esc([e.lang,e.binding].filter(Boolean).join(", ")||e.title)+'</span></button>').join("")+'<input id="fi" inputmode="numeric" placeholder="ISBN" value="'+(known?"":esc(F.isbn||""))+'"></div></div>')+
-   '<div class="f"><label for="fd">Bought</label><input id="fd" type="date" value="'+esc(F.date||"")+'"></div>'+
-   '<div class="f"><label for="ff">From</label><input id="ff" list="sellers" value="'+esc(F.from||"")+'"><datalist id="sellers">'+[...new Set((S.buys||[]).map(p=>p.from).filter(Boolean))].sort().map(s=>'<option value="'+esc(s)+'">').join("")+'</datalist></div>'+
-   '<div class="f"><label for="fa">Paid, A$ with postage</label><input id="fa" inputmode="decimal" value="'+esc(F.paid||"")+'"></div>'+
-   '<div class="row" style="margin-bottom:4px"><button class="chip'+(F.cond==="new"?' on':'')+'" data-cond="new">New</button><button class="chip'+(F.cond==="used"?' on':'')+'" data-cond="used">Second-hand</button></div>'+
-   '<div class="bar"><button class="pBtn" data-save="1">Save</button><button class="sBtn" data-cancel="1">Cancel</button>'+(F.pid?'<button class="rm" data-remove="1">Remove</button>':'')+'</div></div></div>';
+  if(!M){m.innerHTML="";document.body.style.overflow="";return;}
+  document.body.style.overflow="hidden";
+  m.innerHTML='<div class="scrim" data-scrim="1"><div class="box" role="dialog" aria-modal="true">'+(M.mode==="card"?cardHtml():formHtml())+'</div></div>';
+}
+function cardHtml(){
+  const x=book(S.buys.find(p=>p.pid===M.pid)),r=x.r;
+  const ed=[x.lang,x.binding].filter(Boolean).join(", ");
+  const parts=[x.price!==""?"Book "+money(x.price):"",x.post!==""?"Postage "+money(x.post):"",x.cond==="used"?"Second-hand":x.cond==="new"?"New":""].filter(Boolean);
+  return '<div class="bhead"><div class="bcov">'+coverHtml(x)+'</div><h2 class="btitle">'+esc(x.bt)+'</h2></div>'+
+   '<div class="sec"><span class="lab">Exhibition</span><div class="sv"><div class="ex">'+esc(r.title)+'</div>'+esc(r.venue)+(runFull(r)?', '+esc(runFull(r)):'')+'</div></div>'+
+   '<div class="sec"><span class="lab">Book</span><div class="sv">'+[x.pub,ed,x.isbn?"ISBN "+isbnShow(x.isbn):""].filter(Boolean).map(esc).join("<br>")+'</div></div>'+
+   '<div class="sec"><span class="lab">Bought</span><div class="sv">'+buyLine(x)+(parts.length?'<br>'+esc(parts.join(" · ")):'')+'</div></div>'+
+   '<div class="bar"><button class="sBtn" data-close="1">Close</button><button class="pBtn" data-edit="1">Edit</button></div>';
+}
+function startEdit(p,isNew){
+  const r=BY[p.rowId];const found=edsOf(r);
+  const own=p.extra||(p.ed&&p.ed.own)||!found.some(e=>e.isbn===(p.ed||{}).isbn);
+  M={mode:"edit",pid:isNew?null:p.pid,F:{rowId:p.rowId,extra:!!p.extra,pick:own?"own":(p.ed||{}).isbn,own:{isbn:(own&&p.ed&&p.ed.isbn)||"",title:(own&&p.ed&&p.ed.title)||"",pub:(own&&p.ed&&p.ed.pub)||"",lang:(own&&p.ed&&p.ed.lang)||"",binding:(own&&p.ed&&p.ed.binding)||""},date:p.date||today(),from:p.from||"",price:p.price||"",post:p.post||"",cond:p.cond||"new",cover:S.covers[p.pid]||null,err:null}};
+  drawModal();
+}
+function formHtml(){
+  const F=M.F,r=BY[F.rowId],found=F.extra?[]:edsOf(r);
+  const title=F.extra?(F.own.title||r.title):(F.pick==="own"?(F.own.title||r.cat||r.title):(found.find(e=>e.isbn===F.pick)||{}).title||r.cat);
+  const coverNow=F.cover?'<img src="'+esc(F.cover)+'" alt="">':(F.pick!=="own"&&COVERS.has(F.pick))?'<img src="covers/'+esc(F.pick)+'.jpg" alt="">':'<div class="blank">'+esc(title)+'</div>';
+  const ownFields='<div class="f"><span class="lab">Title</span><input class="in" id="o_title" value="'+esc(F.own.title)+'"></div>'+
+   '<div class="f"><span class="lab">Publisher</span><input class="in" id="o_pub" value="'+esc(F.own.pub)+'"></div>'+
+   '<div class="two"><div class="f"><span class="lab">ISBN</span><input class="in" id="o_isbn" inputmode="numeric" maxlength="17" value="'+esc(isbnShow(F.own.isbn))+'"></div><div class="f"><span class="lab">Language</span><input class="in" id="o_lang" value="'+esc(F.own.lang)+'"></div></div>'+
+   '<div class="f"><span class="lab">Binding</span><div class="row">'+["Hardcover","Paperback"].map(k=>'<button class="chip'+(F.own.binding.toLowerCase()===k.toLowerCase()?' on':'')+'" data-bind="'+k+'">'+k+'</button>').join("")+'</div></div>';
+  const sellers=[...new Set((S.buys||[]).map(p=>p.from).filter(Boolean))].sort();
+  const q=F.from.trim().toLowerCase();
+  const sugg=q?sellers.filter(s=>s.toLowerCase().includes(q)&&s.toLowerCase()!==q).slice(0,5):[];
+  const tot=(Number(F.price)||0)+(Number(F.post)||0);
+  return '<div class="bhead"><div class="bcov">'+coverNow+'</div><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><h2 class="btitle">'+esc(title)+'</h2><button class="sBtn" data-cover="1">Change cover</button></div></div>'+
+   (F.extra?ownFields:'<div class="f"><span class="lab">Edition</span><div class="opts">'+found.map(e=>'<button class="opt'+(F.pick===e.isbn?' on':'')+'" data-pick="'+esc(e.isbn)+'"><span class="n">'+esc(isbnShow(e.isbn))+'</span><span>'+esc([e.lang,e.binding].filter(Boolean).join(", ")||e.title)+'</span></button>').join("")+'<button class="opt'+(F.pick==="own"?' on':'')+'" data-pick="own">Another edition</button></div></div>'+(F.pick==="own"?ownFields:''))+
+   '<div class="f"><span class="lab">Bought</span><div class="datebox"><div class="in">'+esc(fd(F.date))+'&nbsp;</div><input type="date" id="f_date" value="'+esc(F.date)+'" aria-label="Bought"></div></div>'+
+   '<div class="f"><span class="lab">From</span><input class="in" id="f_from" value="'+esc(F.from)+'" autocomplete="off">'+(sugg.length?'<div class="sugg">'+sugg.map(s=>'<button class="chip" data-seller="'+esc(s)+'">'+esc(s)+'</button>').join("")+'</div>':'')+'</div>'+
+   '<div class="two"><div class="f"><span class="lab">Book $</span><input class="in" id="f_price" inputmode="decimal" value="'+esc(F.price)+'"></div><div class="f"><span class="lab">Postage $</span><input class="in" id="f_post" inputmode="decimal" value="'+esc(F.post)+'"></div></div>'+
+   '<div class="total" id="f_total">Total '+money(tot)+'</div>'+
+   '<div class="f"><span class="lab">Condition</span><div class="row"><button class="chip'+(F.cond==="new"?' on':'')+'" data-cond="new">New</button><button class="chip'+(F.cond==="used"?' on':'')+'" data-cond="used">Second-hand</button></div></div>'+
+   (F.err?'<div class="err">'+esc(F.err)+'</div>':'')+
+   '<div class="bar">'+(M.pid?'<button class="rm" data-remove="1">Remove</button>':'')+'<button class="sBtn" data-cancel="1">Cancel</button><button class="pBtn" data-save="1">Save</button></div>';
 }
 function readForm(){
-  const v=id=>{const e=document.getElementById(id);return e?e.value.trim():undefined;};
-  const t=v("ft"),p=v("fp"),i=v("fi"),d=v("fd"),f=v("ff"),a=v("fa");
-  if(t!==undefined)F.title=t; if(p!==undefined)F.pub=p; if(i)F.isbn=i.replace(/[^0-9Xx]/g,""); if(d!==undefined)F.date=d; if(f!==undefined)F.from=f; if(a!==undefined)F.paid=a.replace(/[^0-9.]/g,"");
+  if(!M||M.mode!=="edit")return;const F=M.F,v=id=>{const e=document.getElementById(id);return e?e.value:undefined;};
+  const t=v("o_title"),p=v("o_pub"),i=v("o_isbn"),l=v("o_lang"),f=v("f_from"),a=v("f_price"),b=v("f_post"),d=v("f_date");
+  if(t!==undefined)F.own.title=t.trim(); if(p!==undefined)F.own.pub=p.trim(); if(l!==undefined)F.own.lang=l.trim();
+  if(i!==undefined)F.own.isbn=i.toUpperCase().replace(/[^0-9X]/g,"");
+  if(f!==undefined)F.from=f; if(a!==undefined)F.price=a.replace(/[^0-9.]/g,""); if(b!==undefined)F.post=b.replace(/[^0-9.]/g,""); if(d)F.date=d;
 }
 function saveForm(){
-  readForm();const p={pid:F.pid||("p"+Date.now()),rowId:F.rowId,isbn:F.isbn||"",title:F.extra?(F.title||"Untitled"):null,pub:F.extra?F.pub:null,date:F.date,from:F.from,paid:F.paid,cond:F.cond,extra:!!F.extra};
+  readForm();const F=M.F;
+  if(F.extra||F.pick==="own"){
+    if(F.own.isbn&&!isbnOk(F.own.isbn)){F.err="That ISBN isn't a valid ISBN.";drawModal();return;}
+    if(F.extra&&!F.own.title){F.err="The book needs a title.";drawModal();return;}
+  }
+  const ed=(F.extra||F.pick==="own")?{own:true,isbn:F.own.isbn?to13(F.own.isbn):"",title:F.own.title,pub:F.own.pub,lang:F.own.lang,binding:F.own.binding}:{isbn:F.pick};
+  const p={pid:M.pid||("p"+Date.now()),rowId:F.rowId,ed,extra:F.extra,date:F.date,from:F.from.trim(),price:F.price,post:F.post,cond:F.cond};
   const i=S.buys.findIndex(x=>x.pid===p.pid);if(i>=0)S.buys[i]=p;else S.buys.push(p);
-  S.acq[F.rowId]="acquired";F=null;keep();drawForm();draw();
+  if(F.cover)S.covers[p.pid]=F.cover;
+  S.acq[F.rowId]="acquired";keep();M={mode:"card",pid:p.pid};drawModal();draw();
 }
+// Her own photo, shrunk to the size a cover is shown at before it is kept.
+document.getElementById("coverfile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||!M||M.mode!=="edit")return;
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const k=Math.min(1,480/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);readForm();M.F.cover=c.toDataURL("image/jpeg",0.82);drawModal();};
+  img.src=u;
+});
 
-// The turn: the page swings to its edge, the other side swings in.
+// THE TURN — the title stays; the page under it swings on the screen's centre line, like a mirror on a stand.
 let turning=false;
 function flip(){
   if(turning)return;turning=true;
-  const pg=document.getElementById("page"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const st=document.getElementById("stage"),sd=document.getElementById("side"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   scrollAt[S.side]=scrollY;
-  const swap=()=>{S.side=S.side==="front"?"back":"front";S.open=null;draw();scrollTo(0,scrollAt[S.side]||0);};
+  const swap=()=>{S.side=S.side==="front"?"back":"front";draw();scrollTo(0,scrollAt[S.side]||0);};
   if(reduce){swap();turning=false;return;}
-  pg.style.transformOrigin="50% "+(scrollY+innerHeight/2)+"px";
-  pg.style.transition="transform 260ms ease-in";pg.style.transform="rotateY(90deg)";
+  const aim=()=>{const y=scrollY+innerHeight/2-(st.getBoundingClientRect().top+scrollY);st.style.perspective="2400px";st.style.overflow="hidden";st.style.perspectiveOrigin="50% "+y+"px";sd.style.transformOrigin="50% "+y+"px";};
+  aim();sd.style.transition="transform 240ms ease-in";sd.style.transform="rotateY(90deg)";
   setTimeout(()=>{
-    pg.style.transition="none";swap();
-    pg.style.transformOrigin="50% "+(scrollY+innerHeight/2)+"px";
-    pg.style.transform="rotateY(-90deg)";void pg.offsetWidth;
-    pg.style.transition="transform 260ms ease-out";pg.style.transform="rotateY(0deg)";
-    setTimeout(()=>{pg.style.transition="";pg.style.transform="";turning=false;},280);
-  },270);
+    sd.style.transition="none";swap();aim();sd.style.transform="rotateY(-90deg)";void sd.offsetWidth;
+    sd.style.transition="transform 240ms ease-out";sd.style.transform="rotateY(0deg)";
+    setTimeout(()=>{sd.style.transition="";sd.style.transform="";st.style.perspective="";st.style.overflow="";turning=false;},260);
+  },250);
 }
 
+document.addEventListener("input",e=>{
+  if(!M||M.mode!=="edit")return;
+  if(e.target.id==="f_price"||e.target.id==="f_post"){readForm();const t=document.getElementById("f_total");if(t)t.textContent="Total "+money((Number(M.F.price)||0)+(Number(M.F.post)||0));}
+  if(e.target.id==="f_from"){readForm();const pos=e.target.selectionStart;drawModal();const n=document.getElementById("f_from");n.focus();n.setSelectionRange(pos,pos);}
+  if(e.target.id==="o_isbn"){const d=e.target.value.toUpperCase().replace(/[^0-9X]/g,"").slice(0,13);e.target.value=d.length===13?d.slice(0,3)+"-"+d.slice(3):d;}
+});
+document.addEventListener("change",e=>{if(e.target.id==="f_date"&&M){readForm();drawModal();}});
 document.addEventListener("click",e=>{
-  const t=e.target.closest("button,[data-open],[data-close]");if(!t)return;
-  const d=t.dataset;
-  if(d.close!==undefined&&e.target===t){F=null;drawForm();return;}
-  if(d.icon){S.icon=+d.icon;keep();draw();return;}
-  if(d.reset){S.buys=seed();S.acq={};S.themeF=[];keep();draw();return;}
+  if(e.target.dataset&&e.target.dataset.scrim){if(M&&M.mode==="card")closeModal();return;}
+  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.weight){S.weight=d.weight;keep();draw();return;}
+  if(d.reset){S.buys=seed();S.acq={};S.covers={};S.themeF=[];keep();draw();return;}
   if(d.flip){flip();return;}
   if(d.theme){S.theme=S.theme==="dark"?"light":"dark";keep();draw();return;}
-  if(d.view){S.view=d.view;S.hi=null;keep();draw();return;}
+  if(d.top){scrollTo({top:0,behavior:"smooth"});return;}
+  if(d.bottom){scrollTo({top:document.body.scrollHeight,behavior:"smooth"});return;}
+  if(d.view){S.view=d.view;keep();draw();return;}
   if(d.sort){if(S.sort===d.sort)S.rev=!S.rev;else{S.sort=d.sort;S.rev=false;}keep();draw();return;}
   if(d.tf){const k=d.tf;S.themeF=S.themeF.includes(k)?S.themeF.filter(x=>x!==k):[...S.themeF,k];keep();draw();return;}
-  if(d.go){S.view="list";S.open=d.go;S.hi=d.go;keep();draw();const el=document.getElementById("L"+d.go);if(el)el.scrollIntoView({block:"center"});return;}
-  if(d.edit){e.stopPropagation();const p=S.buys.find(x=>x.pid===d.edit);openForm({...p});return;}
-  if(d.open){S.open=S.open===d.open?null:d.open;S.hi=null;draw();return;}
-  if(d.add){openForm({rowId:d.add,extra:true,isbn:"",title:"",pub:"",date:today(),from:"",paid:"",cond:"new"});return;}
-  if(d.acq){
-    const r=BY[d.row];
-    if(d.acq==="acquired"&&acqOf(r)!=="acquired"){openForm({rowId:r.id,isbn:r.isbn,date:today(),from:"",paid:"",cond:"new"});return;}
-    if(d.acq!=="acquired"){S.acq[r.id]=acqOf(r)===d.acq?null:d.acq;keep();draw();}
-    return;
-  }
-  if(!F)return;
-  if(d.ed){readForm();F.isbn=d.ed;drawForm();return;}
-  if(d.cond){readForm();F.cond=d.cond;drawForm();return;}
+  if(d.card){openCard(d.card);return;}
+  if(d.add){startEdit({rowId:d.add,extra:true},true);return;}
+  if(d.acq){const r=BY[d.row];
+    if(d.acq==="acquired"&&acqOf(r)!=="acquired"){startEdit({rowId:r.id,ed:{isbn:r.isbn}},true);return;}
+    if(d.acq!=="acquired"){S.acq[r.id]=acqOf(r)===d.acq?null:d.acq;keep();draw();}return;}
+  if(!M)return;
+  if(d.close){closeModal();return;}
+  if(d.edit){startEdit(S.buys.find(p=>p.pid===M.pid),false);return;}
+  if(d.pick){readForm();M.F.pick=d.pick;M.F.err=null;drawModal();return;}
+  if(d.bind){readForm();M.F.own.binding=M.F.own.binding===d.bind?"":d.bind;drawModal();return;}
+  if(d.cond){readForm();M.F.cond=d.cond;drawModal();return;}
+  if(d.seller){readForm();M.F.from=d.seller;drawModal();return;}
+  if(d.cover){document.getElementById("coverfile").click();return;}
   if(d.save){saveForm();return;}
-  if(d.cancel){F=null;drawForm();return;}
-  if(d.remove){S.buys=S.buys.filter(x=>x.pid!==F.pid);if(!S.buys.some(x=>x.rowId===F.rowId))S.acq[F.rowId]="yes";F=null;keep();drawForm();draw();return;}
+  if(d.cancel){M=M.pid?{mode:"card",pid:M.pid}:null;drawModal();return;}
+  if(d.remove){const rid=M.F.rowId;S.buys=S.buys.filter(x=>x.pid!==M.pid);delete S.covers[M.pid];if(!S.buys.some(x=>x.rowId===rid))S.acq[rid]="yes";keep();closeModal();draw();return;}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&F){F=null;drawForm();}const o=e.target.closest&&e.target.closest("[data-open]");if(o&&(e.key==="Enter"||e.key===" ")){e.preventDefault();o.click();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&M){if(M.mode==="edit"&&M.pid)M={mode:"card",pid:M.pid};else M=null;drawModal();}});
+document.addEventListener("click",e=>{const di=e.target.closest(".datebox");if(di){const i=di.querySelector("input");try{i.showPicker();}catch(x){}}},true);
 
-fetch(DATA_URL).then(r=>r.json()).then(rows=>{
+fetch("data.json").then(r=>r.json()).then(rows=>{
   ROWS=rows;BY=Object.fromEntries(rows.map(r=>[r.id,r]));
   load();if(!S.buys)S.buys=seed();
   draw();
-}).catch(()=>{document.getElementById("page").textContent="The mockup's data could not be read.";});
+}).catch(()=>{document.getElementById("side").textContent="The mockup's data could not be read.";});
 }
 </script>
 </body>
