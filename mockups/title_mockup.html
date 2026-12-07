@@ -1,62 +1,106 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Art Watch — title mock-up</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Art Watch — mock-up</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:Inter,system-ui,sans-serif;background:#d6d2cc}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px;max-width:1600px;margin:0 auto}
-.tag{font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4a4640;margin:0 0 6px 2px}
-.page{padding:20px 16px 26px;border-radius:6px;min-height:330px}
-.light{--bg:#E8E4DE;--card:#F5F2ED;--ink:#1E1B18;--soft:#78736C;--rule:#CBC5BB;--action:#2D4A3F;--onAction:#fff;--ok:#2D6B5A;--accentNow:#A13823;--urgent:#A13823;--owned:#7B5EA7}
-.dark{--bg:#1A1815;--card:#232019;--ink:#EDE8E0;--soft:#A8A29A;--rule:#3A352E;--action:#5E9E85;--onAction:#12100E;--ok:#4E9B80;--accentNow:#E2735A;--urgent:#F0705F;--owned:#B79BE0}
-.page{background:var(--bg);color:var(--ink)}
-.small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+:root,.light{--bg:#E8E4DE;--card:#F5F2ED;--ink:#1E1B18;--soft:#78736C;--rule:#CBC5BB;--action:#2D4A3F;--onAction:#fff;--muted:#B5AFA6;--drawer:#DDD8D0;--body:#3D3730;--okEdge:#2D6B5A;--owned:#7B5EA7;--star:#B8860B;
+ --t-cur:#2D4A3F;--t-cur-w:#DBE7E1;--t-fresh:#556B3E;--t-fresh-w:#E3E8D8;--t-clo:#9C7020;--t-clo-w:#F0E6CE;--t-urg:#A13823;--t-urg-w:#F0DCD6}
+.dark{--bg:#1A1815;--card:#232019;--ink:#EDE8E0;--soft:#A8A29A;--rule:#3A352E;--action:#5E9E85;--onAction:#12100E;--muted:#6A645C;--drawer:#2A2620;--body:#D6D0C6;--okEdge:#4E9B80;--owned:#B79BE0;--star:#E0B45C;
+ --t-cur:#8FC4AE;--t-cur-w:#1B2B24;--t-fresh:#B4C98C;--t-fresh-w:#242B1A;--t-clo:#E0B45C;--t-clo-w:#33280F;--t-urg:#F09079;--t-urg-w:#3A1E17}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:20px 16px 60px;box-sizing:border-box}
+.wrap{max-width:760px;margin:0 auto}
 h1{font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1;font-weight:500;margin:0;letter-spacing:-0.02em}
-.now span{color:var(--accentNow)}
-.new span{color:#A13823}
+h1 span{color:#A13823}
 .bar{margin-top:14px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.b{font:500 12px Inter,sans-serif;padding:5px 11px;border-radius:4px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
-.p{background:var(--action);color:var(--onAction);border-color:var(--action)}
-.cloud{margin-top:6px;font-size:11px;color:var(--ok);font-weight:600}
+.b{padding:5px 12px;border-radius:4px;border:1px solid var(--rule);background:transparent;color:var(--soft);font:500 11px Inter,sans-serif;cursor:pointer}
+.p{background:var(--action);color:var(--onAction);border:none}
+.cloud{margin-top:6px;font-size:11px;color:var(--okEdge);font-weight:600}
 .sweep{margin-top:22px;font-size:10.5px;color:var(--soft);display:flex;gap:12px}
-.sweep u{cursor:default}
-.counts{margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);display:flex;gap:14px;font-size:10.5px;color:var(--soft);align-items:center}
+.counts{margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);display:flex;gap:14px;font-size:10.5px;color:var(--soft);align-items:center;flex-wrap:wrap}
 .counts b{color:var(--ink)}
-.card{margin-top:12px;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:12px 14px}
-.ln{height:9px;border-radius:3px;background:var(--rule);margin:6px 0}
-</style></head><body>
-<div class="grid">
-<!-- NOW -->
-<div><div class="tag">Now — light</div><div class="page light">
-  <div class="small">Art Watch</div><h1 class="now">Before it goes<span> out of print</span></h1>
-  <div class="bar"><button class="b">Load</button><button class="b p">Save</button><button class="b" style="margin-left:auto;padding:5px 9px">&#9789; Dark</button><button class="b">Import</button></div>
+.rows{margin:14px auto 12px;display:flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.rl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-right:2px}
+.c{padding:4px 10px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--soft);font:500 11px Inter,sans-serif;white-space:nowrap}
+.c.on{background:var(--ink);border-color:var(--ink);color:var(--onAction)}
+.dark .c.on{color:#12100E}
+.cards{display:flex;flex-direction:column;gap:10px}
+article{background:var(--card);border:1px solid var(--rule);border-radius:5px;padding:12px 14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.ven{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:2px}
+.tier{font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:3px}
+h3{font-family:Fraunces,Georgia,serif;font-size:18px;line-height:1.2;font-weight:500;margin:5px 0 0;letter-spacing:-0.01em;display:flex}
+h3 .t{flex:1}
+h3 .ic{display:flex;gap:8px;font-family:Inter,sans-serif;font-size:16px;color:var(--muted)}
+.dates{font-size:11px;color:var(--soft);margin:3px 0 6px}
+.sum{font-size:12.5px;line-height:1.5;margin:0 0 8px;color:var(--body)}
+.track{position:relative;height:5px;background:var(--drawer);border-radius:3px;margin-top:8px}
+.track i{display:block;height:100%;border-radius:3px}
+.tick{position:absolute;top:-2px;width:1px;height:10px;background:var(--soft);opacity:.5}
+.marks{display:flex;justify-content:space-between;font-size:8.5px;color:var(--soft);margin:3px 0 6px;letter-spacing:.05em}
+.foot{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--rule)}
+.foot .rl{letter-spacing:.1em}
+.cat{margin-left:auto;background:none;border:none;color:var(--action);font:600 11px Inter,sans-serif;cursor:pointer}
+</style></head>
+<body class="light">
+<header class="wrap">
+  <h1>Art<span>Watch</span></h1>
+  <div class="bar">
+    <button class="b">Load</button><button class="b p">Save</button>
+    <button class="b" id="theme" style="margin-left:auto;padding:5px 9px">&#9789; Dark</button>
+    <button class="b">Import</button>
+  </div>
   <div class="cloud">&#9729; Saved to the cloud</div>
-  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><u>Details</u></div>
-  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--urgent)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
-  <div class="card"><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div>
-</div></div>
-<div><div class="tag">Now — dark</div><div class="page dark">
-  <div class="small">Art Watch</div><h1 class="now">Before it goes<span> out of print</span></h1>
-  <div class="bar"><button class="b">Load</button><button class="b p">Save</button><button class="b" style="margin-left:auto;padding:5px 9px">&#9728; Light</button><button class="b">Import</button></div>
-  <div class="cloud">&#9729; Saved to the cloud</div>
-  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><u>Details</u></div>
-  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--urgent)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
-  <div class="card"><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div>
-</div></div>
-<!-- PROPOSED -->
-<div><div class="tag">Proposed — light</div><div class="page light">
-  <h1 class="new">Art<span>Watch</span></h1>
-  <div class="bar"><button class="b">Load</button><button class="b p">Save</button><button class="b" style="margin-left:auto;padding:5px 9px">&#9789; Dark</button><button class="b">Import</button></div>
-  <div class="cloud">&#9729; Saved to the cloud</div>
-  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><u>Details</u></div>
-  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--urgent)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
-  <div class="card"><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div>
-</div></div>
-<div><div class="tag">Proposed — dark</div><div class="page dark">
-  <h1 class="new">Art<span>Watch</span></h1>
-  <div class="bar"><button class="b">Load</button><button class="b p">Save</button><button class="b" style="margin-left:auto;padding:5px 9px">&#9728; Light</button><button class="b">Import</button></div>
-  <div class="cloud">&#9729; Saved to the cloud</div>
-  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><u>Details</u></div>
-  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--urgent)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
-  <div class="card"><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div>
-</div></div>
-</div></body></html>
+  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><span style="text-decoration:underline">Details</span></div>
+  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--t-urg)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
+</header>
+
+<div class="wrap rows">
+  <div class="row"><span class="rl">Sort</span><span class="c on">Date &#8595;</span><span class="c">Venue</span><span class="c">Period</span><span class="c">Recently added</span><span class="c">Recently edited</span><span class="c">Recently labelled</span></div>
+  <div class="row"><span class="rl">When</span><span class="c">Current</span><span class="c">Past</span><span class="c">Announced</span><span class="c">Recently opened</span></div>
+  <div class="row"><span class="rl">Venue</span><span class="c">The Met</span><span class="c">NG UK</span><span class="c">NG Washington</span><span class="c">Frick</span><span class="c">Morgan</span><span class="c">Artic</span><span class="c">Menil</span><span class="c">Louvre</span><span class="c">Orsay</span><span class="c">Rijks</span><span class="c">Prado</span><span class="c">Uffizi</span><span class="c">&hellip;</span></div>
+  <div class="row"><span class="rl">Acquiring?</span><span class="c">Wanted</span><span class="c">Owned</span><span class="c">Buy next</span><span class="c">&lt;6 mos</span><span class="c">6-12 mos</span><span class="c">Has catalogue</span><span class="c">No catalogue</span><span class="c">Digital catalogue</span></div>
+  <div class="row"><span class="rl">Showing</span><span class="c">Watched</span><span class="c">Dismissed</span><span class="c">Show all</span><span class="c">Clear all</span></div>
+</div>
+
+<main class="wrap cards">
+  <article style="border-left:4px solid var(--t-urg)">
+    <div class="top"><span class="ven">NG UK</span><span class="tier" style="color:var(--t-urg);background:var(--t-urg-w)">Closed 6–12 months</span></div>
+    <h3><span class="t">Exhibition title</span><span class="ic"><span style="color:var(--star)">&#9733;</span><span style="font-size:18px">&times;</span></span></h3>
+    <div class="dates">14 Mar 2026 – 21 Jun 2026</div>
+    <p class="sum">A short teaser for the show, about a line long.</p>
+    <div class="track"><i style="width:62%;background:var(--t-urg)"></i><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span></div>
+    <div class="marks"><span>CLOSED</span><span>3 MO</span><span>6 MO</span><span>12 MO</span></div>
+    <div class="foot"><span class="rl">Want the catalogue?</span><span class="c on">Yes</span><span class="c">No</span><span class="c">Acquired</span><button class="cat">&#10003; Catalogue</button></div>
+  </article>
+  <article style="border-left:4px solid var(--t-clo)">
+    <div class="top"><span class="ven">Louvre</span><span class="tier" style="color:var(--t-clo);background:var(--t-clo-w)">Closed 3–6 months</span></div>
+    <h3><span class="t">Exhibition title</span><span class="ic"><span>&#9734;</span><span style="font-size:18px">&times;</span></span></h3>
+    <div class="dates">10 Apr 2026 – 27 Jul 2026</div>
+    <p class="sum">A short teaser for the show, about a line long.</p>
+    <div class="track"><i style="width:38%;background:var(--t-clo)"></i><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span></div>
+    <div class="marks"><span>CLOSED</span><span>3 MO</span><span>6 MO</span><span>12 MO</span></div>
+    <div class="foot"><span class="rl">Want the catalogue?</span><span class="c">Yes</span><span class="c">No</span><span class="c">Acquired</span><button class="cat">Catalogue</button></div>
+  </article>
+  <article style="border-left:4px solid var(--t-fresh)">
+    <div class="top"><span class="ven">The Met</span><span class="tier" style="color:var(--t-fresh);background:var(--t-fresh-w)">Closed under 3 months</span></div>
+    <h3><span class="t">Exhibition title</span><span class="ic"><span style="color:var(--star)">&#9733;</span><span style="font-size:18px">&times;</span></span></h3>
+    <div class="dates">2 Jun 2026 – 4 Oct 2026</div>
+    <p class="sum">A short teaser for the show, about a line long.</p>
+    <div class="track"><i style="width:17%;background:var(--t-fresh)"></i><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span></div>
+    <div class="marks"><span>CLOSED</span><span>3 MO</span><span>6 MO</span><span>12 MO</span></div>
+    <div class="foot"><span class="rl">Want the catalogue?</span><span class="c">Yes</span><span class="c">No</span><span class="c">Acquired</span><button class="cat">Catalogue</button></div>
+  </article>
+  <article style="border-left:4px solid var(--t-cur)">
+    <div class="top"><span class="ven">Prado</span><span class="tier" style="color:var(--t-cur);background:var(--t-cur-w)">On now</span></div>
+    <h3><span class="t">Exhibition title</span><span class="ic"><span>&#9734;</span><span style="font-size:18px">&times;</span></span></h3>
+    <div class="dates">18 Oct 2026 – 22 Feb 2027</div>
+    <p class="sum">A short teaser for the show, about a line long.</p>
+    <div class="foot"><span class="rl">Want the catalogue?</span><span class="c">Yes</span><span class="c">No</span><span class="c">Acquired</span><button class="cat">Catalogue</button></div>
+  </article>
+</main>
+<script>
+const btn=document.getElementById('theme');
+btn.onclick=()=>{const d=document.body.classList.toggle('dark');document.body.classList.toggle('light',!d);btn.innerHTML=d?'&#9728; Light':'&#9789; Dark';};
+</script>
+</body></html>
