@@ -1,6 +1,6 @@
 # Library — purchase tracking
 
-**Live in her app at 62.4 (7 Dec 2026), built from the mockup she approved; covers as picture files since 62.2.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
+**Live in her app at 62.5 (7 Dec 2026), built from the mockup she approved; covers as picture files since 62.2.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
 (source `docs/library_mockup/`: `index.html`, `data.json` — her 15 Acquired cards and five Wanted ones, read from her cloud
 ledger — and `covers/`). Earlier Library designs were dropped (her decision): start from this doc, not git history.
 
@@ -24,7 +24,7 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 - **One book card** (a pop-up in the app's confirm-box style), opened from a cover or a list line; Close returns her
   exactly where she was. Cover and title top-aligned with space between; sections
   Exhibition (its title; "venue · run"), Book (publisher; ISBN; language · binding; only the facts known, no dash
-  for a missing one), Bought ("date · $book price", or "date · $book price with its GST · $total all in" once
+  for a missing one), Bought ("date · $book price", or "date · $book price with its GST · $total total" once
   GST or shipping is entered; then where from; then "Used" on its own line). New and English are assumed and never shown on
   the card (her decision); Used, Hardcover, Paperback and any other language are. In the form Binding starts at
   Hardcover.
@@ -36,12 +36,13 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   `xxx-xxxxxxxxxx`); Publisher and Language on one line; Binding and Condition as two
   drop-downs on one line (real drop-downs: a short list opens just under the field, in the card, never the phone's
   full pop-up; the chosen word has a small tick at the right, not bold); Bought (shown month first, no arrow) and From (a drop-down: "+ Add" first, in the list's own type, for a new seller typed
-  in; then Amazon, AbeBooks, Alibris, then her own past sellers; nothing offered as she types) on one line; Price, Shipping and GST (her words and order) as three equal boxes on one line, and "Total $…" always at the right, in a space as wide as "Total $000.00" so the boxes never change size under $1,000. GST (her ask — sellers charge it differently) is a drop-down opening upward: a faint "Clear" first (empties the choice), then "10% on book" and "10% on both"; once chosen the box shows "Book" or "Both" (her wording, 62.4). Stored as `gst`: "", "book" or "all" (a 62.1 "10"/"15" counts as that percentage on both). The card's Bought line, once GST or shipping is entered: "date · $book · $total all in" (her wording), the book figure carrying its 10% GST whenever GST is chosen (her decision, 62.4: $30.02 → $33.02; with GST on both, $43.31 all in). Shipping is stored as `postage`. **Binding on the shelf says "Hard cover" and "Soft cover"** (her ask): the Binding drop-down and the card; picking a paperback edition sets Soft cover. The form's edition list keeps the catalogue search's own words ("Hardcover", "Paperback"), so the two never fall out of step (her decision). Save, Cancel, Remove.
+  in; then Amazon, AbeBooks, Alibris, then her own past sellers; nothing offered as she types) on one line; Price, Shipping and GST (her words and order) as three equal boxes on one line, and "Total $…" always at the right, in a space as wide as "Total $000.00" so the boxes never change size under $1,000. GST (her ask — sellers charge it differently) is a drop-down opening upward: a faint "Clear" first (empties the choice), then "10% on book" and "10% on both"; once chosen the box shows "Book" or "Both" (her wording, 62.4). Stored as `gst`: "", "book" or "all" (a 62.1 "10"/"15" counts as that percentage on both). The card's Bought line, once GST or shipping is entered: "date · $book · $total total" (her wording; "all in" until 62.5), the book figure carrying its 10% GST whenever GST is chosen (her decision, 62.4: $30.02 → $33.02; with GST on both, $43.31 total). Shipping is stored as `postage`. **Binding on the shelf says "Hard cover" and "Soft cover"** (her ask): the Binding drop-down and the card; picking a paperback edition sets Soft cover. The form's edition list keeps the catalogue search's own words ("Hardcover", "Paperback"), so the two never fall out of step (her decision). Save, Cancel, Remove.
 - **Separators:** a small, light middle dot "·" (the `soft` grey) between pieces of information, never commas and never
   the heavy bullet "•". Dates month first ("Jun 14, 2024") in the Library.
   Money in Australian dollars, shown "$" only.
 - **Nothing changes on the exhibition side (her decision)** except the trigger: tapping Acquired opens the form, and
-  saving it makes the shelf entry. No purchase details and no buttons on the exhibition card.
+  saving it makes the shelf entry. No purchase details and no buttons on the exhibition card; an owned card keeps
+  every buy link (her ask, 62.5).
 - **A purchase is its own record tied to an exhibition card** (by the card's `id`), keeping its own copy of the book's
   facts: a later search never changes them. The exhibition's title, venue and dates are read live from the card.
 - **A second, different book from the same show** (her case: a catalogue plus a restoration volume): "Add another
@@ -80,17 +81,19 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   (declared first — itself a republish — then the build published).
 - **In-app editing of purchase details:** her yes; the rejected in-app field editing is for exhibition data only.
 
-## Queued — go to the exhibition, and shop links on owned cards
+## Go to the exhibition, and shop links on owned cards (62.5)
 
-- **Go to the exhibition (her ask, 7 Dec 2026):** an arrow on the shelf book card, at the right of the Exhibition
-  section level with the exhibition's title (her drawing); the title wraps beside it; venue and run each on their own
-  line. Tapped: the card closes, the page turns to the front and lands on that exhibition's card, marked briefly; a
-  filter hiding the card must be cleared first, and the list drawn down to it. Mockup with four arrows to choose from
-  (three drawn, and the exhibition card's own ↗), plus 45 exhibitions from her 24 Sep ledger with no book:
-  **https://claude.ai/artifact/Wb6xwADgyvji6DU6U5xoef** (source `docs/library_jump_mockup/`; covers served from
-  `docs/library_mockup/covers/`). Awaiting her pick of arrow.
-- **Owned cards keep every shop link (her ask):** an Acquired card shows the same buy links (Amazon, AbeBooks…) as an
-  unbought one, not only the shop and publisher. Built into the app together with the arrow (her decision).
+- **Go to the exhibition (her design):** an arrow going into a card (her pick, "C", of four tried on the mockup
+  https://claude.ai/artifact/Wb6xwADgyvji6DU6U5xoef) at the right of the book card's Exhibition section, its foot on
+  the title's first line; the title wraps beside it; venue and run each on their own line. Tapped: the card closes, a
+  filter hiding the exhibition is cleared, the list is drawn down to it, the page turns and lands on its card a little
+  below the top, outlined briefly in the app's green. The card's place is measured with the page laid flat: measured
+  mid-turn it landed in the wrong place (the mockup's fault, fixed before the app). `goToExhibition` (App),
+  `turn(land)` (`use_library.jsx`), `drawThrough` (`use_list_drawing.jsx`), `GoIcon`.
+- **Owned cards keep every buy link (her ask):** an Acquired card shows the same links (Amazon, AbeBooks…) as an
+  unbought one, to watch the price.
+- **The shelf's theme chips** are only the themes her books have, plus Ex-themes always (her ask); a chip that is on
+  stays until she turns it off (`shelfThemes`).
 
 ## Not yet discussed
 

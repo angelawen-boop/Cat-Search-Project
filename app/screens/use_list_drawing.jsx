@@ -36,5 +36,7 @@ function useListDrawing(view,viewToken,scrubGroups){
     if(view.length>drawLimit){ wantBottom.current=true; setDrawn({token:viewToken,n:Infinity}); }
     else window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"});
   };
-  return{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom};
+  // Draws the list down to the i-th card (a book's arrow going to its exhibition).
+  const drawThrough=useCallback(i=>setDrawn({token:viewToken,n:Math.max(drawLimit,i+DRAW_STEP)}),[viewToken,drawLimit]);
+  return{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom,drawThrough};
 }

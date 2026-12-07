@@ -17,6 +17,9 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const rowsById=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const byArtist=useMemo(()=>artistPeriods(rows),[rows]);
   const shelf=useMemo(()=>shelfBooks(books,rowsById,{sort,rev,themes:themeF,byArtist}),[books,rowsById,sort,rev,themeF,byArtist]);
+  // The shelf's theme chips: the themes her books have, Ex-themes always, and any chip that is on (her ask).
+  const shelfThemes=useMemo(()=>{ const all=shelfBooks(books,rowsById,{sort,rev,byArtist});
+    return new Set(THEME_CHIPS.map(([k])=>k).filter(k=>k==="exthemes"||themeF.has(k)||all.some(x=>themeMatch(x.r,new Set([k]))))); },[books,rowsById,themeF,byArtist]);
   // Covers are read from the store once, when the Library is first opened; any still held as text are then moved
   // into picture files (coversMove), never by a read-only copy.
   useEffect(()=>{ if(side!=="back"||coversAsked.current)return; coversAsked.current=true;
@@ -26,13 +29,22 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
   // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
+  // `land` (a card's id, from a book's arrow): the front opens at that card, a little below the top, and marks it
+  // briefly in `ink`. Its place is measured with the side laid flat: measured mid-turn it came out wrong.
   const scrollAt=useRef({front:0,back:0});
   const stageRef=useRef(null), sideRef=useRef(null), turning=useRef(false);
-  function turn(){
+  function turn(land,ink){
     if(turning.current)return;
     const to=side==="front"?"back":"front", st=stageRef.current, sd=sideRef.current;
     scrollAt.current[side]=window.scrollY;
-    const swap=()=>{ setSide(to); requestAnimationFrame(()=>window.scrollTo(0,scrollAt.current[to]||0)); };
+    let hit=null;
+    const place=()=>{ let y=scrollAt.current[to]||0;
+      const el=land&&to==="front"?document.querySelector("[data-ex-id=\""+CSS.escape(land)+"\"]"):null;
+      if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none"; y=el.getBoundingClientRect().top+window.scrollY-8; if(sd)sd.style.transform=t; hit=el; }
+      window.scrollTo(0,y); };
+    const mark=()=>{ const el=hit; if(!el)return; el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink;
+      setTimeout(()=>{ el.style.boxShadow=""; },1600); };
+    const swap=()=>{ setSide(to); requestAnimationFrame(()=>{ place(); mark(); }); };
     let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
     if(reduce||!st||!sd){ swap(); return; }
     turning.current=true;
@@ -41,9 +53,9 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     aim(); sd.style.transition=TURN_IN; sd.style.transform="rotateY(90deg)";
     setTimeout(()=>{
       sd.style.transition="none"; setSide(to);
-      requestAnimationFrame(()=>{ window.scrollTo(0,scrollAt.current[to]||0); aim(); sd.style.transform="rotateY(-90deg)"; void sd.offsetWidth;
+      requestAnimationFrame(()=>{ place(); aim(); sd.style.transform="rotateY(-90deg)"; void sd.offsetWidth;
         sd.style.transition=TURN_OUT; sd.style.transform="rotateY(0deg)";
-        setTimeout(()=>{ sd.style.transition=""; sd.style.transform=""; st.style.perspective=""; st.style.overflow=""; turning.current=false; },260); });
+        setTimeout(()=>{ sd.style.transition=""; sd.style.transform=""; st.style.perspective=""; st.style.overflow=""; turning.current=false; mark(); },260); });
     },250);
   }
 
@@ -132,11 +144,11 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     }
     commitBooks(books,markAcquiring(rows,id,v));
   }
-  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,rowsById,M,books,
+  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,shelfThemes,rowsById,M,books,
     pickView,pickSort,toggleTheme,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
     saveBook,cancelEdit,deleteBook,acquiredTap};
 }
 //@piece TURN_IN,TURN_OUT
 
 // Not words: the turn's CSS timings.
-const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out";
+const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out", MARK_FADE="box-shadow 600ms ease";

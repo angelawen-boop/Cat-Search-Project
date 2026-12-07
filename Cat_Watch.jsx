@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "62.4";
+const APP_VERSION = "62.5";
 // Not words: the date of this version.
 const APP_VERSION_DATE = "7 Dec 2026";
 
@@ -1640,7 +1640,8 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   bookClose:"Close",
   bookEdit:"Edit",
   addAnotherBook:"Add another book",
-  bookShipped:"{total} all in",
+  bookShipped:"{total} total",
+  goToExhibition:"Go to exhibition",
   bookFrom:"from {date}",
   condUsed:"Used",
   condNew:"new",
@@ -9726,7 +9727,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
   const vl=r.looked&&r.hasCatalogue==="yes"?versionBlocks(r):null;
   const picked=!vl||(Number.isInteger(r.editionPick)&&!!r.editions[r.editionPick]);
   if(dismissed)return(
-    <article style={{background:C.dim,border:"1px solid "+C.rule,borderLeft:"4px solid "+C.muted,borderRadius:5,padding:"10px 14px",opacity:0.55}}>
+    <article data-ex-id={r.id} style={{background:C.dim,border:"1px solid "+C.rule,borderLeft:"4px solid "+C.muted,borderRadius:5,padding:"10px 14px",opacity:0.55}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline"}}>
         <span style={{fontSize:9,letterSpacing:"0.14em",textTransform:"uppercase",color:C.soft}}>{mu?.card}</span>
         <button onClick={()=>act("restore",r.id)} style={{background:"none",border:"1px solid "+C.action,borderRadius:3,color:C.action,fontSize:10,fontWeight:500,cursor:"pointer",padding:"2px 8px"}}>{W.restore}</button>
@@ -9736,7 +9737,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
     </article>
   );
   return(
-    <article style={{background:C.card,border:"1px solid "+C.rule,borderLeft:"4px solid "+(noCat?C.muted:isAcq?C.owned:tier.ink),borderRadius:5,overflow:"hidden"}}>
+    <article data-ex-id={r.id} style={{background:C.card,border:"1px solid "+C.rule,borderLeft:"4px solid "+(noCat?C.muted:isAcq?C.owned:tier.ink),borderRadius:5,overflow:"hidden"}}>
       <div style={{padding:"12px 14px"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:6}}>
           <span style={{fontSize:9,letterSpacing:"0.14em",textTransform:"uppercase",color:C.soft,marginTop:2}}>{mu?.card}</span>
@@ -9796,7 +9797,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
               {said&&<div style={{marginTop:6,fontSize:11,color:said.failed?TH.urgent.ink:C.soft,fontWeight:said.failed?700:400}}>{said.text}</div>}
               </>}/>
           ):(
-            <CatalogueBox r={r} mu={mu} C={C} TH={TH} lnk={lnk} isAcq={isAcq} noShop={noShop} vl={vl} picked={picked}
+            <CatalogueBox r={r} mu={mu} C={C} TH={TH} lnk={lnk} noShop={noShop} vl={vl} picked={picked}
               onPick={i=>act("setPick",r.id,i)} actions={<>
               <div style={{marginTop:8,display:"flex",flexWrap:"wrap",gap:14}}>
                 <button onClick={()=>act("findOneCat",r.id)} disabled={busy} style={{background:"none",border:"none",color:C.soft,fontSize:10.5,textDecoration:"underline",cursor:"pointer",padding:0}}>{againLabel}</button>
@@ -9821,7 +9822,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
 // THE CATALOGUE BOX: a found catalogue in the card's drawer — the shop line, the book (or her
 // version blocks) and the buy buttons. One copy, drawn by the app and by the Catalogue Blocks
 // Check page; `actions` is the Search again / Re-check row the caller draws.
-function CatalogueBox({r,mu,C,TH,lnk,isAcq,noShop,vl,picked,onPick,actions}){
+function CatalogueBox({r,mu,C,TH,lnk,noShop,vl,picked,onPick,actions}){
   return(
     <div>
       {/* A missing button cannot report anything, so the card says what the
@@ -9887,12 +9888,8 @@ function CatalogueBox({r,mu,C,TH,lnk,isAcq,noShop,vl,picked,onPick,actions}){
       </>)}
       {picked?(<>
         <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
-          {isAcq?(
-            <>
-              {r.shopUrl&&<a href={r.shopUrl} target="_blank" rel="noopener noreferrer" style={lnk}>{shopLinkLabel(r.shopState)} {"\u2197"}</a>}
-              {r.publisherUrl&&<a href={r.publisherUrl} target="_blank" rel="noopener noreferrer" style={lnk}>{publisherLinkLabel(r.publisherResult)} {"\u2197"}</a>}
-            </>
-          ):buyLinks(r).map(l=><a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" style={lnk}>{l.name} {"\u2197"}</a>)}
+          {/* An owned card keeps every buy link, to watch the price (her ask). */}
+          {buyLinks(r).map(l=><a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" style={lnk}>{l.name} {"\u2197"}</a>)}
           <DigitalLink r={r} C={C} lnk={lnk}/>
         </div>
       </>):(<>
@@ -11280,7 +11277,9 @@ function useListDrawing(view,viewToken,scrubGroups){
     if(view.length>drawLimit){ wantBottom.current=true; setDrawn({token:viewToken,n:Infinity}); }
     else window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"});
   };
-  return{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom};
+  // Draws the list down to the i-th card (a book's arrow going to its exhibition).
+  const drawThrough=useCallback(i=>setDrawn({token:viewToken,n:Math.max(drawLimit,i+DRAW_STEP)}),[viewToken,drawLimit]);
+  return{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom,drawThrough};
 }
 // Drag to reorder in the Buy next view. It is handed whether dragging is on and the action that records a
 // move; it hands back the card being dragged and the gesture's start.
@@ -12196,7 +12195,14 @@ export default function App(){
   // The scrubber's periods: the view's groups in order, each with its first card's place.
   const scrubGroups=useMemo(()=>periodView?scrubGroupsOf(view,periodView,byArtist):venueScrubGroupsOf(view,venueScrub),[view,periodView,byArtist,venueScrub]);
   const themeCount=useMemo(()=>themeCounts(rows,filters,sort,byArtist),[rows,byArtist,sortBy,filters,pinTouched,refreshTouched,dateReversed]);
-  const{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom}=useListDrawing(view,viewToken,scrubGroups);
+  const{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom,drawThrough}=useListDrawing(view,viewToken,scrubGroups);
+  // A book's arrow (her design; docs/library.md): the card closes; a filter hiding the exhibition is cleared and the
+  // list drawn down to it, then the page turns and lands on its card.
+  const[goEx,setGoEx]=useState(null);
+  const goToExhibition=id=>{ lib.closeBook(); if(!view.some(r=>r.id===id))clearFilters(); setGoEx(id); };
+  useEffect(()=>{ if(!goEx)return; const i=view.findIndex(r=>r.id===goEx);
+    if(i>=drawLimit){ drawThrough(i); return; }
+    setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit]);
 
   const counts=useMemo(()=>listCounts(rows),[rows]);
 
@@ -12231,7 +12237,7 @@ export default function App(){
   return(
     <div style={{fontFamily:"'Inter',system-ui,sans-serif",background:C.bg,color:C.ink,minHeight:"100vh",padding:"20px 16px 60px"}}>
       <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
-      <div style={{maxWidth:760,margin:"0 auto"}}><TitleRow ui={ui} side={lib.side} turn={lib.turn}/></div>
+      <div style={{maxWidth:760,margin:"0 auto"}}><TitleRow ui={ui} side={lib.side} turn={()=>lib.turn()}/></div>
       <div ref={lib.stageRef}><div ref={lib.sideRef}>
       {lib.side==="back"?<div style={{maxWidth:760,margin:"0 auto"}}>
         <Toolbar ui={ui} theme={theme} side="back" hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
@@ -12270,7 +12276,7 @@ export default function App(){
       <SelectedWordsButton ui={ui} selPick={selPick} searchPick={searchPick}/>
       <JumpButtons ui={ui} showTop={showTop} undo={undo} jumpToBottom={lib.side==="front"?jumpToBottom:()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}/>
       <UndoBar ui={ui} undo={undo} undoDismiss={undoDismiss}/>
-      <BookBox ui={ui} lib={lib}/>
+      <BookBox ui={ui} lib={lib} goToExhibition={goToExhibition}/>
       {/* The import pop-up (her design; docs/add_by_link.md): CSV and Links, and a small
           Cancel. Under the review (1100) so cards open on top; under the confirm box (1200). */}
       <ImportPopup ui={ui} importMode={importMode} cancelImportPopup={cancelImportPopup}>
@@ -12471,6 +12477,9 @@ function TitleRow({ui,side,turn}){
 // The small tick beside a chosen word or edition (never solid black: her decision).
 const TICK=C=><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke={C.action} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",display:"block"}}><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>;
 const CHEVRON=(C,open)=><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={C.soft} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",transition:"transform 120ms ease",transform:open?"rotate(180deg)":"none"}}><path d="M2 3.5l3 3 3-3"/></svg>;
+// The arrow to a book's exhibition card: an arrow going into a card (her pick, "C"). Drawn to its bottom edge, so
+// its foot sits on the line it is set on.
+const GoIcon=()=><svg width="18" height="13.5" viewBox="0 3.25 24 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none"}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
 // The separator between facts on one line: a small, light middle dot (her decision).
 const DOT=C=><span style={{color:C.soft,padding:"0 .4em",fontWeight:400}}>{"·"}</span>;
 // Facts on one line, the light dot between them; nothing for a missing one.
@@ -12500,7 +12509,7 @@ function LibraryShelf({ui,lib}){
       <div style={row}><span style={lab}>{W.sortRow}</span>
         {[["period",W.sortPeriod],["bought",W.sortBought],["price",W.sortPrice]].map(([k,l])=><button key={k} onClick={()=>lib.pickSort(k)} style={chip(sort===k)}>{l+arrow(k)}</button>)}</div>
       <div style={row}><span style={lab}>{W.themeRow}</span>
-        {THEME_CHIPS.map(([k,l])=><button key={k} onClick={()=>lib.toggleTheme(k)} style={chip(themeF.has(k))}>{l}</button>)}</div>
+        {THEME_CHIPS.filter(([k])=>lib.shelfThemes.has(k)).map(([k,l])=><button key={k} onClick={()=>lib.toggleTheme(k)} style={chip(themeF.has(k))}>{l}</button>)}</div>
     </div>
     {!shelf.length?<div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,padding:18,fontSize:12.5,color:C.soft}}>{W.nothingMatches}</div>
     :view==="grid"?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(98px,1fr))",gap:"18px 14px"}}>
@@ -12536,7 +12545,7 @@ function BookDrop({C,inp,name,opts,value,open,add,clear,cap,lib}){
 }
 // The book's pop-up, in the app's confirm-box style: its card, or Edit's form in its place. Close returns her
 // exactly where she was.
-function BookBox({ui,lib}){
+function BookBox({ui,lib,goToExhibition}){
   const{C,sBtn,pBtn}=ui;
   const fileRef=useRef(null);
   const{M}=lib;
@@ -12568,9 +12577,17 @@ function BookBox({ui,lib}){
           <button onClick={lib.editBook} style={{...pBtn,alignSelf:"flex-end"}}>{W.bookEdit}</button>
         </div>
       </div>
+      {/* The exhibition's title wraps beside the arrow to its card, the arrow's foot on the title's first line
+          (her pick, "C"); venue and run each on their own line. */}
       <div style={sec}><span style={lab}>{W.bookExhibition}</span><div style={sv}>
-        <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:14,color:C.ink}}>{r.title}</div>
-        {dotted(C,[(MU[r.museumId]||{}).card,bookRun(r)])}
+        <div style={{display:"flex",gap:12,alignItems:"baseline"}}>
+          <div style={{flex:1,minWidth:0}}>
+            <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:14,color:C.ink}}>{r.title}</div>
+            {(MU[r.museumId]||{}).card&&<div>{MU[r.museumId].card}</div>}
+            {bookRun(r)&&<div>{bookRun(r)}</div>}
+          </div>
+          <button onClick={()=>goToExhibition(r.id)} aria-label={W.goToExhibition} title={W.goToExhibition} style={{flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"0 2px",margin:"0 -2px 0 0",color:C.action}}><GoIcon/></button>
+        </div>
         <button onClick={lib.addAnother} style={{display:"block",margin:"6px 0 0 auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>{W.addAnotherBook}</button>
       </div></div>
       {bk.length>0&&<div style={sec}><span style={lab}>{W.bookBook}</span><div style={sv}>{bk.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
@@ -12649,6 +12666,9 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const rowsById=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const byArtist=useMemo(()=>artistPeriods(rows),[rows]);
   const shelf=useMemo(()=>shelfBooks(books,rowsById,{sort,rev,themes:themeF,byArtist}),[books,rowsById,sort,rev,themeF,byArtist]);
+  // The shelf's theme chips: the themes her books have, Ex-themes always, and any chip that is on (her ask).
+  const shelfThemes=useMemo(()=>{ const all=shelfBooks(books,rowsById,{sort,rev,byArtist});
+    return new Set(THEME_CHIPS.map(([k])=>k).filter(k=>k==="exthemes"||themeF.has(k)||all.some(x=>themeMatch(x.r,new Set([k]))))); },[books,rowsById,themeF,byArtist]);
   // Covers are read from the store once, when the Library is first opened; any still held as text are then moved
   // into picture files (coversMove), never by a read-only copy.
   useEffect(()=>{ if(side!=="back"||coversAsked.current)return; coversAsked.current=true;
@@ -12658,13 +12678,22 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
   // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
+  // `land` (a card's id, from a book's arrow): the front opens at that card, a little below the top, and marks it
+  // briefly in `ink`. Its place is measured with the side laid flat: measured mid-turn it came out wrong.
   const scrollAt=useRef({front:0,back:0});
   const stageRef=useRef(null), sideRef=useRef(null), turning=useRef(false);
-  function turn(){
+  function turn(land,ink){
     if(turning.current)return;
     const to=side==="front"?"back":"front", st=stageRef.current, sd=sideRef.current;
     scrollAt.current[side]=window.scrollY;
-    const swap=()=>{ setSide(to); requestAnimationFrame(()=>window.scrollTo(0,scrollAt.current[to]||0)); };
+    let hit=null;
+    const place=()=>{ let y=scrollAt.current[to]||0;
+      const el=land&&to==="front"?document.querySelector("[data-ex-id=\""+CSS.escape(land)+"\"]"):null;
+      if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none"; y=el.getBoundingClientRect().top+window.scrollY-8; if(sd)sd.style.transform=t; hit=el; }
+      window.scrollTo(0,y); };
+    const mark=()=>{ const el=hit; if(!el)return; el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink;
+      setTimeout(()=>{ el.style.boxShadow=""; },1600); };
+    const swap=()=>{ setSide(to); requestAnimationFrame(()=>{ place(); mark(); }); };
     let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
     if(reduce||!st||!sd){ swap(); return; }
     turning.current=true;
@@ -12673,9 +12702,9 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     aim(); sd.style.transition=TURN_IN; sd.style.transform="rotateY(90deg)";
     setTimeout(()=>{
       sd.style.transition="none"; setSide(to);
-      requestAnimationFrame(()=>{ window.scrollTo(0,scrollAt.current[to]||0); aim(); sd.style.transform="rotateY(-90deg)"; void sd.offsetWidth;
+      requestAnimationFrame(()=>{ place(); aim(); sd.style.transform="rotateY(-90deg)"; void sd.offsetWidth;
         sd.style.transition=TURN_OUT; sd.style.transform="rotateY(0deg)";
-        setTimeout(()=>{ sd.style.transition=""; sd.style.transform=""; st.style.perspective=""; st.style.overflow=""; turning.current=false; },260); });
+        setTimeout(()=>{ sd.style.transition=""; sd.style.transform=""; st.style.perspective=""; st.style.overflow=""; turning.current=false; mark(); },260); });
     },250);
   }
 
@@ -12764,9 +12793,9 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     }
     commitBooks(books,markAcquiring(rows,id,v));
   }
-  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,rowsById,M,books,
+  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,shelfThemes,rowsById,M,books,
     pickView,pickSort,toggleTheme,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
     saveBook,cancelEdit,deleteBook,acquiredTap};
 }
 // Not words: the turn's CSS timings.
-const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out";
+const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out", MARK_FADE="box-shadow 600ms ease";

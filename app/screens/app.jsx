@@ -121,7 +121,14 @@ export default function App(){
   // The scrubber's periods: the view's groups in order, each with its first card's place.
   const scrubGroups=useMemo(()=>periodView?scrubGroupsOf(view,periodView,byArtist):venueScrubGroupsOf(view,venueScrub),[view,periodView,byArtist,venueScrub]);
   const themeCount=useMemo(()=>themeCounts(rows,filters,sort,byArtist),[rows,byArtist,sortBy,filters,pinTouched,refreshTouched,dateReversed]);
-  const{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom}=useListDrawing(view,viewToken,scrubGroups);
+  const{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom,drawThrough}=useListDrawing(view,viewToken,scrubGroups);
+  // A book's arrow (her design; docs/library.md): the card closes; a filter hiding the exhibition is cleared and the
+  // list drawn down to it, then the page turns and lands on its card.
+  const[goEx,setGoEx]=useState(null);
+  const goToExhibition=id=>{ lib.closeBook(); if(!view.some(r=>r.id===id))clearFilters(); setGoEx(id); };
+  useEffect(()=>{ if(!goEx)return; const i=view.findIndex(r=>r.id===goEx);
+    if(i>=drawLimit){ drawThrough(i); return; }
+    setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit]);
 
   const counts=useMemo(()=>listCounts(rows),[rows]);
 
@@ -156,7 +163,7 @@ export default function App(){
   return(
     <div style={{fontFamily:"'Inter',system-ui,sans-serif",background:C.bg,color:C.ink,minHeight:"100vh",padding:"20px 16px 60px"}}>
       <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
-      <div style={{maxWidth:760,margin:"0 auto"}}><TitleRow ui={ui} side={lib.side} turn={lib.turn}/></div>
+      <div style={{maxWidth:760,margin:"0 auto"}}><TitleRow ui={ui} side={lib.side} turn={()=>lib.turn()}/></div>
       <div ref={lib.stageRef}><div ref={lib.sideRef}>
       {lib.side==="back"?<div style={{maxWidth:760,margin:"0 auto"}}>
         <Toolbar ui={ui} theme={theme} side="back" hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
@@ -195,7 +202,7 @@ export default function App(){
       <SelectedWordsButton ui={ui} selPick={selPick} searchPick={searchPick}/>
       <JumpButtons ui={ui} showTop={showTop} undo={undo} jumpToBottom={lib.side==="front"?jumpToBottom:()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}/>
       <UndoBar ui={ui} undo={undo} undoDismiss={undoDismiss}/>
-      <BookBox ui={ui} lib={lib}/>
+      <BookBox ui={ui} lib={lib} goToExhibition={goToExhibition}/>
       {/* The import pop-up (her design; docs/add_by_link.md): CSV and Links, and a small
           Cancel. Under the review (1100) so cards open on top; under the confirm box (1200). */}
       <ImportPopup ui={ui} importMode={importMode} cancelImportPopup={cancelImportPopup}>

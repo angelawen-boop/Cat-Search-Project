@@ -27,7 +27,11 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62.4 in her app** — the purchase form: Price (was Book $); GST "10% on book" / "10% on both", the box showing Book or Both; the card's "$… all in", its book figure carrying its GST; Hard cover and Soft cover on the shelf (`docs/library.md`).
+**Live: 62.5 in her app** — a shelf book's arrow goes to its exhibition card; owned cards keep every buy link; the
+book card says "$… total" (was "all in"); the shelf shows only the theme chips her books have, plus Ex-themes
+(`docs/library.md`).
+
+**62.4** — the purchase form: Price (was Book $); GST "10% on book" / "10% on both", the box showing Book or Both; the card's "$… all in", its book figure carrying its GST; Hard cover and Soft cover on the shelf (`docs/library.md`).
 
 **62.3** — the purchase form: Shipping before GST; GST is "10% on book price" or "10% on book and shipping", with a faint Clear; Soft cover for a paperback on the shelf, the edition list keeping the search's words (`docs/library.md`).
 

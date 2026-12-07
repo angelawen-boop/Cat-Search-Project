@@ -26,6 +26,11 @@ const TICK=C=><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke
 //@piece CHEVRON
 
 const CHEVRON=(C,open)=><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={C.soft} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",transition:"transform 120ms ease",transform:open?"rotate(180deg)":"none"}}><path d="M2 3.5l3 3 3-3"/></svg>;
+//@piece GoIcon
+
+// The arrow to a book's exhibition card: an arrow going into a card (her pick, "C"). Drawn to its bottom edge, so
+// its foot sits on the line it is set on.
+const GoIcon=()=><svg width="18" height="13.5" viewBox="0 3.25 24 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none"}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
 //@piece DOT
 
 // The separator between facts on one line: a small, light middle dot (her decision).
@@ -65,7 +70,7 @@ function LibraryShelf({ui,lib}){
       <div style={row}><span style={lab}>{W.sortRow}</span>
         {[["period",W.sortPeriod],["bought",W.sortBought],["price",W.sortPrice]].map(([k,l])=><button key={k} onClick={()=>lib.pickSort(k)} style={chip(sort===k)}>{l+arrow(k)}</button>)}</div>
       <div style={row}><span style={lab}>{W.themeRow}</span>
-        {THEME_CHIPS.map(([k,l])=><button key={k} onClick={()=>lib.toggleTheme(k)} style={chip(themeF.has(k))}>{l}</button>)}</div>
+        {THEME_CHIPS.filter(([k])=>lib.shelfThemes.has(k)).map(([k,l])=><button key={k} onClick={()=>lib.toggleTheme(k)} style={chip(themeF.has(k))}>{l}</button>)}</div>
     </div>
     {!shelf.length?<div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,padding:18,fontSize:12.5,color:C.soft}}>{W.nothingMatches}</div>
     :view==="grid"?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(98px,1fr))",gap:"18px 14px"}}>
@@ -105,7 +110,7 @@ function BookDrop({C,inp,name,opts,value,open,add,clear,cap,lib}){
 
 // The book's pop-up, in the app's confirm-box style: its card, or Edit's form in its place. Close returns her
 // exactly where she was.
-function BookBox({ui,lib}){
+function BookBox({ui,lib,goToExhibition}){
   const{C,sBtn,pBtn}=ui;
   const fileRef=useRef(null);
   const{M}=lib;
@@ -137,9 +142,17 @@ function BookBox({ui,lib}){
           <button onClick={lib.editBook} style={{...pBtn,alignSelf:"flex-end"}}>{W.bookEdit}</button>
         </div>
       </div>
+      {/* The exhibition's title wraps beside the arrow to its card, the arrow's foot on the title's first line
+          (her pick, "C"); venue and run each on their own line. */}
       <div style={sec}><span style={lab}>{W.bookExhibition}</span><div style={sv}>
-        <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:14,color:C.ink}}>{r.title}</div>
-        {dotted(C,[(MU[r.museumId]||{}).card,bookRun(r)])}
+        <div style={{display:"flex",gap:12,alignItems:"baseline"}}>
+          <div style={{flex:1,minWidth:0}}>
+            <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:14,color:C.ink}}>{r.title}</div>
+            {(MU[r.museumId]||{}).card&&<div>{MU[r.museumId].card}</div>}
+            {bookRun(r)&&<div>{bookRun(r)}</div>}
+          </div>
+          <button onClick={()=>goToExhibition(r.id)} aria-label={W.goToExhibition} title={W.goToExhibition} style={{flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"0 2px",margin:"0 -2px 0 0",color:C.action}}><GoIcon/></button>
+        </div>
         <button onClick={lib.addAnother} style={{display:"block",margin:"6px 0 0 auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>{W.addAnotherBook}</button>
       </div></div>
       {bk.length>0&&<div style={sec}><span style={lab}>{W.bookBook}</span><div style={sv}>{bk.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
