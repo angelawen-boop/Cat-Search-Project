@@ -64,7 +64,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     setM({mode:"edit",id:b?b.id:null,back:back||null,F:{rowId:row.id,extra:!!(extra||(b&&b.extra)),eds,
       pick:b?(b.pick??null):(eds[0]?eds[0].isbn:null),
       title:base.title||"",isbn:fmtIsbn(base.isbn)||base.isbn||"",publisher:base.publisher||"",lang:base.lang||"",binding:base.binding||"hardcover",
-      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
+      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?b.gst||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
       cover:null,err:null,open:null}});
   }
   const editBook=()=>{ const b=books.find(x=>x.id===M.id); if(b)startEdit(b); };
@@ -75,7 +75,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const toggleDrop=k=>setM(m=>m&&m.mode==="edit"?{...m,F:{...m.F,open:m.F.open===k?null:k}}:m);
   const closeDrop=()=>setM(m=>m&&m.mode==="edit"&&m.F.open?{...m,F:{...m.F,open:null}}:m);
   const pickDrop=(k,v)=>setM(m=>{ if(!m||m.mode!=="edit")return m;
-    const ch=k==="binding"?{binding:v}:k==="cond"?{cond:v}:v===null?{fromNew:true,from:""}:{from:v,fromNew:false};
+    const ch=k==="binding"?{binding:v}:k==="cond"?{cond:v}:k==="gst"?{gst:v}:v===null?{fromNew:true,from:""}:{from:v,fromNew:false};
     return {...m,F:{...m.F,...ch,open:null,err:null}}; });
   // An edition picked fills the boxes below it; "+ Add" empties them for one not listed.
   const pickEdition=isbn=>setM(m=>{ if(!m||m.mode!=="edit")return m;
@@ -95,7 +95,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     if(!F.title.trim()){ setM({...M,F:{...F,err:W.bookNeedsTitle}}); return; }
     const now=new Date().toISOString(), old=M.id?books.find(x=>x.id===M.id):null;
     const b={...(old||{}),id:M.id||newBookId(),rowId:F.rowId,extra:F.extra,pick:F.pick,title:F.title.trim(),isbn:isbn.isbn,publisher:F.publisher.trim(),
-      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,postage:F.postage,cond:F.cond,
+      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,
       ...(old?{editedAt:now}:{addedAt:now})};
     const row=rowsById.get(F.rowId);
     commitBooks(markBookSave(books,b),row&&row.acquiring!=="acquired"?markAcquiring(rows,F.rowId,"acquired"):null);

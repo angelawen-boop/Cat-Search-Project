@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "62";
+const APP_VERSION = "62.1";
 // Not words: the date of this version.
 const APP_VERSION_DATE = "7 Dec 2026";
 
@@ -1652,7 +1652,8 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   bookCondition:"Condition",
   bookSeller:"From",
   bookPrice:"Book $",
-  bookPostage:"Postage $",
+  bookGst:"GST",
+  bookPostage:"Shipping",
   bookTotalIs:"Total {total}",
   bookDelete:"Delete",
   bookIsbnBad:"That ISBN isn\u2019t a valid ISBN.",
@@ -12298,19 +12299,24 @@ const seededBookId=rowId=>"b-"+rowId;
 function seedBooks(rows){
   return (rows||[]).filter(r=>r.acquiring==="acquired").map(r=>({id:seededBookId(r.id),rowId:r.id,
     ...bookFromEdition(bookEditions(r)[0],r),pick:bookEditions(r)[0]?bookEditions(r)[0].isbn:null,
-    extra:false,date:"",from:"",price:"",postage:"",cond:"new"}));
+    extra:false,date:"",from:"",price:"",gst:"",postage:"",cond:"new"}));
 }
 // The books a loaded ledger brings: its own, or, from a ledger saved before the Library, the seeded ones.
 const booksOf=(books,rows)=>Array.isArray(books)?books:seedBooks(rows);
 const newBookId=()=>"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // A price as typed ("78.75"), as a number; null when none.
 const bookMoney=v=>{ const s=String(v??"").trim(); if(!s)return null; const n=Number(s); return isFinite(n)?n:null; };
-const bookHasPostage=b=>(bookMoney(b.postage)||0)>0;
-// The total with postage; null when neither is known.
+// GST chosen or shipping entered: the card then shows the total as well as the book's price.
+const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||(bookMoney(b.gst)||0)>0;
+// The GST choices, a percentage of the book and its shipping (her ask: 10% or 15%).
+const bookGstRates=["10","15"];
+// The total: book price and shipping (stored as `postage`), plus the chosen GST percentage on both, to the cent;
+// null when none is known.
 function bookTotal(b){
   const p=bookMoney(b.price);
   if(p===null&&!bookHasPostage(b))return null;
-  return (p||0)+(bookHasPostage(b)?bookMoney(b.postage):0);
+  const sub=(p||0)+(bookMoney(b.postage)||0);
+  return Math.round(sub*(1+(bookMoney(b.gst)||0)/100)*100)/100;
 }
 const bookDollars=n=>n===null||n===undefined?"":"$"+Number(n).toFixed(2);
 // A Library date, month first ("Jun 14, 2024").
@@ -12490,7 +12496,7 @@ function BookBox({ui,lib}){
     const b=lib.books.find(x=>x.id===M.id), r=b&&lib.rowsById.get(b.rowId);
     if(!b||!r)return null;
     const total=bookTotal(b);
-    // Bought: "date · $78.75 · $96.75 shipped" (the price alone with no postage), then where from, then "Used" on
+    // Bought: "date · $78.75 · $96.75 shipped" (the price alone with no GST or shipping), then where from, then "Used" on
     // its own line; New is not shown (her decision).
     const price=bookHasPostage(b)?dotted(C,[bookDollars(bookMoney(b.price)),say(W.bookShipped,{total:bookDollars(total)})]):bookDollars(bookMoney(b.price));
     const line1=dotted(C,[bookDate(b.date),price]);
@@ -12518,7 +12524,7 @@ function BookBox({ui,lib}){
     if(!r)return null;
     const head=F.extra?F.title:(F.title||r.catalogueTitle||r.title);
     const cover=F.cover||(M.id?lib.covers[M.id]:null);
-    const total=bookHasPostage(F)?say(W.bookTotalIs,{total:bookDollars(bookTotal(F))}):"";
+    const total=say(W.bookTotalIs,{total:bookDollars(bookTotal(F)||0)});
     body=<div onClick={e=>{ if(F.open&&!e.target.closest("[aria-haspopup],[role=listbox]"))lib.closeDrop(); }}>
       <div style={{display:"flex",gap:20,alignItems:"flex-start",marginBottom:12}}>
         <div style={covBox}><BookCover C={C} img={cover} title={head}/></div>
@@ -12549,11 +12555,11 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookSeller}</span>{F.fromNew?<input style={inp} autoFocus value={F.from} onChange={e=>lib.typeField("from",e.target.value)}/>
           :<BookDrop C={C} inp={inp} lib={lib} name="from" open={F.open==="from"} value={F.from} add opts={bookSellers(lib.books,F.from).map(s=>[s,s])}/>}</div>
       </div>
-      <div style={two}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 88px",gap:8,alignItems:"end"}}>
         <div style={f}><span style={lab}>{W.bookPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
-        <div style={f}><span style={lab}>{W.bookPostage}</span><div style={{display:"flex",gap:8,alignItems:"center"}}>
-          <input style={{...inp,flex:1,minWidth:0}} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/>
-          {total&&<span style={{flex:"none",whiteSpace:"nowrap",fontSize:11,color:C.soft}}>{total}</span>}</div></div>
+        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst} opts={bookGstRates.map(g=>[g,g+"%"])}/></div>
+        <div style={f}><span style={lab}>{W.bookPostage}</span><input style={inp} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/></div>
+        <span style={{whiteSpace:"nowrap",textAlign:"right",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
       </div>
       {F.err&&<div style={{marginTop:10,padding:"7px 11px",border:"1px solid "+C.accent,borderRadius:4,fontSize:11.5,color:C.accent}}>{F.err}</div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}>
@@ -12631,7 +12637,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     setM({mode:"edit",id:b?b.id:null,back:back||null,F:{rowId:row.id,extra:!!(extra||(b&&b.extra)),eds,
       pick:b?(b.pick??null):(eds[0]?eds[0].isbn:null),
       title:base.title||"",isbn:fmtIsbn(base.isbn)||base.isbn||"",publisher:base.publisher||"",lang:base.lang||"",binding:base.binding||"hardcover",
-      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
+      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?b.gst||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",
       cover:null,err:null,open:null}});
   }
   const editBook=()=>{ const b=books.find(x=>x.id===M.id); if(b)startEdit(b); };
@@ -12642,7 +12648,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const toggleDrop=k=>setM(m=>m&&m.mode==="edit"?{...m,F:{...m.F,open:m.F.open===k?null:k}}:m);
   const closeDrop=()=>setM(m=>m&&m.mode==="edit"&&m.F.open?{...m,F:{...m.F,open:null}}:m);
   const pickDrop=(k,v)=>setM(m=>{ if(!m||m.mode!=="edit")return m;
-    const ch=k==="binding"?{binding:v}:k==="cond"?{cond:v}:v===null?{fromNew:true,from:""}:{from:v,fromNew:false};
+    const ch=k==="binding"?{binding:v}:k==="cond"?{cond:v}:k==="gst"?{gst:v}:v===null?{fromNew:true,from:""}:{from:v,fromNew:false};
     return {...m,F:{...m.F,...ch,open:null,err:null}}; });
   // An edition picked fills the boxes below it; "+ Add" empties them for one not listed.
   const pickEdition=isbn=>setM(m=>{ if(!m||m.mode!=="edit")return m;
@@ -12662,7 +12668,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     if(!F.title.trim()){ setM({...M,F:{...F,err:W.bookNeedsTitle}}); return; }
     const now=new Date().toISOString(), old=M.id?books.find(x=>x.id===M.id):null;
     const b={...(old||{}),id:M.id||newBookId(),rowId:F.rowId,extra:F.extra,pick:F.pick,title:F.title.trim(),isbn:isbn.isbn,publisher:F.publisher.trim(),
-      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,postage:F.postage,cond:F.cond,
+      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,
       ...(old?{editedAt:now}:{addedAt:now})};
     const row=rowsById.get(F.rowId);
     commitBooks(markBookSave(books,b),row&&row.acquiring!=="acquired"?markAcquiring(rows,F.rowId,"acquired"):null);

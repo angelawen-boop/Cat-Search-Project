@@ -552,7 +552,7 @@ bot-blocked, so Pages and Paste only) is a fact about that venue, never a limit 
 > restating `capabilities` must restate all four; omitting it carries them
 > forward. **Renaming the connector means restating them.**
 
-**Live: 62 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
+**Live: 62.1 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
 `docs/publishing.md`, "What is live now".
 
 #### The mental model, load-bearing

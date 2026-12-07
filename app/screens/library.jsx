@@ -123,7 +123,7 @@ function BookBox({ui,lib}){
     const b=lib.books.find(x=>x.id===M.id), r=b&&lib.rowsById.get(b.rowId);
     if(!b||!r)return null;
     const total=bookTotal(b);
-    // Bought: "date · $78.75 · $96.75 shipped" (the price alone with no postage), then where from, then "Used" on
+    // Bought: "date · $78.75 · $96.75 shipped" (the price alone with no GST or shipping), then where from, then "Used" on
     // its own line; New is not shown (her decision).
     const price=bookHasPostage(b)?dotted(C,[bookDollars(bookMoney(b.price)),say(W.bookShipped,{total:bookDollars(total)})]):bookDollars(bookMoney(b.price));
     const line1=dotted(C,[bookDate(b.date),price]);
@@ -151,7 +151,7 @@ function BookBox({ui,lib}){
     if(!r)return null;
     const head=F.extra?F.title:(F.title||r.catalogueTitle||r.title);
     const cover=F.cover||(M.id?lib.covers[M.id]:null);
-    const total=bookHasPostage(F)?say(W.bookTotalIs,{total:bookDollars(bookTotal(F))}):"";
+    const total=say(W.bookTotalIs,{total:bookDollars(bookTotal(F)||0)});
     body=<div onClick={e=>{ if(F.open&&!e.target.closest("[aria-haspopup],[role=listbox]"))lib.closeDrop(); }}>
       <div style={{display:"flex",gap:20,alignItems:"flex-start",marginBottom:12}}>
         <div style={covBox}><BookCover C={C} img={cover} title={head}/></div>
@@ -182,11 +182,11 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookSeller}</span>{F.fromNew?<input style={inp} autoFocus value={F.from} onChange={e=>lib.typeField("from",e.target.value)}/>
           :<BookDrop C={C} inp={inp} lib={lib} name="from" open={F.open==="from"} value={F.from} add opts={bookSellers(lib.books,F.from).map(s=>[s,s])}/>}</div>
       </div>
-      <div style={two}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 88px",gap:8,alignItems:"end"}}>
         <div style={f}><span style={lab}>{W.bookPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
-        <div style={f}><span style={lab}>{W.bookPostage}</span><div style={{display:"flex",gap:8,alignItems:"center"}}>
-          <input style={{...inp,flex:1,minWidth:0}} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/>
-          {total&&<span style={{flex:"none",whiteSpace:"nowrap",fontSize:11,color:C.soft}}>{total}</span>}</div></div>
+        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst} opts={bookGstRates.map(g=>[g,g+"%"])}/></div>
+        <div style={f}><span style={lab}>{W.bookPostage}</span><input style={inp} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/></div>
+        <span style={{whiteSpace:"nowrap",textAlign:"right",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
       </div>
       {F.err&&<div style={{marginTop:10,padding:"7px 11px",border:"1px solid "+C.accent,borderRadius:4,fontSize:11.5,color:C.accent}}>{F.err}</div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}>

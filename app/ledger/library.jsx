@@ -34,7 +34,7 @@ const seededBookId=rowId=>"b-"+rowId;
 function seedBooks(rows){
   return (rows||[]).filter(r=>r.acquiring==="acquired").map(r=>({id:seededBookId(r.id),rowId:r.id,
     ...bookFromEdition(bookEditions(r)[0],r),pick:bookEditions(r)[0]?bookEditions(r)[0].isbn:null,
-    extra:false,date:"",from:"",price:"",postage:"",cond:"new"}));
+    extra:false,date:"",from:"",price:"",gst:"",postage:"",cond:"new"}));
 }
 //@piece booksOf
 
@@ -49,14 +49,21 @@ const newBookId=()=>"b"+Date.now().toString(36)+Math.random().toString(36).slice
 const bookMoney=v=>{ const s=String(v??"").trim(); if(!s)return null; const n=Number(s); return isFinite(n)?n:null; };
 //@piece bookHasPostage
 
-const bookHasPostage=b=>(bookMoney(b.postage)||0)>0;
+// GST chosen or shipping entered: the card then shows the total as well as the book's price.
+const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||(bookMoney(b.gst)||0)>0;
+//@piece bookGstRates
+
+// The GST choices, a percentage of the book and its shipping (her ask: 10% or 15%).
+const bookGstRates=["10","15"];
 //@piece bookTotal
 
-// The total with postage; null when neither is known.
+// The total: book price and shipping (stored as `postage`), plus the chosen GST percentage on both, to the cent;
+// null when none is known.
 function bookTotal(b){
   const p=bookMoney(b.price);
   if(p===null&&!bookHasPostage(b))return null;
-  return (p||0)+(bookHasPostage(b)?bookMoney(b.postage):0);
+  const sub=(p||0)+(bookMoney(b.postage)||0);
+  return Math.round(sub*(1+(bookMoney(b.gst)||0)/100)*100)/100;
 }
 //@piece bookDollars
 

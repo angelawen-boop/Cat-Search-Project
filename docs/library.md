@@ -16,7 +16,7 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   over, front (exhibitions) to back (Library): a flat swing on the screen's vertical centre line, like a tabletop mirror;
   the title and icon stay still. Each side keeps its scroll place. Reduce-motion: a plain switch.
 - **Toolbar on the back:** Load, Save, Light/Dark (Import stays on the front only).
-- **Rows:** View — Grid | List. Sort — Period | Bought | Price (total with postage; cheapest first, arrow ↑; tap
+- **Rows:** View — Grid | List. Sort — Period | Bought | Price (total with GST and shipping; cheapest first, arrow ↑; tap
   again reverses). Choosing Grid sorts by Bought, newest first; choosing List sorts by Period, oldest first (Byzantine
   before Gothic). Bought is the sort the page opens with. Theme — every theme chip the front has.
 - **Grid:** cover thumbnails centred in their spaces, title under, nothing else. Period sort shows the period dividers.
@@ -25,7 +25,7 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   exactly where she was. Cover and title top-aligned with space between; sections
   Exhibition (its title; "venue · run"), Book (publisher; ISBN; language · binding; only the facts known, no dash
   for a missing one), Bought ("date · $book price", or "date · $book price · $total shipped" once
-  postage is entered; then where from; then "Used" on its own line). New and English are assumed and never shown on
+  GST or shipping is entered; then where from; then "Used" on its own line). New and English are assumed and never shown on
   the card (her decision); Used, Hardcover, Paperback and any other language are. In the form Binding starts at
   Hardcover.
 - **Edit** is right-aligned at the bottom of the cover-and-title block, level with the foot of the cover, just above
@@ -36,8 +36,7 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   `xxx-xxxxxxxxxx`); Publisher and Language on one line; Binding and Condition as two
   drop-downs on one line (real drop-downs: a short list opens just under the field, in the card, never the phone's
   full pop-up; the chosen word has a small tick at the right, not bold); Bought (shown month first, no arrow) and From (a drop-down: "+ Add" first, in the list's own type, for a new seller typed
-  in; then Amazon, AbeBooks, Alibris, then her own past sellers; nothing offered as she types) on one line; Book $ and Postage $ on the same two columns as the boxes above, Postage giving up room, with "Total $…" on the same line at the right once postage is
-  entered. Save, Cancel, Remove.
+  in; then Amazon, AbeBooks, Alibris, then her own past sellers; nothing offered as she types) on one line; Book $, GST and Shipping (her words, no "$" on the last two) as three equal boxes on one line, GST a drop-down of 10% and 15% (blank until chosen), and "Total $…" always at the right, in a fixed space so the boxes never change size (62.1, her ask). The total is book plus shipping, with the chosen GST on both; the card's "$… shipped" shows once GST or shipping is entered. Shipping is stored as `postage`, GST as `gst` ("10" or "15"). Save, Cancel, Remove.
 - **Separators:** a small, light middle dot "·" (the `soft` grey) between pieces of information, never commas and never
   the heavy bullet "•". Dates month first ("Jun 14, 2024") in the Library.
   Money in Australian dollars, shown "$" only.

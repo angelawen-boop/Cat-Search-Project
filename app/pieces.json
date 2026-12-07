@@ -771,6 +771,7 @@
   "newBookId",
   "bookMoney",
   "bookHasPostage",
+  "bookGstRates",
   "bookTotal",
   "bookDollars",
   "bookDate",

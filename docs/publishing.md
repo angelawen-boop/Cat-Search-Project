@@ -27,7 +27,9 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62 in her app** — the Library (`docs/library.md`): the shelf icon beside the title turns the page over to the
+**Live: 62.1 in her app** — the purchase form's money line: Book $, GST (10% or 15%, added to the total) and Shipping as three equal boxes, the total always at the right (`docs/library.md`).
+
+**62** — the Library (`docs/library.md`): the shelf icon beside the title turns the page over to the
 books she owns; Acquired on a card opens the purchase form. Before it, at the same number, the title is "Art Watch" alone, in the big lettering (the "Before it goes out of print"
 heading and the small name above it gone); "Watch" in the light-mode red, the same in dark mode (her ask; `title` in the palettes).
 
