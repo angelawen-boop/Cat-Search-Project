@@ -53,7 +53,7 @@ const bookMoney=v=>{ const s=String(v??"").trim(); if(!s)return null; const n=Nu
 const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||(bookMoney(b.gst)||0)>0;
 //@piece bookGstRates
 
-// The GST choices, a percentage of the book and its shipping (her ask: 10% or 15%).
+// The GST choices, a percentage of the book and its shipping (her ask: 10% or 15%); "None" clears a choice.
 const bookGstRates=["10","15"];
 //@piece bookTotal
 
@@ -89,7 +89,8 @@ function bookRun(row){
 const bookLangShown=l=>/^\s*english\s*$/i.test(String(l||""))?"":String(l||"").trim();
 //@piece bookBindingWord
 
-const bookBindingWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.paperback:"";
+// On the shelf a paperback is "Soft cover" (her ask), the stored value still "paperback".
+const bookBindingWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.softCover:"";
 //@piece bookIsbn
 
 // The ISBN as typed: empty is allowed; otherwise a 10 or 13 with a valid check digit, kept as 13.

@@ -1653,6 +1653,8 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   bookSeller:"From",
   bookPrice:"Book $",
   bookGst:"GST",
+  gstNone:"None",
+  softCover:"Soft cover",
   bookPostage:"Shipping",
   bookTotalIs:"Total {total}",
   bookDelete:"Delete",
@@ -12323,7 +12325,7 @@ const newBookId=()=>"b"+Date.now().toString(36)+Math.random().toString(36).slice
 const bookMoney=v=>{ const s=String(v??"").trim(); if(!s)return null; const n=Number(s); return isFinite(n)?n:null; };
 // GST chosen or shipping entered: the card then shows the total as well as the book's price.
 const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||(bookMoney(b.gst)||0)>0;
-// The GST choices, a percentage of the book and its shipping (her ask: 10% or 15%).
+// The GST choices, a percentage of the book and its shipping (her ask: 10% or 15%); "None" clears a choice.
 const bookGstRates=["10","15"];
 // The total: book price and shipping (stored as `postage`), plus the chosen GST percentage on both, to the cent;
 // null when none is known.
@@ -12347,7 +12349,8 @@ function bookRun(row){
 }
 // English is assumed and never shown (her decision); any other language, or two, is.
 const bookLangShown=l=>/^\s*english\s*$/i.test(String(l||""))?"":String(l||"").trim();
-const bookBindingWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.paperback:"";
+// On the shelf a paperback is "Soft cover" (her ask), the stored value still "paperback".
+const bookBindingWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.softCover:"";
 // The ISBN as typed: empty is allowed; otherwise a 10 or 13 with a valid check digit, kept as 13.
 function bookIsbn(typed){
   const d=String(typed||"").toUpperCase().replace(/[^0-9X]/g,"");
@@ -12589,7 +12592,7 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookLanguage}</span><input style={inp} value={F.lang} onChange={e=>lib.typeField("lang",e.target.value)}/></div>
       </div>
       <div style={two}>
-        <div style={f}><span style={lab}>{W.bookBinding}</span><BookDrop C={C} inp={inp} lib={lib} name="binding" open={F.open==="binding"} value={F.binding} opts={[["hardcover",W.hardcover],["paperback",W.paperback]]}/></div>
+        <div style={f}><span style={lab}>{W.bookBinding}</span><BookDrop C={C} inp={inp} lib={lib} name="binding" open={F.open==="binding"} value={F.binding} opts={[["hardcover",W.hardcover],["paperback",W.softCover]]}/></div>
         <div style={f}><span style={lab}>{W.bookCondition}</span><BookDrop C={C} inp={inp} lib={lib} name="cond" cap open={F.open==="cond"} value={F.cond} opts={[["new",W.condNew],["used",W.condUsed]]}/></div>
       </div>
       <div style={two}>
@@ -12598,11 +12601,12 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookSeller}</span>{F.fromNew?<input style={inp} autoFocus value={F.from} onChange={e=>lib.typeField("from",e.target.value)}/>
           :<BookDrop C={C} inp={inp} lib={lib} name="from" open={F.open==="from"} value={F.from} add opts={bookSellers(lib.books,F.from).map(s=>[s,s])}/>}</div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 88px",gap:8,alignItems:"end"}}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr auto",gap:8,alignItems:"end"}}>
         <div style={f}><span style={lab}>{W.bookPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
-        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst} opts={bookGstRates.map(g=>[g,g+"%"])}/></div>
         <div style={f}><span style={lab}>{W.bookPostage}</span><input style={inp} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/></div>
-        <span style={{whiteSpace:"nowrap",textAlign:"right",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
+        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst||""} opts={[["",W.gstNone],...bookGstRates.map(g=>[g,g+"%"])]}/></div>
+        {/* As wide as "Total $000.00", so the boxes keep their size from total to total under $1,000. */}
+        <span style={{whiteSpace:"nowrap",textAlign:"right",minWidth:"6.6em",fontVariantNumeric:"tabular-nums",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
       </div>
       {F.err&&<div style={{marginTop:10,padding:"7px 11px",border:"1px solid "+C.accent,borderRadius:4,fontSize:11.5,color:C.accent}}>{F.err}</div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}>
