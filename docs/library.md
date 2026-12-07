@@ -25,8 +25,9 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   exactly where she was. Cover and title top-aligned with space between; sections
   Exhibition (its title; "venue · run"), Book (publisher; ISBN; language · binding; only the facts known, no dash
   for a missing one), Bought ("date · $book price", or "date · $book price · $total shipped" once
-  postage is entered; then where from; then "Used" on its own line). Hardcover and New are assumed and never shown on
-  the card (her decision) — only Paperback and Used are; in the form Binding starts at Hardcover.
+  postage is entered; then where from; then "Used" on its own line). New and English are assumed and never shown on
+  the card (her decision); Used, Hardcover, Paperback and any other language are. In the form Binding starts at
+  Hardcover.
 - **Edit** is right-aligned at the bottom of the cover-and-title block, level with the foot of the cover, just above
   the line that opens Exhibition (done 7 Dec 2026).
 - **Edit turns the card into the form in place.** One form always: Change cover (her photo, shrunk); Edition (the
@@ -34,8 +35,8 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   green with a small tick at the right, never solid black); Title; ISBN (10 or 13 digits with a valid check digit, shown
   `xxx-xxxxxxxxxx`); Publisher and Language on one line; Binding and Condition as two
   drop-downs on one line (real drop-downs: a short list opens just under the field, in the card, never the phone's
-  full pop-up; the chosen word has a small tick at the right, not bold); Bought (shown month first, no arrow) and From (a drop-down: Amazon, AbeBooks, Alibris, then her own past sellers,
-  then "+ Add" for a new one, typed in; nothing offered as she types) on one line; Book $ and Postage $ on the same two columns as the boxes above, Postage giving up room, with "Total $…" on the same line at the right once postage is
+  full pop-up; the chosen word has a small tick at the right, not bold); Bought (shown month first, no arrow) and From (a drop-down: "+ Add" first, in the list's own type, for a new seller typed
+  in; then Amazon, AbeBooks, Alibris, then her own past sellers; nothing offered as she types) on one line; Book $ and Postage $ on the same two columns as the boxes above, Postage giving up room, with "Total $…" on the same line at the right once postage is
   entered. Save, Cancel, Remove.
 - **Separators:** a small, light middle dot "·" (the `soft` grey) between pieces of information, never commas and never
   the heavy bullet "•". Dates month first ("Jun 14, 2024") in the Library.
@@ -47,10 +48,11 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 - **A second, different book from the same show** (her case: a catalogue plus a restoration volume): "Add another
   book", right-aligned in the Exhibition section of a shelf book's card opens a blank form — no Edition list, no title — and makes
   a separate entry. The form's "+ Add" stays for "my edition isn't listed".
-- **Delete asks first**, on screen ("Permanently delete this book?", Cancel / Confirm), then deletes for good. When the last book of an exhibition goes, its card returns
+- **Delete asks first**, on screen ("Permanently delete this book?", Cancel / Confirm, in a small box), then deletes for good. When the last book of an exhibition goes, its card returns
   to Wanted.
 - **Turning an owned card to Yes or No asks first** ("Not acquired after all?" / "This book will be hidden from your
-  shelf. Tap Acquired again to bring back the entry.", Cancel / Confirm), then hides its books (kept, not deleted); tapping Acquired again
+  shelf. Tap Acquired again to bring back the entry."; two or more: "These books … bring back the entries.", Cancel /
+  Confirm), then hides its books (kept, not deleted); tapping Acquired again
   brings them back with all their details instead of opening a new form.
 - **Covers live in the page's store, not in her ledger or its export (her decision)** — the ledger stays text. Lost
   covers are re-fetched by a session from the ISBNs on the shelf. A new purchase shows a blank tile with its title until
@@ -63,8 +65,7 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 
 Grid, List, Period, Bought, Price, Exhibition, Book, Bought, Close, Edit, Change cover, Edition, + Add,
 Title, Publisher, ISBN, Language, Binding, Hardcover, Paperback, Condition, New, Used, From, Book $, Postage $,
-"Total $…", Save, Cancel, Add another book, "That ISBN isn't a valid ISBN.", "The book needs a title.",
-the plural unown line "These books will be hidden from your shelf. Tap Acquired again to bring back the entries."
+"Total $…", Save, Cancel, Add another book, "That ISBN isn't a valid ISBN.", "The book needs a title."
 
 ## Not yet discussed — before building
 

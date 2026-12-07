@@ -88,6 +88,7 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .sec .lab{display:block;margin-bottom:4px}
 .sv{font-size:12.5px;line-height:1.5;color:var(--body)}
 .addbook{display:block;margin:6px 0 0 auto;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
+.box.small{max-width:280px}
 .ask{font-size:13px;line-height:1.5;color:var(--ink)}
 .ask p{margin:0}
 .ask p+p{margin-top:6px;color:var(--body);font-size:12.5px}
@@ -120,7 +121,6 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .opt.on{border-color:var(--action);color:var(--ink)}
 .opt .tick{align-self:center;margin-left:auto}
 .opt .n{white-space:nowrap;flex:none}
-.dd-o.add{color:var(--action);font-weight:600}
 .datebox{position:relative}
 .datebox input[type=date]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .err{margin-top:10px;padding:7px 11px;border:1px solid var(--urgent);border-radius:4px;font-size:11.5px;color:var(--urgent)}
@@ -179,7 +179,7 @@ const money=v=>{const n=Number(v);return v!==""&&v!=null&&isFinite(n)?"$"+n.toFi
 const hasPost=p=>p.post!==""&&p.post!=null&&Number(p.post)>0;
 const totalOf=p=>p.price===""&&!hasPost(p)?null:(Number(p.price)||0)+(hasPost(p)?Number(p.post):0);
 const condWord=c=>c==="used"?"Used":c==="new"?"New":"";
-// The sellers she buys from most, first in the From list; her own entries follow.
+// The sellers she buys from most, first in the From list after "+ Add"; her own entries follow.
 const SELLERS=["Amazon","AbeBooks","Alibris"];
 const today=()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());};
 const isbnOk=s=>{if(/^\d{13}$/.test(s)){let t=0;for(let i=0;i<12;i++)t+=(+s[i])*(i%2?3:1);return (10-t%10)%10===+s[12];}
@@ -268,7 +268,7 @@ function drawModal(){
   document.body.style.overflow="hidden";
   // A redraw inside the same card keeps its scroll, so opening a drop-down never jumps the form to the top.
   const old=m.querySelector(".box"),top=old?old.scrollTop:0;
-  m.innerHTML='<div class="scrim" data-scrim="1"><div class="box" role="dialog" aria-modal="true">'+(M.mode==="card"?cardHtml():M.mode==="ask"?askHtml():formHtml())+'</div></div>';
+  m.innerHTML='<div class="scrim" data-scrim="1"><div class="box'+(M.mode==="ask"&&M.ask.kind==="remove"?' small':'')+'" role="dialog" aria-modal="true">'+(M.mode==="card"?cardHtml():M.mode==="ask"?askHtml():formHtml())+'</div></div>';
   if(old)m.querySelector(".box").scrollTop=top;
 }
 function cardHtml(){
@@ -276,8 +276,8 @@ function cardHtml(){
   // Bought: "date · $78.75 · $96.75 shipped" (just the price when there was no postage), then where from, then "Used" on its own line (New is not shown).
   const price=hasPost(x)?(x.price!==""?esc(money(x.price))+DOT:"")+esc(money(x.total))+" shipped":x.price!==""?esc(money(x.price)):"";
   const bought=[[esc(fd(x.date)),price].filter(Boolean).join(DOT),esc(x.from),x.cond==="used"?"Used":""].filter(Boolean).join("<br>");
-  // Book: only the facts that are known, Hardcover being assumed, no stand-in marks for the missing ones.
-  const bk=[esc(x.pub),x.isbn?"ISBN "+esc(isbnShow(x.isbn)):"",[x.lang,x.binding==="Hardcover"?"":x.binding].filter(Boolean).map(esc).join(DOT)].filter(Boolean).join("<br>");
+  // Book: only the facts that are known; English is assumed and never shown, no stand-in marks for the missing ones.
+  const bk=[esc(x.pub),x.isbn?"ISBN "+esc(isbnShow(x.isbn)):"",[/^english$/i.test(x.lang.trim())?"":x.lang,x.binding].filter(Boolean).map(esc).join(DOT)].filter(Boolean).join("<br>");
   return '<div class="bhead"><div class="bcov">'+coverHtml(x)+'</div><div class="bside cardside"><h2 class="btitle">'+esc(x.bt)+'</h2><button class="pBtn" data-edit="1">Edit</button></div></div>'+
    '<div class="sec"><span class="lab">Exhibition</span><div class="sv"><div class="ex">'+esc(r.title)+'</div>'+[r.venue,runFull(r)].filter(Boolean).map(esc).join(DOT)+'<button class="addbook" data-add="'+esc(r.id)+'">Add another book</button></div></div>'+
    (bk?'<div class="sec"><span class="lab">Book</span><div class="sv">'+bk+'</div></div>':'')+
@@ -294,7 +294,7 @@ function startEdit(p,isNew){
 function dd(key,opts,v,add){
   const open=M.F.open===key,cur=opts.find(o=>o[0]===v);
   return '<div class="dd"><button type="button" class="in dd-b" data-dd="'+key+'" aria-haspopup="listbox" aria-expanded="'+open+'"><span>'+(cur?esc(cur[1]):'&nbsp;')+'</span>'+CHEV+'</button>'+
-   (open?'<div class="dd-m" role="listbox">'+opts.map(([k,l])=>'<button type="button" role="option" class="dd-o'+(k===v?' on':'')+'" aria-selected="'+(k===v)+'" data-ddk="'+key+'" data-ddv="'+esc(k)+'">'+esc(l)+(k===v?TICK:'')+'</button>').join("")+(add?'<button type="button" role="option" class="dd-o add" data-ddk="'+key+'" data-ddv="" data-ddadd="1">+ Add</button>':'')+'</div>':'')+'</div>';
+   (open?'<div class="dd-m" role="listbox">'+(add?'<button type="button" role="option" class="dd-o" data-ddk="'+key+'" data-ddv="" data-ddadd="1">+ Add</button>':'')+opts.map(([k,l])=>'<button type="button" role="option" class="dd-o'+(k===v?' on':'')+'" aria-selected="'+(k===v)+'" data-ddk="'+key+'" data-ddv="'+esc(k)+'">'+esc(l)+(k===v?TICK:'')+'</button>').join("")+'</div>':'')+'</div>';
 }
 function formHtml(){
   const F=M.F,r=BY[F.rowId],found=F.extra?[]:edsOf(r);
