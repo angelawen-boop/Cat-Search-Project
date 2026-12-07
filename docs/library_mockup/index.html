@@ -52,11 +52,6 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .crow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--rule)}
 .crow .lab{letter-spacing:.1em}
 .catbtn{margin-left:auto;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
-.buys{margin-top:8px;display:flex;flex-direction:column;gap:6px}
-.buy{display:flex;flex-direction:column;gap:2px;background:none;border:none;padding:0;cursor:pointer;text-align:left;color:var(--ink)}
-.buy .bt{font-size:12.5px;font-weight:500}
-.buy .bp{font-size:11px;color:var(--soft)}
-.addbook{align-self:flex-start;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
 /* the light separator between facts on one line */
 .dot{color:var(--soft);padding:0 .4em;font-weight:400}
 /* the Library */
@@ -92,6 +87,10 @@ h3 a{color:var(--action);text-decoration:none;margin-left:5px;font-size:13px;fon
 .sec{padding-top:9px;margin-top:9px;border-top:1px solid var(--rule)}
 .sec .lab{display:block;margin-bottom:4px}
 .sv{font-size:12.5px;line-height:1.5;color:var(--body)}
+.addbook{display:block;margin-top:6px;background:none;border:none;color:var(--action);font-size:11px;font-weight:600;cursor:pointer;padding:3px 0}
+.ask{font-size:13px;line-height:1.5;color:var(--ink)}
+.ask p{margin:0}
+.ask p+p{margin-top:6px;color:var(--body);font-size:12.5px}
 .sv .ex{font-family:'Fraunces',Georgia,serif;font-size:14px;color:var(--ink)}
 .bar{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:16px}
 .bar .rm{margin-right:auto;background:none;border:none;color:var(--soft);font-size:11px;text-decoration:underline;cursor:pointer;padding:0}
@@ -187,7 +186,7 @@ const to13=s=>{if(s.length!==10)return s;const b="978"+s.slice(0,9);let t=0;for(
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 
 let ROWS=[],BY={};
-const KEY="aw-library-mockup-3";
+const KEY="aw-library-mockup-4";
 let S={side:"front",theme:"dark",view:"grid",sort:"bought",rev:false,themeF:[],buys:null,acq:{},covers:{}};
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S={...S,...s,side:"front"};}catch(e){}};
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({theme:S.theme,view:S.view,sort:S.sort,rev:S.rev,themeF:S.themeF,buys:S.buys,acq:S.acq,covers:S.covers}));}catch(e){}};
@@ -197,14 +196,16 @@ const scrollAt={front:0,back:0};
 // The editions the catalogue search found for an exhibition, with what it learned of each.
 function edsOf(r){const out=[],seen=new Set();for(const e of [{isbn:r.isbn},...(r.eds||[])]){if(!e.isbn||seen.has(e.isbn))continue;seen.add(e.isbn);const f=(r.eds||[]).find(x=>x.isbn===e.isbn)||{};out.push({isbn:e.isbn,title:f.title||r.cat||r.title,pub:f.pub||r.pub||"",lang:f.lang||"",binding:cap(f.binding||"")});}return out;}
 // A purchase keeps its own copy of the book's facts: found by the search, then hers to change.
-const seed=()=>{let n=0;return ROWS.filter(r=>r.acq==="acquired").map(r=>{const s=SAMPLE[r.id]||[today(),"","","","new"];const e=edsOf(r)[0]||{isbn:"",title:r.cat||r.title,pub:"",lang:"",binding:""};return{pid:"p"+(++n),rowId:r.id,extra:false,found:e.isbn||null,ed:{...e},date:s[0],from:s[1],price:s[2],post:s[3],cond:s[4]};});};
+// Covers: the books already owned carry covers a session fetched once; a new purchase has none until her photo.
+const seed=()=>{let n=0;return ROWS.filter(r=>r.acq==="acquired").map(r=>{const s=SAMPLE[r.id]||[today(),"","","","new"];const e=edsOf(r)[0]||{isbn:"",title:r.cat||r.title,pub:"",lang:"",binding:""};return{pid:"p"+(++n),rowId:r.id,extra:false,found:e.isbn||null,ed:{...e},cov:COVERS.has(e.isbn)?"covers/"+e.isbn+".jpg":null,date:s[0],from:s[1],price:s[2],post:s[3],cond:s[4]};});};
 function book(p){const r=BY[p.rowId],e=p.ed||{};return{...p,r,bt:e.title||r.cat||r.title,pub:e.pub||"",lang:e.lang||"",binding:e.binding||"",isbn:e.isbn||"",total:totalOf(p)};}
-const coverHtml=x=>S.covers[x.pid]?'<img src="'+esc(S.covers[x.pid])+'" alt="">':COVERS.has(x.isbn)?'<img src="covers/'+esc(x.isbn)+'.jpg" alt="">':'<div class="blank">'+esc(x.bt)+'</div>';
+const coverOf=p=>S.covers[p.pid]||p.cov||null;
+const coverHtml=x=>coverOf(x)?'<img src="'+esc(coverOf(x))+'" alt="">':'<div class="blank">'+esc(x.bt)+'</div>';
 // The short purchase line, in the list and on an exhibition card: date bought · price · where from.
 const buyLine=x=>[fd(x.date),x.total!=null?money(x.total):"",x.from].filter(Boolean).map(esc).join(DOT);
 function themeChipsOf(r){const c=new Set((r.themes||[]).map(t=>CHIP_OF[t]).filter(Boolean));if(!c.size&&r.period)c.add("exthemes");return c;}
 function shelf(){
-  let b=(S.buys||[]).map(book).filter(x=>acqOf(x.r)==="acquired");
+  let b=(S.buys||[]).filter(p=>!p.hidden).map(book);
   if(S.themeF.length)b=b.filter(x=>{const c=themeChipsOf(x.r);return S.themeF.some(k=>c.has(k));});
   const byTitle=(x,y)=>x.bt.localeCompare(y.bt);
   if(S.sort==="bought")b.sort((x,y)=>(y.date||"").localeCompare(x.date||"")||byTitle(x,y));
@@ -229,7 +230,6 @@ function front(){
     h+='<article class="card'+(own?'':' want')+'"><div class="ctop"><span class="ven">'+esc(r.venue)+'</span>'+(own?'<span class="tag">Owned</span>':'')+'</div>'+
       '<h3>'+esc(r.title)+(r.exUrl?'<a href="'+esc(r.exUrl)+'" target="_blank" rel="noopener">↗</a>':'')+'</h3><div class="dates">'+esc(rangeCard(r))+'</div>'+(r.summary?'<p class="sum">'+esc(r.summary)+'</p>':'')+
       '<div class="crow"><span class="lab">Want the catalogue?</span>'+["yes","no","acquired"].map(k=>'<button class="chip'+(a===k?' on':'')+'" data-acq="'+k+'" data-row="'+esc(r.id)+'">'+({yes:"Yes",no:"No",acquired:"Acquired"})[k]+'</button>').join("")+'<button class="catbtn">✓ Catalogue</button></div>';
-    if(own)h+='<div class="buys">'+(S.buys||[]).filter(p=>p.rowId===r.id).map(book).map(x=>'<button class="buy" data-card="'+x.pid+'"><span class="bt">'+esc(x.bt)+'</span><span class="bp">'+buyLine(x)+'</span></button>').join("")+'<button class="addbook" data-add="'+esc(r.id)+'">Add a book</button></div>';
     h+='</article>';
   }
   return h+'</div>';
@@ -256,8 +256,8 @@ function jumps(){
 }
 addEventListener("scroll",()=>{const on=scrollY>400,has=!!document.querySelector(".jump");if(on!==has)jumps();},{passive:true});
 
-// THE BOOK CARD — one card, from the grid, the list or an exhibition card; Edit turns it into the form in place.
-let M=null; // {mode:"card"|"edit", pid, F}
+// THE BOOK CARD — one card, from the grid or the list; Edit turns it into the form in place.
+let M=null; // {mode:"card"|"edit"|"ask", pid, F}
 function openCard(pid){M={mode:"card",pid};drawModal();}
 function closeModal(){M=null;drawModal();}
 function drawModal(){
@@ -266,7 +266,7 @@ function drawModal(){
   document.body.style.overflow="hidden";
   // A redraw inside the same card keeps its scroll, so opening a drop-down never jumps the form to the top.
   const old=m.querySelector(".box"),top=old?old.scrollTop:0;
-  m.innerHTML='<div class="scrim" data-scrim="1"><div class="box" role="dialog" aria-modal="true">'+(M.mode==="card"?cardHtml():formHtml())+'</div></div>';
+  m.innerHTML='<div class="scrim" data-scrim="1"><div class="box" role="dialog" aria-modal="true">'+(M.mode==="card"?cardHtml():M.mode==="ask"?askHtml():formHtml())+'</div></div>';
   if(old)m.querySelector(".box").scrollTop=top;
 }
 function cardHtml(){
@@ -277,7 +277,7 @@ function cardHtml(){
   // Book: only the facts that are known, no stand-in marks for the missing ones.
   const bk=[esc(x.pub),x.isbn?"ISBN "+esc(isbnShow(x.isbn)):"",[x.lang,x.binding].filter(Boolean).map(esc).join(DOT)].filter(Boolean).join("<br>");
   return '<div class="bhead"><div class="bcov">'+coverHtml(x)+'</div><div class="bside cardside"><h2 class="btitle">'+esc(x.bt)+'</h2><button class="pBtn" data-edit="1">Edit</button></div></div>'+
-   '<div class="sec"><span class="lab">Exhibition</span><div class="sv"><div class="ex">'+esc(r.title)+'</div>'+[r.venue,runFull(r)].filter(Boolean).map(esc).join(DOT)+'</div></div>'+
+   '<div class="sec"><span class="lab">Exhibition</span><div class="sv"><div class="ex">'+esc(r.title)+'</div>'+[r.venue,runFull(r)].filter(Boolean).map(esc).join(DOT)+'<button class="addbook" data-add="'+esc(r.id)+'">Add another book</button></div></div>'+
    (bk?'<div class="sec"><span class="lab">Book</span><div class="sv">'+bk+'</div></div>':'')+
    (bought?'<div class="sec"><span class="lab">Bought</span><div class="sv">'+bought+'</div></div>':'')+
    '<div class="bar"><button class="sBtn" data-close="1">Close</button></div>';
@@ -285,7 +285,7 @@ function cardHtml(){
 function startEdit(p,isNew){
   const r=BY[p.rowId];
   const ed=p.ed||(p.extra?{isbn:"",title:"",pub:"",lang:"",binding:""}:(edsOf(r)[0]||{isbn:"",title:r.cat||r.title,pub:"",lang:"",binding:""}));
-  M={mode:"edit",pid:isNew?null:p.pid,F:{rowId:p.rowId,extra:!!p.extra,found:p.extra?null:(p.found!==undefined?p.found:ed.isbn||null),ed:{isbn:ed.isbn||"",title:ed.title||"",pub:ed.pub||"",lang:ed.lang||"",binding:ed.binding||""},date:p.date||today(),from:p.from||"",price:p.price||"",post:p.post||"",cond:p.cond||"new",cover:S.covers[p.pid]||null,err:null,open:null}};
+  M={mode:"edit",pid:isNew?null:p.pid,back:p.back||null,F:{rowId:p.rowId,cov:p.cov||null,extra:!!p.extra,found:p.extra?null:(p.found!==undefined?p.found:ed.isbn||null),ed:{isbn:ed.isbn||"",title:ed.title||"",pub:ed.pub||"",lang:ed.lang||"",binding:ed.binding||""},date:p.date||today(),from:p.from||"",price:p.price||"",post:p.post||"",cond:p.cond||"new",cover:S.covers[p.pid]||null,err:null,open:null}};
   drawModal();
 }
 // A drop-down: the field shows the choice; tapped, a short list opens just under it, in the card.
@@ -296,10 +296,11 @@ function dd(key,opts,v){
 }
 function formHtml(){
   const F=M.F,r=BY[F.rowId],found=F.extra?[]:edsOf(r);
-  const coverNow=F.cover?'<img src="'+esc(F.cover)+'" alt="">':COVERS.has(F.ed.isbn)?'<img src="covers/'+esc(F.ed.isbn)+'.jpg" alt="">':'<div class="blank">'+esc(F.ed.title||r.title)+'</div>';
+  const head=F.extra?F.ed.title:(F.ed.title||r.cat||r.title),cv=F.cover||F.cov;
+  const coverNow=cv?'<img src="'+esc(cv)+'" alt="">':'<div class="blank">'+esc(head)+'</div>';
   const sellers=[...new Set((S.buys||[]).map(p=>p.from).filter(Boolean))].sort();
   const q=F.from.trim().toLowerCase(),sugg=q?sellers.filter(s=>s.toLowerCase().includes(q)&&s.toLowerCase()!==q).slice(0,5):[];
-  return '<div class="bhead"><div class="bcov">'+coverNow+'</div><div class="bside"><h2 class="btitle">'+esc(F.ed.title||r.cat||r.title)+'</h2><button class="sBtn" data-cover="1">Change cover</button></div></div>'+
+  return '<div class="bhead"><div class="bcov">'+coverNow+'</div><div class="bside"><h2 class="btitle">'+esc(head)+'</h2><button class="sBtn" data-cover="1">Change cover</button></div></div>'+
    (found.length?'<div class="f"><span class="lab">Edition</span><div class="opts">'+found.map(e=>'<button class="opt'+(F.found===e.isbn?' on':'')+'" data-pick="'+esc(e.isbn)+'"><span class="n">'+esc(isbnShow(e.isbn))+'</span><span>'+([e.lang,e.binding].filter(Boolean).map(esc).join(DOT)||esc(e.title))+'</span>'+(F.found===e.isbn?TICK:'')+'</button>').join("")+'<button class="opt'+(F.found===null?' on':'')+'" data-pick="">+ Add'+(F.found===null?TICK:'')+'</button></div></div>':'')+
    '<div class="f"><span class="lab">Title</span><input class="in" id="o_title" value="'+esc(F.ed.title)+'"></div>'+
    '<div class="f"><span class="lab">ISBN</span><input class="in" id="o_isbn" inputmode="numeric" maxlength="14" value="'+esc(isbnShow(F.ed.isbn))+'"></div>'+
@@ -310,6 +311,13 @@ function formHtml(){
    '<div class="two"><div class="f"><span class="lab">Book $</span><input class="in" id="f_price" inputmode="decimal" value="'+esc(F.price)+'"></div><div class="f"><span class="lab">Postage $</span><div class="post"><input class="in" id="f_post" inputmode="decimal" value="'+esc(F.post)+'"><span class="total" id="f_total">'+formTotal()+'</span></div></div></div>'+
    (F.err?'<div class="err">'+esc(F.err)+'</div>':'')+
    '<div class="bar">'+(M.pid?'<button class="rm" data-remove="1">Remove</button>':'')+'<button class="sBtn" data-cancel="1">Cancel</button><button class="pBtn" data-save="1">Save</button></div>';
+}
+// The on-screen checks: before a book is deleted, and before an owned exhibition stops being owned.
+function askHtml(){
+  const a=M.ask,n=a.kind==="unown"?S.buys.filter(p=>p.rowId===a.row&&!p.hidden).length:0;
+  const words=a.kind==="remove"?["Delete this book completely?","Its details and cover will be gone for good."]:
+    ["Not acquired after all?",n>1?"Its "+n+" books will be hidden from your shelf. Tap Acquired again to bring them back.":"Its book will be hidden from your shelf. Tap Acquired again to bring it back."];
+  return '<div class="ask"><p>'+esc(words[0])+'</p><p>'+esc(words[1])+'</p></div><div class="bar"><button class="sBtn" data-no="1">Cancel</button><button class="pBtn" data-yes="1">'+(a.kind==="remove"?"Delete":"Hide")+'</button></div>';
 }
 const formTotal=()=>hasPost(M.F)?"Total "+money((Number(M.F.price)||0)+Number(M.F.post)):"";
 function readForm(){
@@ -324,7 +332,7 @@ function saveForm(){
   if(F.ed.isbn&&!isbnOk(F.ed.isbn)){F.err="That ISBN isn't a valid ISBN.";drawModal();return;}
   if(!F.ed.title.trim()){F.err="The book needs a title.";drawModal();return;}
   const ed={isbn:F.ed.isbn?to13(F.ed.isbn):"",title:F.ed.title.trim(),pub:F.ed.pub.trim(),lang:F.ed.lang.trim(),binding:F.ed.binding};
-  const p={pid:M.pid||("p"+Date.now()),rowId:F.rowId,extra:F.extra,found:F.found,ed,date:F.date,from:F.from.trim(),price:F.price,post:F.post,cond:F.cond};
+  const p={pid:M.pid||("p"+Date.now()),rowId:F.rowId,extra:F.extra,found:F.found,ed,cov:F.cov,date:F.date,from:F.from.trim(),price:F.price,post:F.post,cond:F.cond};
   const i=S.buys.findIndex(x=>x.pid===p.pid);if(i>=0)S.buys[i]=p;else S.buys.push(p);
   if(F.cover)S.covers[p.pid]=F.cover;
   S.acq[F.rowId]="acquired";keep();M={mode:"card",pid:p.pid};drawModal();draw();
@@ -359,13 +367,13 @@ document.addEventListener("input",e=>{
   if(e.target.id==="f_price"||e.target.id==="f_post"){readForm();document.getElementById("f_total").textContent=formTotal();}
   if(e.target.id==="f_from"){readForm();const pos=e.target.selectionStart;drawModal();const n=document.getElementById("f_from");n.focus();n.setSelectionRange(pos,pos);}
   if(e.target.id==="o_isbn"){const d=e.target.value.toUpperCase().replace(/[^0-9X]/g,"").slice(0,13);e.target.value=d.length===13?d.slice(0,3)+"-"+d.slice(3):d;}
-  if(e.target.id==="o_title"){readForm();const h=document.querySelector(".box .btitle");if(h)h.textContent=M.F.ed.title||BY[M.F.rowId].title;}
+  if(e.target.id==="o_title"){readForm();const h=document.querySelector(".box .btitle");if(h)h.textContent=M.F.extra?M.F.ed.title:(M.F.ed.title||BY[M.F.rowId].cat||BY[M.F.rowId].title);}
 });
 document.addEventListener("change",e=>{if(e.target.id==="f_date"&&M){readForm();drawModal();}});
 document.addEventListener("click",e=>{
   // A tap anywhere outside an open drop-down closes it, and does nothing else.
   if(M&&M.mode==="edit"&&M.F.open&&!e.target.closest(".dd")){readForm();M.F.open=null;drawModal();return;}
-  if(e.target.dataset&&e.target.dataset.scrim){if(M&&M.mode==="card")closeModal();return;}
+  if(e.target.dataset&&e.target.dataset.scrim){if(M&&M.mode==="card")closeModal();else if(M&&M.mode==="ask"){M=M.prev||null;drawModal();}return;}
   const t=e.target.closest("button");if(!t)return;const d=t.dataset;
   if(d.reset){S.buys=seed();S.acq={};S.covers={};S.themeF=[];keep();draw();return;}
   if(d.flip){flip();return;}
@@ -377,10 +385,13 @@ document.addEventListener("click",e=>{
   if(d.sort){if(S.sort===d.sort)S.rev=!S.rev;else{S.sort=d.sort;S.rev=false;}keep();draw();return;}
   if(d.tf){const k=d.tf;S.themeF=S.themeF.includes(k)?S.themeF.filter(x=>x!==k):[...S.themeF,k];keep();draw();return;}
   if(d.card){openCard(d.card);return;}
-  if(d.add){startEdit({rowId:d.add,extra:true},true);return;}
-  if(d.acq){const r=BY[d.row];
-    if(d.acq==="acquired"&&acqOf(r)!=="acquired"){startEdit({rowId:r.id},true);return;}
-    if(d.acq!=="acquired"){S.acq[r.id]=acqOf(r)===d.acq?null:d.acq;keep();draw();}return;}
+  if(d.add){startEdit({rowId:d.add,extra:true,back:M&&M.pid},true);return;}
+  // Acquired opens the form, or brings back the books hidden when the card stopped being owned.
+  if(d.acq){const r=BY[d.row],own=acqOf(r)==="acquired";
+    if(d.acq==="acquired"){if(own)return;const hid=S.buys.filter(p=>p.rowId===r.id&&p.hidden);
+      if(hid.length){hid.forEach(p=>delete p.hidden);S.acq[r.id]="acquired";keep();draw();}else startEdit({rowId:r.id},true);return;}
+    if(own&&S.buys.some(p=>p.rowId===r.id&&!p.hidden)){M={mode:"ask",ask:{kind:"unown",row:r.id,to:d.acq}};drawModal();return;}
+    S.acq[r.id]=acqOf(r)===d.acq?null:d.acq;keep();draw();return;}
   if(!M)return;
   if(d.close){closeModal();return;}
   if(d.edit){startEdit(S.buys.find(p=>p.pid===M.pid),false);return;}
@@ -390,10 +401,15 @@ document.addEventListener("click",e=>{
   if(d.seller){readForm();M.F.from=d.seller;drawModal();return;}
   if(d.cover){readForm();document.getElementById("coverfile").click();return;}
   if(d.save){saveForm();return;}
-  if(d.cancel){M=M.pid?{mode:"card",pid:M.pid}:null;drawModal();return;}
-  if(d.remove){const rid=M.F.rowId;S.buys=S.buys.filter(x=>x.pid!==M.pid);delete S.covers[M.pid];if(!S.buys.some(x=>x.rowId===rid))S.acq[rid]="yes";keep();closeModal();draw();return;}
+  if(d.cancel){M=M.pid||M.back?{mode:"card",pid:M.pid||M.back}:null;drawModal();return;}
+  if(d.remove){readForm();M={mode:"ask",ask:{kind:"remove"},prev:M};drawModal();return;}
+  if(d.no){M=M.prev||null;drawModal();return;}
+  if(d.yes){const a=M.ask;
+    if(a.kind==="remove"){const pid=M.prev.pid,rid=M.prev.F.rowId;S.buys=S.buys.filter(x=>x.pid!==pid);delete S.covers[pid];if(!S.buys.some(x=>x.rowId===rid))S.acq[rid]="yes";}
+    else{S.buys.forEach(p=>{if(p.rowId===a.row)p.hidden=true;});S.acq[a.row]=a.to;}
+    keep();closeModal();draw();return;}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&M){if(M.mode==="edit"&&M.F.open){readForm();M.F.open=null;}else if(M.mode==="edit"&&M.pid)M={mode:"card",pid:M.pid};else M=null;drawModal();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&M){if(M.mode==="ask")M=M.prev||null;else if(M.mode==="edit"&&M.F.open){readForm();M.F.open=null;}else if(M.mode==="edit"&&M.pid)M={mode:"card",pid:M.pid};else M=null;drawModal();}});
 document.addEventListener("click",e=>{const di=e.target.closest(".datebox");if(di){const i=di.querySelector("input");try{i.showPicker();}catch(x){}}},true);
 
 fetch("data.json").then(r=>r.json()).then(rows=>{

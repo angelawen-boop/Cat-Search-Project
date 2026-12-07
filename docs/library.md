@@ -21,8 +21,8 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   before Gothic). Bought is the sort the page opens with. Theme — every theme chip the front has.
 - **Grid:** cover thumbnails centred in their spaces, title under, nothing else. Period sort shows the period dividers.
 - **List:** no labels (her decision). Book title; venue; "Date bought · $price · where from".
-- **One book card** (a pop-up in the app's confirm-box style), opened alike from a cover, a list line or a purchase on an
-  exhibition card; Close returns her exactly where she was. Cover and title top-aligned with space between; sections
+- **One book card** (a pop-up in the app's confirm-box style), opened from a cover or a list line; Close returns her
+  exactly where she was. Cover and title top-aligned with space between; sections
   Exhibition (its title; "venue · run"), Book (publisher; ISBN; language · binding; only the facts known, no dash
   for a missing one), Bought (two lines: "date · $book price", or "date · $book price · $total shipped" once
   postage is entered; then "where from · New or Second-hand").
@@ -39,9 +39,21 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 - **Separators:** a small, light middle dot "·" (the `soft` grey) between pieces of information, never commas and never
   the heavy bullet "•". Dates month first ("Jun 14, 2024") in the Library.
   Money in Australian dollars, shown "$" only.
-- **A purchase is its own record tied to an exhibition card** (by the card's `id`): an exhibition can hold several
-  (her case: a catalogue plus a small restoration volume from the same show). "Add a book" on an owned exhibition card
-  adds one not found by the search. Tapping Acquired on a card opens the form.
+- **Nothing changes on the exhibition side (her decision)** except the trigger: tapping Acquired opens the form, and
+  saving it makes the shelf entry. No purchase details and no buttons on the exhibition card.
+- **A purchase is its own record tied to an exhibition card** (by the card's `id`), keeping its own copy of the book's
+  facts: a later search never changes them. The exhibition's title, venue and dates are read live from the card.
+- **A second, different book from the same show** (her case: a catalogue plus a restoration volume): "Add another
+  book" in the Exhibition section of a shelf book's card opens a blank form — no Edition list, no title — and makes
+  a separate entry. The form's "+ Add" stays for "my edition isn't listed".
+- **Remove asks first**, on screen, then deletes for good. When the last book of an exhibition goes, its card returns
+  to Wanted.
+- **Turning an owned card to Yes or No asks first**, then hides its books (kept, not deleted); tapping Acquired again
+  brings them back with all their details instead of opening a new form.
+- **Covers live in the page's store, not in her ledger or its export (her decision)** — the ledger stays text. Lost
+  covers are re-fetched by a session from the ISBNs on the shelf. A new purchase shows a blank tile with its title until
+  her photo; in the mockup, only the books already owned carry covers, fetched once by a session. The store's limits
+  (checked): 100 MB in all, 25,000 items, 256 KB an item; a shrunk cover is about 30–60 KB.
 - **Left out for now (her decision):** books with no exhibition in Art Watch — to avoid it becoming her whole library;
   she looks again once her exhibition-linked books are in.
 
@@ -49,7 +61,10 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 
 Grid, List, Period, Bought, Price, Exhibition, Book, Bought, Close, Edit, Change cover, Edition, + Add,
 Title, Publisher, ISBN, Language, Binding, Hardcover, Paperback, Condition, New, Second-hand, From, Book $, Postage $,
-"Total $…", Save, Cancel, Remove, Add a book, "That ISBN isn't a valid ISBN.", "The book needs a title."
+"Total $…", Save, Cancel, Remove, Add another book, "That ISBN isn't a valid ISBN.", "The book needs a title.",
+"Delete this book completely?" / "Its details and cover will be gone for good." / Delete,
+"Not acquired after all?" / "Its book will be hidden from your shelf. Tap Acquired again to bring it back." (two or
+more: "Its 2 books will be hidden … bring them back.") / Hide
 
 ## Not yet discussed — before building
 
@@ -57,8 +72,8 @@ Title, Publisher, ISBN, Language, Binding, Hardcover, Paperback, Condition, New,
   and the cloud saves, CLAUDE.md §5.1); a sweep Import never touches them; the safety-snapshot comparison counts them.
   Each needs a fixture.
 - **Covers in the app:** a page cannot load a picture from another site, so a cover must be saved into the page's store
-  (one per document; limits in `docs/scalability.md`) — by a session that fetches it, or by her photo. Whether exported
-  ledger files carry covers is undecided. Free cover sources are thin for exhibition catalogues and return placeholder
+  (one per document; limits in `docs/scalability.md`) — by a session that fetches it, or by her photo. Whether the
+  app's own Claude call could find a cover by ISBN and bring the picture in is her open question, untested. Free cover sources are thin for exhibition catalogues and return placeholder
   "no image" pictures, which must be rejected; the mockup's covers came from Open Library and Amazon's image server.
 - **In-app field editing** is on the rejected list (CLAUDE.md §4.2) for exhibition data; purchase data has no source but
   her — confirm the decision does not cover it.
