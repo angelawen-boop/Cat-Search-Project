@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Art Watch — title mock-up</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#d6d2cc}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px;max-width:1600px;margin:0 auto}
+.tag{font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4a4640;margin:0 0 6px 2px}
+.page{padding:20px 16px 26px;border-radius:6px;min-height:330px}
+.light{--bg:#E8E4DE;--card:#F5F2ED;--ink:#1E1B18;--soft:#78736C;--rule:#CBC5BB;--action:#2D4A3F;--onAction:#fff;--ok:#2D6B5A;--accentNow:#A13823;--urgent:#A13823;--owned:#7B5EA7}
+.dark{--bg:#1A1815;--card:#232019;--ink:#EDE8E0;--soft:#A8A29A;--rule:#3A352E;--action:#5E9E85;--onAction:#12100E;--ok:#4E9B80;--accentNow:#E2735A;--urgent:#F0705F;--owned:#B79BE0}
+.page{background:var(--bg);color:var(--ink)}
+.small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+h1{font-family:Fraunces,Georgia,serif;font-size:36px;line-height:1;font-weight:500;margin:0;letter-spacing:-0.02em}
+.now span{color:var(--accentNow)}
+.new span{color:#A13823}
+.bar{margin-top:14px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.b{font:500 12px Inter,sans-serif;padding:5px 11px;border-radius:4px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.p{background:var(--action);color:var(--onAction);border-color:var(--action)}
+.cloud{margin-top:6px;font-size:11px;color:var(--ok);font-weight:600}
+.sweep{margin-top:22px;font-size:10.5px;color:var(--soft);display:flex;gap:12px}
+.sweep u{cursor:default}
+.counts{margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);display:flex;gap:14px;font-size:10.5px;color:var(--soft);align-items:center}
+.counts b{color:var(--ink)}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:12px 14px}
+.ln{height:9px;border-radius:3px;background:var(--rule);margin:6px 0}
+</style></head><body>
+<div class="grid">
+<!-- NOW -->
+<div><div class="tag">Now — light</div><div class="page light">
+  <div class="small">Art Watch</div><h1 class="now">Before it goes<span> out of print</span></h1>
+  <div class="bar"><button class="b">Load</button><button class="b p">Save</button><button class="b" style="margin-left:auto;padding:5px 9px">&#9789; Dark</button><button class="b">Import</button></div>
+  <div class="cloud">&#9729; Saved to the cloud</div>
+  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><u>Details</u></div>
+  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--urgent)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
+  <div class="card"><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div>
+</div></div>
+<div><div class="tag">Now — dark</div><div class="page dark">
+  <div class="small">Art Watch</div><h1 class="now">Before it goes<span> out of print</span></h1>
+  <div class="bar"><button class="b">Load</button><button class="b p">Save</button><button class="b" style="margin-left:auto;padding:5px 9px">&#9728; Light</button><button class="b">Import</button></div>
+  <div class="cloud">&#9729; Saved to the cloud</div>
+  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><u>Details</u></div>
+  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--urgent)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
+  <div class="card"><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div>
+</div></div>
+<!-- PROPOSED -->
+<div><div class="tag">Proposed — light</div><div class="page light">
+  <h1 class="new">Art<span>Watch</span></h1>
+  <div class="bar"><button class="b">Load</button><button class="b p">Save</button><button class="b" style="margin-left:auto;padding:5px 9px">&#9789; Dark</button><button class="b">Import</button></div>
+  <div class="cloud">&#9729; Saved to the cloud</div>
+  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><u>Details</u></div>
+  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--urgent)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
+  <div class="card"><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div>
+</div></div>
+<div><div class="tag">Proposed — dark</div><div class="page dark">
+  <h1 class="new">Art<span>Watch</span></h1>
+  <div class="bar"><button class="b">Load</button><button class="b p">Save</button><button class="b" style="margin-left:auto;padding:5px 9px">&#9728; Light</button><button class="b">Import</button></div>
+  <div class="cloud">&#9729; Saved to the cloud</div>
+  <div class="sweep"><span>Last sweep: 19 Nov 2026</span><u>Details</u></div>
+  <div class="counts"><span><b>212</b> Watched</span><span><b>64</b> Wanted</span><span><b style="color:var(--owned)">31</b> Owned</span><span><b style="color:var(--urgent)">9</b> Closing Window</span><span style="margin-left:auto;font-size:16px">&#128269;</span></div>
+  <div class="card"><div class="ln" style="width:55%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:35%"></div></div>
+</div></div>
+</div></body></html>
