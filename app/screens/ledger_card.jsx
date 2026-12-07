@@ -67,11 +67,11 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,onShelf,goShelf,isOpen,isB
         {!noCat&&!isAcq&&mo!==null&&mo>0&&(
           <div style={{margin:"8px 0 6px"}}>
             <div style={{position:"relative",height:5,background:C.drawer,borderRadius:3}}>
-              <div style={{height:"100%",width:Math.min(100,(mo/12)*100)+"%",background:tier.ink,borderRadius:3}}/>
-              {[3,6,9].map(k=><span key={k} style={{position:"absolute",left:(k/12*100)+"%",top:-2,width:1,height:10,background:C.soft,opacity:0.5}}/>)}
+              <div style={{height:"100%",width:(mo>12?100:mo<=6?mo/6*50:50+(mo-6)/6*25)+"%",background:tier.ink,borderRadius:3}}/>
+              {[25,50,75].map(k=><span key={k} style={{position:"absolute",left:k+"%",top:-2,width:1,height:10,background:C.soft,opacity:0.5}}/>)}
             </div>
-            {/* Each word sits under its own notch; the 9-month notch has none. */}
-            <div style={{position:"relative",height:12,fontSize:8.5,color:C.soft,marginTop:3,letterSpacing:"0.05em",whiteSpace:"nowrap"}}><span style={{position:"absolute",left:0}}>{W.barClosed}</span><span style={{position:"absolute",left:"25%",transform:"translateX(-50%)"}}>{W.bar3}</span><span style={{position:"absolute",left:"50%",transform:"translateX(-50%)"}}>{W.bar6}</span><span style={{position:"absolute",right:0}}>{W.bar12}</span></div>
+            {/* Notches at 3, 6 and 12 months, each word under its own; past 12 the bar runs to the end. */}
+            <div style={{position:"relative",height:12,fontSize:8.5,color:C.soft,marginTop:3,letterSpacing:"0.05em",whiteSpace:"nowrap"}}><span style={{position:"absolute",left:0}}>{W.barClosed}</span><span style={{position:"absolute",left:"25%",transform:"translateX(-50%)"}}>{W.bar3}</span><span style={{position:"absolute",left:"50%",transform:"translateX(-50%)"}}>{W.bar6}</span><span style={{position:"absolute",left:"75%",transform:"translateX(-50%)"}}>{W.bar12}</span></div>
           </div>
         )}
                 <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap",paddingTop:8,borderTop:"1px solid "+C.rule}}>
