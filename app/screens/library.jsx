@@ -173,7 +173,7 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookLanguage}</span><input style={inp} value={F.lang} onChange={e=>lib.typeField("lang",e.target.value)}/></div>
       </div>
       <div style={two}>
-        <div style={f}><span style={lab}>{W.bookBinding}</span><BookDrop C={C} inp={inp} lib={lib} name="binding" open={F.open==="binding"} value={F.binding} opts={[["hardcover",W.hardcover],["paperback",W.paperback]]}/></div>
+        <div style={f}><span style={lab}>{W.bookBinding}</span><BookDrop C={C} inp={inp} lib={lib} name="binding" open={F.open==="binding"} value={F.binding} opts={[["hardcover",W.hardcover],["paperback",W.softCover]]}/></div>
         <div style={f}><span style={lab}>{W.bookCondition}</span><BookDrop C={C} inp={inp} lib={lib} name="cond" cap open={F.open==="cond"} value={F.cond} opts={[["new",W.condNew],["used",W.condUsed]]}/></div>
       </div>
       <div style={two}>
@@ -182,11 +182,12 @@ function BookBox({ui,lib}){
         <div style={f}><span style={lab}>{W.bookSeller}</span>{F.fromNew?<input style={inp} autoFocus value={F.from} onChange={e=>lib.typeField("from",e.target.value)}/>
           :<BookDrop C={C} inp={inp} lib={lib} name="from" open={F.open==="from"} value={F.from} add opts={bookSellers(lib.books,F.from).map(s=>[s,s])}/>}</div>
       </div>
-      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 88px",gap:8,alignItems:"end"}}>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr auto",gap:8,alignItems:"end"}}>
         <div style={f}><span style={lab}>{W.bookPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
-        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst} opts={bookGstRates.map(g=>[g,g+"%"])}/></div>
         <div style={f}><span style={lab}>{W.bookPostage}</span><input style={inp} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/></div>
-        <span style={{whiteSpace:"nowrap",textAlign:"right",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
+        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst||""} opts={[["",W.gstNone],...bookGstRates.map(g=>[g,g+"%"])]}/></div>
+        {/* As wide as "Total $000.00", so the boxes keep their size from total to total under $1,000. */}
+        <span style={{whiteSpace:"nowrap",textAlign:"right",minWidth:"6.6em",fontVariantNumeric:"tabular-nums",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
       </div>
       {F.err&&<div style={{marginTop:10,padding:"7px 11px",border:"1px solid "+C.accent,borderRadius:4,fontSize:11.5,color:C.accent}}>{F.err}</div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}>
