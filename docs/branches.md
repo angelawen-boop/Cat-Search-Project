@@ -25,7 +25,7 @@ Branches separate in-progress work from known-good work, never components.
 | `claude/playwright-scraper-prototype-z68iko` | Abandoned — merging it would undo the current scraper |
 | `claude/restructure-*` — every branch named below the table | One per restructure layer, work item or 4A fix (docs/restructure.md): opened from `main`, merged back once its gates pass; kept as history |
 | `claude/restructure-4a-case3` | The waiting-room test with a test venue name, kept off `main` |
-| `claude/title-art-watch` | The title "Art Watch" alone, in the big lettering, "Watch" in the light-mode red in both modes — her trial, not merged. Its test page: https://claude.ai/artifact/WyuvXYeMVKSfWhmPLeHuEs |
+| `claude/title-art-watch` | The title "Art Watch" alone, in the big lettering, "Watch" in the light-mode red in both modes — merged into `main` at 62; kept as history. Its test page: https://claude.ai/artifact/WyuvXYeMVKSfWhmPLeHuEs |
 | `claude/import-labels-first` | Periods labelled before the import review opens, one bar in the pop-up — merged into `main` at 60.4; kept as history. Its test page: https://claude.ai/artifact/CcBcUq9gsmR3fqCuWpbzCK |
 
 **The restructure branches:** `claude/restructure-1A`, `claude/restructure-1B`, `claude/restructure-2`, `claude/restructure-3a`,
