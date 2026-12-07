@@ -27,7 +27,10 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62.5 in her app** — a shelf book's arrow goes to its exhibition card; owned cards keep every buy link; the
+**Live: 62.6 in her app** — the arrow's foot exactly on the title's line; the jump lands with the exhibition's card
+second on the screen (`docs/library.md`).
+
+**62.5** — a shelf book's arrow goes to its exhibition card; owned cards keep every buy link; the
 book card says "$… total" (was "all in"); the shelf shows only the theme chips her books have, plus Ex-themes
 (`docs/library.md`).
 

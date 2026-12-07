@@ -29,8 +29,10 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
   // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
-  // `land` (a card's id, from a book's arrow): the front opens at that card, a little below the top, and marks it
-  // briefly in `ink`. Its place is measured with the side laid flat: measured mid-turn it came out wrong.
+  // `land` (a card's id, from a book's arrow): the front opens with that card second on the screen, the card before it
+  // at the top (her ask; first in the list, it is at the top), and marks it briefly in `ink`; a tall card before it
+  // gives way, so the card is never below the middle. Places are measured with the side laid flat: measured mid-turn
+  // they came out wrong.
   const scrollAt=useRef({front:0,back:0});
   const stageRef=useRef(null), sideRef=useRef(null), turning=useRef(false);
   function turn(land,ink){
@@ -40,7 +42,10 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     let hit=null;
     const place=()=>{ let y=scrollAt.current[to]||0;
       const el=land&&to==="front"?document.querySelector("[data-ex-id=\""+CSS.escape(land)+"\"]"):null;
-      if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none"; y=el.getBoundingClientRect().top+window.scrollY-8; if(sd)sd.style.transform=t; hit=el; }
+      if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
+        const cards=[...document.querySelectorAll("[data-ex-id]")], prev=cards[cards.indexOf(el)-1], top=el.getBoundingClientRect().top;
+        y=window.scrollY+(prev?Math.max(prev.getBoundingClientRect().top,top-window.innerHeight/2):top)-8;
+        if(sd)sd.style.transform=t; hit=el; }
       window.scrollTo(0,y); };
     const mark=()=>{ const el=hit; if(!el)return; el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink;
       setTimeout(()=>{ el.style.boxShadow=""; },1600); };

@@ -1,6 +1,6 @@
 # Library — purchase tracking
 
-**Live in her app at 62.5 (7 Dec 2026), built from the mockup she approved; covers as picture files since 62.2.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
+**Live in her app at 62.6 (7 Dec 2026), built from the mockup she approved; covers as picture files since 62.2.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
 (source `docs/library_mockup/`: `index.html`, `data.json` — her 15 Acquired cards and five Wanted ones, read from her cloud
 ledger — and `covers/`). Earlier Library designs were dropped (her decision): start from this doc, not git history.
 
@@ -81,13 +81,14 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   (declared first — itself a republish — then the build published).
 - **In-app editing of purchase details:** her yes; the rejected in-app field editing is for exhibition data only.
 
-## Go to the exhibition, and shop links on owned cards (62.5)
+## Go to the exhibition, and shop links on owned cards (62.5–62.6)
 
 - **Go to the exhibition (her design):** an arrow going into a card (her pick, "C", of four tried on the mockup
   https://claude.ai/artifact/Wb6xwADgyvji6DU6U5xoef) at the right of the book card's Exhibition section, its foot on
-  the title's first line; the title wraps beside it; venue and run each on their own line. Tapped: the card closes, a
-  filter hiding the exhibition is cleared, the list is drawn down to it, the page turns and lands on its card a little
-  below the top, outlined briefly in the app's green. The card's place is measured with the page laid flat: measured
+  the title's first line (its drawn foot, line included, exactly on the baseline since 62.6); the title wraps beside it; venue and run each on their own line. Tapped: the card closes, a
+  filter hiding the exhibition is cleared, the list is drawn down to it, the page turns and lands with its card second on
+  the screen, the card before it at the top (her ask, 62.6; a tall card before it gives way so the card is never below
+  the middle; first in the list, it is at the top), outlined briefly in the app's green. The card's place is measured with the page laid flat: measured
   mid-turn it landed in the wrong place (the mockup's fault, fixed before the app). `goToExhibition` (App),
   `turn(land)` (`use_library.jsx`), `drawThrough` (`use_list_drawing.jsx`), `GoIcon`.
 - **Owned cards keep every buy link (her ask):** an Acquired card shows the same links (Amazon, AbeBooks…) as an

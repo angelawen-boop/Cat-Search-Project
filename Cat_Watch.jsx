@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "62.5";
+const APP_VERSION = "62.6";
 // Not words: the date of this version.
 const APP_VERSION_DATE = "7 Dec 2026";
 
@@ -12477,9 +12477,9 @@ function TitleRow({ui,side,turn}){
 // The small tick beside a chosen word or edition (never solid black: her decision).
 const TICK=C=><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke={C.action} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",display:"block"}}><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>;
 const CHEVRON=(C,open)=><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={C.soft} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",transition:"transform 120ms ease",transform:open?"rotate(180deg)":"none"}}><path d="M2 3.5l3 3 3-3"/></svg>;
-// The arrow to a book's exhibition card: an arrow going into a card (her pick, "C"). Drawn to its bottom edge, so
-// its foot sits on the line it is set on.
-const GoIcon=()=><svg width="18" height="13.5" viewBox="0 3.25 24 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none"}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
+// The arrow to a book's exhibition card: an arrow going into a card (her pick, "C"). Cropped to its drawn edge, line
+// included, so its foot sits exactly on the line it is set on.
+const GoIcon=()=><svg width="18" height="13.125" viewBox="0 3.25 24 17.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none"}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
 // The separator between facts on one line: a small, light middle dot (her decision).
 const DOT=C=><span style={{color:C.soft,padding:"0 .4em",fontWeight:400}}>{"·"}</span>;
 // Facts on one line, the light dot between them; nothing for a missing one.
@@ -12678,8 +12678,10 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
   // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
   // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
-  // `land` (a card's id, from a book's arrow): the front opens at that card, a little below the top, and marks it
-  // briefly in `ink`. Its place is measured with the side laid flat: measured mid-turn it came out wrong.
+  // `land` (a card's id, from a book's arrow): the front opens with that card second on the screen, the card before it
+  // at the top (her ask; first in the list, it is at the top), and marks it briefly in `ink`; a tall card before it
+  // gives way, so the card is never below the middle. Places are measured with the side laid flat: measured mid-turn
+  // they came out wrong.
   const scrollAt=useRef({front:0,back:0});
   const stageRef=useRef(null), sideRef=useRef(null), turning=useRef(false);
   function turn(land,ink){
@@ -12689,7 +12691,10 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     let hit=null;
     const place=()=>{ let y=scrollAt.current[to]||0;
       const el=land&&to==="front"?document.querySelector("[data-ex-id=\""+CSS.escape(land)+"\"]"):null;
-      if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none"; y=el.getBoundingClientRect().top+window.scrollY-8; if(sd)sd.style.transform=t; hit=el; }
+      if(el){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
+        const cards=[...document.querySelectorAll("[data-ex-id]")], prev=cards[cards.indexOf(el)-1], top=el.getBoundingClientRect().top;
+        y=window.scrollY+(prev?Math.max(prev.getBoundingClientRect().top,top-window.innerHeight/2):top)-8;
+        if(sd)sd.style.transform=t; hit=el; }
       window.scrollTo(0,y); };
     const mark=()=>{ const el=hit; if(!el)return; el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink;
       setTimeout(()=>{ el.style.boxShadow=""; },1600); };

@@ -28,9 +28,9 @@ const TICK=C=><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke
 const CHEVRON=(C,open)=><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={C.soft} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",transition:"transform 120ms ease",transform:open?"rotate(180deg)":"none"}}><path d="M2 3.5l3 3 3-3"/></svg>;
 //@piece GoIcon
 
-// The arrow to a book's exhibition card: an arrow going into a card (her pick, "C"). Drawn to its bottom edge, so
-// its foot sits on the line it is set on.
-const GoIcon=()=><svg width="18" height="13.5" viewBox="0 3.25 24 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none"}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
+// The arrow to a book's exhibition card: an arrow going into a card (her pick, "C"). Cropped to its drawn edge, line
+// included, so its foot sits exactly on the line it is set on.
+const GoIcon=()=><svg width="18" height="13.125" viewBox="0 3.25 24 17.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none"}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
 //@piece DOT
 
 // The separator between facts on one line: a small, light middle dot (her decision).
