@@ -295,12 +295,11 @@ she had the lock bypassed (her decision): the two venue-order tests' fingerprint
 for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_by_link.js`, `add_by_page.js` and
 `add_by_paste.js` at 60.4 (short labelling waits, as the period tests have).
 
-#### 2.2.20 Library (purchase tracking) — live at 62.8, her use confirms
+#### 2.2.20 Library (purchase tracking) — live at 62.8
 
-Her design, as built, and what is left: `docs/library.md` — read it before any Library work.
-**Live at 62.8, her use confirms:** the arrow between a shelf book and its exhibition card, both ways (landing second on the screen; to the exhibition without the blank pause, 62.8; a show with two or more books lands by Period, all outlined); the Period sort keeping one show's books together; owned cards keeping every buy link,
-"$… total", the shelf's theme chips only for her books' themes (`docs/library.md`). Covers are real picture
-files since 62.2; the covers held as text move to files at her first Library opening on 62.2 (`docs/library.md`).
+Her design, as built, and what is left: `docs/library.md` — read it before any Library work. The arrows between a
+shelf book and its exhibition card, both ways, are finished (62.8). Covers are real picture files since 62.2; the
+covers held as text move to files at her first Library opening on 62.2 (`docs/library.md`).
 
 #### 2.2.6 Tests that failed — recorded, not investigated
 
