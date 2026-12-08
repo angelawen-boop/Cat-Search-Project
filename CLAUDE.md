@@ -553,7 +553,7 @@ bot-blocked, so Pages and Paste only) is a fact about that venue, never a limit 
 > cover pictures, as files). A publish restating `capabilities` must restate all five; omitting it carries them
 > forward. **Renaming the connector means restating them.**
 
-**Live: 62.8 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
+**Live: 62.9 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
 `docs/publishing.md`, "What is live now".
 
 #### The mental model, load-bearing

@@ -3,9 +3,9 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "62.8";
+const APP_VERSION = "62.9";
 // Not words: the date of this version.
-const APP_VERSION_DATE = "7 Dec 2026";
+const APP_VERSION_DATE = "8 Dec 2026";
 
 // ===== THE VENUE REGISTER — the join writes venues/register.js in below, every venue's facts in her venue order; never edit it here. Edit venues/register.js, then run `node build/app_join.js`. =====
 const VENUE_REGISTER=(()=>{
@@ -845,6 +845,22 @@ const VENUES = [
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T15:07:54.734Z", aka: ["National Gallery of Parma"], city: "Parma", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "www.parmaitaly.it", id: "occ-parmaitaly-it", name: "Galleria Nazionale di Parma", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Galleria Nazionale Parma", turnedDown: [], why: null } },
 
+  { id: "occ-museocivico-como-it", kind: "manual",
+    names: { card: "Pinacoteca Civica Como", chip: null, group: null, full: "Pinacoteca Civica di Como", inEnglish: null, aka: ["Civic Art Gallery of Como", "Musei Civici di Como"], replaced: [], hers: false },
+    city: "Como", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-07T23:04:46.687Z", aka: ["Civic Art Gallery of Como", "Musei Civici di Como"], city: "Como", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "museocivico.como.it", id: "occ-museocivico-como-it", name: "Pinacoteca Civica di Como", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Pinacoteca Civica Como", turnedDown: [], why: null } },
+
+  { id: "occ-scuderiequirinale-it", kind: "manual",
+    names: { card: "Scuderie del Quirinale Rome", chip: null, group: null, full: "Scuderie del Quirinale", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "Rome", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-07T13:38:57.871Z", aka: [], city: "Rome", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "scuderiequirinale.it", id: "occ-scuderiequirinale-it", name: "Scuderie del Quirinale", pageShop: "", searchRule: 2, shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Scuderie del Quirinale Rome", turnedDown: [], why: null } },
+
   { id: "occ-museothyssen-org", kind: "manual",
     names: { card: "Thyssen-Bornemisza", chip: null, group: null, full: "Museo Nacional Thyssen-Bornemisza", inEnglish: null, aka: ["Museo Thyssen-Bornemisza", "Thyssen-Bornemisza National Museum", "Museo Thyssen"], replaced: [], hers: false },
     city: "Madrid", country: "Spain", english: false, language: null,
@@ -956,7 +972,7 @@ const VENUES = [
 
 // When her review page's names were last filed: a name she typed before this is already in the
 // entries above (or was replaced by a later word of hers), so a publish files only newer ones.
-const NAMES_FILED_AT = "2026-12-05T00:50:02.158Z";
+const NAMES_FILED_AT = "2026-12-08T00:01:58.576Z";
 return VENUES;
 })();
 // THE WORDS LIST (her decision): every sentence the app shows her, written once, here. Every place
@@ -12699,9 +12715,9 @@ function BookBox({ui,lib,goToExhibition}){
       </div>
     </div>;
   }
-  // Under the confirm box (1200), which asks before a delete.
-  return(<div onClick={e=>{ if(e.target===e.currentTarget&&M.mode==="card")lib.closeBook(); }} style={{position:"fixed",inset:0,background:C.scrim,display:"grid",placeItems:"center",padding:16,zIndex:1150}}>
-    <div role="dialog" aria-modal="true" style={{background:C.card,border:"1px solid "+C.rule,borderRadius:8,width:"100%",maxWidth:420,maxHeight:"90vh",overflow:"auto",padding:"18px 20px",boxShadow:"0 6px 24px rgba(0,0,0,0.25)",boxSizing:"border-box"}}>{body}</div>
+  // Under the confirm box (1200), which asks before a delete. As tall as the screen allows, so the form fits without scrolling.
+  return(<div onClick={e=>{ if(e.target===e.currentTarget&&M.mode==="card")lib.closeBook(); }} style={{position:"fixed",inset:0,background:C.scrim,display:"grid",placeItems:"center",padding:"10px 16px",zIndex:1150}}>
+    <div role="dialog" aria-modal="true" style={{background:C.card,border:"1px solid "+C.rule,borderRadius:8,width:"100%",maxWidth:420,maxHeight:"calc(100dvh - 20px)",overflow:"auto",padding:"18px 20px",boxShadow:"0 6px 24px rgba(0,0,0,0.25)",boxSizing:"border-box"}}>{body}</div>
   </div>);
 }
 // The Library (her design; docs/library.md). The screen hands in, by name, the ledger's rows and books and the

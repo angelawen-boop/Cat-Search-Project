@@ -29,7 +29,11 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62.8 in her app** — a book's arrow to its exhibition draws only the cards around it, so the page no longer
+**Live: 62.9 in her app** — the card's closing bar: notches at 3, 6 and 12 months, each word under its own notch, the
+bar full only past 12 months; a Notes box at the end of a book's form (two lines to start, growing with the text), shown on
+the book's card; the book's pop-up as tall as the screen allows, so the form fits without scrolling (`docs/library.md`).
+
+**62.8** — a book's arrow to its exhibition draws only the cards around it, so the page no longer
 sits blank mid-turn; an exhibition with two or more books lands on the shelf by Period, all its books outlined
 (`docs/library.md`).
 

@@ -219,8 +219,8 @@ function BookBox({ui,lib,goToExhibition}){
       </div>
     </div>;
   }
-  // Under the confirm box (1200), which asks before a delete.
-  return(<div onClick={e=>{ if(e.target===e.currentTarget&&M.mode==="card")lib.closeBook(); }} style={{position:"fixed",inset:0,background:C.scrim,display:"grid",placeItems:"center",padding:16,zIndex:1150}}>
-    <div role="dialog" aria-modal="true" style={{background:C.card,border:"1px solid "+C.rule,borderRadius:8,width:"100%",maxWidth:420,maxHeight:"90vh",overflow:"auto",padding:"18px 20px",boxShadow:"0 6px 24px rgba(0,0,0,0.25)",boxSizing:"border-box"}}>{body}</div>
+  // Under the confirm box (1200), which asks before a delete. As tall as the screen allows, so the form fits without scrolling.
+  return(<div onClick={e=>{ if(e.target===e.currentTarget&&M.mode==="card")lib.closeBook(); }} style={{position:"fixed",inset:0,background:C.scrim,display:"grid",placeItems:"center",padding:"10px 16px",zIndex:1150}}>
+    <div role="dialog" aria-modal="true" style={{background:C.card,border:"1px solid "+C.rule,borderRadius:8,width:"100%",maxWidth:420,maxHeight:"calc(100dvh - 20px)",overflow:"auto",padding:"18px 20px",boxShadow:"0 6px 24px rgba(0,0,0,0.25)",boxSizing:"border-box"}}>{body}</div>
   </div>);
 }
