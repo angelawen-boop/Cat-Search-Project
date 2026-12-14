@@ -6,41 +6,42 @@
 |---|---|
 | 1. Mechanical check – paths, pointers, index, section order | ✓ |
 | 2. Facts against the repo – app version, branch table, run folders, names the docs mention | ✓ |
-| 3. Open work – trunk, §2.2 | 1 finished item removed — see What changed |
+| 3. Open work – trunk, §2.2 | ✓ |
 | 4. Lessons – trunk, §4.1 | 1 merged — see What changed |
 | 5. Lean trunk | ✓ |
 | 6. Lean side docs | ✓ |
-| 7. Redundancies – duplicates, diaries, overturned rules | 4 diaries fixed; 8 out-of-date rules fixed — see What changed |
-| 8. Contradictions | 8 fixed — see What changed |
-| 9. Untraceable lines | ✓ |
+| 7. Redundancies – duplicates, diaries, overturned rules | 2 diaries fixed; 3 out-of-date rules fixed — see What changed |
+| 8. Contradictions | 2 fixed — see What changed |
+| 9. Untraceable lines | 1 question for you — see Needs you |
 | 10. Nothing lost – decisions, wording and lessons kept | ✓ |
 | 11. Budgets | 6 over their limit — see Needs you |
 
 ### What changed
 
-- **the main guide** — The main guide said four venues behind the bot check are swept cleanly from your laptop; it now says all six, since the Menil and Cincinnati joined them.
-- **the main guide** — The standing facts named the version numbers at which Budapest and its shop went live; they now just say both are live, the versions being in the publishing doc.
-- **the main guide** — The Hammershøi check sat twice in open work, once as a lookup-log read and once as a check for you; it is now one log read, so it no longer needs you.
-- **the main guide** — The line saying which version is live repeated where the app's name and each version's changes are kept; it is now one short line with two pointers.
-- **add by link** — The manual-import doc still counted your venues as twenty-eight in four places; since Budapest joined they are twenty-nine, as the main guide says.
-- **app** — The app doc still named the old time chips on the buying row; it now names the two new ones, under six months and six to twelve months.
-- **app** — The app doc listed the venues with no shop and the blocked shops twice each; each list is now kept once, with a pointer from the other place.
-- **branches** — The branch list said the Budapest branch was waiting to be placed; it was merged and is live, and every restructure branch is now named.
-- **branches** — Six branches merged long ago each had their own row saying the same thing; they now share one row that keeps what each brought.
-- **compression** — The compression doc and the scraper doc each said the other holds the compression rules; the compression doc now says it holds them all.
-- **compression** — The compression doc said some helpers could start without asking you; that permission was withdrawn, and it now says every one asks.
-- **library** — The purchase-tracking doc counted your venues as twenty-eight; it now says twenty-nine.
-- **publishing** — The publishing doc still described a time chip that the latest version removed; that line is gone.
-- **publishing** — The publishing doc's oldest three version entries are cut to one short line pointing where their decisions now live.
-- **publishing** — Three short Budapest-era version entries are folded into one paragraph.
-- …and 9 smaller changes — ask and I will list them.
+- **the main guide** — The finished restructure item has moved out of open work into the standing facts, as one short line with its two pointers.
+- **the main guide** — The Menil and Cincinnati paragraph told the story by dates; it now just says both joined the laptop venues and settled headed, your decision.
+- **the main guide** — The Library item said version 62.8 and listed finished work; it now says 62.9 and keeps only the one pending cover move.
+- **the main guide** — The index now also names the second Library mockup folder, the one for the arrow.
+- **the main guide** — The item on how big your list of exhibitions has grown repeated finished work; it now keeps only the open stickiness check and the Cloud Saves question.
+- **the main guide** — The list of tests let past the lock unproven moved from the main guide into the test plan doc, with a pointer left.
+- **add by link** — The shop finder rules were one long paragraph; they are now five short groups by kind, every rule and decision kept.
+- **app** — The app doc still said the big heading reads Before it goes out of print; it now says the big title is Art Watch alone, as you asked at 62.
+- **app** — The rule never to bring back the click-made green tick and the hard block on undecided cards were each written twice; each is now written once with a pointer.
+- **app** — The design of the card closing bar was written only in the version list; it is now in the app doc with the other screen decisions.
+- **branches** — Ten merged branches each had their own row saying the same thing; they now share one row that keeps what each brought and its test page.
+- **branches** — Three dead or abandoned branches now share one row.
+- **library** — The purchase form was described in one enormous line; it is now a short list, one line per row of the form, every choice of yours kept.
+- **library** — The arrow section told its story version by version; it now gives the design as built, with your decisions and the one lesson about measuring.
+- **library** — It said the Library is live at 62.7; it now says 62.9.
+- …and 11 smaller changes — ask and I will list them.
 
 ### Needs you
 
-1. **the main guide** — Open work still queues tests for two scraper choices (the Museum of Modern Art's visitor notices dropped, the Wallace keeping its displays), but your test plan adds new tests only for opening, saving and import; which stands?
-2. **the main guide** is 665 lines and its limit is 600. after a second look: On a second look the duplicated Hammershøi check is one item and the live-version line is shorter. Raise its limit to 700, or have it rewritten more deeply?
-3. **add by link** is 394 lines and its limit is 300. after a second look: On a second look the venue count was stale in four places and now matches the main guide. Raise its limit to 400, or have it rewritten more deeply?
-4. **app** is 669 lines and its limit is 600. after a second look: On a second look two lists were each written twice and now live once. Raise its limit to 700, or have it rewritten more deeply?
-5. **publishing** is 56 lines and its limit is 50. after a second look: On a second look the three smallest version entries share a paragraph. Raise its limit to 100, or have it rewritten more deeply?
-6. **restructure** is 218 lines and its limit is 80. after a second look: On a second look the finished steps moved next to the rest of what was done. Raise its limit to 250, or have it rewritten more deeply?
-7. **testing** is 129 lines and its limit is 100. It is her hard-wired rule for watched test runs, written once and already tight, and every clause is something the hook enforces. Raise its limit to 150, or have it rewritten more deeply?
+1. **the main guide** — Open work still queues tests for two scraper choices, the Museum of Modern Art visitor notices and the Wallace displays, but your test plan adds tests only for opening, saving and import; should those two come off the list?
+2. **the main guide** — Have you opened the Library in your app since version 62.2, so your older covers have already turned into picture files and that pending item can go?
+3. **the main guide** is 671 lines and its limit is 600. after a second look: The item on the size of your list now keeps only what is open, and the list of tests let past the lock moved into the test plan doc. Raise its limit to 700, or have it rewritten more deeply?
+4. **add by link** is 404 lines and its limit is 300. after a second look: The long paragraph of shop finder rules is now five short groups by kind, nothing dropped. Raise its limit to 450, or have it rewritten more deeply?
+5. **app** is 670 lines and its limit is 600. after a second look: Two rules written twice at the top and again further down are now each written once, with a pointer. Raise its limit to 700, or have it rewritten more deeply?
+6. **publishing** is 66 lines and its limit is 50. after a second look: Two more Library version entries are folded into one paragraph. Raise its limit to 100, or have it rewritten more deeply?
+7. **restructure** is 211 lines and its limit is 80. after a second look: A lesson repeated from the main guide is gone, on top of the shorter story of the finished work. Raise its limit to 250, or have it rewritten more deeply?
+8. **testing** is 128 lines and its limit is 100. after a second look: The known shop check misses now point to the main guide with only their four names. Raise its limit to 150, or have it rewritten more deeply?

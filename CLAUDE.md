@@ -453,7 +453,8 @@ Each line came from a real failure. Details are in git history and `docs/`.
   before calling it fixed (the lookup kept its own "books need prices" check).
 - **A search is proved only by a page for that book alone** — a page that ignores the words (a home page, a fixed listing) shows the book too (Berlin, CEDON). Run a venue's whole chain live, not one step: Berlin's cut-short titles showed only then.
 - **A page that extends Art Watch copies its controls one for one** — placement, wording, layout, pop-ups — not just its
-  colours; render both side by side before showing her (Theme Shelf drew its own look twice).
+  colours, never drawn afresh; render both side by side before showing her (Theme Shelf drew its own look twice). **Check
+  how a screen reads before it goes to her** — separators, repeats, spacing, alignment — not only that it works.
 - **Never say "it works" before the check that proves it has run** (Wallraf's title fix, said to work before Claude was asked on it). Never guess what she would or would not add: the test pages stand for faults any museum can show.
 - **No test run is left unwatched — hard-wired, her decision** (`scraper/test_watch.js`, the Bash hook
   `.claude/hooks/test-guard.js`): tests only through `scraper/run_tests.js` (`--only <name>` for one suite, `--prove
@@ -483,8 +484,7 @@ Each line came from a real failure. Details are in git history and `docs/`.
   no read-only lock (her decision)** — no real ledger is at stake, and the lock shut her out of her own test; every
   `--test-page` build drops it (`build/build_app.js`); only her app keeps it.
 - **A drawing she sends is read where its line ends, never guessed or traded for tidiness** — her arrow to a card's
-  corner was twice put somewhere else (Library Edit button). **Check how a screen reads before it goes to her** —
-  separators, repeats, spacing, alignment — not only that it works; her app's controls copied, never drawn afresh.
+  corner was twice put somewhere else (Library Edit button).
 - **Capability on one machine is not on both** (pacing was laptop-only), and "the shared path is built" is not "every venue is ready" — say it per venue.
 
 ### 4.2 Rejected — do not re-propose

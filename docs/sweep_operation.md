@@ -114,7 +114,7 @@ Design: the HEADED block in `sweep_prototype.js`; `pacing.test.js` H-001 to H-00
 
 **Her decisions:** never split one venue across days, and no slower pace.
 **Open with her:** whether several Cloudflare venues may be spread across days
-(she has run all four in one afternoon, clean).
+(she once ran four of them in one afternoon, clean).
 
 ### Pacing — her machine only (her approval)
 

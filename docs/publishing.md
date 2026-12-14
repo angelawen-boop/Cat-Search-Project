@@ -31,7 +31,8 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 **Live: 62.9 in her app** — the card's closing bar: notches at 3, 6 and 12 months, each word under its own notch, the
 bar full only past 12 months; a Notes box at the end of a book's form (two lines to start, growing with the text), shown on
-the book's card; the book's pop-up as tall as the screen allows, so the form fits without scrolling (`docs/library.md`).
+the book's card; the book's pop-up as tall as the screen allows, so the form fits without scrolling (`docs/app.md`,
+"Screen decisions"; `docs/library.md`).
 
 **62.7–62.8** — the arrow centred on the title's capitals; the same arrow on an owned card goes to its book on the
 shelf (Grid, by Bought, the search's book outlined; two or more books by Period, all outlined); the Period sort keeps

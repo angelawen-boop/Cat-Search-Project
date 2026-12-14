@@ -531,6 +531,8 @@ Quarantine adds a "you'd said never to add" term. **Every term stays.**
   beside the venue's count.
 - Quarantine shelf 12.5px in body ink; "Remove from quarantine"; toggle reads
   "Quarantine - 3" on its own row. A quarantine that can't save is a banner.
+- **The card's closing bar** (62.9): notches at 3, 6 and 12 months, a quarter of the bar apart, each word under its own
+  notch; the bar fills half by 6 months, three quarters by 12, and runs to the end past 12.
 - **Dark mode:** a Dark / Light button; first visit follows the machine, her
   pick then wins on that device (browser storage, wrapped). Every colour is named
   (`PALETTES`, `TIER_SETS`); the dark set is designed, not inverted. The shell
