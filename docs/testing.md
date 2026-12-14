@@ -42,9 +42,8 @@ After a change to the shop finder only: `node scraper/shop_check.js <venue keys>
 run. About five calls a venue on the free Parallel server (her key is not in the environment). **After a fix: only the venues that fix
 can reach; all of them once before publishing** (her decision); a full run is about half an hour. **Live only — never saved copies of
 the shops' replies** (her decision). The gallery path has its own: `node scraper/gallery_shop_check.js <keys>`
-(`docs/gallery_shop_check.json`), same rules. **Known misses, not investigated** (CLAUDE.md §2.2.6; the same under the
-code before 59.2, on the same live replies): Berlin takes one book's page for the section, the Albertina's section is not
-found, the Belvedere stays German, White Cube takes its prints section.
+(`docs/gallery_shop_check.json`), same rules. **Known misses, not investigated:** CLAUDE.md §2.2.6 (Berlin takes one book's page for the section,
+the Albertina's section is not found, the Belvedere stays German, White Cube takes its prints section).
 
 ## Live proof pages — testing against the live internet
 

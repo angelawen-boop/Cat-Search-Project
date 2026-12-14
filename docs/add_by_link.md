@@ -112,23 +112,30 @@ what code cannot do — never start by handing a job to Claude. Where the line f
    For a venue in a non-English country, an English catalogues section the finder cannot read is offered beside the foreign one;
    her pick reads **"The museum shop contents cannot be seen — unconfirmed page problem"** (her wording; that scenario only).
 
-Rules built in: **an exhibition-catalogues section that also sells the shows' goods counts** (her decision; Thyssen's
-"Exposiciones": two priced books suffice; every other section stays books-only). A pick is opened and must read as books with
-prices, or its first product must read as one book with a price (her decision, lists of titles only: `firstProductIsBook`). A Shopify section under a translated address is found by its number in the shop's section list and read
-there; a Shopify section with no books on its page is judged on `products.json` (`shopifyShelfIsBooks`); a list of 250
-sections is read on to four pages. A shelf whose label is the museum's own name is its publications (KMSKA). A section whose page
-returns no books counts when the shop shows two of its books elsewhere (`booksUnder`). A page linked as the shop with no
-section links gives way to the shop's front page, never when it has sections (Yale on a shared site). The museum's own
-Shop page pointing elsewhere is followed (`shopElsewhere`); a Shop button vouches for that page, never the whole site;
-a book's address in a menu stands for its section (`menuLinks`). A shop on a shared site (Yale/Touchnet) is read on the exact
-page the museum links; a shop page that is one line is reopened once with `page=1` (`openShopPage`); a short page of several
-lines never (Louvre, LG-); menu labels read by their first six words. The shared word lists (`SHELF_CATALOGUES`, `SHELF_BOOKS`, `BOOK_WORD`) include German, Danish and Scandinavian
-words and franc/crown prices. **One price rule** for the finder, the lookup and the galleries (`pricesIn`, `hasPrice`): an
-amount with its currency, cents or none; never a zero (an empty basket's "0,00 €", Berlin), a filter by price (a range as a list item,
-link or with a count, or from zero; "and above", "orders over £50") or a link's hover title; a book's own span ("$40.00 - $65.00", the
-Met) is its price. A filter by price still marks a priced list for the shelf test (KMSKA's shelf came back without prices). Ranking: an exhibitions' catalogues section first (`SHELF_EXHIBITIONS`); "/products/" after a section word is a
-section; a shop on the museum's own sub-address is the shop. A section found on a later page is kept by its first (her decision;
-`firstPageOf`).
+Rules built in:
+- **What counts as the section:** an exhibition-catalogues section that also sells the shows' goods counts (her decision;
+  Thyssen's "Exposiciones": two priced books suffice; every other section stays books-only). A pick is opened and must read
+  as books with prices, or its first product must read as one book with a price (her decision, lists of titles only:
+  `firstProductIsBook`). A shelf whose label is the museum's own name is its publications (KMSKA). A section whose page
+  returns no books counts when the shop shows two of its books elsewhere (`booksUnder`).
+- **Shopify:** a section under a translated address is found by its number in the shop's section list and read there; a
+  section with no books on its page is judged on `products.json` (`shopifyShelfIsBooks`); a list of 250 sections is read
+  on to four pages.
+- **Where the shop is:** a page linked as the shop with no section links gives way to the shop's front page, never when it
+  has sections (Yale on a shared site). The museum's own Shop page pointing elsewhere is followed (`shopElsewhere`); a Shop
+  button vouches for that page, never the whole site; a book's address in a menu stands for its section (`menuLinks`). A
+  shop on a shared site (Yale/Touchnet) is read on the exact page the museum links; a shop page that is one line is
+  reopened once with `page=1` (`openShopPage`); a short page of several lines never (Louvre, LG-); menu labels read by
+  their first six words.
+- **Words and prices:** the shared word lists (`SHELF_CATALOGUES`, `SHELF_BOOKS`, `BOOK_WORD`) include German, Danish and
+  Scandinavian words and franc/crown prices. **One price rule** for the finder, the lookup and the galleries (`pricesIn`,
+  `hasPrice`): an amount with its currency, cents or none; never a zero (an empty basket's "0,00 €", Berlin), a filter by
+  price (a range as a list item, link or with a count, or from zero; "and above", "orders over £50") or a link's hover
+  title; a book's own span ("$40.00 - $65.00", the Met) is its price. A filter by price still marks a priced list for the
+  shelf test (KMSKA's shelf came back without prices).
+- **Ranking:** an exhibitions' catalogues section first (`SHELF_EXHIBITIONS`); "/products/" after a section word is a
+  section; a shop on the museum's own sub-address is the shop. A section found on a later page is kept by its first (her
+  decision; `firstPageOf`).
 
 **The English version — her design** (a foreign-language shop must not hide the English one). For a venue in a country that does
 not speak English: (1) search for the English shop first ("<name> English language shop exhibition catalogues"), the English

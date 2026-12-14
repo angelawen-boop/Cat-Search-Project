@@ -77,7 +77,9 @@
   counts in its artist's tally. Remembering artists never to regroup is undecided (her decision: case by case for now).
 - **When labels are written:** Label (footer, beside Clear search) fills every show with no period or no themes, dismissed included,
   40 a question, and never relabels; failed batches wait 15 seconds then a minute (her decision; `LABEL_WAITS`, `labelWhy`; PS-015–016). An import (CSV, Links, Pages, Paste) labels every new show
-  before the review opens, its progress and each wait before Claude is asked again shown in the import pop-up; Cancel
+  before the review opens, its progress and each wait before Claude is asked again shown in one bar in the import pop-up,
+  from the first page read to the last label (her wording: "Labelling periods… 40 of 90 (batch 2)", and on a refusal
+  "— Claude didn't answer batch 2 (upstream_error). Asking again in 13 seconds."); Cancel
   there drops the import. The review opens with each card's "Period: …"; when not all were labelled, Label's own line
   heads the review (her ask). Relabel, at the foot of a card's drawer, asks again about one show.
 - **Claude's reason** (her ask; PS-025): each label carries `why`, one sentence, kept only in the lookup log. **Every question to Claude is asked afresh, never a replayed answer** (her Metamorphoses Relabel; PR-037). **No hand corrections**

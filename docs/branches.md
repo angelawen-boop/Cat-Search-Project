@@ -11,22 +11,16 @@ Branches separate in-progress work from known-good work, never components.
 
 | Branch | What it is |
 |---|---|
-| `claude/ledger-cloud` | The cloud ledger trial — merged into `main`; kept as history |
-| `claude/period-sort`, `claude/jsx-stitched-intake`, `claude/blissful-volta-jxj5c0`, `claude/v59-1`, `claude/restructure-fixes`, `claude/budapest` | Merged into `main` (the Period sort at 51; 59.1's Theme chip count and venue scrubber; the fixes after item 4 at 59.2; Budapest at 60.1); kept as history |
+| `claude/ledger-cloud`, `claude/period-sort`, `claude/jsx-stitched-intake`, `claude/blissful-volta-jxj5c0`, `claude/artist-filtering-show-titles-v9kb5u`, `claude/v59-1`, `claude/restructure-fixes`, `claude/budapest`, `claude/import-labels-first`, `claude/title-art-watch` | Merged into `main`; kept as history: the cloud ledger trial; the Period sort at 51; Search selected words and the Art Watch name at 57 (test page https://claude.ai/artifact/NykJqYtkYaixcM2qr47Hbp); 59.1's Theme chip count and venue scrubber; the fixes after item 4 at 59.2; Budapest at 60.1; periods labelled before the import review opens, one bar in the pop-up, at 60.4 (test page https://claude.ai/artifact/CcBcUq9gsmR3fqCuWpbzCK); the title "Art Watch" alone, in the big lettering, "Watch" in the light-mode red in both modes, at 62 (test page https://claude.ai/artifact/WyuvXYeMVKSfWhmPLeHuEs) |
 | `claude/theme-shelf` | **The Theme Shelf prototype** (`Theme_Shelf.jsx`, its build and tests), kept off `main` until she decides (docs/themes.md) |
 | `claude/paste-import` | The Paste trial at 50.x — rebuilt on `main` by hand (54), not merged; kept as history |
 | `parked` | **The unpublished search work after 43** (catalogue versions as blocks, Stage 1/1b, the live check page's code), from `main` and `claude/ledger-cloud`; also the old abandoned Vasari fix. Never published, never merged back without her say (her decision) |
 | `claude/quiet-user-agent` | Parked, her decision — do not merge or re-open |
-| `claude/personal-tracking-ledgers-z49s2h` | Dead — do not merge |
+| `claude/personal-tracking-ledgers-z49s2h`, `claude/met-connection-experiments`, `claude/playwright-scraper-prototype-z68iko` | Dead or abandoned — do not merge (the Playwright prototype would undo the current scraper) |
 | `claude/blissful-knuth-snbqci`, `claude/design-questions-87gj6w`, `claude/headless-chromium-claude-code-wl94l0` | Dead — early 7–10 Sep work from before `main` was the trunk (no shared history with it); superseded, do not merge. Kept on GitHub, her decision — never raise deleting them |
 | `ccr-60c7f62c-s3etqx` | A session's own branch, last commit 13 Oct ("Version 43.1: Mia's link titles and chip"); not a working branch — what is wanted from it is on `main` or `parked` |
-| `claude/artist-filtering-show-titles-v9kb5u` | Search for selected words and the Art Watch name — merged into `main` at 57; kept as history. Its test page: https://claude.ai/artifact/NykJqYtkYaixcM2qr47Hbp |
-| `claude/met-connection-experiments` | Abandoned — do not merge |
-| `claude/playwright-scraper-prototype-z68iko` | Abandoned — merging it would undo the current scraper |
 | `claude/restructure-*` — every branch named below the table | One per restructure layer, work item or 4A fix (docs/restructure.md): opened from `main`, merged back once its gates pass; kept as history |
 | `claude/restructure-4a-case3` | The waiting-room test with a test venue name, kept off `main` |
-| `claude/title-art-watch` | The title "Art Watch" alone, in the big lettering, "Watch" in the light-mode red in both modes — merged into `main` at 62; kept as history. Its test page: https://claude.ai/artifact/WyuvXYeMVKSfWhmPLeHuEs |
-| `claude/import-labels-first` | Periods labelled before the import review opens, one bar in the pop-up — merged into `main` at 60.4; kept as history. Its test page: https://claude.ai/artifact/CcBcUq9gsmR3fqCuWpbzCK |
 
 **The restructure branches:** `claude/restructure-1A`, `claude/restructure-1B`, `claude/restructure-2`, `claude/restructure-3a`,
 `claude/restructure-3b`, `claude/restructure-3c`, `claude/restructure-3d`, `claude/restructure-4-app`,

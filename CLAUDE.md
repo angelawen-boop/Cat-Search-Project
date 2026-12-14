@@ -138,10 +138,9 @@ read from the marker rows — why the last attempt brought nothing. When the two
 `docs/venues.md`).
 
 **Access and pace — settled for the six Cloudflare venues:** paced sweeps from her laptop, in a visible Chrome on a profile
-she has browsed in, are clean at all six (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`). **Menil and
-Cincinnati refuse the container since 19 Nov** — both Cloudflare bot protection, newly switched on (still refused at the
-first page on 27 Nov); **both moved to her laptop and settled headed (her decision)** — each one's first headed sweep was
-clean, every page answered (`docs/sweep_records/`).
+she has browsed in, are clean at all six (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`). Menil and
+Cincinnati joined them when Cloudflare began refusing the container (19 Nov); both settled headed (her decision), each
+one's first headed sweep clean, every page answered (`docs/sweep_records/`).
 
 **Budapest (`mfab`), her addition, is live in her app, its shop's shelf and search checked live.** The
 shelf's two limits she accepted: `docs/app.md`, "Shop addresses". Container venue. Its one-time first sweep back to 2010 is
@@ -160,16 +159,15 @@ Read it before touching a venue listed there. The nine venues added since were c
 **The last import is 19 Nov** (`stitch_20261119_1053`): the container run alone, QC'd with her, stitched and compressed
 as swept; she has imported it. No home sweep this month (her choice). Its faults and fixes: `docs/sweep_records/`.
 
+**The restructure is finished, live at 60** — the app in feature parts: layout, rules and checks `docs/restructure.md`;
+her venue review page, republished only when a publish changes it: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
+
 No row carries a credit line, star rating, ticket price, funder list, opening hours, breadcrumb or cookie notice. Empty
 summaries: four Rijksmuseum rows whose pages return 404, plus occasional page timeouts — which say so on the row.
 
 ### 2.2 Open work
 
 Everything not listed here is finished. Do not reopen a closed item without a new fact.
-
-#### 2.2.1 The restructure — finished, live in her app at 60
-
-Layout, rules and checks: `docs/restructure.md`; her venue review page, republished only when a publish changes it: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
 
 #### 2.2.2 Fixes not yet checked in the cases they were written for
 
@@ -217,9 +215,9 @@ noting issues as she uses it, for a later debugging session.
 
 #### 2.2.5 Queued next
 
-- **The ledger's size (1,003 exhibitions; 2,000 possible).** The faster list (49) and the quicker
-  "Confirm save?" (49.1) are live; her use confirms. **OPEN:** a slight stickiness left after "Save now"
-  — she watches it; if it persists, run Save's two store reads at once (her decision). Whether to clear old Cloud Saves — `docs/scalability.md`; agree with her before building.
+- **The ledger's size** (1,003 exhibitions; 2,000 possible; `docs/scalability.md`). **OPEN:** a slight stickiness left
+  after "Save now" — she watches it; if it persists, run Save's two store reads at once (her decision). Whether to clear
+  old Cloud Saves: agree with her before building.
 
 - **Then:** the comment tidy for the rest of `scraper/`, and tests for two scraper decisions — MoMA's visitor notices
   dropped; the Wallace keeps displays and trails.
@@ -290,16 +288,13 @@ Cini, Prado, Correr): `docs/app.md`, `docs/add_by_link.md`.
 
 Keep the essential tests (page opens, saving, import) and the proven ones, prove each kept one, retire the rest; the
 date reader's tests kept and proven; nothing rewritten; the lock goes; light rules for new tests; the session checks
-for real before saying "done". The nine items: `docs/test_restructure.md`. Read it before any test work. For Budapest
-she had the lock bypassed (her decision): the two venue-order tests' fingerprints were re-recorded unproven; the same
-for `app_decisions.js` at 60.3 (AD-009 reads the renamed heading), and for `add_by_link.js`, `add_by_page.js` and
-`add_by_paste.js` at 60.4 (short labelling waits, as the period tests have).
+for real before saying "done". The nine items: `docs/test_restructure.md`. Read it before any test work. The tests she
+let past the lock unproven (her decision) are listed there, "Re-recorded unproven".
 
-#### 2.2.20 Library (purchase tracking) — live at 62.8
+#### 2.2.20 Library (purchase tracking) — live at 62.9
 
-Her design, as built, and what is left: `docs/library.md` — read it before any Library work. The arrows between a
-shelf book and its exhibition card, both ways, are finished (62.8). Covers are real picture files since 62.2; the
-covers held as text move to files at her first Library opening on 62.2 (`docs/library.md`).
+Her design, as built, and what is left: `docs/library.md` — read it before any Library work. **Pending:** the covers
+still held as text become picture files at her first Library opening on 62.2 or later (`docs/library.md`, "As built").
 
 #### 2.2.6 Tests that failed — recorded, not investigated
 
@@ -379,7 +374,7 @@ behind such a link. Read the one for the work in hand.
 
 | File | What is in it | Read it when |
 |---|---|---|
-| `docs/library.md`, `docs/library_mockup/` | The Library (purchase tracking): her design, the mockup and its source, what is still open (§2.2.20) | Any Library work |
+| `docs/library.md`, `docs/library_mockup/`, `docs/library_jump_mockup/` | The Library (purchase tracking): her design, the two mockups and their source, what is still open (§2.2.20) | Any Library work |
 | `docs/themes.md` | Themes — art books by theme: her brief and decisions, and the Theme Shelf prototype as built | Any Themes work |
 | `docs/periods.md` | The Period sort: her design, the period list and its order, the theme labels, every rule Claude follows | Any Period work |
 

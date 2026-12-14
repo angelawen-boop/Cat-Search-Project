@@ -12,18 +12,17 @@ Confirmed by her on real files, not only by fixtures.
   (filled as the "Recently opened" tag, edged in the action green) puts them in the search bar exactly as typed (not artist-aware — her decision), then lands at the start of the cards.
   A web page cannot add to Android's own text menu, so the button is the app's own (`selPick`, `searchPick`). It sits 32px
   under the LAST line of the selection, below Android's handles (a handle over it once took her tap; nothing logs taps).
-- **The name, Art Watch** (live at 57): page title, small header line, footer, read-only line; the big line stays
-  "Before it goes out of print" (her decision, for now).
-- **The counts line:** Watched · Wanted · Owned · Closing Window (Yes-wanted catalogues closed in the last 12 months, 3–12 until 61.2,
+- **The name, Art Watch:** page title, footer, read-only line, and since 62 the big title itself — "Art Watch" alone,
+  "Watch" in the light-mode red in both modes (her ask; `title` in the palettes); the "Before it goes out of print"
+  heading and the small name above it are gone.
+- **The counts line:** Watched · Wanted · Owned · Closing Window (Yes-wanted catalogues closed in the last 12 months,
   `inClosingWindow`), with Tracked and Dismissed inside "Details". Tapping Closing Window shows exactly the shows
   it counts, every other filter cleared; it is underlined while on, and a second tap turns it off (her ask, live at 61.1).
   The chips "<6 mos" and "6-12 mos" (her ask, 61.2) split it in two, so together they show exactly the count; a wanted
   show closed over a year has no chip. "Reset cards" clears one card's lookup.
 
-- **Loading and saving, refreshing, reading a stitched file:** §2 and §3 below. **Never put back a click-triggered green tick**
-  (§2).
-- **The ledger will not move until every card is decided** — a hard block.
-  Rejecting counts as deciding. **Permanent design.** Beside it sits the
+- **Loading and saving, refreshing, reading a stitched file:** §2 and §3 below.
+- **The ledger will not move until every card is decided** (§3, below). Beside it sits the
   **partial-apply button** (applies only the cards decided so far, asks first,
   says what it leaves behind) — **stays until she says, her decision:** she
   imports new venues in batches of 50–100 cards and needs to work them in
@@ -477,8 +476,8 @@ reconciled start closed); the count sits on the header.
 
 ### The ledger will not move until every card is decided
 
-A hard block (her decision): skipping undecided cards silently loses a session's
-reading. **Rejecting is deciding.** The button says what is missing ("323 still
+A hard block and a permanent design (her decision): skipping undecided cards silently
+loses a session's reading. **Rejecting is deciding.** The button says what is missing ("323 still
 to decide"). `countDecisions` lives outside the component so fixtures reach it;
 it and the jump-to-undecided button share `isUndecidedCard` (18g). Fixtures 18
 to 18g. The partial-apply button beside it: the top of this doc, fixture 18h.

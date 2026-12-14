@@ -33,58 +33,31 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 bar full only past 12 months; a Notes box at the end of a book's form (two lines to start, growing with the text), shown on
 the book's card; the book's pop-up as tall as the screen allows, so the form fits without scrolling (`docs/library.md`).
 
-**62.8** — a book's arrow to its exhibition draws only the cards around it, so the page no longer
-sits blank mid-turn; an exhibition with two or more books lands on the shelf by Period, all its books outlined
-(`docs/library.md`).
+**62.7–62.8** — the arrow centred on the title's capitals; the same arrow on an owned card goes to its book on the
+shelf (Grid, by Bought, the search's book outlined; two or more books by Period, all outlined); the Period sort keeps
+one exhibition's books side by side; the arrow to an exhibition draws only the cards around it, so the page no longer
+sits blank mid-turn (`docs/library.md`).
 
-**62.7** — the arrow centred on the title's capitals; the same arrow on an owned card goes to its book
-on the shelf (Grid, by Bought, the search's book outlined); the Period sort keeps one exhibition's books side by side
-(`docs/library.md`).
+**62–62.6 — the Library** (`docs/library.md`): the shelf icon beside the title turns the page over to the books she
+owns, and Acquired on a card opens the purchase form (62); covers as real JPEG files in the page's file storage, the
+`assets` capability declared with the four (62.2); the form's Price, Shipping and GST boxes and Hard cover / Soft cover
+(62.1–62.4); a shelf book's arrow to its exhibition card, owned cards keeping every buy link, "$… total" (was "all in"),
+the shelf's own theme chips (62.5–62.6). Also at 62, the title is "Art Watch" alone, in the big lettering (the "Before
+it goes out of print" heading and the small name above it gone); "Watch" in the light-mode red, the same in dark mode
+(her ask; `title` in the palettes).
 
-**62.6** — the arrow's foot exactly on the title's line; the jump lands with the exhibition's card
-second on the screen (`docs/library.md`).
+**61–61.3** — assumed dates (61; `docs/app.md`, "Assumed dates"); tapping the Closing Window count shows exactly the
+shows it counts (61.1); the Closing Window is every Yes-wanted show closed in the last 12 months, its chips "<6 mos" and
+"6-12 mos" (61.2, her ask; `docs/app.md`, "The counts line"); Cheim & Read's hidden joining marks dropped (61.3, her
+decision; `hiddenJoiners`, `docs/add_by_link.md`).
 
-**62.5** — a shelf book's arrow goes to its exhibition card; owned cards keep every buy link; the
-book card says "$… total" (was "all in"); the shelf shows only the theme chips her books have, plus Ex-themes
-(`docs/library.md`).
-
-**62.4** — the purchase form: Price (was Book $); GST "10% on book" / "10% on both", the box showing Book or Both; the card's "$… all in", its book figure carrying its GST; Hard cover and Soft cover on the shelf (`docs/library.md`).
-
-**62.3** — the purchase form: Shipping before GST; GST is "10% on book price" or "10% on book and shipping", with a faint Clear; Soft cover for a paperback on the shelf, the edition list keeping the search's words (`docs/library.md`).
-
-**62.2** — Library covers kept as real JPEG files in the page's file storage (the `assets` capability, declared with the four), the covers held as text moved to files at her first Library opening (`docs/library.md`).
-
-**62.1** — the purchase form's money line: Book $, GST (10% or 15%, added to the total) and Shipping as three equal boxes, the total always at the right (`docs/library.md`).
-
-**62** — the Library (`docs/library.md`): the shelf icon beside the title turns the page over to the
-books she owns; Acquired on a card opens the purchase form. Before it, at the same number, the title is "Art Watch" alone, in the big lettering (the "Before it goes out of print"
-heading and the small name above it gone); "Watch" in the light-mode red, the same in dark mode (her ask; `title` in the palettes).
-
-**61.3** — Cheim & Read's titles lose the hidden joining marks its pages carry: "Louise Bourgeois:
-Spiral", not "Louise Bourgeois : Spiral ," (her decision; `hiddenJoiners`, `docs/add_by_link.md`).
-
-**61.2** — the Closing Window is now every Yes-wanted show closed in the last 12 months (was
-3–12); the chips "<6 mos" (closed 0–6 months) and "6-12 mos" (6–12) replace "3+ mos" and "6+ mos", so together they show
-exactly the count (her ask). Wanted shows closed over a year have no chip.
-
-**61.1** — tapping the Closing Window count shows exactly the shows it counts (every other filter
-cleared, underlined while on; `docs/app.md`, "The counts line").
-
-**61** — assumed dates: a month or season with no day gets an assumed day the app runs on, the card
-showing the venue's words and the day (`docs/app.md`, "Assumed dates").
-
-**60.4** — every import (CSV, Links, Pages, Paste) labels its new shows' periods before the review
-opens: one bar in the import pop-up from the first page read to the last label, her wording ("Labelling periods… 40 of
-90 (batch 2)", and on a refusal "— Claude didn't answer batch 2 (upstream_error). Asking again in 13 seconds."), Cancel
-drops the import, Label's line heads the review when not every show was labelled (`docs/periods.md`).
-
-**60.3** — the "Probably not for you" pile headed "Potential quarantines" (`docs/compression.md`). **60.2** — Budapest's
-shop shelf and search (`docs/app.md`, "Shop addresses"). **60.1** — Budapest (`mfab`) swept, chip after KHM; a quarantined
-show its venue moves stays out (`docs/app.md` §4).
-
-**60** — 59.2's work (`docs/restructure.md`, "Done — the plan to 60"; `docs/app.md`). **59** — the venue register
-(`docs/restructure.md`), and the `art-watch-` file names for saved ledgers and safety copies. **58** — one request to
-Claude for a whole Links, Pages or Paste import (`docs/add_by_link.md`, `docs/compression.md`).
+**60–60.4** — 59.2's work (60; `docs/restructure.md`, "Done — the plan to 60"); Budapest (`mfab`) swept, chip after KHM,
+and a quarantined show its venue moves stays out (60.1; `docs/app.md` §4); Budapest's shop shelf and search (60.2;
+`docs/app.md`, "Shop addresses"); the "Probably not for you" pile headed "Potential quarantines" (60.3;
+`docs/compression.md`); every import labels its new shows' periods before the review opens, one bar in the import pop-up
+(60.4; `docs/periods.md`). **59** — the venue register (`docs/restructure.md`), and the `art-watch-` file names for saved
+ledgers and safety copies. **58** — one request to Claude for a whole Links, Pages or Paste import (`docs/add_by_link.md`,
+`docs/compression.md`).
 
 Every earlier version's decisions live in its area's doc (`docs/app.md`, `docs/add_by_link.md`, `docs/periods.md`,
 `docs/catalogue_versions.md`, `docs/scraper.md`); the version-by-version text is in git (`git log -p --

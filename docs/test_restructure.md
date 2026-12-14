@@ -38,5 +38,11 @@ test and balloon. Retiring opens nothing. Retired tests stay in git, and any of 
 9. **The session checks for real before it says "done"** — real pages (through Parallel where the work uses it), and
    the app opened the way she opens it. This replaces the retired tests; she is never the tester.
 
+## Re-recorded unproven (her decision)
+
+Until the lock goes, she has had it bypassed for: the two venue-order tests (adding Budapest); `app_decisions.js` at
+60.3 (AD-009 reads the renamed heading); `add_by_link.js`, `add_by_page.js` and `add_by_paste.js` at 60.4 (short
+labelling waits, as the period tests have).
+
 **When it is built:** the runner's list, `docs/testing.md` (the lock, the groups, the 8-second note), §4.1's lock lesson,
 and §2.2.6's failing suites are brought in line with it.
