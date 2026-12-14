@@ -1,9 +1,8 @@
 {
   "host": "www.mam.paris.fr",
   "url": "https://www.mam.paris.fr/robots.txt",
-  "fetchedAt": "2026-11-27T08:04:07.308Z",
-  "status": 503,
-  "readable": false,
-  "why": "HTTP 503",
+  "fetchedAt": "2026-12-14T14:57:00.254Z",
+  "status": 404,
+  "readable": true,
   "server": "nginx"
 }
