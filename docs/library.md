@@ -19,7 +19,7 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
 - **Toolbar on the back:** Load, Save, Light/Dark (Import stays on the front only).
 - **Rows:** View — Grid | List. Sort — Period | Bought | Price (total with GST and shipping; cheapest first, arrow ↑; tap
   again reverses). Choosing Grid sorts by Bought, newest first; choosing List sorts by Period, oldest first (Byzantine
-  before Gothic). Bought is the sort the page opens with. Theme — every theme chip the front has.
+  before Gothic), in exactly the front's Period order (one shared sort, her decision). Bought is the sort the page opens with. Theme — every theme chip the front has.
 - **Grid:** cover thumbnails centred in their spaces, title under, nothing else. Period sort shows the period dividers.
 - **List:** no labels (her decision). Book title; venue; "Date bought · $price · where from".
 - **One book card** (a pop-up in the app's confirm-box style), opened from a cover or a list line; Close returns her
@@ -118,7 +118,8 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   Two or more (her decision): by Period, where one show's books sit together, all of them outlined (by Bought
   they can sit too far apart for one screen). The shelf stays in that sort until she changes it. `goToBook`,
   `goShelf`, `shelfIds`.
-- **Period sort keeps one exhibition's books side by side** (her ask; `shelfBooks`). Bought and Price keep each
+- **Period sort is the front's Period sort** (her decision: one order, both views; `periodCompare`) and keeps one
+  exhibition's books side by side (her ask; `shelfBooks`). Bought and Price keep each
   book in its own place.
 - **Owned cards keep every buy link (her ask):** an Acquired card shows the same links (Amazon, AbeBooks…) as an
   unbought one, to watch the price.

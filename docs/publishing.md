@@ -29,7 +29,10 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62.9 in her app** — the card's closing bar: notches at 3, 6 and 12 months, each word under its own notch, the
+**Live: 62.10 in her app** — the Library's Period sort is the front's own (`periodCompare`), so both views put the
+same shows in the same order, by the art's year inside a period (her decision: one order).
+
+**62.9** — the card's closing bar: notches at 3, 6 and 12 months, each word under its own notch, the
 bar full only past 12 months; a Notes box at the end of a book's form (two lines to start, growing with the text), shown on
 the book's card; the book's pop-up as tall as the screen allows, so the form fits without scrolling (`docs/app.md`,
 "Screen decisions"; `docs/library.md`).

@@ -683,6 +683,14 @@ const VENUES = [
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-12-04T06:22:14.038Z", aka: [], city: "London", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's lists", gallery: true, host: "www.hauserwirth.com", id: "occ-hauserwirth-com", name: "Hauser & Wirth", pageShop: "https://shop.hauserwirth.com/collections/editions/", searchRule: 2, shelfKind: "books", shop: "found", shopAdded: false, shopCatalogues: "https://shop.hauserwirth.com/collections/exhibition-related-books-1", shopEnglishUnread: null, shopHome: "https://shop.hauserwirth.com/", shopSearch: "https://shop.hauserwirth.com/search?q=", short: "Hauser & Wirth London", turnedDown: [], why: null } },
 
+  { id: "occ-holburne-org", kind: "manual",
+    names: { card: "Holburne Bath", chip: null, group: null, full: "The Holburne Museum", inEnglish: null, aka: ["Holburne Museum of Art"], replaced: [], hers: false },
+    city: "Bath", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-08T00:38:57.123Z", aka: ["Holburne Museum of Art"], city: "Bath", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's front page", gallery: false, host: "holburne.org", id: "occ-holburne-org", name: "The Holburne Museum", pageShop: "http://shop.holburne.org/", searchRule: 2, shelfKind: "front", shop: "found", shopAdded: false, shopCatalogues: "https://shop.holburne.org/", shopEnglishUnread: null, shopHome: "https://shop.holburne.org/", shopSearch: "https://shop.holburne.org/search?q=", short: "Holburne Bath", turnedDown: [], why: null } },
+
   { id: "occ-hlmd-de", kind: "manual",
     names: { card: "Darmstadt Landesmuseum", chip: null, group: null, full: "Hessisches Landesmuseum Darmstadt", inEnglish: null, aka: ["HLMD"], replaced: [], hers: false },
     city: "Darmstadt", country: "Germany", english: false, language: null,
@@ -783,6 +791,14 @@ const VENUES = [
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-19T11:47:43.883Z", aka: [], city: "Paris", confirmed: true, country: "France", english: false, englishPicked: false, finder: 3, foundBy: "her link", gallery: false, host: "www.fondation-giacometti.fr", id: "occ-fondation-giacometti-fr", name: "Institut Giacometti", pageShop: "", searchRule: null, shelfKind: null, shop: "found", shopAdded: true, shopCatalogues: "https://www.fondation-giacometti.com/en/our-publications/exhibition-catalog", shopEnglishUnread: null, shopHome: "https://www.fondation-giacometti.com/", shopSearch: null, short: "Institut Giacometti Paris", turnedDown: [], why: null } },
+
+  { id: "occ-musee-orangerie-fr", kind: "manual",
+    names: { card: "Orangerie Paris", chip: null, group: null, full: "Mus\u00e9e de l'Orangerie", inEnglish: null, aka: ["Orangerie Museum"], replaced: [], hers: false },
+    city: "Paris", country: "France", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-08T01:45:00.932Z", aka: ["Orangerie Museum"], city: "Paris", confirmed: true, country: "France", english: false, englishPicked: false, finder: 3, foundBy: "a search", gallery: false, host: "www.musee-orangerie.fr", id: "occ-musee-orangerie-fr", name: "Mus\u00e9e de l'Orangerie", pageShop: "https://boutique.musee-orangerie.fr/en/?par=1050", searchRule: 2, shelfKind: "catalogues", shop: "found", shopAdded: false, shopCatalogues: "https://boutique.musee-orangerie.fr/en/products/410001-exhibition-catalogues", shopEnglishUnread: null, shopHome: "https://boutique.musee-orangerie.fr/", shopSearch: "https://boutique.musee-orangerie.fr/search?q=", short: "Orangerie Paris", turnedDown: [], why: null } },
 
   // Written in, her decision: a shop drawn by script (its page's code holds no books, only a frame and a
   // script) gets its best section written in and `shopUnseen` "script": a lookup there reads "contents
@@ -902,6 +918,22 @@ const VENUES = [
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-12-07T13:38:57.871Z", aka: [], city: "Rome", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "scuderiequirinale.it", id: "occ-scuderiequirinale-it", name: "Scuderie del Quirinale", pageShop: "", searchRule: 2, shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Scuderie del Quirinale Rome", turnedDown: [], why: null } },
 
+  { id: "occ-museopoldipezzoli-it", kind: "manual",
+    names: { card: "Poldi Pezzoli Milan", chip: null, group: null, full: "Museo Poldi Pezzoli", inEnglish: null, aka: ["Poldi Pezzoli Museum"], replaced: [], hers: false },
+    city: "Milan", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-09T12:32:22.166Z", aka: ["Poldi Pezzoli Museum"], city: "Milan", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "museopoldipezzoli.it", id: "occ-museopoldipezzoli-it", name: "Museo Poldi Pezzoli", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Poldi Pezzoli Milan", turnedDown: [], why: null } },
+
+  { id: "occ-palazzomagnani-it", kind: "manual",
+    names: { card: "Palazzo Magnani Reggio Emilia", chip: null, group: null, full: "Palazzo Magnani", inEnglish: null, aka: ["Fondazione Palazzo Magnani"], replaced: [], hers: false },
+    city: "Reggio Emilia", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-09T12:27:02.906Z", aka: ["Fondazione Palazzo Magnani"], city: "Reggio Emilia", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "www.palazzomagnani.it", id: "occ-palazzomagnani-it", name: "Palazzo Magnani", pageShop: "", searchRule: 2, shelfKind: "front", shop: "found", shopAdded: false, shopCatalogues: "https://www.palazzomagnani.it/myfpm/bookshop", shopEnglishUnread: null, shopHome: "https://www.palazzomagnani.it/myfpm/bookshop", shopSearch: null, short: "Palazzo Magnani Reggio Emilia", turnedDown: [], why: null } },
+
   { id: "occ-museothyssen-org", kind: "manual",
     names: { card: "Thyssen-Bornemisza", chip: null, group: null, full: "Museo Nacional Thyssen-Bornemisza", inEnglish: null, aka: ["Museo Thyssen-Bornemisza", "Thyssen-Bornemisza National Museum", "Museo Thyssen"], replaced: [], hers: false },
     city: "Madrid", country: "Spain", english: false, language: null,
@@ -1013,6 +1045,6 @@ const VENUES = [
 
 // When her review page's names were last filed: a name she typed before this is already in the
 // entries above (or was replaced by a later word of hers), so a publish files only newer ones.
-const NAMES_FILED_AT = "2026-12-08T00:01:58.576Z";
+const NAMES_FILED_AT = "2026-12-17T00:17:38.874Z";
 
 module.exports = { VENUES, NAMES_FILED_AT };

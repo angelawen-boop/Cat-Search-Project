@@ -129,7 +129,7 @@ function bookSellers(books,current){
 //@piece shelfBooks
 
 // The shelf: every book not hidden whose card is in the ledger, filtered by theme chips, in her sort.
-// Bought: newest first; Price: cheapest first, by the total; Period: her period order, oldest show first.
+// Bought: newest first; Price: cheapest first, by the total; Period: the front's Period sort (`periodCompare`), one copy.
 // `rev` reverses. A missing date or price goes last either way.
 function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
   let b=(books||[]).filter(x=>!x.hidden&&rowsById.has(x.rowId)).map(x=>({b:x,r:rowsById.get(x.rowId)}));
@@ -137,8 +137,8 @@ function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
   const byTitle=(x,y)=>String(x.b.title).localeCompare(String(y.b.title));
   const dir=rev?-1:1;
   if(sort==="price")b.sort((x,y)=>{ const a=bookTotal(x.b),c=bookTotal(y.b); return (a===null)-(c===null)||dir*((a||0)-(c||0))||byTitle(x,y); });
-  else if(sort==="period")b.sort((x,y)=>{ const a=PERIOD_RANK[periodOf(x.r,byArtist)],c=PERIOD_RANK[periodOf(y.r,byArtist)];
-    return dir*((a===undefined?999:a)-(c===undefined?999:c))||dir*String(x.r.startDate||"").localeCompare(String(y.r.startDate||""))
+  else if(sort==="period")b.sort((x,y)=>{ const a=PERIOD_RANK[periodOf(x.r,byArtist)]===undefined,c=PERIOD_RANK[periodOf(y.r,byArtist)]===undefined;
+    return (a!==c?dir*(a?1:-1):(a?0:dir*periodCompare(x.r,y.r,byArtist)))
       ||String(x.b.rowId).localeCompare(String(y.b.rowId))||byTitle(x,y); });   // one exhibition's books side by side (her ask)
   else b.sort((x,y)=>(!x.b.date)-(!y.b.date)||dir*String(y.b.date||"").localeCompare(String(x.b.date||""))||byTitle(x,y));
   return b;
