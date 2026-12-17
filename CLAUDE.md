@@ -138,9 +138,8 @@ read from the marker rows — why the last attempt brought nothing. When the two
 `docs/venues.md`).
 
 **Menil and Cincinnati refuse the container since 19 Nov** — both Cloudflare bot protection, newly switched on (still
-refused at the first page on 27 Nov). **Both moved to her laptop, headed (her decision).** **Menil: settled headed** — its first
-headed sweep was clean, every page answered (her decision). **Cincinnati: on trial** — back to the container's list if its first
-headed sweep fails (`docs/sweep_records/`; `docs/sweep_operation.md`, "Headed venues").
+refused at the first page on 27 Nov). **Both moved to her laptop and settled headed (her decision)** — each one's first headed sweep was clean, every page
+answered (`docs/sweep_records/`; `docs/sweep_operation.md`, "Headed venues").
 
 **Access and pace — settled for the four Cloudflare venues:** paced sweeps from her laptop, in a visible Chrome on a profile
 she has browsed in, are clean at all four (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`).
@@ -184,6 +183,12 @@ swept (her decision). Still waiting for her home sweep (the 15 Oct fixes): the M
 Scholastic, commissions, Burdick, crèche) stay out, checked on the name the show's page gives; no credit lines at Met,
 Art Institute, MAD; no "page couldn't be read" card for an empty Art Institute page 2. Brera's bold words mid-sentence:
 not yet seen in a run.
+Waiting for the next Menil and Cincinnati sweeps (the 27 Nov fixes, `docs/sweep_records/2026-11-27_home_cincinnati_3_close.md`):
+no funders, news-release teasers or curator credits at Menil; no "Curated by" or sponsor line at Cincinnati; Cincinnati's
+Special Features page read and no special feature in the rows.
+**Built, not published — a quarantined show its venue moves stays out, that show only** (venue, name and overlapping
+dates; its new address quarantined too; `docs/app.md` §4). Her existing entries need their dates, looked up from past
+sweep files by address (76 of 100 found) — a write to her store, awaiting her yes.
 
 #### 2.2.3 Catalogue lookup generally
 

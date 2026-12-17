@@ -56,6 +56,7 @@ return {
   withChoices,
   foldDuplicateRows,
   ignoreKeyFor,
+  movedFromQuarantine,
   sameExhibition,
   isMarkerRow,
   setRows: next => { rows = next; },
