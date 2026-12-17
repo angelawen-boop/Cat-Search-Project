@@ -90,14 +90,15 @@ function resetQuestion(rowsCount,dirty,cloudNotSaving){
 //@piece readLedgerFile
 
 // Load's job: read the text of a ledger backup file. Hands back {error} with the sentence to show,
-// or the rows, the quarantine that came with them, the last run, and the two sentences about it
+// or the rows, the quarantine that came with them, the last run, the Library's books (null from a file
+// saved before the Library), and the two sentences about it
 // (note: the screen's line when no cloud safety copy spoke first; debug: the debug line).
 function readLedgerFile(text){
   let d;
   try{d=JSON.parse(text);}catch{return {error:W.fileUnreadable};}
   if(!(d&&Array.isArray(d.rows)))return {error:W.fileNoLedger};
   const rows=d.rows.map(r=>({...r,watching:r.watching||false})),ignored=Array.isArray(d.ignored)?d.ignored:[];
-  return {rows,ignored,lastRun:d.lastRun||null,
+  return {rows,ignored,lastRun:d.lastRun||null,books:Array.isArray(d.books)?d.books:null,
     note:say(W.loadedNote,{n:d.rows.length}),
     debug:say(W.loadedDebug,{n:d.rows.length})};
 }

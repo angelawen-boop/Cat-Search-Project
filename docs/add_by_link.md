@@ -9,7 +9,7 @@ The app handles unreadable links itself; no scraper-side reader. Why it exists: 
 **Why code first:** code is plainly right or plainly wrong, while Claude needs instructions and checking and can make
 things up; and many pages need a headless browser Claude cannot run. So code does the work and Claude is the backup for
 what code cannot do — never start by handing a job to Claude. Where the line falls depends on what the text arrives as:
-1. **A venue the app already knows** (the 28, or a link venue a session has fixed): code, by the shared rules and that
+1. **A venue the app already knows** (the 29, or a link venue a session has fixed): code, by the shared rules and that
    venue's own. This bucket grows with every fix.
 2. **A venue never seen, by Links or Pages:** code, today. About half need a session's fix (title or dates misread);
    each fix adds a shared or venue rule. **Her option to flip it:** if the fixes never end or the code becomes a
@@ -26,7 +26,7 @@ what code cannot do — never start by handing a job to Claude. Where the line f
 - **Import opens ONE small pop-up, nothing added to the page** (her design): **CSV · Links** (and **Pages**, **Paste**, below), a small
   **Cancel**. Links = the box and **Read**, with a progress bar; links separated any way; a repeat read once. The review opens
   when reading ends; the pop-up waits under it if a link failed.
-- **Then the shop screen** (her design): with a card going in from a venue outside her 28 whose shop is unconfirmed, the
+- **Then the shop screen** (her design): with a card going in from a venue outside her 29 whose shop is unconfirmed, the
   review's last button is **Next** → one card per such venue: **Confirm · Look again · No shop · Add**, always that order.
   **Add** (her ask) opens an empty box; her link, taken on Enter or on leaving the box, is the confirmed section (Escape
   closes it; words that are not a link are not taken); its search is worked out at the venue's first lookup. Only a
@@ -112,23 +112,30 @@ what code cannot do — never start by handing a job to Claude. Where the line f
    For a venue in a non-English country, an English catalogues section the finder cannot read is offered beside the foreign one;
    her pick reads **"The museum shop contents cannot be seen — unconfirmed page problem"** (her wording; that scenario only).
 
-Rules built in: **an exhibition-catalogues section that also sells the shows' goods counts** (her decision; Thyssen's
-"Exposiciones": two priced books suffice; every other section stays books-only). A pick is opened and must read as books with
-prices, or its first product must read as one book with a price (her decision, lists of titles only: `firstProductIsBook`). A Shopify section under a translated address is found by its number in the shop's section list and read
-there; a Shopify section with no books on its page is judged on `products.json` (`shopifyShelfIsBooks`); a list of 250
-sections is read on to four pages. A shelf whose label is the museum's own name is its publications (KMSKA). A section whose page
-returns no books counts when the shop shows two of its books elsewhere (`booksUnder`). A page linked as the shop with no
-section links gives way to the shop's front page, never when it has sections (Yale on a shared site). The museum's own
-Shop page pointing elsewhere is followed (`shopElsewhere`); a Shop button vouches for that page, never the whole site;
-a book's address in a menu stands for its section (`menuLinks`). A shop on a shared site (Yale/Touchnet) is read on the exact
-page the museum links; a shop page that is one line is reopened once with `page=1` (`openShopPage`); a short page of several
-lines never (Louvre, LG-); menu labels read by their first six words. The shared word lists (`SHELF_CATALOGUES`, `SHELF_BOOKS`, `BOOK_WORD`) include German, Danish and Scandinavian
-words and franc/crown prices. **One price rule** for the finder, the lookup and the galleries (`pricesIn`, `hasPrice`): an
-amount with its currency, cents or none; never a zero (an empty basket's "0,00 €", Berlin), a filter by price (a range as a list item,
-link or with a count, or from zero; "and above", "orders over £50") or a link's hover title; a book's own span ("$40.00 - $65.00", the
-Met) is its price. A filter by price still marks a priced list for the shelf test (KMSKA's shelf came back without prices). Ranking: an exhibitions' catalogues section first (`SHELF_EXHIBITIONS`); "/products/" after a section word is a
-section; a shop on the museum's own sub-address is the shop. A section found on a later page is kept by its first (her decision;
-`firstPageOf`).
+Rules built in:
+- **What counts as the section:** an exhibition-catalogues section that also sells the shows' goods counts (her decision;
+  Thyssen's "Exposiciones": two priced books suffice; every other section stays books-only). A pick is opened and must read
+  as books with prices, or its first product must read as one book with a price (her decision, lists of titles only:
+  `firstProductIsBook`). A shelf whose label is the museum's own name is its publications (KMSKA). A section whose page
+  returns no books counts when the shop shows two of its books elsewhere (`booksUnder`).
+- **Shopify:** a section under a translated address is found by its number in the shop's section list and read there; a
+  section with no books on its page is judged on `products.json` (`shopifyShelfIsBooks`); a list of 250 sections is read
+  on to four pages.
+- **Where the shop is:** a page linked as the shop with no section links gives way to the shop's front page, never when it
+  has sections (Yale on a shared site). The museum's own Shop page pointing elsewhere is followed (`shopElsewhere`); a Shop
+  button vouches for that page, never the whole site; a book's address in a menu stands for its section (`menuLinks`). A
+  shop on a shared site (Yale/Touchnet) is read on the exact page the museum links; a shop page that is one line is
+  reopened once with `page=1` (`openShopPage`); a short page of several lines never (Louvre, LG-); menu labels read by
+  their first six words.
+- **Words and prices:** the shared word lists (`SHELF_CATALOGUES`, `SHELF_BOOKS`, `BOOK_WORD`) include German, Danish and
+  Scandinavian words and franc/crown prices. **One price rule** for the finder, the lookup and the galleries (`pricesIn`,
+  `hasPrice`): an amount with its currency, cents or none; never a zero (an empty basket's "0,00 €", Berlin), a filter by
+  price (a range as a list item, link or with a count, or from zero; "and above", "orders over £50") or a link's hover
+  title; a book's own span ("$40.00 - $65.00", the Met) is its price. A filter by price still marks a priced list for the
+  shelf test (KMSKA's shelf came back without prices).
+- **Ranking:** an exhibitions' catalogues section first (`SHELF_EXHIBITIONS`); "/products/" after a section word is a
+  section; a shop on the museum's own sub-address is the shop. A section found on a later page is kept by its first (her
+  decision; `firstPageOf`).
 
 **The English version — her design** (a foreign-language shop must not hide the English one). For a venue in a country that does
 not speak English: (1) search for the English shop first ("<name> English language shop exhibition catalogues"), the English
@@ -144,7 +151,7 @@ passed it because a venue whose right answer is "no books section" (`shop: null`
 shelf under Books, as confirmed. **The standing check is strict** (one right answer per venue): `docs/shop_check.json`,
 `docs/testing.md`. Evidence: `docs/link_pages/shop_search/`.
 
-**Shelf AND whole-shop search, as the 28 (her decision).** A search is kept only if it finds a book the finder saw
+**Shelf AND whole-shop search, as the 29 (her decision).** A search is kept only if it finds a book the finder saw
 (`proveShopSearch`). **Three fallbacks, every venue** (her decision): a book whose price sits a few lines
 below its title link (not a button, not an empty basket); Shopware's two searches (`search?search=`, `search?sSearch=`) in a second
 call; the book found in the results by its title when its address differs — only on a page for that book alone (a page that ignores
@@ -222,8 +229,10 @@ decision). Before writing a reader rule, look for the sweep's. A general rule sh
   early ends that day (`DATES.closedEarly`, shared); a paragraph's one-sided date waits six lines; with none under
   any title line, the two lines above the heading.
 - **R14** Under a top heading, dates stop at the next top heading; a lower heading never stops them.
-- **R15 No usable dates** — as the sweep: undated, a day never invented. Months only/season/no year → the sweep's note quoting the
-  page (`DATES.shownOnlyNote`); nothing → `DATES.NO_DATES_NOTE`; one copy each in `dates.js`. AL-064, AP-002, AP-006b–c.
+- **R15 No usable dates** — as the sweep: the columns left blank. Months only/season/no year → the sweep's note quoting the
+  page (`DATES.shownOnlyNote`), also after a real opening date that came with it; the intake then assumes a day for a
+  month or season with a side word (docs/app.md, "Assumed dates"); nothing → `DATES.NO_DATES_NOTE`; one copy each in
+  `dates.js`. AL-064, AP-002, AP-006b–c.
 - **R16 A bot check is never a show** — stays unread with "The venue's site answered with a bot check instead of the page."
   (`scraper/bot_check.js`).
 
@@ -257,6 +266,9 @@ venue's rule is that venue's** (her decision). Below: the rules, and her decisio
   seasons, never the show's dates (`datesUntil`, AL-096).
 - **MoMA** (`moma`): a space typed before a comma ("Toyo Ito , SANAA") is dropped, so the heading wins over the
   events list's repeat (her decision: MoMA only; `spaceBeforeComma`).
+- **Cheim & Read** (`occ-cheimread-com`): its heading joins artist, title and dates with a colon and a comma hidden from view,
+  which the page's text keeps ("Louise Bourgeois : Spiral ,"): the colon closed up, the end comma dropped; the pipes of a
+  group show's heading are shown on the page, so kept (her decision: this venue only; `hiddenJoiners`).
 - **Galerie de la Présidence** (`occ-presidence-fr`): " : Exhibition" leaves its show headings (her decision; `titleDrop`).
   **Tate library**: Claude is handed the record's Summary (`from`, `fromLast`).
 - **San Marco**: lookups search "Museo di San Marco"; titles are the press-release headline's first
@@ -384,7 +396,7 @@ A last resort (her decision): a show so old its venue's page is gone, read off a
 - **The general reader does not yet work at** acq, rijks, borghese, louvre, uffizi, mam, mad, ashmolean, artic, brit, dellav.
   **Her choice: only acq, louvre, artic and brit get work**; the others may never come into play. A page printing no year
   comes in undated with the sweep's note (R15) — never "current year", which would misdate archives.
-- **A link from one of the 28 files under that venue**, known by its site (`VENUE_SITES`, written into the page by the join; the
+- **A link from one of the 29 files under that venue**, known by its site (`VENUE_SITES`, written into the page by the join; the
   Tates by path). A new venue's shop is looked for once per Read, never once per link.
 - **Claude reads relevant passages, not the first N characters** (`pickPassages`); a link labelled "catalog" onto the venue's shop
   in web results is taken in code (`catalogueLinkOn`). Titles from a page title: the show is the first part of a barred title, a

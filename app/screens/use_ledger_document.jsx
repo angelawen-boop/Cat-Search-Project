@@ -7,6 +7,8 @@
 // opening reads (the quarantine, then the cloud copy) run before the screen's own: App calls it before its opening effect.
 function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   const[rows,setRows]=useState([]);
+  // The Library's books (docs/library.md): part of the ledger, saved and exported with it; their covers are not.
+  const[books,setBooks]=useState([]);
   const[loaded,setLoaded]=useState(false);
   const[saveErr,setSaveErr]=useState(false);
   const[lastRun,setLastRun]=useState(null);
@@ -111,9 +113,11 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   // LOADS (Import, Reset) are NOT unsaved work. Freshly loaded data matches its
   // source, so there's nothing to lose yet. The unsaved warning only appears once
   // you actually change something.
+  // `extra.books`: the ledger's books (null from one saved before the Library: seeded from its Acquired cards).
   const loadLedger=useCallback((next,lr,info,extra,display)=>{
     if(cloudReadOnly&&!display){ showError(RO_LINE); return; }
     setRows(next);
+    setBooks(booksOf(extra&&extra.books,next));
     setLastRun(lr!==undefined?lr:null);
     // A ledger's quarantine is merged in, never switched to (latest decision wins).
     const fromFile=quarantineFromList((extra&&extra.ignored)||[]);
@@ -134,7 +138,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   // ── THE CLOUD LEDGER, INSIDE THE APP ──────────────────────────────────────
   // What a save reads: the ledger as it stands on screen — the same three things Save's
   // file holds.
-  cloudLatest.current={rows,ignored,lastRun};
+  cloudLatest.current={rows,ignored,lastRun,books};
 
   // The save (cloudSaveLatest): what it says goes on screen.
   const cloudSaveNow=useCallback(async()=>{
@@ -150,7 +154,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
     if(!cloudArmed.current||!rows.length)return;
     const t=setTimeout(cloudSaveNow,600);
     return()=>clearTimeout(t);
-  },[rows,ignored,lastRun,cloudSaveNow]);
+  },[rows,ignored,lastRun,books,cloudSaveNow]);
 
   // Before a whole ledger replaces the cloud copy (Load, Reset): cloudCheckBeforeReplace. Returns
   // true when it put a line on screen about what was loaded; throws when the safety copy could not be
@@ -166,7 +170,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   // OPEN THE CLOUD COPY. During the trial, by her button; afterwards, on open.
   function openCloudData(rec,data){
     const o=cloudOpening(cloudT,rec,data);
-    loadLedger(o.rows,o.lastRun,o.info,{ignored:o.ignored},cloudReadOnly);
+    loadLedger(o.rows,o.lastRun,o.info,{ignored:o.ignored,books:o.books},cloudReadOnly);
     setLastSaved(rec); setSaveState("saved"); setSaveErr(null); setCloudCheck(null);
     cloudArmed.current=true;
   }
@@ -189,7 +193,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
         if(!r)return;
         try{
           if(r.why){ setSnapWhy(r.why); return; }
-          loadLedger(r.rows,r.lastRun,r.info,{ignored:r.ignored});
+          loadLedger(r.rows,r.lastRun,r.info,{ignored:r.ignored,books:r.books});
           setDirty(true);          // it is in no file yet
           setCloudCheck(null);
           cloudArmed.current=true; // the save that follows makes it the live copy
@@ -206,7 +210,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   // AN IMPORT CHECKS THE CLOUD COPY FIRST (guardCloudBeforeReplace), then
   // replaces the screen and arms saving. If the cloud copy differed and could
   // not be kept as a snapshot, the import stops there and says so.
-  function handleImport(e){const file=e.target.files[0];if(!file)return;if(roStop()){e.target.value="";return;}const reader=new FileReader();reader.onload=async()=>{const got=readLedgerFile(reader.result);if(got.error){showError(got.error);return;}const next=got.rows,ign=got.ignored;let said=false;try{said=await guardCloudBeforeReplace({rows:next,ignored:ign},"import");}catch{return;}loadLedger(next,got.lastRun,said?null:got.note,{ignored:ign});cloudArmed.current=true;showDiagnostic(got.debug);};reader.readAsText(file);e.target.value="";}
+  function handleImport(e){const file=e.target.files[0];if(!file)return;if(roStop()){e.target.value="";return;}const reader=new FileReader();reader.onload=async()=>{const got=readLedgerFile(reader.result);if(got.error){showError(got.error);return;}const next=got.rows,ign=got.ignored,bks=booksOf(got.books,next);let said=false;try{said=await guardCloudBeforeReplace({rows:next,ignored:ign,books:bks},"import");}catch{return;}loadLedger(next,got.lastRun,said?null:got.note,{ignored:ign,books:bks});cloudArmed.current=true;showDiagnostic(got.debug);};reader.readAsText(file);e.target.value="";}
 
   // Confirm-before-replace: Import and Reset can wipe the screen in one tap, so
   // they ask first WHENEVER there is unsaved work showing.
@@ -216,7 +220,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
     if(ask){askHer({text:ask,act:openFilePicker});}
     else openFilePicker();
   }
-  const doReset=async()=>{if(roStop())return;const seed=resetSeed();try{await guardCloudBeforeReplace({rows:seed.rows,ignored},"reset");}catch{return;}cloudArmed.current=true;loadLedger(seed.rows,null,seed.note);showDiagnostic(seed.debug);};
+  const doReset=async()=>{if(roStop())return;const seed=resetSeed();try{await guardCloudBeforeReplace({rows:seed.rows,ignored,books:[]},"reset");}catch{return;}cloudArmed.current=true;loadLedger(seed.rows,null,seed.note,{books:[]});showDiagnostic(seed.debug);};
   // Reset to Seed always asks while a ledger is on screen (her decision).
   function requestReset(){
     const ask=resetQuestion(rows.length,dirty,cloudNotSaving);
@@ -233,7 +237,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   }
   async function saveNow(){
     if(saveBusy||!rows.length)return;
-    const f=saveFile({rows,ignored,lastRun,typed:saveLabel});
+    const f=saveFile({rows,ignored,lastRun,books,typed:saveLabel});
     if(f.note){ setSaveNote(f.note); return; }
     setSaveBusy(true);
     try{
@@ -290,7 +294,10 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   };
   // An import was applied: the reminder to save both (Save and Load clear it).
   const importApplied=done=>setRefreshDone(done);
-  return{rows,loaded,hasLedger,dirty,readOnly,ignored,ignoredByVenue,quarWhy,lastRun,
+  // The Library's books changed (a book saved, deleted, hidden or shown), with the rows when a card's mark
+  // changes in the same step.
+  const commitBooks=(nextBooks,nextRows)=>{ if(roStop())return; setBooks(nextBooks); if(nextRows)setRows(nextRows); setDirty(true); setSaveNote(null); };
+  return{rows,books,commitBooks,loaded,hasLedger,dirty,readOnly,ignored,ignoredByVenue,quarWhy,lastRun,
     cloudLive,cloudCheck,cloudStatus,savedText,saveNote,refreshDone,unconfirmedSave,showUnsavedBanner,
     showSave,saveLabel,saveCloud,saveBusy,showSnaps,snaps,snapWhy,snapBusy,fileRef,
     commit,put,latest,readOnlyStop:roStop,addToQuarantine,releaseFromQuarantine,importApplied,

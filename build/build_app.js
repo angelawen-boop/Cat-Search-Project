@@ -84,6 +84,7 @@ try { gitBranch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { c
 const STORE_OF = { app: 'https://claude.ai/artifact/E2WjpRgr4W5eSzYtxyfrt5', test: 'https://claude.ai/artifact/Ju1pKP84Gi3VNL1b2SULc5' };
 const REVIEW = require('./venue_review.js');
 const filedLines = [];
+let reviewChanged = false;
 // `--local`: a build for checking only (list_timing.js), never published; it files nothing.
 const localOnly = args.includes('--local');
 if (gitBranch === 'main' && !shellFrom && !localOnly) {
@@ -115,6 +116,7 @@ if (gitBranch === 'main' && !shellFrom && !localOnly) {
   const fc = spawnSync('node', [path.join(__dirname, 'fact_check.js')], { encoding: 'utf8' });
   if (fc.status !== 0) die('the fact check fails after filing:\n' + (fc.stdout || fc.stderr).trim());
   REVIEW.build();
+  reviewChanged = REVIEW.changed();
 }
 
 // Cat_Watch.jsx must be what the parts in app/ join to, or the build stops (docs/restructure.md).
@@ -173,8 +175,14 @@ const forRestructure = process.argv.includes('--test-page');
 const source = fs.readFileSync(JSX, 'utf8');
 // The restructure test page says in its footer that it is not her app (her ask).
 if (forRestructure && !source.includes(FOOTER)) die('the footer line was not found — the test page could not be marked');
+// A test page has no read-only lock (her decision): no real ledger is at stake there, and the lock
+// only shut her out of her own test. Her app keeps it. The lock is the one line that turns a
+// second copy read only (cloudSessionClaim); without it every copy may edit.
+const LOCK_LINE = 'if(cur&&cur.id!==CLOUD_SESSION_ID&&t-Date.parse(cur.beat)<SESSION_STALE_MS)return "other";';
+if (forRestructure && !source.includes(LOCK_LINE)) die('the read-only lock line was not found — the test page could not drop it');
+const testSource = () => source.replace(FOOTER, TEST_FOOTER).replace(LOCK_LINE, '');
 const prepared = 'const { useState, useEffect, useMemo, useCallback, useRef } = React;\n'
-  + (forRestructure ? source.replace(FOOTER, TEST_FOOTER) : source)
+  + (forRestructure ? testSource() : source)
       .replace(/^import React.*$/m, '')
       .replace(/^export default function App\(\)\{/m, 'function App(){');
 fs.writeFileSync(path.join(tmp, 'app.tsx'), prepared);
@@ -241,9 +249,16 @@ console.log('  3. Send the same file again. Refused as "identical content ... re
 console.log('     expected. Send it once more and it goes through.');
 console.log('  4. Push ' + branch + '. If anything else happens, update these lines.');
 console.log('');
-console.log('  5. Publish build/dist/venue_review.html to ' + REVIEW.REVIEW_PAGE + ' (her venue review page,');
-console.log('     its list rebuilt from the register). Commit and push venues/register.js with the page.');
 const filedVenues = filedLines.filter(l => !/: not filed/.test(l));
+// The venue review page is republished only when it differs from the page last published (docs/publishing.md).
+if (reviewChanged) {
+  console.log('  5. Publish build/dist/venue_review.html to ' + REVIEW.REVIEW_PAGE + ' (her venue review page,');
+  console.log('     its list rebuilt from the register), then run node build/venue_review.js --published.');
+  console.log('     Commit and push build/venue_review.published' + (filedVenues.length ? ' and venues/register.js.' : '.'));
+} else {
+  console.log('  5. The venue review page is unchanged: do not publish it, and say nothing about it.'
+    + (filedVenues.length ? ' Commit and push venues/register.js.' : ''));
+}
 console.log('  6. Tell her, in one line: ' + (filedVenues.length
   ? '"FYI: your latest venue info from the store is now in the code too."'
   : 'nothing (no venue was waiting to be filed).'));

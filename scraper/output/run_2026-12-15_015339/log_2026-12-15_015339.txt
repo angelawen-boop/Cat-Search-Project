@@ -1,0 +1,533 @@
+[2026-12-14T14:53:39.884Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/user/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-12-14T14:53:39.885Z] Cat Watch Sweep Prototype — starting
+[2026-12-14T14:53:39.885Z] Lookback floor: 2024-07-01
+[2026-12-14T14:53:39.886Z] Run directory: /home/user/Cat-Search-Project/scraper/output/run_2026-12-15_015339
+[2026-12-14T14:53:39.886Z] Machine: container (proxy present, so this is the container)
+[2026-12-14T14:53:39.886Z] Sweeping this machine's 19 venues. The other machine has: met, morgan, menil, orsay, mad, artic, moma, brit, cincinnati. Not swept (added by link): ashmolean.
+[2026-12-14T14:53:39.886Z] Venues this run: ng, rijks, acq, lgd, borghese, frick, va, louvre, capo, uffizi, brera, mam, jacquemart, khm, mfab, dellav, tate-modern, tate-britain, wallace
+[2026-12-14T14:53:39.887Z] Proxy: http://127.0.0.1:40933
+[2026-12-14T14:53:39.887Z] Chromium: /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+[2026-12-14T14:53:41.020Z] Running 19 venue(s) headless, 4 at a time (one page at a time within each venue)
+[2026-12-14T14:53:41.402Z] [rijks] 
+[2026-12-14T14:53:41.402Z] [rijks] ────────────────────────────────────────────────────────────
+[2026-12-14T14:53:41.402Z] [rijks]   RIJKS — Rijksmuseum, Amsterdam
+[2026-12-14T14:53:41.402Z] [rijks] ────────────────────────────────────────────────────────────
+[2026-12-14T14:53:41.402Z] [rijks]   Fetching current/upcoming: https://www.rijksmuseum.nl/en/whats-on/exhibitions/now-on-view
+[2026-12-14T14:53:41.412Z] [acq] 
+[2026-12-14T14:53:41.412Z] [acq] ────────────────────────────────────────────────────────────
+[2026-12-14T14:53:41.412Z] [acq]   ACQ — Acquavella Galleries, New York
+[2026-12-14T14:53:41.412Z] [acq] ────────────────────────────────────────────────────────────
+[2026-12-14T14:53:41.412Z] [acq]   Fetching all (current/upcoming/past): https://www.acquavellagalleries.com/exhibitions
+[2026-12-14T14:53:41.413Z] [ng] 
+[2026-12-14T14:53:41.414Z] [ng] ────────────────────────────────────────────────────────────
+[2026-12-14T14:53:41.414Z] [ng]   NG — The National Gallery, London
+[2026-12-14T14:53:41.414Z] [ng] ────────────────────────────────────────────────────────────
+[2026-12-14T14:53:41.414Z] [ng]   Fetching current/upcoming: https://www.nationalgallery.org.uk/exhibitions
+[2026-12-14T14:53:41.415Z] [lgd] 
+[2026-12-14T14:53:41.415Z] [lgd] ────────────────────────────────────────────────────────────
+[2026-12-14T14:53:41.415Z] [lgd]   LGD — Lévy Gorvy Dayan, New York and London
+[2026-12-14T14:53:41.415Z] [lgd] ────────────────────────────────────────────────────────────
+[2026-12-14T14:53:41.415Z] [lgd]   Fetching current and past: https://www.levygorvydayan.com/exhibitions
+[2026-12-14T14:53:41.997Z] [ng]   robots.txt (www.nationalgallery.org.uk, read now): states no delay, 2 path(s) off-limits
+[2026-12-14T14:53:42.001Z] [lgd]   robots.txt (www.levygorvydayan.com, read now): states no delay, 0 path(s) off-limits
+[2026-12-14T14:53:42.111Z] [acq]   robots.txt (www.acquavellagalleries.com, read now): states no delay, 0 path(s) off-limits
+[2026-12-14T14:53:42.403Z] [rijks]   robots.txt (www.rijksmuseum.nl, read now): states no delay, 6 path(s) off-limits
+[2026-12-14T14:53:43.491Z] [lgd]   reply labels (HTTP 200): gatekeeper Vercel · server: Vercel
+[2026-12-14T14:53:44.438Z] [ng]   reply labels (HTTP 200): gatekeeper Cloudflare · server: cloudflare
+[2026-12-14T14:53:44.650Z] [ng]   consent banner dismissed ("Reject all")
+[2026-12-14T14:53:44.742Z] [rijks]   reply labels (HTTP 200): gatekeeper site:www.rijksmuseum.nl · x-cache: TCP_MISS
+[2026-12-14T14:53:44.785Z] [rijks]   consent banner dismissed ("Accept")
+[2026-12-14T14:53:45.259Z] [acq]   reply labels (HTTP 200): gatekeeper site:www.acquavellagalleries.com · server: nginx/1.22.1 · via: 1.1 01e4f0cf2577c6896ccd23b0335d7b30.cloudfront.net (CloudFr · x-cache: Miss from cloudfront
+[2026-12-14T14:53:45.976Z] [lgd]     not a temporary exhibition (venue rule), excluded: LGD Hammer: Willem de Kooning, Milkmaid (Untitled X) (1984)
+[2026-12-14T14:53:46.842Z] [lgd]     another site of this venue (her ruling), excluded: Color Form
+[2026-12-14T14:53:46.897Z] [lgd]     another site of this venue (her ruling), excluded: Portraits Go Pop!
+[2026-12-14T14:53:47.243Z] [lgd]     another site of this venue (her ruling), excluded: Francesco Clemente: Winter Flowers
+[2026-12-14T14:53:47.309Z] [lgd]     another site of this venue (her ruling), excluded: Derrick Adams: Sweet Spot
+[2026-12-14T14:53:47.582Z] [lgd]     another site of this venue (her ruling), excluded: Mickalene Thomas: Beyond the Pleasure Principle
+[2026-12-14T14:53:47.730Z] [lgd]     another site of this venue (her ruling), excluded: Joel Mesler: In the Beginning
+[2026-12-14T14:53:48.097Z] [lgd]     another site of this venue (her ruling), excluded: Pierre Soulages: Outrenoir
+[2026-12-14T14:53:48.115Z] [lgd]     another site of this venue (her ruling), excluded: Tu Hongtao
+[2026-12-14T14:53:48.284Z] [lgd]     another site of this venue (her ruling), excluded: American Master, Frank Stella: Polish Villages
+[2026-12-14T14:53:48.378Z] [acq]   all (current/upcoming/past): 121 links seen -> 11 navigation, 0 already-seen URL -> 110 collected (0 of them with no readable title)
+[2026-12-14T14:53:48.384Z] [acq]   lookback (listing): kept 18, dropped 92 closed before 2024-07-01, 2 with no closing date, 0 with no opening date
+[2026-12-14T14:53:48.386Z] [acq]   reading 18 individual page(s)…
+[2026-12-14T14:53:48.386Z] [acq]     page 1 of 18
+[2026-12-14T14:53:48.926Z] [rijks]   current/upcoming: 13 links seen -> 5 navigation, 0 already-seen URL -> 8 collected (0 of them with no readable title)
+[2026-12-14T14:53:48.928Z] [rijks]   Fetching past: https://www.rijksmuseum.nl/en/whats-on/exhibitions/past
+[2026-12-14T14:53:48.966Z] [ng]   current/upcoming: 13 links seen -> 2 navigation, 3 already-seen URL -> 8 collected (0 of them with no readable title)
+[2026-12-14T14:53:48.969Z] [ng]   Fetching past: https://www.nationalgallery.org.uk/exhibitions/past
+[2026-12-14T14:53:49.348Z] [lgd]   current and past: 134 links seen -> 0 navigation, 0 already-seen URL, 9 at another site of the same venue, 1 labelled permanent by the venue -> 124 collected (0 of them with no readable title)
+[2026-12-14T14:53:49.353Z] [lgd]   lookback (listing): kept 31, dropped 93 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-14T14:53:49.354Z] [lgd]   reading 31 individual page(s)…
+[2026-12-14T14:53:49.354Z] [lgd]     page 1 of 31
+[2026-12-14T14:53:52.701Z] [rijks]   consent banner dismissed ("Accept")
+[2026-12-14T14:53:55.626Z] [lgd]     page 10 of 31
+[2026-12-14T14:53:58.138Z] [rijks]   past: 47 links seen -> 4 navigation, 0 already-seen URL -> 43 collected (0 of them with no readable title)
+[2026-12-14T14:53:58.141Z] [rijks]   lookback (listing): kept 50, dropped 1 closed before 2024-07-01, 28 with no closing date, 0 with no opening date
+[2026-12-14T14:53:58.141Z] [rijks]   reading 50 individual page(s)…
+[2026-12-14T14:53:58.141Z] [rijks]     page 1 of 50
+[2026-12-14T14:54:02.679Z] [lgd]     page 20 of 31
+[2026-12-14T14:54:04.744Z] [acq]     page 10 of 18
+[2026-12-14T14:54:08.809Z] [ng]   past: 181 links seen -> 2 navigation, 0 already-seen URL -> 179 collected (0 of them with no readable title)
+[2026-12-14T14:54:08.814Z] [ng]   lookback (listing): kept 31, dropped 156 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-12-14T14:54:08.815Z] [ng]   reading 31 individual page(s)…
+[2026-12-14T14:54:08.815Z] [ng]     page 1 of 31
+[2026-12-14T14:54:10.292Z] [lgd]     page 30 of 31
+[2026-12-14T14:54:12.378Z] [lgd]   Individual pages: 31 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:54:12.381Z] [lgd]   → 31 exhibitions, 31 with curatorial text → lgd.csv
+[2026-12-14T14:54:12.609Z] [borghese] 
+[2026-12-14T14:54:12.609Z] [borghese] ────────────────────────────────────────────────────────────
+[2026-12-14T14:54:12.609Z] [borghese]   BORGHESE — Galleria Borghese, Rome
+[2026-12-14T14:54:12.609Z] [borghese] ────────────────────────────────────────────────────────────
+[2026-12-14T14:54:12.609Z] [borghese]   Fetching current: https://galleriaborghese.cultura.gov.it/en/mostre/presenti/
+[2026-12-14T14:54:14.519Z] [borghese]   robots.txt (galleriaborghese.cultura.gov.it, read now): states no delay, 1 path(s) off-limits
+[2026-12-14T14:54:19.113Z] [rijks]     page 10 of 50
+[2026-12-14T14:54:19.353Z] [borghese]   reply labels (HTTP 200): gatekeeper site:galleriaborghese.cultura.gov.it · server: Apache
+[2026-12-14T14:54:19.534Z] [borghese]   consent banner dismissed ("Accept")
+[2026-12-14T14:54:21.018Z] [ng]     page 10 of 31
+[2026-12-14T14:54:21.434Z] [acq]   Individual pages: 18 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:54:21.435Z] [acq]   lookback (final): kept 17, dropped 1 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-12-14T14:54:21.438Z] [acq]   → 17 exhibitions, 17 with curatorial text → acq.csv
+[2026-12-14T14:54:21.601Z] [frick] 
+[2026-12-14T14:54:21.601Z] [frick] ────────────────────────────────────────────────────────────
+[2026-12-14T14:54:21.601Z] [frick]   FRICK — The Frick Collection, New York
+[2026-12-14T14:54:21.602Z] [frick] ────────────────────────────────────────────────────────────
+[2026-12-14T14:54:21.602Z] [frick]   Fetching current/upcoming: https://www.frick.org/exhibitions
+[2026-12-14T14:54:21.861Z] [frick]   robots.txt (www.frick.org, read now): asks 10s between requests, 34 path(s) off-limits — pages at least 10s apart
+[2026-12-14T14:54:21.863Z] [borghese]   current: 2 links seen -> 0 navigation, 0 already-seen URL -> 2 collected (0 of them with no readable title)
+[2026-12-14T14:54:21.910Z] [borghese]   Fetching upcoming: https://galleriaborghese.cultura.gov.it/en/mostre/future/
+[2026-12-14T14:54:23.760Z] [frick]   reply labels (HTTP 200): gatekeeper site:www.frick.org · server: nginx · via: varnish, 1.1 varnish · x-served-by: cache-chi-kigq8000073-CHI, cache-chi-kigq8000142-CHI · x-cache: HIT, MISS, MISS · x-cache-hits: 14, 0, 0 · x-ah-environment: prod · x-generator: Drupal 11 (https://www.drupal.org)
+[2026-12-14T14:54:25.053Z] [borghese]   consent banner dismissed ("Accept")
+[2026-12-14T14:54:26.648Z] [borghese]   upcoming: 0 links seen -> 0 navigation, 0 already-seen URL -> 0 collected (0 of them with no readable title)
+[2026-12-14T14:54:26.651Z] [borghese]   NO EXHIBITIONS upcoming: page loaded and was read, but nothing matched
+[2026-12-14T14:54:26.651Z] [borghese]   Fetching past: https://galleriaborghese.cultura.gov.it/en/mostre/passate/
+[2026-12-14T14:54:28.384Z] [frick]   current/upcoming: 5 links seen -> 0 navigation, 0 already-seen URL -> 5 collected (0 of them with no readable title)
+[2026-12-14T14:54:28.394Z] [frick]   Fetching past: https://www.frick.org/exhibitions/past
+[2026-12-14T14:54:29.847Z] [borghese]   consent banner dismissed ("Accept")
+[2026-12-14T14:54:34.157Z] [ng]     page 20 of 31
+[2026-12-14T14:54:34.176Z] [borghese]   past: 41 links seen -> 0 navigation, 0 already-seen URL -> 41 collected (0 of them with no readable title)
+[2026-12-14T14:54:34.186Z] [borghese]   reading 43 individual page(s)…
+[2026-12-14T14:54:34.186Z] [borghese]     page 1 of 43
+[2026-12-14T14:54:40.621Z] [rijks]     page 20 of 50
+[2026-12-14T14:54:42.072Z] [frick]   past: 25 links seen -> 4 navigation, 11 already-seen URL -> 10 collected (0 of them with no readable title)
+[2026-12-14T14:54:42.072Z] [frick]   Fetching past p1: https://www.frick.org/exhibitions/past?page=1
+[2026-12-14T14:54:47.302Z] [frick]   reply labels (HTTP 403): gatekeeper site:www.frick.org · server: nginx · via: varnish, 1.1 varnish · x-served-by: cache-chi-kigq8000106-CHI, cache-chi-kigq8000027-CHI · x-cache: MISS, MISS, MISS · x-cache-hits: 0, 0
+[2026-12-14T14:54:47.302Z] [frick]   BLOCKED (HTTP 403): https://www.frick.org/exhibitions/past?page=1
+[2026-12-14T14:54:47.302Z] [frick]   FAILED past p1 — BLOCKED_HTTP_403
+[2026-12-14T14:54:47.302Z] [frick]   lookback (listing): kept 16, dropped 0 closed before 2024-07-01, 15 with no closing date, 0 with no opening date
+[2026-12-14T14:54:47.303Z] [frick]   reading 15 individual page(s)…
+[2026-12-14T14:54:47.303Z] [frick]     page 1 of 15
+[2026-12-14T14:54:47.860Z] [ng]     page 30 of 31
+[2026-12-14T14:54:50.532Z] [ng]   Individual pages: 31 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:54:50.533Z] [ng]   lookback (final): kept 30, dropped 1 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-14T14:54:50.534Z] [ng]   → 30 exhibitions, 30 with curatorial text → ng.csv
+[2026-12-14T14:54:50.692Z] [va] 
+[2026-12-14T14:54:50.692Z] [va] ────────────────────────────────────────────────────────────
+[2026-12-14T14:54:50.692Z] [va]   VA — Victoria and Albert Museum, London
+[2026-12-14T14:54:50.692Z] [va] ────────────────────────────────────────────────────────────
+[2026-12-14T14:54:50.692Z] [va]   Fetching current/upcoming: https://www.vam.ac.uk/whatson?type=exhibition
+[2026-12-14T14:54:51.124Z] [va]   robots.txt (www.vam.ac.uk, read now): asks 2s between requests, 36 path(s) off-limits — pages at least 2s apart
+[2026-12-14T14:54:52.973Z] [va]   reply labels (HTTP 200): gatekeeper site:www.vam.ac.uk · server: nginx · via: 1.1 86ac3b64ccc9620b71c1780cdcce00a6.cloudfront.net (CloudFr · x-cache: Miss from cloudfront
+[2026-12-14T14:54:54.643Z] [va]     another site of this venue (her ruling), excluded: The Music is Black: A British Story
+[2026-12-14T14:54:54.764Z] [va]     another site of this venue (her ruling), excluded: South Asia Now: Fashion. Art. Design.
+[2026-12-14T14:54:54.821Z] [va]     another site of this venue (her ruling), excluded: David Bowie Centre
+[2026-12-14T14:54:54.843Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Freddie Mercury | Splendid Things
+[2026-12-14T14:54:54.861Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Lost Music Venues
+[2026-12-14T14:54:54.885Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: The Burberry Trench: Crafting an Icon
+[2026-12-14T14:54:54.904Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: American Photographs
+[2026-12-14T14:54:54.926Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Dimensions: Contemporary Chinese Studio Crafts
+[2026-12-14T14:54:54.956Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Urushi Now: Contemporary Japanese Lacquer
+[2026-12-14T14:54:55.037Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Bharti Kher at the V&A
+[2026-12-14T14:54:55.106Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Sacred Treasures from Kyiv
+[2026-12-14T14:54:55.148Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Degrees of Disruption: Vera Molnar and Generative Art
+[2026-12-14T14:54:55.220Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Henri Cartier-Bresson Self-Published PhotoBook Award Shortlist
+[2026-12-14T14:54:55.265Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: Samuel Palmer and Modern Art
+[2026-12-14T14:54:55.377Z] [va]     the venue labels this "Display", not an exhibition (her ruling), excluded: The Adobe Creative Residents On Display, 2026
+[2026-12-14T14:54:55.377Z] [va]   current/upcoming: 21 links seen -> 0 navigation, 1 already-seen URL, 3 at another site of the same venue, 12 labelled permanent by the venue -> 5 collected (0 of them with no readable title)
+[2026-12-14T14:54:55.382Z] [va]   lookback (listing): kept 5, dropped 0 closed before 2024-07-01, 3 with no closing date, 0 with no opening date
+[2026-12-14T14:54:55.382Z] [va]   reading 5 individual page(s)…
+[2026-12-14T14:54:55.382Z] [va]     page 1 of 5
+[2026-12-14T14:54:59.829Z] [rijks]     page 30 of 50
+[2026-12-14T14:55:00.503Z] [rijks]   reply labels (HTTP 404): gatekeeper site:www.rijksmuseum.nl · x-cache: TCP_MISS
+[2026-12-14T14:55:00.503Z] [rijks]   HTTP 404: https://www.rijksmuseum.nl/en/whats-on/exhibitions/past/mission-masterpiece
+[2026-12-14T14:55:01.536Z] [borghese]     page 10 of 43
+[2026-12-14T14:55:08.541Z] [va]   Individual pages: 5 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:55:08.542Z] [va]   → 5 exhibitions, 5 with curatorial text → va.csv
+[2026-12-14T14:55:08.630Z] [louvre] 
+[2026-12-14T14:55:08.630Z] [louvre] ────────────────────────────────────────────────────────────
+[2026-12-14T14:55:08.630Z] [louvre]   LOUVRE — Louvre, Paris
+[2026-12-14T14:55:08.630Z] [louvre] ────────────────────────────────────────────────────────────
+[2026-12-14T14:55:08.631Z] [louvre]   Fetching current/upcoming: https://www.louvre.fr/en/exhibitions-and-events/exhibitions
+[2026-12-14T14:55:09.339Z] [rijks]   reply labels (HTTP 404): gatekeeper site:www.rijksmuseum.nl · x-cache: TCP_MISS
+[2026-12-14T14:55:09.339Z] [rijks]   HTTP 404: https://www.rijksmuseum.nl/en/whats-on/exhibitions/past/clara-and-crawly-creatures
+[2026-12-14T14:55:10.002Z] [louvre]   robots.txt (www.louvre.fr, read now): states no delay, 2 path(s) off-limits
+[2026-12-14T14:55:12.113Z] [louvre]   reply labels (HTTP 200): gatekeeper site:www.louvre.fr · server: wadp2 · x-cache: HIT · x-cache-hits: 2
+[2026-12-14T14:55:13.880Z] [louvre]   current/upcoming: 6 links seen -> 0 navigation, 0 already-seen URL -> 6 collected (0 of them with no readable title)
+[2026-12-14T14:55:13.880Z] [louvre]   Fetching past: https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions
+[2026-12-14T14:55:14.554Z] [louvre]   reply labels (HTTP 429): gatekeeper site:www.louvre.fr · server: nginx
+[2026-12-14T14:55:14.554Z] [louvre]   BLOCKED (HTTP 429): https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions
+[2026-12-14T14:55:14.555Z] [louvre]   FAILED past — BLOCKED_HTTP_429
+[2026-12-14T14:55:14.555Z] [louvre]   Fetching past 2025: https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions?date=2025
+[2026-12-14T14:55:17.498Z] [rijks]     page 40 of 50
+[2026-12-14T14:55:19.521Z] [rijks]   reply labels (HTTP 404): gatekeeper site:www.rijksmuseum.nl · x-cache: TCP_MISS
+[2026-12-14T14:55:19.521Z] [rijks]   HTTP 404: https://www.rijksmuseum.nl/en/whats-on/exhibitions/past/henk-wildschut
+[2026-12-14T14:55:24.281Z] [rijks]   reply labels (HTTP 404): gatekeeper site:www.rijksmuseum.nl · x-cache: TCP_MISS
+[2026-12-14T14:55:24.281Z] [rijks]   HTTP 404: https://www.rijksmuseum.nl/en/whats-on/exhibitions/past/ed-van-der-elsken
+[2026-12-14T14:55:29.118Z] [borghese]     page 20 of 43
+[2026-12-14T14:55:34.556Z] [louvre]   TIMEOUT on https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions?date=2025 — retrying once (the page itself never answered within 20s)
+[2026-12-14T14:55:34.965Z] [rijks]     page 50 of 50
+[2026-12-14T14:55:37.148Z] [louvre]   reply labels (HTTP 429): gatekeeper site:www.louvre.fr · server: nginx
+[2026-12-14T14:55:37.149Z] [louvre]   BLOCKED (HTTP 429): https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions?date=2025
+[2026-12-14T14:55:37.149Z] [louvre]   FAILED past 2025 — BLOCKED_HTTP_429
+[2026-12-14T14:55:37.149Z] [louvre]   Fetching past 2024: https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions?date=2024
+[2026-12-14T14:55:37.159Z] [rijks]   Individual pages: 46 got text, 0 no curatorial text, 4 failed
+[2026-12-14T14:55:37.160Z] [rijks]   lookback (final): kept 40, dropped 10 closed before 2024-07-01, 16 with no closing date, 6 with no opening date
+[2026-12-14T14:55:37.160Z] [rijks]   → 40 exhibitions, 36 with curatorial text → rijks.csv
+[2026-12-14T14:55:37.298Z] [capo] 
+[2026-12-14T14:55:37.298Z] [capo] ────────────────────────────────────────────────────────────
+[2026-12-14T14:55:37.298Z] [capo]   CAPO — Museo e Real Bosco di Capodimonte, Naples
+[2026-12-14T14:55:37.298Z] [capo] ────────────────────────────────────────────────────────────
+[2026-12-14T14:55:37.298Z] [capo]   Fetching all (current/upcoming/past): https://capodimonte.cultura.gov.it/mostre/
+[2026-12-14T14:55:38.290Z] [capo]   robots.txt (capodimonte.cultura.gov.it, read now): states no delay, 0 path(s) off-limits
+[2026-12-14T14:55:43.500Z] [capo]   reply labels (HTTP 200): gatekeeper site:capodimonte.cultura.gov.it · server: nginx · x-cache: HIT · x-cache-hits: 3
+[2026-12-14T14:55:48.024Z] [capo]   all (current/upcoming/past): 54 links seen -> 0 navigation, 0 already-seen URL -> 54 collected (5 of them with no readable title)
+[2026-12-14T14:55:48.028Z] [capo]   lookback (listing): kept 48, dropped 6 closed before 2024-07-01, 48 with no closing date, 0 with no opening date
+[2026-12-14T14:55:48.028Z] [capo]   reading 48 individual page(s)…
+[2026-12-14T14:55:48.028Z] [capo]     page 1 of 48
+[2026-12-14T14:55:53.115Z] [borghese]     page 30 of 43
+[2026-12-14T14:55:57.150Z] [louvre]   TIMEOUT on https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions?date=2024 — retrying once (the page itself never answered within 20s)
+[2026-12-14T14:56:03.294Z] [capo]     page 10 of 48
+[2026-12-14T14:56:15.349Z] [louvre]   "load more" pressed 1x on past 2024 — stopped: no new links in 12s, so the list is complete
+[2026-12-14T14:56:15.602Z] [louvre]   past 2024: 6 links seen -> 0 navigation, 0 already-seen URL -> 6 collected (0 of them with no readable title)
+[2026-12-14T14:56:15.603Z] [louvre]   reading 12 individual page(s)…
+[2026-12-14T14:56:15.603Z] [louvre]     page 1 of 12
+[2026-12-14T14:56:16.402Z] [borghese]     page 40 of 43
+[2026-12-14T14:56:16.526Z] [capo]     page 20 of 48
+[2026-12-14T14:56:25.839Z] [borghese]   Individual pages: 43 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:56:25.854Z] [borghese]   lookback (final): kept 10, dropped 34 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-12-14T14:56:25.855Z] [borghese]   → 9 exhibitions, 9 with curatorial text → borghese.csv
+[2026-12-14T14:56:25.929Z] [uffizi] 
+[2026-12-14T14:56:25.929Z] [uffizi] ────────────────────────────────────────────────────────────
+[2026-12-14T14:56:25.929Z] [uffizi]   UFFIZI — Gallerie degli Uffizi, Florence
+[2026-12-14T14:56:25.929Z] [uffizi] ────────────────────────────────────────────────────────────
+[2026-12-14T14:56:25.929Z] [uffizi]   Fetching current: https://www.uffizi.it/en/event-category/exhibitions
+[2026-12-14T14:56:26.301Z] [uffizi]   robots.txt (www.uffizi.it, read now): states no delay, 1 path(s) off-limits
+[2026-12-14T14:56:28.046Z] [uffizi]   reply labels (HTTP 200): gatekeeper site:www.uffizi.it · server: Netlify
+[2026-12-14T14:56:32.007Z] [uffizi]   current: 5 links seen -> 1 navigation, 0 already-seen URL -> 4 collected (0 of them with no readable title)
+[2026-12-14T14:56:32.010Z] [uffizi]   Fetching upcoming: https://www.uffizi.it/en/event-category/exhibitions/upcoming
+[2026-12-14T14:56:32.479Z] [frick]     page 10 of 15
+[2026-12-14T14:56:34.359Z] [louvre]   reply labels (HTTP 429): gatekeeper site:www.louvre.fr · server: nginx
+[2026-12-14T14:56:34.359Z] [louvre]   BLOCKED (HTTP 429): https://www.louvre.fr/en/what-s-on/exhibitions/hosts-at-the-louvre
+[2026-12-14T14:56:34.540Z] [louvre]   reply labels (HTTP 429): gatekeeper site:www.louvre.fr · server: nginx
+[2026-12-14T14:56:34.540Z] [louvre]   BLOCKED (HTTP 429): https://www.louvre.fr/en/what-s-on/exhibitions/martin-schongauer
+[2026-12-14T14:56:36.501Z] [uffizi]   upcoming: 0 links seen -> 0 navigation, 0 already-seen URL -> 0 collected (0 of them with no readable title)
+[2026-12-14T14:56:36.524Z] [uffizi]   NO EXHIBITIONS upcoming: page loaded and was read, but nothing matched
+[2026-12-14T14:56:36.524Z] [uffizi]   Fetching past 2025: https://www.uffizi.it/en/event-category/exhibitions/years/2025
+[2026-12-14T14:56:37.143Z] [louvre]     page 10 of 12
+[2026-12-14T14:56:41.071Z] [louvre]   reply labels (HTTP 429): gatekeeper site:www.louvre.fr · server: nginx
+[2026-12-14T14:56:41.071Z] [louvre]   BLOCKED (HTTP 429): https://www.louvre.fr/en/what-s-on/exhibitions/a-passion-for-china
+[2026-12-14T14:56:41.071Z] [louvre]   Individual pages: 9 got text, 0 no curatorial text, 3 failed
+[2026-12-14T14:56:41.072Z] [louvre]   → 12 exhibitions, 9 with curatorial text → louvre.csv
+[2026-12-14T14:56:41.129Z] [brera] 
+[2026-12-14T14:56:41.129Z] [brera] ────────────────────────────────────────────────────────────
+[2026-12-14T14:56:41.129Z] [brera]   BRERA — Pinacoteca di Brera, Milan
+[2026-12-14T14:56:41.129Z] [brera] ────────────────────────────────────────────────────────────
+[2026-12-14T14:56:41.129Z] [brera]   Fetching current: https://pinacotecabrera.org/en/exhibitions-and-events/exhibitions/?current_page=1&date=in-progress
+[2026-12-14T14:56:41.454Z] [uffizi]   past 2025: 7 links seen -> 1 navigation, 2 already-seen URL -> 4 collected (0 of them with no readable title)
+[2026-12-14T14:56:41.457Z] [uffizi]   Fetching past 2024: https://www.uffizi.it/en/event-category/exhibitions/years/2024
+[2026-12-14T14:56:41.800Z] [brera]   robots.txt (pinacotecabrera.org, read now): states no delay, 0 path(s) off-limits
+[2026-12-14T14:56:43.635Z] [brera]   reply labels (HTTP 200): gatekeeper Cloudflare · server: cloudflare
+[2026-12-14T14:56:45.318Z] [brera]   current: 6 links seen -> 0 navigation, 3 already-seen URL -> 3 collected (0 of them with no readable title)
+[2026-12-14T14:56:45.321Z] [brera]   Fetching upcoming: https://pinacotecabrera.org/en/exhibitions-and-events/exhibitions/?current_page=1&date=scheduled
+[2026-12-14T14:56:45.895Z] [capo]     page 30 of 48
+[2026-12-14T14:56:46.507Z] [uffizi]   past 2024: 12 links seen -> 1 navigation, 0 already-seen URL -> 11 collected (0 of them with no readable title)
+[2026-12-14T14:56:46.509Z] [uffizi]   lookback (listing): kept 15, dropped 5 closed before 2024-07-01, 3 with no closing date, 0 with no opening date
+[2026-12-14T14:56:46.510Z] [uffizi]   reading 14 individual page(s)…
+[2026-12-14T14:56:46.510Z] [uffizi]     page 1 of 14
+[2026-12-14T14:56:47.793Z] [brera]   upcoming: 0 links seen -> 0 navigation, 0 already-seen URL -> 0 collected (0 of them with no readable title)
+[2026-12-14T14:56:47.796Z] [brera]   NO EXHIBITIONS upcoming: page loaded and was read, but nothing matched
+[2026-12-14T14:56:47.796Z] [brera]   Fetching past: https://pinacotecabrera.org/en/exhibitions-and-events/exhibitions/?current_page=1&date=archive
+[2026-12-14T14:56:50.964Z] [brera]   past: 18 links seen -> 0 navigation, 12 already-seen URL -> 6 collected (0 of them with no readable title)
+[2026-12-14T14:56:50.967Z] [brera]   lookback (listing): kept 9, dropped 1 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-14T14:56:50.968Z] [brera]   reading 8 individual page(s)…
+[2026-12-14T14:56:50.968Z] [brera]     page 1 of 8
+[2026-12-14T14:56:55.732Z] [uffizi]     page 10 of 14
+[2026-12-14T14:57:00.139Z] [uffizi]   Individual pages: 14 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:00.139Z] [uffizi]   lookback (final): kept 15, dropped 0 closed before 2024-07-01, 3 with no closing date, 0 with no opening date
+[2026-12-14T14:57:00.141Z] [uffizi]   → 14 exhibitions, 14 with curatorial text → uffizi.csv
+[2026-12-14T14:57:00.254Z] [mam] 
+[2026-12-14T14:57:00.254Z] [mam] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:00.254Z] [mam]   MAM — Musée d'Art Moderne de Paris, Paris
+[2026-12-14T14:57:00.254Z] [mam] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:00.254Z] [mam]   Fetching current: https://www.mam.paris.fr/en/exhibitions
+[2026-12-14T14:57:00.360Z] [brera]   Individual pages: 8 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:00.361Z] [brera]   → 8 exhibitions, 8 with curatorial text → brera.csv
+[2026-12-14T14:57:00.440Z] [jacquemart] 
+[2026-12-14T14:57:00.440Z] [jacquemart] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:00.440Z] [jacquemart]   JACQUEMART — Musée Jacquemart-André, Paris
+[2026-12-14T14:57:00.440Z] [jacquemart] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:00.440Z] [jacquemart]   Fetching current/upcoming: https://www.musee-jacquemart-andre.com/en/exhibitions
+[2026-12-14T14:57:01.125Z] [jacquemart]   robots.txt (www.musee-jacquemart-andre.com, read now): states no delay, 28 path(s) off-limits
+[2026-12-14T14:57:01.877Z] [mam]   robots.txt (www.mam.paris.fr, read now): no robots.txt (404) — asks nothing
+[2026-12-14T14:57:02.714Z] [mam]   reply labels (HTTP 404): gatekeeper site:www.mam.paris.fr · server: nginx
+[2026-12-14T14:57:02.714Z] [mam]   HTTP 404: https://www.mam.paris.fr/en/exhibitions
+[2026-12-14T14:57:02.714Z] [mam]   FAILED current — HTTP_404
+[2026-12-14T14:57:02.714Z] [mam]   Fetching upcoming: https://www.mam.paris.fr/en/upcoming
+[2026-12-14T14:57:03.168Z] [mam]   reply labels (HTTP 404): gatekeeper site:www.mam.paris.fr · server: nginx
+[2026-12-14T14:57:03.168Z] [mam]   HTTP 404: https://www.mam.paris.fr/en/upcoming
+[2026-12-14T14:57:03.168Z] [mam]   FAILED upcoming — HTTP_404
+[2026-12-14T14:57:03.168Z] [mam]   Fetching past: https://www.mam.paris.fr/en/archives?type_expo=Local&language=en
+[2026-12-14T14:57:03.589Z] [jacquemart]   reply labels (HTTP 200): gatekeeper site:www.musee-jacquemart-andre.com · server: Apache · x-generator: Drupal 10 (https://www.drupal.org)
+[2026-12-14T14:57:03.682Z] [mam]   reply labels (HTTP 404): gatekeeper site:www.mam.paris.fr · server: nginx
+[2026-12-14T14:57:03.682Z] [mam]   HTTP 404: https://www.mam.paris.fr/en/archives?type_expo=Local&language=en
+[2026-12-14T14:57:03.683Z] [mam]   FAILED past — HTTP_404
+[2026-12-14T14:57:03.683Z] [mam]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:03.684Z] [mam]   → 0 exhibitions, 0 with curatorial text → mam.csv
+[2026-12-14T14:57:03.793Z] [khm] 
+[2026-12-14T14:57:03.793Z] [khm] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:03.793Z] [khm]   KHM — Kunsthistorisches Museum, Vienna
+[2026-12-14T14:57:03.793Z] [khm] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:03.793Z] [khm]   Fetching current: https://www.khm.at/en/exhibitions
+[2026-12-14T14:57:04.602Z] [khm]   robots.txt (www.khm.at, read now): states no delay, 16 path(s) off-limits
+[2026-12-14T14:57:05.951Z] [jacquemart]     the venue tags this "Opera", not an exhibition, excluded: Verdi’s La Traviata: An immersive experience in the museum’s salons
+[2026-12-14T14:57:05.965Z] [jacquemart]   current/upcoming: 3 links seen -> 0 navigation, 0 already-seen URL, 1 tagged by the venue as another kind of event -> 2 collected (0 of them with no readable title)
+[2026-12-14T14:57:05.967Z] [jacquemart]   Fetching past: https://www.musee-jacquemart-andre.com/en/past-exhibitions
+[2026-12-14T14:57:07.918Z] [khm]   reply labels (HTTP 200): gatekeeper site:www.khm.at · server: Apache
+[2026-12-14T14:57:07.973Z] [khm]   consent banner dismissed ("refuse the use of cookies completely")
+[2026-12-14T14:57:09.727Z] [jacquemart]   past: 34 links seen -> 0 navigation, 0 already-seen URL -> 34 collected (0 of them with no readable title)
+[2026-12-14T14:57:09.731Z] [jacquemart]   lookback (listing): kept 6, dropped 30 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-14T14:57:09.731Z] [jacquemart]   reading 6 individual page(s)…
+[2026-12-14T14:57:09.731Z] [jacquemart]     page 1 of 6
+[2026-12-14T14:57:15.578Z] [jacquemart]   Individual pages: 6 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:15.579Z] [jacquemart]   → 6 exhibitions, 6 with curatorial text → jacquemart.csv
+[2026-12-14T14:57:15.650Z] [mfab] 
+[2026-12-14T14:57:15.650Z] [mfab] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:15.650Z] [mfab]   MFAB — Szépművészeti Múzeum, Budapest
+[2026-12-14T14:57:15.650Z] [mfab] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:15.650Z] [mfab]   Fetching current/past: https://www.mfab.hu/exhibitions/
+[2026-12-14T14:57:16.183Z] [khm]   current: 5 links seen -> 0 navigation, 0 already-seen URL -> 5 collected (0 of them with no readable title)
+[2026-12-14T14:57:16.187Z] [khm]   Fetching upcoming: https://www.khm.at/en/exhibitions/upcoming
+[2026-12-14T14:57:16.444Z] [mfab]   robots.txt (www.mfab.hu, read now): states no delay, 1 path(s) off-limits
+[2026-12-14T14:57:17.584Z] [khm]   consent banner dismissed ("refuse the use of cookies completely")
+[2026-12-14T14:57:19.260Z] [mfab]   reply labels (HTTP 200): gatekeeper Cloudflare · server: cloudflare
+[2026-12-14T14:57:19.411Z] [mfab]   consent banner dismissed ("Reject All")
+[2026-12-14T14:57:20.509Z] [capo]     page 40 of 48
+[2026-12-14T14:57:22.100Z] [khm]   upcoming: 13 links seen -> 4 navigation, 5 already-seen URL -> 4 collected (0 of them with no readable title)
+[2026-12-14T14:57:22.103Z] [khm]   lookback (listing): kept 9, dropped 0 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-12-14T14:57:22.103Z] [khm]   reading 9 individual page(s)…
+[2026-12-14T14:57:22.103Z] [khm]     page 1 of 9
+[2026-12-14T14:57:22.374Z] [mfab]   current/past: 70 links seen -> 0 navigation, 0 already-seen URL -> 70 collected (0 of them with no readable title)
+[2026-12-14T14:57:22.378Z] [mfab]   lookback (listing): kept 21, dropped 49 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-14T14:57:22.378Z] [mfab]   reading 21 individual page(s)…
+[2026-12-14T14:57:22.378Z] [mfab]     page 1 of 21
+[2026-12-14T14:57:33.860Z] [mfab]     page 10 of 21
+[2026-12-14T14:57:37.182Z] [khm]   Individual pages: 9 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:37.182Z] [khm]   lookback (final): kept 9, dropped 0 closed before 2024-07-01, 1 with no closing date, 1 with no opening date
+[2026-12-14T14:57:37.183Z] [khm]   → 9 exhibitions, 9 with curatorial text → khm.csv
+[2026-12-14T14:57:37.261Z] [dellav] 
+[2026-12-14T14:57:37.261Z] [dellav] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:37.261Z] [dellav]   DELLAV — Gallerie dell'Accademia, Venice
+[2026-12-14T14:57:37.261Z] [dellav] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:37.261Z] [dellav]   Fetching current: https://www.gallerieaccademia.it/en/
+[2026-12-14T14:57:42.874Z] [capo]   Individual pages: 48 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:42.874Z] [capo]   lookback (final): kept 21, dropped 27 closed before 2024-07-01, 3 with no closing date, 1 with no opening date
+[2026-12-14T14:57:42.875Z] [capo]   → 21 exhibitions, 21 with curatorial text → capo.csv
+[2026-12-14T14:57:43.029Z] [tate-modern] 
+[2026-12-14T14:57:43.029Z] [tate-modern] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:43.029Z] [tate-modern]   TATE-MODERN — Tate Modern, London
+[2026-12-14T14:57:43.029Z] [tate-modern] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:43.029Z] [tate-modern]   Fetching current/upcoming: https://www.tate.org.uk/whats-on?date_range=from_now&gallery_group=tate-modern&event_type=exhibition
+[2026-12-14T14:57:43.356Z] [tate-modern]   robots.txt (www.tate.org.uk, read now): states no delay, 4 path(s) off-limits
+[2026-12-14T14:57:43.745Z] [frick]   Individual pages: 15 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:43.745Z] [frick]   lookback (final): kept 13, dropped 3 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-14T14:57:43.746Z] [frick]   → 12 exhibitions, 12 with curatorial text → frick.csv
+[2026-12-14T14:57:43.850Z] [tate-britain] 
+[2026-12-14T14:57:43.850Z] [tate-britain] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:43.850Z] [tate-britain]   TATE-BRITAIN — Tate Britain, London
+[2026-12-14T14:57:43.850Z] [tate-britain] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:43.851Z] [tate-britain]   Fetching current/upcoming: https://www.tate.org.uk/whats-on?date_range=from_now&gallery_group=tate-britain&event_type=exhibition
+[2026-12-14T14:57:43.851Z] [tate-britain]   robots.txt (www.tate.org.uk, kept copy of 2026-12-14): states no delay, 4 path(s) off-limits
+[2026-12-14T14:57:45.236Z] [mfab]     page 20 of 21
+[2026-12-14T14:57:45.468Z] [tate-modern]   reply labels (HTTP 200): gatekeeper site:www.tate.org.uk · server: gunicorn · via: 1.1 varnish · x-served-by: cache-chi-kigq8000153-CHI · x-cache: MISS · x-cache-hits: 0
+[2026-12-14T14:57:46.191Z] [tate-britain]   reply labels (HTTP 200): gatekeeper site:www.tate.org.uk · server: gunicorn · via: 1.1 varnish · x-served-by: cache-chi-kigq8000092-CHI · x-cache: MISS · x-cache-hits: 0
+[2026-12-14T14:57:48.077Z] [mfab]   Individual pages: 21 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:48.078Z] [mfab]   → 21 exhibitions, 21 with curatorial text → mfab.csv
+[2026-12-14T14:57:48.248Z] [wallace] 
+[2026-12-14T14:57:48.248Z] [wallace] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:48.248Z] [wallace]   WALLACE — The Wallace Collection, London
+[2026-12-14T14:57:48.248Z] [wallace] ────────────────────────────────────────────────────────────
+[2026-12-14T14:57:48.248Z] [wallace]   Fetching current/upcoming: https://www.wallacecollection.org/whats-on/exhibitions-displays/
+[2026-12-14T14:57:48.466Z] [tate-modern]   current/upcoming: 6 links seen -> 2 navigation, 0 already-seen URL -> 4 collected (0 of them with no readable title)
+[2026-12-14T14:57:48.487Z] [tate-modern]   PAGINATION end: current/upcoming shows no "more" control
+[2026-12-14T14:57:48.487Z] [tate-modern]   reading 4 individual page(s)…
+[2026-12-14T14:57:48.487Z] [tate-modern]     page 1 of 4
+[2026-12-14T14:57:48.789Z] [tate-britain]   current/upcoming: 6 links seen -> 3 navigation, 0 already-seen URL -> 3 collected (0 of them with no readable title)
+[2026-12-14T14:57:48.792Z] [tate-britain]   PAGINATION end: current/upcoming shows no "more" control
+[2026-12-14T14:57:48.792Z] [tate-britain]   Fetching past and current: https://www.tate.org.uk/whats-on?date_range=custom&gallery_group=tate-britain&event_type=exhibition&date_a=2024-07-01&date_b=2026-12-14
+[2026-12-14T14:57:49.254Z] [wallace]   robots.txt (www.wallacecollection.org, read now): asks 30s between requests, 2 path(s) off-limits — pages at least 30s apart
+[2026-12-14T14:57:50.196Z] [dellav]   robots.txt (www.gallerieaccademia.it, read now): unreadable (request to https://www.gallerieaccademia.it/robots.txt failed, reason: read ECONNRESET) — asks nothing we can see
+[2026-12-14T14:57:52.775Z] [wallace]   reply labels (HTTP 200): gatekeeper site:www.wallacecollection.org
+[2026-12-14T14:57:52.898Z] [tate-britain]     ongoing (permanent), excluded: Chris Ofili: Requiem
+[2026-12-14T14:57:53.015Z] [tate-britain]     ongoing (permanent), excluded: Keith Piper & Rex Whistler
+[2026-12-14T14:57:53.015Z] [tate-britain]   past and current: 6 links seen -> 2 navigation, 2 already-seen URL, 2 ongoing/permanent -> 0 collected (0 of them with no readable title)
+[2026-12-14T14:57:53.017Z] [tate-britain]   reading 3 individual page(s)…
+[2026-12-14T14:57:53.017Z] [tate-britain]     page 1 of 3
+[2026-12-14T14:57:55.109Z] [wallace]   current/upcoming: 3 links seen -> 1 navigation, 0 already-seen URL -> 2 collected (0 of them with no readable title)
+[2026-12-14T14:57:55.132Z] [wallace]   Fetching past: https://www.wallacecollection.org/explore/past-exhibitions/
+[2026-12-14T14:57:55.185Z] [tate-modern]   Individual pages: 4 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:55.186Z] [tate-modern]   → 4 exhibitions, 4 with curatorial text → tate-modern.csv
+[2026-12-14T14:57:56.302Z] [tate-britain]   Individual pages: 3 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:57:56.303Z] [tate-britain]   → 3 exhibitions, 3 with curatorial text → tate-britain.csv
+[2026-12-14T14:58:03.187Z] [dellav]   NO_RESPONSE on https://www.gallerieaccademia.it/en/ — retrying once
+[2026-12-14T14:58:17.978Z] [dellav]   NO_RESPONSE: https://www.gallerieaccademia.it/en/ — page.goto: net::ERR_FAILED at https://www.gallerieaccademia.it/en/
+Call log:
+[2m  - navigating to "https://www.gallerie
+[2026-12-14T14:58:17.978Z] [dellav]   FAILED current — NO_RESPONSE
+[2026-12-14T14:58:17.979Z] [dellav]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-14T14:58:17.979Z] [dellav]   → 0 exhibitions, 0 with curatorial text → dellav.csv
+[2026-12-14T14:58:26.732Z] [wallace]   past: 23 links seen -> 0 navigation, 0 already-seen URL -> 23 collected (0 of them with no readable title)
+[2026-12-14T14:58:26.736Z] [wallace]   lookback (listing): kept 11, dropped 14 closed before 2024-07-01, 2 with no closing date, 0 with no opening date
+[2026-12-14T14:58:26.736Z] [wallace]   reading 11 individual page(s)…
+[2026-12-14T14:58:26.736Z] [wallace]     page 1 of 11
+[2026-12-14T15:03:08.857Z] [wallace]     page 10 of 11
+[2026-12-14T15:04:12.369Z] [wallace]   Individual pages: 11 got text, 0 no curatorial text, 0 failed
+[2026-12-14T15:04:12.370Z] [wallace]   → 11 exhibitions, 11 with curatorial text → wallace.csv
+[2026-12-14T15:04:18.274Z] 
+[2026-12-14T15:04:18.274Z] ────────────────────────────────────────────────────────────
+[2026-12-14T15:04:18.274Z]   QC — faulty rows and exceptions
+[2026-12-14T15:04:18.274Z] ────────────────────────────────────────────────────────────
+[2026-12-14T15:04:18.274Z]   No faulty rows: every row has a title and a known venue code.
+[2026-12-14T15:04:18.274Z]   7 exception(s) against the last run that had each venue:
+[2026-12-14T15:04:18.274Z]     rijks: 4 of 40 rows have no description.
+[2026-12-14T15:04:18.274Z]     louvre: 3 of 12 rows have no description.
+[2026-12-14T15:04:18.274Z]     mam: returned NO exhibitions — 16 in run_2026-11-27_190407. Marker rows only now.
+[2026-12-14T15:04:18.274Z]     mfab: 21 exhibitions, down from 68 in run_2026-11-28_114802.
+[2026-12-14T15:04:18.274Z]     dellav: returned NO exhibitions — 1 in run_2026-11-27_190856. Marker rows only now.
+[2026-12-14T15:04:18.274Z]     tate-modern: 4 exhibitions, down from 28 in run_2026-11-19_195713.
+[2026-12-14T15:04:18.274Z]     tate-britain: 3 exhibitions, down from 20 in run_2026-11-19_195713.
+[2026-12-14T15:04:18.274Z] 
+[2026-12-14T15:04:18.274Z] ────────────────────────────────────────────────────────────
+[2026-12-14T15:04:18.274Z]   SWEEP COMPLETE — SUMMARY
+[2026-12-14T15:04:18.274Z] ────────────────────────────────────────────────────────────
+[2026-12-14T15:04:18.274Z]   LGD: 31 exhibitions | 31 with text
+[2026-12-14T15:04:18.274Z]   ACQ: 17 exhibitions | 17 with text
+[2026-12-14T15:04:18.274Z]   NG: 30 exhibitions | 30 with text
+[2026-12-14T15:04:18.274Z]   VA: 5 exhibitions | 5 with text
+[2026-12-14T15:04:18.274Z]   RIJKS: 40 exhibitions | 36 with text
+[2026-12-14T15:04:18.274Z]   BORGHESE: 9 exhibitions | 9 with text | 1 page(s) blocked/empty
+[2026-12-14T15:04:18.274Z]   LOUVRE: 12 exhibitions | 9 with text | 2 page(s) blocked/empty
+[2026-12-14T15:04:18.274Z]   UFFIZI: 14 exhibitions | 14 with text | 1 page(s) blocked/empty
+[2026-12-14T15:04:18.274Z]   BRERA: 8 exhibitions | 8 with text | 1 page(s) blocked/empty
+[2026-12-14T15:04:18.274Z]   MAM: 0 exhibitions | 0 with text | 3 page(s) blocked/empty
+[2026-12-14T15:04:18.274Z]   JACQUEMART: 6 exhibitions | 6 with text
+[2026-12-14T15:04:18.274Z]   KHM: 9 exhibitions | 9 with text
+[2026-12-14T15:04:18.274Z]   CAPO: 21 exhibitions | 21 with text
+[2026-12-14T15:04:18.274Z]   FRICK: 12 exhibitions | 12 with text | 1 page(s) blocked/empty
+[2026-12-14T15:04:18.274Z]   MFAB: 21 exhibitions | 21 with text
+[2026-12-14T15:04:18.274Z]   TATE-MODERN: 4 exhibitions | 4 with text
+[2026-12-14T15:04:18.274Z]   TATE-BRITAIN: 3 exhibitions | 3 with text
+[2026-12-14T15:04:18.274Z]   DELLAV: 0 exhibitions | 0 with text | 1 page(s) blocked/empty
+[2026-12-14T15:04:18.274Z]   WALLACE: 11 exhibitions | 11 with text
+[2026-12-14T15:04:18.274Z] 
+[2026-12-14T15:04:18.274Z] ────────────────────────────────────────────────────────────
+[2026-12-14T15:04:18.274Z]   COVERAGE — every link accounted for
+[2026-12-14T15:04:18.274Z] ────────────────────────────────────────────────────────────
+[2026-12-14T15:04:18.274Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-12-14T15:04:18.274Z]   -----------------------------------------------------------------------------------------------
+[2026-12-14T15:04:18.274Z]   acq        all (current/upcoming/past)    121    11       0     0        0        0        110
+[2026-12-14T15:04:18.274Z]   rijks      current/upcoming                13     5       0     0        0        0          8
+[2026-12-14T15:04:18.274Z]   ng         current/upcoming                13     2       0     3        0        0          8
+[2026-12-14T15:04:18.274Z]   lgd        current and past               134     0       0     0        0        0        124
+[2026-12-14T15:04:18.274Z]   rijks      past                            47     4       0     0        0        0         43
+[2026-12-14T15:04:18.274Z]   ng         past                           181     2       0     0        0        0        179
+[2026-12-14T15:04:18.274Z]   borghese   current                          2     0       0     0        0        0          2
+[2026-12-14T15:04:18.274Z]   borghese   upcoming                         0     0       0     0        0        0          0
+[2026-12-14T15:04:18.274Z]   frick      current/upcoming                 5     0       0     0        0        0          5
+[2026-12-14T15:04:18.274Z]   borghese   past                            41     0       0     0        0        0         41
+[2026-12-14T15:04:18.274Z]   frick      past                            25     4       0    11        0        0         10
+[2026-12-14T15:04:18.274Z]   va         current/upcoming                21     0       0     1        0        0          5
+[2026-12-14T15:04:18.274Z]   louvre     current/upcoming                 6     0       0     0        0        0          6
+[2026-12-14T15:04:18.274Z]   capo       all (current/upcoming/past)     54     0       0     0        0        5         54
+[2026-12-14T15:04:18.274Z]   louvre     past 2024                        6     0       0     0        0        0          6
+[2026-12-14T15:04:18.274Z]   uffizi     current                          5     1       0     0        0        0          4
+[2026-12-14T15:04:18.274Z]   uffizi     upcoming                         0     0       0     0        0        0          0
+[2026-12-14T15:04:18.274Z]   uffizi     past 2025                        7     1       0     2        0        0          4
+[2026-12-14T15:04:18.274Z]   brera      current                          6     0       0     3        0        0          3
+[2026-12-14T15:04:18.274Z]   uffizi     past 2024                       12     1       0     0        0        0         11
+[2026-12-14T15:04:18.274Z]   brera      upcoming                         0     0       0     0        0        0          0
+[2026-12-14T15:04:18.274Z]   brera      past                            18     0       0    12        0        0          6
+[2026-12-14T15:04:18.274Z]   jacquemart current/upcoming                 3     0       0     0        0        0          2
+[2026-12-14T15:04:18.274Z]   jacquemart past                            34     0       0     0        0        0         34
+[2026-12-14T15:04:18.274Z]   khm        current                          5     0       0     0        0        0          5
+[2026-12-14T15:04:18.275Z]   khm        upcoming                        13     4       0     5        0        0          4
+[2026-12-14T15:04:18.275Z]   mfab       current/past                    70     0       0     0        0        0         70
+[2026-12-14T15:04:18.275Z]   tate-modern current/upcoming                 6     2       0     0        0        0          4
+[2026-12-14T15:04:18.275Z]   tate-britain current/upcoming                 6     3       0     0        0        0          3
+[2026-12-14T15:04:18.275Z]   tate-britain past and current                 6     2       0     2        2        0          0
+[2026-12-14T15:04:18.275Z]   wallace    current/upcoming                 3     1       0     0        0        0          2
+[2026-12-14T15:04:18.275Z]   wallace    past                            23     0       0     0        0        0         23
+[2026-12-14T15:04:18.275Z] 
+[2026-12-14T15:04:18.275Z] 
+[2026-12-14T15:04:18.275Z] ────────────────────────────────────────────────────────────
+[2026-12-14T15:04:18.275Z]   TITLES TAKEN FROM THE EXHIBITION'S OWN PAGE — READ BEFORE SENDING
+[2026-12-14T15:04:18.275Z] ────────────────────────────────────────────────────────────
+[2026-12-14T15:04:18.275Z]   rijks: "Carel Visser" → "Carel Visser: In the Rijksmuseum Gardens"
+[2026-12-14T15:04:18.275Z]   rijks: "Ed van der Elsken" → "Ed van der Elsken: Up Close"
+[2026-12-14T15:04:18.275Z]   rijks: "Suit Yourself" → "Suit Yourself | 100 years of menswear, 1750-1850"
+[2026-12-14T15:04:18.275Z]   rijks: "Occupied City" → "Occupied City: A city portrait of Amsterdam through the eyes of artist Steve McQueen"
+[2026-12-14T15:04:18.275Z]   rijks: "Document Nederland" → "Document Nederland: Tina Farifteh Photographs Asylum"
+[2026-12-14T15:04:18.275Z]   rijks: "Isamu Noguchi" → "Isamu Noguchi: In the Rijksmuseum gardens"
+[2026-12-14T15:04:18.275Z]   rijks: "Perfect Day" → "Perfect Day: Mounir Raji photographs tourism"
+[2026-12-14T15:04:18.275Z]   rijks: "Willem Diepraam" → "Willem Diepraam: 50 Years of Photography"
+[2026-12-14T15:04:18.275Z]   rijks: "Caravaggio-Bernini" → "Caravaggio-Bernini: Baroque in Rome"
+[2026-12-14T15:04:18.275Z]   rijks: "Rembrandt-Velázquez" → "Rembrandt-Velázquez: Dutch & Spanish Masters"
+[2026-12-14T15:04:18.275Z]   khm: "Crime Scene Ephesus" → "Cleopatra and Rome. Crime Scene Ephesus"
+[2026-12-14T15:04:18.275Z] 
+[2026-12-14T15:04:18.275Z]   NAMES STILL MISSING WORDS — the tab title carries words the page does not hold where the check looks:
+[2026-12-14T15:04:18.275Z]   rijks: recorded "Fake!", tab says "Exhibition FAKE! at the Rijksmuseum"
+    https://www.rijksmuseum.nl/en/whats-on/exhibitions/fake
+[2026-12-14T15:04:18.275Z]   ng: recorded "ming wong: Dance of the sun on the water | Saltatio solis in aqua", tab says "The National Gallery Artist in Residence Ming Wong"
+    https://www.nationalgallery.org.uk/exhibitions/past/the-national-gallery-artist-in-residence-ming-wong
+[2026-12-14T15:04:18.275Z]   ng: recorded "Impressionist Decorations: The Birth of Modern Decor", tab says "Impressionist Decorations: The Birth of Modern Décor"
+    https://www.nationalgallery.org.uk/exhibitions/past/impressionist-decorations-the-birth-of-modern-decor
+[2026-12-14T15:04:18.275Z]   rijks: recorded "Museum Boijmans van Beuningen", tab says "Collectie Boijmans Van Beuningen"
+    https://www.rijksmuseum.nl/en/whats-on/exhibitions/past/collection-boijmans-van-beuningen
+[2026-12-14T15:04:18.275Z]   rijks: recorded "The best Italian drawings", tab says "Highlights of Italian drawing at the Rijksmuseum"
+    https://www.rijksmuseum.nl/en/whats-on/exhibitions/past/highlights-of-italian-drawing
+[2026-12-14T15:04:18.275Z]   uffizi: recorded "Magnifico 1492", tab says "‘Magnifico 1492’, la grande mostra sul collezionismo di Lorenzo de' Medici"
+    https://www.uffizi.it/en/events/magnifico-1492
+[2026-12-14T15:04:18.275Z]   brera: recorded "100 YEARS FOR BRERA. Gifts and Acquisitions from the Friends", tab says "100 ANNI PER BRERA"
+    https://pinacotecabrera.org/en/news/mostra/100-anni-per-brera-doni-e-acquisti-degli-amici/
+[2026-12-14T15:04:18.275Z]   jacquemart: recorded "Timeless Tintoretto", tab says "Exhibition Timeless Tintoretto in Paris"
+    https://www.musee-jacquemart-andre.com/en/timeless-tintoretto
+[2026-12-14T15:04:18.275Z]   jacquemart: recorded "Vallotton: The Human Comedy", tab says "Exhibition Vallotton in Paris"
+    https://www.musee-jacquemart-andre.com/en/vallotton
+[2026-12-14T15:04:18.275Z]   jacquemart: recorded "Baroque Splendors", tab says "Exhibition Baroque Splendors in Paris"
+    https://www.musee-jacquemart-andre.com/en/baroque-splendors
+[2026-12-14T15:04:18.275Z]   jacquemart: recorded "Georges de La Tour", tab says "Exhibition Georges de La Tour in Paris"
+    https://www.musee-jacquemart-andre.com/en/georges-tour
+[2026-12-14T15:04:18.275Z]   jacquemart: recorded "Artemisia", tab says "Exhibition Artemisia in Paris"
+    https://www.musee-jacquemart-andre.com/en/artemisia
+[2026-12-14T15:04:18.275Z]   jacquemart: recorded "Masterpieces from the Borghese Gallery", tab says "Exhibition Masterpieces from the Borghese Gallery in Paris"
+    https://www.musee-jacquemart-andre.com/en/masterpieces-borghese-gallery
+[2026-12-14T15:04:18.275Z]   wallace: recorded "Flora Yukhnovich and François Boucher: The Language of the Rococo", tab says "Free Display at the Wallace Collection- Flora Yukhnovich and François Boucher: The Language of the Rococo"
+    https://www.wallacecollection.org/explore/past-exhibitions/flora-yukhnovich-and-francois-boucher-the-language-of-the-rococo/
+[2026-12-14T15:04:18.275Z]   wallace: recorded "Ranjit Singh: Sikh, Warrior, King", tab says "Wallace Collection Major Exhibition: Ranjit Singh: Sikh, Warrior, King"
+    https://www.wallacecollection.org/explore/past-exhibitions/ranjit-singh-sikh-warrior-king/
+[2026-12-14T15:04:18.275Z] 
+[2026-12-14T15:04:18.275Z]   seen      = links matching the venue's selector on that page
+[2026-12-14T15:04:18.275Z]   nav       = site navigation and filter links, not exhibitions
+[2026-12-14T15:04:18.275Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-12-14T15:04:18.275Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-12-14T15:04:18.275Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-12-14T15:04:18.275Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-12-14T15:04:18.275Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-12-14T15:04:18.275Z] 
+[2026-12-14T15:04:18.275Z] Network bridge: 5217 requests served, 8076 handed back from files already fetched (not asked again), 15544 skipped (image/media/font), 5 failed
+[2026-12-14T15:04:18.275Z] 
+[2026-12-14T15:04:18.275Z] Run directory:   /home/user/Cat-Search-Project/scraper/output/run_2026-12-15_015339
+[2026-12-14T15:04:18.275Z] Cumulative CSV:  /home/user/Cat-Search-Project/scraper/output/run_2026-12-15_015339/sweep.csv  (263 rows — ng:30, rijks:40, acq:17, lgd:31, borghese:10, frick:13, va:5, louvre:14, capo:21, uffizi:15, brera:9, mam:3, jacquemart:6, khm:9, mfab:21, dellav:1, tate-modern:4, tate-britain:3, wallace:11)
+[2026-12-14T15:04:18.275Z] Log written to:  /home/user/Cat-Search-Project/scraper/output/run_2026-12-15_015339/log_2026-12-15_015339.txt
+[2026-12-14T15:04:18.275Z] Not yet in this run: met, morgan, menil, orsay, mad, ashmolean, artic, moma, brit, cincinnati
+[2026-12-14T15:04:18.275Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-12-14T15:04:18.275Z] No de-duplication is applied — see passThrough.

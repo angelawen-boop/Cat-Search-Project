@@ -15,9 +15,9 @@ month list, and one price rule (D7). Each finding's evidence is in git (`git log
   "with"): her ledger is never changed, so both copies stay; the version block reads the edition, the card line the row.
 - **D6 — show IDs:** an ID once given never changes, so 6 of the 110 seed shows keep the seed's form in her ledger (e.g.
   `ng-zurbarn`); new IDs come from one rule.
-- **Left alone — different jobs, not duplicates:** `docs/restructure.md`, "What is left".
-- Christie's orphan press record (`occ-press-christies-com`) is deleted at the one-time clear after the next publish
-  (`docs/restructure.md`, "What is left").
+- **Left alone — different jobs, not duplicates:** `docs/restructure.md`, "Done — the plan to 60".
+- Christie's orphan press record (`occ-press-christies-com`) was deleted at the one-time clear after 60 was published
+  (`docs/restructure.md`, "Done — the plan to 60").
 
 ## Checked and not duplicated
 

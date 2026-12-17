@@ -107,7 +107,7 @@ WORN till 21 March 2027              single date with a preposition
 March / 2026                         month and year only
 December 9 - 31, 2023                day only on the closing side
 December 5 - January 20, 2026        crosses new year — opens in 2025
-Summer 2022                          season and year — a bound, not a date
+Summer 2022                          season and year — a bound, not a date (the app may assume a day: docs/app.md, "Assumed dates")
 Dal 16 ottobre 2025 al 6 gennaio 2026   Italian
 Dal 16 aprile all'8 settembre 2026      Italian, "al" elided
 From 21/03/2024 to 28/04/2024           all numeric — see below
@@ -340,10 +340,13 @@ so how its listing card marks the gallery is unproven until a sweep). VR-020–V
 
 ### Adding a venue — the intake, in this order (her decision)
 
-**No show page is asked for before step 6.**
+**When the container reaches the site in full, the session does the legwork first (her decision):** it saves
+the listings and the show pages itself, counts the shows and lists where her call is needed; she verifies after
+the recipe is built, never feeds pages first. Her saved pages are asked for only when the container cannot read
+the site as she sees it (refused, a control it cannot click, a page it is shown differently).
 
 1. **Her count and her decisions** (`docs/venues.md`).
-2. **Pages SHE saves**: the listings, and one show page of EVERY address shape.
+2. **Saved pages** (the session's, where the container reads the site in full; otherwise hers): the listings, and one show page of EVERY address shape.
    **One complete list**, addresses copied from a record, never typed from
    memory. Any question about what a page says is answered by opening it, never
    by asking her. **Saved pages are a recipe's guide and its offline test, never

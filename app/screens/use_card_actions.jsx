@@ -4,8 +4,9 @@
 // The card actions (docs/restructure.md, run C5). The screen hands in, by name, the document's rows and actions, the
 // one job flag (whether a job is running, "a job starts", "a job ends", "show this progress" — shared with the
 // import's Read, so it stays in the screen), the error line, the diagnostic, the cards' shown order (for the Buy
-// next move) and the link venues' fillShopSearch; it hands back ONE object, and no raw setter leaves it.
-function useCardActions({rows,commit,put,latest,readOnlyStop:roStop,jobRunning,jobStarts,jobEnds,showProgress,showError,showDiagnostic,shownIds,fillShopSearch}){
+// next move), the link venues' fillShopSearch and the Library's acquiredTap (Yes, No and Acquired go there: they can
+// open a book's form or hide its books); it hands back ONE object, and no raw setter leaves it.
+function useCardActions({rows,commit,put,latest,readOnlyStop:roStop,jobRunning,jobStarts,jobEnds,showProgress,showError,showDiagnostic,shownIds,fillShopSearch,acquiredTap}){
   const[busyId,setBusyId]=useState(null);
   const[lookLabel,setLookLabel]=useState(null); // the progress line while a lookup or Re-check runs (lookupLabel)
   const[labelSaid,setLabelSaid]=useState(null);   // the last Label run's line
@@ -79,7 +80,7 @@ function useCardActions({rows,commit,put,latest,readOnlyStop:roStop,jobRunning,j
   const undoDismiss=()=>{if(!undo)return;commit(markRestore(rows,undo.id));setUndo(null);if(undoTimer.current)clearTimeout(undoTimer.current);};
   const restore=id=>commit(markRestore(rows,id));
   const toggleWatch=id=>commit(markWatch(rows,id));
-  const setAcq=(id,v)=>commit(markAcquiring(rows,id,v));
+  const setAcq=(id,v)=>acquiredTap(id,v);
   const toggleBuyNext=id=>commit(markBuyNext(rows,id));
   const moveBuyNext=(id,beforeId,afterId)=>commit(markBuyNextMove(rows,id,beforeId,afterId,shownIds()));
   const setPick=(id,i)=>{ const next=markPick(rows,id,i,new Date().toISOString()); if(next!==rows)commit(next); };

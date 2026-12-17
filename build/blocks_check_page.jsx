@@ -135,7 +135,7 @@ function BlocksCheck(){
           {isBusy&&<span className="soft">{label}</span>}
         </div>
         {r&&r.looked&&<div style={{background:C.drawer,margin:"10px -14px",padding:"12px 14px"}}>
-          {found?<CatalogueBox r={r} mu={mu} C={C} TH={TH} lnk={lnk} isAcq={false} noShop={noShop} vl={vl} picked={picked}
+          {found?<CatalogueBox r={r} mu={mu} C={C} TH={TH} lnk={lnk} noShop={noShop} vl={vl} picked={picked}
             onPick={i=>{ const n=pickRow(r,i,new Date().toISOString()); if(n!==r)keep(c.id,{...k,row:n}); }} actions={actions}/>
             :<CatalogueNone r={r} mu={mu} C={C} TH={TH} lnk={lnk} actions={actions}/>}
         </div>}

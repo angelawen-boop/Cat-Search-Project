@@ -42,9 +42,8 @@ After a change to the shop finder only: `node scraper/shop_check.js <venue keys>
 run. About five calls a venue on the free Parallel server (her key is not in the environment). **After a fix: only the venues that fix
 can reach; all of them once before publishing** (her decision); a full run is about half an hour. **Live only — never saved copies of
 the shops' replies** (her decision). The gallery path has its own: `node scraper/gallery_shop_check.js <keys>`
-(`docs/gallery_shop_check.json`), same rules. **Known misses, not investigated** (CLAUDE.md §2.2.6; the same under the
-code before 59.2, on the same live replies): Berlin takes one book's page for the section, the Albertina's section is not
-found, the Belvedere stays German, White Cube takes its prints section.
+(`docs/gallery_shop_check.json`), same rules. **Known misses, not investigated:** CLAUDE.md §2.2.6 (Berlin takes one book's page for the section,
+the Albertina's section is not found, the Belvedere stays German, White Cube takes its prints section).
 
 ## Live proof pages — testing against the live internet
 
@@ -115,10 +114,8 @@ run by hand and the variable that lets a proof run its test.
 - **The lock itself:** each refusal above, a failed proof never recorded, a proof whose test changed while it ran
   never recorded, and the hook's refusals.
 
-**On the current code** (before her next test page): the three checks and the guard pass; the side-by-side check
-against the page before the words list (`ea19b70`), with the Links read live, is identical — the words list and the
-housekeeping changed nothing she sees, stores or sends. Her test page covers only what a machine cannot reach: her
-Claude, her Parallel searches, her store.
+**What a test page is for:** only what a machine cannot reach — her Claude, her Parallel searches, her store. (The side-by-side
+check against `ea19b70`, the Links read live, proved the words list and the housekeeping changed nothing she sees, stores or sends.)
 
 ## How the suites are built
 

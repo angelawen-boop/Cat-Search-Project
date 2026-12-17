@@ -2,27 +2,32 @@
 //@piece labelCardsJob
 
 
-// Every new show gets its period while she reviews the cards: one ask for
-// the import, written onto the card (docs/periods.md). A miss leaves the card without
-// one, for Label to fill later. `props` are the import's cards. Hands back nothing when there is
-// no new show, else {labels: Map card index → label, at, said} (labelsOntoCards writes them).
-async function labelCardsJob(props){
+// Every new show gets its period before the review opens: one ask for the import, written
+// onto the card (docs/periods.md). A miss leaves the card without one, for Label to fill later.
+// `props` are the import's cards; `progress` takes each progress line {done,total,label};
+// `stopped()` is Cancel. Hands back {props} unchanged when there is no new show, else
+// {props: the cards with their labels, said, stopped}.
+async function labelCardsJob(props,{progress,stopped}={}){
   const shows=[];
   props.forEach((p,i)=>{ if(p.type==="add")shows.push(periodShow(i,p.cand)); });
-  if(!shows.length)return null;
+  if(!shows.length)return {props};
+  // Her wording: "Labelling periods… 40 of 90 (batch 2)" — the batch only when there is more than one;
+  // while Claude is asked again, "— Claude didn't answer batch 2 (upstream_error). Asking again in 13 seconds."
+  const many=shows.length>PERIOD_BATCH;
+  const show=(done,batch,extra)=>progress&&progress({done,total:shows.length,
+    label:W.labellingPeriods+" "+say(W.labelCount,{done,total:shows.length})+(many&&batch?say(W.labelBatchNo,{n:batch}):"")+(extra||"")});
+  let done=0, batch=1; show(0,1);
   // Not words: the lookup log's name and title for the record.
   const tape=tapeStart("Label import cards",{title:shows.length+" new shows"});
-  const {labels,batches}=await labelPeriods(shows);
-  const said=labelSummary(shows.length,batches);
-  saveLookupTape(tape,{ok:said.ok,said:said.text,detail:JSON.stringify(batches)});
+  const res=await labelPeriods(shows,d=>{ done=d; },LABEL_WAITS,{stopped,
+    onAsk:n=>{ batch=n; show(done,n); },
+    onWait:(s,w)=>show(done,w.batch," "+say(W.labelAskingAgain,{s,why:w.code?say(W.labelNoAnswerBatch,{n:w.batch,code:w.code}):String(w.why||"").replace(/\.$/,"")}))});
+  const said=res.stopped?{ok:false,text:W.labelDidntFinish}:labelSummary(shows.length,res.batches);
+  saveLookupTape(tape,{ok:said.ok,said:said.text,detail:JSON.stringify(res.batches)});
   const at=new Date().toISOString();
-  return {labels,at,said};
+  if(!res.stopped)show(shows.length,0);   // the bar seen full before the review opens
+  return {props:props.map((p,i)=>res.labels.has(i)?{...p,cand:{...p.cand,...res.labels.get(i),labelledAt:at}}:p),said,stopped:res.stopped,asked:res.labels.size>0};
 }
-//@piece labelsOntoCards
-
-// The labels onto the import's cards — only if they are still the same cards (`cur` is the cards
-// as they stand now, `props` the cards that were labelled).
-const labelsOntoCards=(cur,props,{labels,at})=>cur!==props?cur:props.map((p,i)=>labels.has(i)?{...p,cand:{...p.cand,...labels.get(i),labelledAt:at}}:p);
 //@piece labelLedgerStart
 
 // Label: every show (stage 3: the whole ledger, her decision) with no period or no themes yet, dismissed ones

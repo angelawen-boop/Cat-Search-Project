@@ -21,7 +21,7 @@ on screen. The UI asks and shows; the machinery never knows a screen exists. Nev
 **Not part of this work (her decision):** any fault in what the app does; the search redesign. **Manual
 import (her name):** Links, Pages and Paste together.
 
-## What was done
+## What was done — finished at 60
 
 Every piece moved into a part under `app/`, by feature (`Cat_Watch.jsx` is the joined output; the parts hold no copy of
 the scraper's rules — the join writes them in, except the summary examples, re-taken by `sync_shared.js --examples`). One
@@ -29,8 +29,22 @@ door to the store (`connections/store.jsx`); the web and Claude connections anno
 listens. The machinery taken out of the screen (imports, Read, Save and the cloud jobs, Reset and Load, card marks,
 filters and sorts, lookups, labelling, shop answers). One copy of every fact (the venue register; `scraper/pro_forma.js`
 for the sweep file; `scraper/keys.js` for the web-address key, the letter fold and the show-ID rule; the audit:
-`docs/restructure/duplicates.md`). The main screen went from about 1,770 lines to about 200: 37 small pieces, seven hook
-groups, and the order of the pieces.
+`docs/restructure/duplicates.md`). The main screen went from about 1,770 lines to about 200.
+
+## Done — the plan to 60 (her decisions)
+
+One letter fold (`foldLetters`; `docs/app.md`, "Why each rule exists"; proved by `build/keys_compare.js`: every stored
+key and starter ID in her ledger and quarantine unchanged) and one price rule (`docs/add_by_link.md`, "The shop finder";
+proved live by `build/price_compare.js`), merged as 59.2 with the Uffizi searched under its Italian name, its shop taken
+out of its entry, and the Prado's and the V&A's link rules (`docs/add_by_link.md`, "Venue link rules"). Then the words
+list (below), the side-by-side check identical; housekeeping, and **the checks proven** by planted faults and locked in
+code — a session's plan, in place of the tools' own proofs she stopped (`docs/testing.md`, "Proven checks"). Her 59.2
+test page (the page only, no checklist — her ask) **passed**: "Venue has no shop." shows only beside a found book; a
+card with no catalogue says "No catalogue found". **60 published to her app**, then **the one-time clear** of the
+Christie's press record in `venues/occasional` (backup `docs/store_backup_2026-11-06/`).
+
+**Left alone on purpose (her decision — different jobs, not duplicates):** compression's looser address
+key; the sweep-diff's fold; the publisher step's own address strip.
 
 ## How the app is laid out now
 
@@ -119,7 +133,8 @@ every piece and every test that lifts part of the page can name it.
   holds exactly; one that differs stays for the next publish. Where copies clashed, her name won.
 - **Conflicting or ambiguous facts go to her on one page**, never in chat: the permanent venue review
   page, https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J (store `names/<id>`, `picks/<key>`), rebuilt
-  from the register at each publish, her entries filed in then.
+  from the register at each publish and republished only when it has changed (her decision; `docs/publishing.md`),
+  her entries filed in at each publish.
 - **Her ledger is never changed (her decision) — banned outright.** No item alters, corrects or migrates
   her ledger rows or saved file. Where a duplicate sits inside her ledger, it stays.
 - Thyssen's and Acquavella's shop sections are written into the register: hard-coded answers, her decision.
@@ -148,7 +163,8 @@ Each is proven by planted faults and is not used until proven at its current ver
 
 The checks cannot reach her real store, her Claude or a real Find catalogue, so she tests on the
 restructure test page (never her app): https://claude.ai/artifact/Ju1pKP84Gi3VNL1b2SULc5, built by `node
-build/build_app.js --test-page` (title "Art Watch Restructure Test", footer "TEST PAGE — not your app").
+build/build_app.js --test-page` (title "Art Watch Restructure Test", footer "TEST PAGE — not your app", and no read-only
+lock — her decision, every test page).
 Every round has passed, round 3 (the main screen) included. Her app is published only when she says.
 
 **Before every round — a test is true only if the page is set up as her app is:** copy her app's
@@ -171,37 +187,6 @@ the fix without it is found; "nothing is failing" is no reason to leave two rule
 data (a sentence on screen, what a venue keeps, a name she chose), anything touching her ledger or store, publishing, a
 real fork, or a fix that could not be found — in a few plain lines.
 
-**The fixes after item 4 (59.2, done):** one letter fold (`foldLetters`; `docs/app.md`, "Why each rule exists"; proved on
-her ledger and quarantine by `build/keys_compare.js`: every stored key and starter ID unchanged), one price rule
-(`docs/add_by_link.md`, "The shop finder"; proved live by `build/price_compare.js`), the Uffizi searched under its Italian
-name, the Prado's and the V&A's link rules (`docs/add_by_link.md`, "Venue link rules"). The live shop checks miss at four
-venues, the same under the code before (CLAUDE.md §2.2.6).
-
-## What is left — the plan to 60 (her decisions)
-
-In this order; nothing runs beside another.
-
-1. **Done — the fixes merged as 59.2**, her test round on the test page passed; the Uffizi's shop taken out of its
-   entry after it (on `main` only).
-2. **Done — the words list** ("The words list" above); the side-by-side check came out identical.
-3. **Done — housekeeping:** the new-ID suffix written once; a memory written and never read removed; the quarantine
-   stored outside its state updater; the Save panel's "File name:" preview and Save sharing one rule; `placement.json`
-   brought up to date; the docs over their size budget (the guide review).
-   **Done — the checks proven** (a session's plan, in place of the tools' own proofs she stopped): the migration's
-   tools removed; the three checks, the hand-edit guard and the rewritten side-by-side check each proven by planted
-   faults; the lock in code (`docs/testing.md`, "Proven checks"); all of them run on the current code.
-4. **Done — her test page for 59.2, published** (her store's three records copied in, her ledger decoded,
-   `test_page_check.js` passing; the ledger and the latest sweep file sent to her). She asked for the page only, no
-   checklist. Her round on it **passed** (the Uffizi item's expected line was wrong: a card with no catalogue
-   says "No catalogue found"; "Venue has no shop." shows only beside a found book).
-5. **Done — 60 published to her real app** (no venue was waiting to be filed; the Christie's press record was
-   not filed, its site being Christie's own entry).
-6. **Done — the one-time clear** of the leftover Christie's press record in `venues/occasional`, after her app
-   opened on 60 (backup `docs/store_backup_2026-11-06/`). **The restructure is finished.**
-
-**Left alone on purpose (her decision — different jobs, not duplicates):** compression's looser address
-key; the sweep-diff's fold; the publisher step's own address strip.
-
 ## Who does what, when more of this is done (her decisions)
 
 One coordinating session; sub-agents one at a time, never a fork; the model by the judgement the job
@@ -215,7 +200,6 @@ her and the work moves on. She gets a short line at each quarter of a stage.
 - Name both the model and the effort on every sub-agent. Check the branch is checked out before one starts.
 - A sub-agent can stop on the account's usage limit: its work is saved; when the limit resets, message it
   to continue, never start a second. One that reports while its own check still runs will report again.
-- Gate a merge on the test run's own exit code, never on a grep of its output.
 - Run the side-by-side check alone: run beside a test run it once reported a screen's fingerprint
   different while every screen, read in full, was the same.
 - A check that leaves something out "to be steady" can drop what it was meant to prove (the store log once

@@ -3,9 +3,9 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "60";
+const APP_VERSION = "62.10";
 // Not words: the date of this version.
-const APP_VERSION_DATE = "19 Nov 2026";
+const APP_VERSION_DATE = "8 Dec 2026";
 
 // ===== THE VENUE REGISTER — the join writes venues/register.js in below, every venue's facts in her venue order; never edit it here. Edit venues/register.js, then run `node build/app_join.js`. =====
 const VENUE_REGISTER=(()=>{
@@ -46,7 +46,7 @@ const VENUES = [
     shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
-    filed: { addedAt: "2026-10-09T13:32:40.150Z", aka: ["NGA"], city: "Washington, DC", confirmed: true, country: "United States", english: true, finder: 3, foundBy: "a search", host: "www.nga.gov", id: "occ-nga-gov", name: "National Gallery of Art", pageShop: "https://shop.nga.gov/", shelfKind: "catalogues", shop: "found", shopCatalogues: "https://shop.nga.gov/collections/books-exhibition-catalogs", shopHome: "https://shop.nga.gov/", shopSearch: "https://shop.nga.gov/search?q=", turnedDown: [], why: null } },
+    filed: { addedAt: "2026-10-09T13:32:40.150Z", aka: ["NGA"], city: "Washington, DC", confirmed: true, country: "United States", english: true, finder: 3, foundBy: "a search", gallery: false, host: "www.nga.gov", id: "occ-nga-gov", name: "National Gallery of Art", pageShop: "https://shop.nga.gov/", shelfKind: "catalogues", shop: "found", shopCatalogues: "https://shop.nga.gov/collections/books-exhibition-catalogs", shopHome: "https://shop.nga.gov/", shopSearch: "https://shop.nga.gov/search?q=", short: "NG Washington", turnedDown: [], why: null } },
 
   // The whole Publications shelf: the Frick files some show books outside "Exhibition catalogues" (her finding).
   { id: "frick", kind: "swept",
@@ -126,7 +126,7 @@ const VENUES = [
     shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: ["Yale University Press"], inStock: null },
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
-    filed: { addedAt: "2026-10-17T06:44:41.407Z", confirmed: true, english: true, finder: 3, foundBy: "the shop's menu", host: "britishart.yale.edu", id: "occ-britishart-yale-edu", name: "Yale Center for British Art", pageShop: "", shelfKind: "publications", shop: "found", shopCatalogues: "https://secure.touchnet.net/C20510_ustores/web/store_cat.jsp?STOREID=7&CATID=16&SINGLESTORE=true", shopHome: "https://secure.touchnet.net/C20510_ustores/web/store_main.jsp?STOREID=7&SINGLESTORE=true", shopSearch: null, turnedDown: [], why: null } },
+    filed: { addedAt: "2026-10-17T06:44:41.407Z", aka: [], city: "New Haven", confirmed: true, country: "United States", english: true, finder: 3, foundBy: "the shop's menu", host: "britishart.yale.edu", id: "occ-britishart-yale-edu", name: "Yale Center for British Art", pageShop: "", searchRule: 2, shelfKind: "publications", shop: "found", shopCatalogues: "https://secure.touchnet.net/C20510_ustores/web/store_cat.jsp?STOREID=7&CATID=16&SINGLESTORE=true", shopHome: "https://secure.touchnet.net/C20510_ustores/web/store_main.jsp?STOREID=7&SINGLESTORE=true", shopSearch: null, short: "Yale CBA", turnedDown: [], why: null } },
 
   { id: "brit", kind: "swept",
     names: { card: "British Museum", chip: "British Museum", group: null, full: "The British Museum", inEnglish: null, aka: [], replaced: [], hers: true },
@@ -235,7 +235,16 @@ const VENUES = [
     sweep: { exBase: null, listUrl: null },
     filed: null },
 
-  // The Prado: chip and card "Prado", right after KHM; "Prado Madrid" is the card name it replaced (her decision).
+  // Budapest's Museum of Fine Arts: chip "Budapest" right after KHM, cards "Budapest Fine Arts" (her decision).
+  { id: "mfab", kind: "swept",
+    names: { card: "Budapest Fine Arts", chip: "Budapest", group: null, full: "Sz\u00e9pm\u0171v\u00e9szeti M\u00fazeum", inEnglish: "Museum of Fine Arts, Budapest", aka: [], replaced: [], hers: true },
+    city: "Budapest", country: "Hungary", english: false, language: "Hungarian",
+    shop: { home: "https://muzeumshop.com/", catalogues: "https://muzeumshop.com/konyvek-folyoiratok/muzeumi-kiadvanyok/szm", search: "https://muzeumshop.com/kereses?description=0&keyword=", unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: "https://www.mfab.hu/exhibitions/", listUrl: "https://www.mfab.hu/exhibitions/" },
+    filed: null },
+
+  // The Prado: chip and card "Prado", right after Budapest (after KHM until Budapest came; her decision); "Prado Madrid" is the card name it replaced (her decision).
   // Its dates are month first (DATE_ORDER, dates.js); its all-number dates: "6/9/2026 - 9/27/2026". A description
   // cut short behind its "+" toggle ends "… | \+": the scrap leaves the passage, the cut sentence stays
   // (`stripTrailing`). The "Curator:" / "Curators:" credit under the description never reaches it (`skipParagraph`).
@@ -542,6 +551,15 @@ const VENUES = [
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T13:05:23.753Z", aka: ["Pace", "PaceWildenstein"], city: "New York", confirmed: true, country: "United States", english: true, englishPicked: false, finder: 3, foundBy: "the shop's lists", gallery: true, host: "www.pacegallery.com", id: "occ-pacegallery-com", name: "Pace Gallery", pageShop: "https://shop.pacegallery.com/", searchRule: 2, shelfKind: "books", shop: "found", shopAdded: false, shopCatalogues: "https://shop.pacegallery.com/collections/publications", shopEnglishUnread: null, shopHome: "https://shop.pacegallery.com/", shopSearch: "https://shop.pacegallery.com/search?q=", short: "Pace New York", turnedDown: [], why: null } },
 
+  // Its show headings join artist, title and dates with hidden marks: tidied (her decision; hiddenJoiners).
+  { id: "occ-cheimread-com", kind: "manual",
+    names: { card: "Cheim & Read", chip: null, group: null, full: "Cheim & Read", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "New York", country: "United States", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: { hiddenJoiners: true }, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T12:48:42.297Z", aka: [], city: "New York", confirmed: true, country: "United States", english: true, englishPicked: false, finder: 3, foundBy: "her link", gallery: true, host: "cheimread.com", id: "occ-cheimread-com", name: "Cheim & Read", pageShop: "", searchRule: 2, shelfKind: null, shop: "found", shopAdded: true, shopCatalogues: "https://cheimread.com/publications/", shopEnglishUnread: null, shopHome: "https://cheimread.com/", shopSearch: null, short: "Cheim & Read", turnedDown: [], why: null } },
+
   // NGV writes two-digit years ("4 Sep 26 – 31 Jan 27").
   { id: "occ-ngv-vic-gov-au", kind: "manual",
     names: { card: "National Gallery Victoria", chip: null, group: null, full: "National Gallery of Victoria", inEnglish: null, aka: [], replaced: [], hers: true },
@@ -607,6 +625,30 @@ const VENUES = [
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T13:26:10.388Z", aka: [], city: "St Albans", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, gallery: false, host: "www.stalbansmuseums.org.uk", id: "occ-stalbansmuseums-org-uk", name: "St Albans Museum + Gallery", pageShop: "http://maltingsshoppingcentre.co.uk/", searchRule: 2, shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "St Albans Museum + Gallery", turnedDown: [], why: null } },
+
+  { id: "occ-fruitmarket-co-uk", kind: "manual",
+    names: { card: "Fruitmarket Edinburgh", chip: null, group: null, full: "The Fruitmarket Gallery", inEnglish: null, aka: ["Fruitmarket"], replaced: [], hers: false },
+    city: "Edinburgh", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T12:43:44.793Z", aka: ["Fruitmarket"], city: "Edinburgh", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's list of sections", gallery: false, host: "www.fruitmarket.co.uk", id: "occ-fruitmarket-co-uk", name: "The Fruitmarket Gallery", pageShop: "https://www.fruitmarket.co.uk/shop/", searchRule: 2, shelfKind: "publications", shop: "found", shopAdded: false, shopCatalogues: "https://fruitmarketbookshop.myshopify.com/collections/fruitmarket-titles", shopEnglishUnread: null, shopHome: "https://fruitmarketbookshop.myshopify.com/", shopSearch: "https://fruitmarketbookshop.myshopify.com/search?q=", short: "Fruitmarket Edinburgh", turnedDown: [], why: null } },
+
+  { id: "occ-hauserwirth-com", kind: "manual",
+    names: { card: "Hauser & Wirth London", chip: null, group: null, full: "Hauser & Wirth", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "London", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T06:22:14.038Z", aka: [], city: "London", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's lists", gallery: true, host: "www.hauserwirth.com", id: "occ-hauserwirth-com", name: "Hauser & Wirth", pageShop: "https://shop.hauserwirth.com/collections/editions/", searchRule: 2, shelfKind: "books", shop: "found", shopAdded: false, shopCatalogues: "https://shop.hauserwirth.com/collections/exhibition-related-books-1", shopEnglishUnread: null, shopHome: "https://shop.hauserwirth.com/", shopSearch: "https://shop.hauserwirth.com/search?q=", short: "Hauser & Wirth London", turnedDown: [], why: null } },
+
+  { id: "occ-holburne-org", kind: "manual",
+    names: { card: "Holburne Bath", chip: null, group: null, full: "The Holburne Museum", inEnglish: null, aka: ["Holburne Museum of Art"], replaced: [], hers: false },
+    city: "Bath", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-08T00:38:57.123Z", aka: ["Holburne Museum of Art"], city: "Bath", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's front page", gallery: false, host: "holburne.org", id: "occ-holburne-org", name: "The Holburne Museum", pageShop: "http://shop.holburne.org/", searchRule: 2, shelfKind: "front", shop: "found", shopAdded: false, shopCatalogues: "https://shop.holburne.org/", shopEnglishUnread: null, shopHome: "https://shop.holburne.org/", shopSearch: "https://shop.holburne.org/search?q=", short: "Holburne Bath", turnedDown: [], why: null } },
 
   { id: "occ-hlmd-de", kind: "manual",
     names: { card: "Darmstadt Landesmuseum", chip: null, group: null, full: "Hessisches Landesmuseum Darmstadt", inEnglish: null, aka: ["HLMD"], replaced: [], hers: false },
@@ -700,6 +742,22 @@ const VENUES = [
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T14:56:24.821Z", aka: ["Rodin Museum"], city: "Paris", confirmed: true, country: "France", english: false, englishPicked: false, finder: 3, foundBy: "a search", gallery: false, host: "www.musee-rodin.fr", id: "occ-musee-rodin-fr", name: "Mus\u00e9e Rodin", pageShop: "https://boutique.musee-rodin.fr/en/", searchRule: 2, shelfKind: "catalogues", shop: "found", shopAdded: false, shopCatalogues: "https://boutique.musee-rodin.fr/en/25-exhibition-catalogues", shopEnglishUnread: null, shopHome: "https://boutique.musee-rodin.fr/", shopSearch: null, short: "Rodin Museum Paris", turnedDown: [], why: null } },
+
+  { id: "occ-fondation-giacometti-fr", kind: "manual",
+    names: { card: "Institut Giacometti Paris", chip: null, group: null, full: "Institut Giacometti", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "Paris", country: "France", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-11-19T11:47:43.883Z", aka: [], city: "Paris", confirmed: true, country: "France", english: false, englishPicked: false, finder: 3, foundBy: "her link", gallery: false, host: "www.fondation-giacometti.fr", id: "occ-fondation-giacometti-fr", name: "Institut Giacometti", pageShop: "", searchRule: null, shelfKind: null, shop: "found", shopAdded: true, shopCatalogues: "https://www.fondation-giacometti.com/en/our-publications/exhibition-catalog", shopEnglishUnread: null, shopHome: "https://www.fondation-giacometti.com/", shopSearch: null, short: "Institut Giacometti Paris", turnedDown: [], why: null } },
+
+  { id: "occ-musee-orangerie-fr", kind: "manual",
+    names: { card: "Orangerie Paris", chip: null, group: null, full: "Mus\u00e9e de l'Orangerie", inEnglish: null, aka: ["Orangerie Museum"], replaced: [], hers: false },
+    city: "Paris", country: "France", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-08T01:45:00.932Z", aka: ["Orangerie Museum"], city: "Paris", confirmed: true, country: "France", english: false, englishPicked: false, finder: 3, foundBy: "a search", gallery: false, host: "www.musee-orangerie.fr", id: "occ-musee-orangerie-fr", name: "Mus\u00e9e de l'Orangerie", pageShop: "https://boutique.musee-orangerie.fr/en/?par=1050", searchRule: 2, shelfKind: "catalogues", shop: "found", shopAdded: false, shopCatalogues: "https://boutique.musee-orangerie.fr/en/products/410001-exhibition-catalogues", shopEnglishUnread: null, shopHome: "https://boutique.musee-orangerie.fr/", shopSearch: "https://boutique.musee-orangerie.fr/search?q=", short: "Orangerie Paris", turnedDown: [], why: null } },
 
   // Written in, her decision: a shop drawn by script (its page's code holds no books, only a frame and a
   // script) gets its best section written in and `shopUnseen` "script": a lookup there reads "contents
@@ -802,6 +860,38 @@ const VENUES = [
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T15:07:54.734Z", aka: ["National Gallery of Parma"], city: "Parma", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "www.parmaitaly.it", id: "occ-parmaitaly-it", name: "Galleria Nazionale di Parma", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Galleria Nazionale Parma", turnedDown: [], why: null } },
+
+  { id: "occ-museocivico-como-it", kind: "manual",
+    names: { card: "Pinacoteca Civica Como", chip: null, group: null, full: "Pinacoteca Civica di Como", inEnglish: null, aka: ["Civic Art Gallery of Como", "Musei Civici di Como"], replaced: [], hers: false },
+    city: "Como", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-07T23:04:46.687Z", aka: ["Civic Art Gallery of Como", "Musei Civici di Como"], city: "Como", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "museocivico.como.it", id: "occ-museocivico-como-it", name: "Pinacoteca Civica di Como", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Pinacoteca Civica Como", turnedDown: [], why: null } },
+
+  { id: "occ-scuderiequirinale-it", kind: "manual",
+    names: { card: "Scuderie del Quirinale Rome", chip: null, group: null, full: "Scuderie del Quirinale", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "Rome", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-07T13:38:57.871Z", aka: [], city: "Rome", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "scuderiequirinale.it", id: "occ-scuderiequirinale-it", name: "Scuderie del Quirinale", pageShop: "", searchRule: 2, shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Scuderie del Quirinale Rome", turnedDown: [], why: null } },
+
+  { id: "occ-museopoldipezzoli-it", kind: "manual",
+    names: { card: "Poldi Pezzoli Milan", chip: null, group: null, full: "Museo Poldi Pezzoli", inEnglish: null, aka: ["Poldi Pezzoli Museum"], replaced: [], hers: false },
+    city: "Milan", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-09T12:32:22.166Z", aka: ["Poldi Pezzoli Museum"], city: "Milan", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "museopoldipezzoli.it", id: "occ-museopoldipezzoli-it", name: "Museo Poldi Pezzoli", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Poldi Pezzoli Milan", turnedDown: [], why: null } },
+
+  { id: "occ-palazzomagnani-it", kind: "manual",
+    names: { card: "Palazzo Magnani Reggio Emilia", chip: null, group: null, full: "Palazzo Magnani", inEnglish: null, aka: ["Fondazione Palazzo Magnani"], replaced: [], hers: false },
+    city: "Reggio Emilia", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-09T12:27:02.906Z", aka: ["Fondazione Palazzo Magnani"], city: "Reggio Emilia", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "www.palazzomagnani.it", id: "occ-palazzomagnani-it", name: "Palazzo Magnani", pageShop: "", searchRule: 2, shelfKind: "front", shop: "found", shopAdded: false, shopCatalogues: "https://www.palazzomagnani.it/myfpm/bookshop", shopEnglishUnread: null, shopHome: "https://www.palazzomagnani.it/myfpm/bookshop", shopSearch: null, short: "Palazzo Magnani Reggio Emilia", turnedDown: [], why: null } },
 
   { id: "occ-museothyssen-org", kind: "manual",
     names: { card: "Thyssen-Bornemisza", chip: null, group: null, full: "Museo Nacional Thyssen-Bornemisza", inEnglish: null, aka: ["Museo Thyssen-Bornemisza", "Thyssen-Bornemisza National Museum", "Museo Thyssen"], replaced: [], hers: false },
@@ -914,7 +1004,7 @@ const VENUES = [
 
 // When her review page's names were last filed: a name she typed before this is already in the
 // entries above (or was replaced by a later word of hers), so a publish files only newer ones.
-const NAMES_FILED_AT = "2026-11-15T10:23:16.303Z";
+const NAMES_FILED_AT = "2026-12-17T00:17:38.874Z";
 return VENUES;
 })();
 // THE WORDS LIST (her decision): every sentence the app shows her, written once, here. Every place
@@ -923,9 +1013,8 @@ return VENUES;
 // is written {name} and filled by say(). The wording sent to Claude or the web is not on this list:
 // changing it changes what the app does. Grouped by where she sees it.
 const W={  // ── the header: title, toolbar, Save panel, status lines, banners, diagnostic, sweep log, counts ──
-  appName:"Art Watch",
-  headline:"Before it goes",
-  headlineEnd:" out of print",
+  headline:"Art",
+  headlineEnd:" Watch",
   load:"Load",
   save:"Save",
   switchToLight:"Switch to light",
@@ -988,8 +1077,8 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   chipWanted:"Wanted",
   chipOwned:"Owned",
   buyNext:"Buy next",
-  chip3mo:"3+ mos",
-  chip6mo:"6+ mos closing window",
+  chip3mo:"<6 mos",
+  chip6mo:"6-12 mos",
   chipHasCatalogue:"Has catalogue",
   chipNoCatalogue:"No catalogue",
   digitalCatalogue:"Digital catalogue",
@@ -1094,6 +1183,7 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   existingEntry:"Existing entry \u2014 decide each change:",
   willBeAddedSeparately:"Will be added as a separate new entry instead of changing the existing one.",
   fillValue:"add \u201c{value}\u201d",
+  fillAssumed:"add {value}",
   acceptEdit:"Accept edit",
   reject:"Reject",
   twoAnswers:"The sweep file gave two different answers here. The longer one is picked for you \u2014 change it if it\u2019s wrong.",
@@ -1111,7 +1201,7 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   bandMerged:"2. Combined rows \u00b7 identical rows were de-duped or reconciled",
   bandMergedConflicts:"3. Combined rows \u00b7 identical rows produced conflicts \u2014 yours to choose",
   bandNoLink:"4. No exhibition url \u00b7 link goes to venue\u2019s listing page",
-  notForYou:"Probably not for you ",
+  potentialQuarantines:"Potential quarantines ",
   normalCases:"Normal cases ",
   nothingUnusual:"Nothing unusual about these \u2014 one row in the file, nothing combined, nothing disagreeing.",
   collapseAllVenues:"Collapse all venues",
@@ -1152,6 +1242,7 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   thisFile:"this file",
   diffChanged:"{n} different in some field",
   diffQuarantine:"{n} quarantine entr{y} different ({cloud} in the cloud copy, {here} here)",
+  diffBooks:"{n} book{s} on your shelf different",
   theStarterSetCap:"The starter set",
   theFileLoaded:"The file you just loaded",
   differsFromCloud:"{what} differs from the last cloud save ({when}): {n} difference{s}.",
@@ -1276,6 +1367,7 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   monthsShort:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
   never:"never",
   until:"until {date}",
+  assumedDate:"\u201c{shown}\u201d (assumed {date})",
   openSince:"open since {date}",
   opens:"opens {date}",
   datesUnknown:"dates unknown",
@@ -1569,6 +1661,10 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   labelSome:"Label: {done} of {total} exhibitions labelled; {not} not \u2014 {whys}.",
   labelNothingToDo:"Label: every exhibition already has a period.",
   labellingPeriods:"Labelling periods\u2026",
+  labelCount:"{done} of {total}",
+  labelBatchNo:" (batch {n})",
+  labelNoAnswerBatch:"Claude didn\u2019t answer batch {n} ({code})",
+  labelAskingAgain:"\u2014 {why}. Asking again in {s} seconds.",
   labelDidntFinish:"Label: didn\u2019t finish.",
   labelDidntFinishWhy:"Label: didn\u2019t finish \u2014 {why}.",
   labelBatch:"Batch {n}: {labelled} of {of} labelled, {tries} {word}{why}",
@@ -1579,6 +1675,49 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   relabelDidntFinish:"Relabel didn\u2019t finish \u2014 {why}.",
   noAnswer:"no answer",
   relabelledKept:"Relabelled: {period} \u2014 no regrouping.",
+  // ── the Library (docs/library.md): the shelf icon, the back of the page, a book's card and its form ──
+  libraryIcon:"Library",
+  exhibitionsIcon:"Exhibitions",
+  viewRow:"View",
+  viewGrid:"Grid",
+  viewList:"List",
+  sortBought:"Bought",
+  sortPrice:"Price",
+  bookExhibition:"exhibition",
+  bookBook:"book",
+  bookClose:"Close",
+  bookEdit:"Edit",
+  addAnotherBook:"Add another book",
+  bookShipped:"{total} total",
+  goToExhibition:"Go to exhibition",
+  goToBook:"Go to book",
+  bookFrom:"from {date}",
+  condUsed:"Used",
+  condNew:"new",
+  changeCover:"Change cover",
+  bookEdition:"Edition",
+  plusAdd:"+ Add",
+  bookLanguage:"Language",
+  bookBinding:"Binding",
+  bookCondition:"Condition",
+  bookSeller:"From",
+  bookGst:"GST",
+  gstBook:"10% on book",
+  gstAll:"10% on both",
+  gstAllShort:"Both",
+  softCover:"Soft cover",
+  hardCover:"Hard cover",
+  bookPostage:"Shipping",
+  bookNotes:"Notes",
+  bookTotalIs:"Total {total}",
+  bookDelete:"Delete",
+  bookIsbnBad:"That ISBN isn\u2019t a valid ISBN.",
+  bookNeedsTitle:"The book needs a title.",
+  deleteBookQuestion:"Permanently delete this book?",
+  notAcquiredQuestion:"Not acquired after all?",
+  booksHiddenOne:"This book will be hidden from your shelf. Tap Acquired again to bring back the entry.",
+  booksHiddenMany:"These books will be hidden from your shelf. Tap Acquired again to bring back the entries.",
+  coverNotKept:"The cover couldn\u2019t be kept \u2014 {why}",
 };
 // A pattern with its gaps filled: each {name} becomes that value, as text.
 function say(text,gaps){
@@ -1637,6 +1776,12 @@ const OCC_EUROPE_ELSE=["Austria","Denmark","Sweden","Norway","Finland","Portugal
 const OCC_COUNTRY_NAMES={"usa":"United States","us":"United States","united states of america":"United States","uk":"United Kingdom","great britain":"United Kingdom","england":"United Kingdom","scotland":"United Kingdom","wales":"United Kingdom","northern ireland":"United Kingdom","the netherlands":"Netherlands","holland":"Netherlands","czech republic":"Czechia","deutschland":"Germany"};
 // A venue's country as MU shows it, else its register entry's (a venue not yet shown).
 const occCountry=id=>{ const c=String((MU[id]||REG[id]||{}).country||"").trim(); return OCC_COUNTRY_NAMES[c.toLowerCase()]||c; };
+// The southern hemisphere's countries and address endings, for a season's months (DATES.assumedDates).
+// Not words: country names as the register and the store write them.
+const SOUTHERN_COUNTRIES=["Australia","New Zealand","South Africa","Argentina","Chile","Uruguay","Brazil"];
+const SOUTHERN_TLD=["au","nz","za","ar","cl","uy","br"];
+const southernVenue=id=>{ const c=occCountry(id); if(c)return SOUTHERN_COUNTRIES.includes(c);
+  const m=/-([a-z]{2})$/.exec(String(id)); return !!m&&SOUTHERN_TLD.includes(m[1]); };
 // "us", "eu" or "other": the three chips that hold the venues with no chip of their own.
 // Two groups only (her decision): Europe, UK included, and everything else under Occ - US (Australia last).
 // No country stored: the address's country ending (".uk", ".de"…) says.
@@ -1971,6 +2116,12 @@ function dayText(iso) {
   return `${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1]} ${y}`;
 }
 
+// The seasons, and the words before a month or season that say which side of the run it is.
+const SEASON = 'spring|summer|autumn|fall|winter';
+const END_WORD = 'through|thru|until|till|closes|closing|close|ends|ending|end|bis';
+const START_WORD = 'opens|opening|open|from|since|starts|starting|start|begins|beginning|begin';
+const SIDE_WORD = `(?:${END_WORD}|${START_WORD})`;
+
 // Read docs/scraper.md §3 before changing this parser: every format found in the wild,
 // the guards against art-history dates, and why `looseSingles` exists.
 // opts.looseSingles: true for a listing card (a short string about one show); false for
@@ -2185,8 +2336,10 @@ function findDateRangeCore(raw, opts = {}) {
 
   // "Month YYYY" / "Month / YYYY" (Borghese): a start month, end unknown. The loosest
   // rule in the file — listing cards only.
+  // The quote keeps the word before it ("until September 2026"): it says which side of the run the
+  // month is, for the app's assumed date (assumedDates).
   if (looseSingles) {
-    m = s.match(new RegExp(`(${M})\\s*\\/?\\s*(\\d{4})`, 'i'));
+    m = s.match(new RegExp(`(?:\\b${SIDE_WORD}\\s+)?(${M})\\s*\\/?\\s*(\\d{4})`, 'i'));
     if (m && plausibleYear(m[2])) {
       const mo = monthNum(m[1]);
       // No day is written (never the 1st — that invents a date); the year is kept as a
@@ -2202,7 +2355,7 @@ function findDateRangeCore(raw, opts = {}) {
 
   // A season and a year ("Summer 2022"): never a date, but a published bound (latestYear).
   if (looseSingles) {
-    m = s.match(/\b(?:spring|summer|autumn|fall|winter)\s+(\d{4})\b/i);
+    m = s.match(new RegExp(`(?:\\b${SIDE_WORD}\\s+)?\\b(?:${SEASON})\\s+(\\d{4})\\b`, 'i'));
     if (m && plausibleYear(m[1])) return {
       start: '', end: '', latestYear: +m[1],
       shownText: m[0].trim(),
@@ -2490,7 +2643,61 @@ const NO_DATES_NOTE = "No closing date found anywhere on the venue's pages.";
 function shownOnlyNote(shown, why) {
   return `The venue's page shows only "${shown}" for this exhibition's dates — ${why || 'no year is published anywhere'}.`;
 }
-return { findDateRange, findDateRangeInProse, capsTitleParts, NO_DATES_NOTE, ORDER_UNKNOWN_NOTE, shownOnlyNote, unusableDateText, sweptVenueTitle, closedEarly, closedEarlyNote };
+// The quoted words back out of that note, for the app (assumedDates): the note is the CSV's only carrier.
+function shownInNote(notes) {
+  const m = String(notes || '').match(/The venue's page shows only "([^"]+)" for this exhibition's dates/);
+  return m ? m[1] : '';
+}
+
+// ── Assumed dates (her decision; docs/app.md, "Assumed dates") ── A month or season with no day, on
+// one side of the run, is read as that month's or season's first day (opening) or last day (closing),
+// and the venue's own words are kept to show beside it. The side is the word before it ("Through Spring
+// 2027", "Opens Spring 2027", "until September 2026") or the dash after a real opening date ("Aug 1,
+// 2026-Summer 2027"), right before it. No such word ("Spring 2027", "late Spring 2027"), no year: nothing
+// assumed. Seasons follow the
+// hemisphere. A season across new year (northern winter, southern summer) is fixed by the other date: a
+// closing one is the first such February after the opening, an opening one the last such December
+// before the closing; with no other date, nothing is assumed.
+const SEASON_MONTHS = {
+  north: { spring: [3, 5], summer: [6, 8], autumn: [9, 11], fall: [9, 11], winter: [12, 2] },
+  south: { spring: [9, 11], summer: [12, 2], autumn: [3, 5], fall: [3, 5], winter: [6, 8] },
+};
+const lastDay = (y, m) => ymd(y, m, new Date(Date.UTC(y, m, 0)).getUTCDate());
+const capWord = w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+function assumedDates(shown, opts = {}) {
+  const s = String(shown || '').replace(/[‐-―−⁃]/g, '-').replace(/\s+/g, ' ').trim();
+  const start = opts.start || '', end = opts.end || '';
+  const re = new RegExp(`(?:\\b(${SIDE_WORD})\\s+|(?<!\\p{L})(-)\\s*)?\\b(${SEASON}|${MONTH_PATTERN})\\s*\\/?\\s*(\\d{4})\\b`, 'iu');
+  const m = s.match(re);
+  if (!m || !plausibleYear(m[4])) return null;
+  const word = m[1] ? m[1].toLowerCase() : '';
+  const side = new RegExp(`^(?:${END_WORD})$`).test(word) ? 'end'
+    : new RegExp(`^(?:${START_WORD})$`).test(word) ? 'start'
+    : m[2] && start ? 'end' : '';
+  if (!side || (side === 'end' ? end : start)) return null;
+  const y = +m[4], name = m[3].toLowerCase().replace(/\.$/, '');
+  const season = SEASON_MONTHS[opts.southern ? 'south' : 'north'][name];
+  let date = '';
+  if (season) {
+    const [first, last] = season, across = first > last;
+    if (side === 'end') {
+      if (!across) date = lastDay(y, last);
+      else if (start) date = [lastDay(y, last), lastDay(y + 1, last)].find(d => d && d >= start) || '';
+    } else {
+      if (!across) date = ymd(y, first, 1);
+      else if (end) date = [ymd(y, first, 1), ymd(y - 1, first, 1)].find(d => d && d <= end) || '';
+    }
+  } else {
+    const mo = monthNum(name);
+    if (mo) date = side === 'end' ? lastDay(y, mo) : ymd(y, mo, 1);
+  }
+  if (!date) return null;
+  const s2 = side === 'start' ? date : start, e2 = side === 'end' ? date : end;
+  if (s2 && e2 && s2 > e2) return null;
+  const words = (word ? capWord(m[1]) + ' ' : '') + capWord(m[3]) + ' ' + m[4];
+  return side === 'end' ? { end: date, endShown: words } : { start: date, startShown: words };
+}
+return { findDateRange, findDateRangeInProse, capsTitleParts, NO_DATES_NOTE, ORDER_UNKNOWN_NOTE, shownOnlyNote, shownInNote, assumedDates, unusableDateText, sweptVenueTitle, closedEarly, closedEarlyNote };
 })();
 const SUMMARY_OPENING="You are writing very short exhibition summaries for a personal art-catalogue tracker.";const SUMMARY_STUDY="The examples define the style. Study them closely.";
 const SUMMARY_RULES="- Maximum 10 words. The examples average about six.\n- End with a full stop. Avoid colons — the accepted summaries almost never use one.\n- Name the artist or artists the exhibition is built around.\n- Say what the exhibition shows, from the text — never the title reworded. The\n  title is shown beside the summary, so a summary that repeats it tells her nothing.\n\nNAME THEM THE WAY A GALLERY-GOER WOULD. Surname alone, unless the surname alone\nwould be ambiguous. Write \"Zurbarán\", not \"Francisco de Zurbarán\". \"Shonibare\",\nnot \"Yinka Shonibare\". \"Velasco\", not \"Mexican artist José María Velasco\". Drop\n\"painter\", \"artist\" and similar labels in front of a name — the reader already\nknows. Full names, honorifics and formal titles read stiff and waste words that\ncould carry meaning instead.\n\nALWAYS WRITE IN ENGLISH, whatever language the raw text is in. Several venues\npublish only in Italian and one only in French; she reads the summaries in\nEnglish. Translating a phrase does not break the traceability rule below — a\ntranslated phrase is still traceable to the text it came from. Keep the\nexhibition's own title in its original language if that is how it is written;\ntranslate the description around it.\n\nTHE RULE THAT MATTERS MOST: every word of your summary must be traceable to a\nphrase in that row's own raw text. If you cannot point to where something came\nfrom, leave it out. In particular:\n\n- Never add an artist, place, medium or date that you happen to know about but the\n  text does not mention.\n- Use a number only if the text states that number. Do not count a list of names\n  and report the total — the page may state a different figure, and the page is\n  right, not your count.\n\nBeing vague is a much smaller failure than being confidently wrong. If the text\nwill only support something general, write something general.\n\nIf the raw text is not a description of an exhibition — a bare link, a curator's\nbiography, ticketing or opening-hours copy, cookie or consent boilerplate, a \"page\nnot found\" message, or empty — answer null for that row. Do not invent one.";
@@ -2501,7 +2708,7 @@ function composeSummary(english, teaser) {
   if (!t) return d;
   return `${EN_PREFIX}"${/[.!?]$/.test(t) ? t : t + '.'}" ${d}`;
 }
-const VENUE_SITES=[{"id":"met","host":"metmuseum.org"},{"id":"ng","host":"nationalgallery.org.uk"},{"id":"rijks","host":"rijksmuseum.nl"},{"id":"acq","host":"acquavellagalleries.com"},{"id":"lgd","host":"levygorvydayan.com"},{"id":"borghese","host":"galleriaborghese.cultura.gov.it"},{"id":"frick","host":"frick.org"},{"id":"morgan","host":"themorgan.org"},{"id":"menil","host":"menil.org"},{"id":"va","host":"vam.ac.uk"},{"id":"louvre","host":"louvre.fr"},{"id":"capo","host":"capodimonte.cultura.gov.it"},{"id":"uffizi","host":"uffizi.it"},{"id":"brera","host":"pinacotecabrera.org"},{"id":"orsay","host":"musee-orsay.fr"},{"id":"mam","host":"mam.paris.fr"},{"id":"mad","host":"madparis.fr"},{"id":"ashmolean","host":"ashmolean.org"},{"id":"jacquemart","host":"musee-jacquemart-andre.com"},{"id":"khm","host":"khm.at"},{"id":"artic","host":"artic.edu"},{"id":"moma","host":"moma.org"},{"id":"brit","host":"britishmuseum.org"},{"id":"dellav","host":"gallerieaccademia.it"},{"id":"tate-modern","host":"tate.org.uk","path":"/whats-on/tate-modern/"},{"id":"tate-britain","host":"tate.org.uk","path":"/whats-on/tate-britain/"},{"id":"wallace","host":"wallacecollection.org"},{"id":"cincinnati","host":"cincinnatiartmuseum.org"}];
+const VENUE_SITES=[{"id":"met","host":"metmuseum.org"},{"id":"ng","host":"nationalgallery.org.uk"},{"id":"rijks","host":"rijksmuseum.nl"},{"id":"acq","host":"acquavellagalleries.com"},{"id":"lgd","host":"levygorvydayan.com"},{"id":"borghese","host":"galleriaborghese.cultura.gov.it"},{"id":"frick","host":"frick.org"},{"id":"morgan","host":"themorgan.org"},{"id":"menil","host":"menil.org"},{"id":"va","host":"vam.ac.uk"},{"id":"louvre","host":"louvre.fr"},{"id":"capo","host":"capodimonte.cultura.gov.it"},{"id":"uffizi","host":"uffizi.it"},{"id":"brera","host":"pinacotecabrera.org"},{"id":"orsay","host":"musee-orsay.fr"},{"id":"mam","host":"mam.paris.fr"},{"id":"mad","host":"madparis.fr"},{"id":"ashmolean","host":"ashmolean.org"},{"id":"jacquemart","host":"musee-jacquemart-andre.com"},{"id":"khm","host":"khm.at"},{"id":"mfab","host":"mfab.hu"},{"id":"artic","host":"artic.edu"},{"id":"moma","host":"moma.org"},{"id":"brit","host":"britishmuseum.org"},{"id":"dellav","host":"gallerieaccademia.it"},{"id":"tate-modern","host":"tate.org.uk","path":"/whats-on/tate-modern/"},{"id":"tate-britain","host":"tate.org.uk","path":"/whats-on/tate-britain/"},{"id":"wallace","host":"wallacecollection.org"},{"id":"cincinnati","host":"cincinnatiartmuseum.org"}];
 const BOILERPLATE=["technical storage or access","legitimate purpose of storing preferences","subscriber or user","consent to the use of cookies","we use cookies","this website uses cookies","accept all cookies","privacy policy","sign up to our newsletter","★★","©","admission charge","members go free","free for members","tickets bookable","members enjoy free entry","become a member","tickets for this","no need to book","include entry to the","installation view","courtesy the artist","courtesy of the artist","generously provided by","generously supported by","major funding","leadership support","additional support","support is provided by","supported in part by","entitled to a discount","ticket office","ticket purchase","proof of membership","subscribe to","to stay updated","opening hours","admission is free","book your visit","buy tickets","for visit info","download of this image is authorised","higher image resolution","image licensing policies"];
 const CHALLENGE_TITLE=/^\s*(just a moment|attention required|performing security verification|access denied|pardon our interruption|one more step|making sure you['’]re not a bot)/i;const BOT_CHECK_SAID="the venue’s site answered with a bot check instead of the page";
 const ANSWER_CHECK=(()=>{
@@ -2678,7 +2885,7 @@ const CSV_HEADER = COLUMNS.join(',');
 const MARKER_SENTINEL = 'Marker row, not an exhibition.';
 const isMarkerNote = note => String(note || '').trim().endsWith(MARKER_SENTINEL);
 
-// "Probably not for you": compression writes one sentence into the notes ("Topic: Asian art."),
+// Potential quarantines: compression writes the topic label as one sentence into the notes ("Topic: Asian art."),
 // the app reads the label back out of it.
 const TOPIC_PREFIX = 'Topic: ';
 const topicSentence = label => `${TOPIC_PREFIX}${label}.`;
@@ -2744,7 +2951,7 @@ function mergeSweepLog(prev, seen) {
 }
 return { COLUMNS, CSV_HEADER, MARKER_SENTINEL, isMarkerNote, TOPIC_PREFIX, topicSentence, TOPIC_NOTE, topicOf, quoteCell, sweepCell, csvText, parseCsv, later, mergeSweepLog };
 })();
-const SUMMARY_EXAMPLES="RAW: From clapping hands and tapping feet to beatboxing and whistling, the human body is a musical instrument. Musical instruments, in turn, often draw their form and decoration from our bodies. Around the world and across time, instruments emerge as powerful vehicles that represent our voices, actions, and identity not only in music but throughout the visual arts, literature, religion, pop culture, and mythology. Musical Bodies is the first major exhibition to explore the relationship between musical instruments and the body by bringing together some 130 instruments, paintings, sculptures, drawings, and more to illuminate how we express who we are, what we value, and what we believe. With works from The Met collection and institutions and collectors around the world, the exhibition explores 4,000 years of art and music history, from ancient Egyptian rattles and musical masterpieces by Titian and Degas to instrument-inspired apparel and one of Prince’s most notable guitars. Musical Bodies will resonate with visitors of all ages, whether you are a musician, a devoted listener, or simply curious about human expression. The exhibition is made possible by Barbara Tober, the Diane W. and James E. Burke Fund, the William Randolph Hearst Foundation, and the Gail and Parker Gilbert Fund. The catalogue is made possible by the Mary C. and James W. Fosburgh Publications Fund.\n  →  Instruments as sculptural and bodily objects from the Met's collection.\n\nRAW: The Costume Institute’s spring 2026 exhibition explores depictions of the dressed body across The Met’s vast collection, pairing garments with artworks to reveal the inherent relationship between clothing and the body. Focusing primarily on Western art from prehistory to the present, Costume Art presents connections between garments from The Costume Institute and objects from the Museum’s other collecting areas. Pairings between fashions and artworks will present a spectrum of connections and experiences: from the formal to the conceptual, the aesthetic to the political, the individual to the universal, the illustrative to the symbolic, and the playful to the profound. These pairings are organized into a series of thematic body types that reflect their pervasiveness and endurance through time and cultures. Costume Art is the inaugural exhibition in the new, nearly 12,000-square-foot galleries adjacent to the Great Hall. This space will display The Costume Institute’s annual spring show and, at times, shows from the Museum’s other curatorial departments, including those that explore the intersection of fashion and art. To access a large-print version of the exhibition text, click here\n  →  Costume Institute spring show. Inaugurates new fashion galleries.\n\nRAW: In co-organization with the Fondation Giacometti, this presentation brings together for the first time at The Met the work of Alberto Giacometti (1901–1966) in one of New York's most iconic spaces. The installation of 14 works in bronze and plaster, emblematic pieces from the collection of the Fondation Giacometti in Paris together with three from The Met collection, places the work of one of the great sculptors of the 20th century in dialogue with the ancient civilization that strongly influenced his art and his practice. Throughout his career, Giacometti showed a particular fascination for the art of ancient Egypt. The Egyptian statues he saw in Italy as a young artist made a lasting impression on his visual repertoire, and after he moved to Paris, he regularly visited the Egyptian galleries of the Louvre. His formal dialogue with Egypt can be seen in sketches of walking figures in profile, which were later realized in such works as Walking Woman (I) (1932). At The Met, this elegant figure will be installed in the entrance hall of the Temple of Dendur. The Temple of Dendur was completed in 10 BCE as a commission by Caesar Augustus shortly after he became emperor of Rome. Gifted from Egypt to the United States in 1965, it has been one of the most beloved works of art at The Met since it opened to the public in 1978. In ancient Egypt, the terrace before the temple functioned as an open meeting place between the deity and larger crowds. At The Met, Giacometti's figures will stand alone or in groups on the temple platform—a presentation that echoes the artist's own compositions of figures as well as the life around the temple. The exhibition is made possible by the Kate W. Cassidy Foundation.\n  →  Giacometti's elongated figures alongside the Egyptian temple.\n\nRAW: The word Orient is derived from the Latin Oriens, which means the direction of the rising sun—the east. Orientalism: Between Fact and Fantasy explores notions of “the East” in the 19th century, when globalism, shaped by colonialism and imperialism, fueled unprecedented encounters, connections, and exchanges in Europe and the Middle East. “Hard power” mingled with “soft power,” as accelerated travel, rapid technological change, and shifting geopolitics hastened artistic exchange between distant regions and different cultures. Beginning with Napoleon’s conquest of Egypt in 1798 and culminating in the paintings of Ottoman renaissance man Osman Hamdi Bey, this exhibition tells the story of how Islamic works of art made their way to European dealers, collectors, international expositions, and museums, introducing a new visual language to artists, architects, and designers. Deep admiration for the sophisticated techniques and visual language of Islamic art led Owen Jones and other influential figures to transform architecture and design in Europe and America. Artists such as Jean Auguste Dominique Ingres, Eugène Delacroix, and Jean-Léon Gérôme visited lands and people across the Mediterranean or imagined them from afar. They sometimes depicted what they saw and at other times conjured distant places through memory and imagination, often using Islamic objects to stage their paintings. Orientalism: Between Fact and Fantasy is the first exhibition at The Met to explore Orientalism as its central focus, presenting not only easel paintings but also drawings, photographs, illustrated books, architecture, arms and armor, textiles, garments, glassware, ceramics, and metalwork. Highlighting The Met collection, it features approximately 180 objects from 12 Met departments along with rarely seen loans from the U.S. and abroad. Displayed across four galleries that straddle the departments of European Paintings and Islamic Art, the presentation invites visitors to approach the exhibit\n  →  Nineteenth-century European depictions of the Middle East and North Africa.\n\nRAW: Renaissance sculpture in Florence was forever changed around 1440 when Luca della Robbia created a secret formula for making glazed terracotta reliefs and statuary. Luca and his heirs, Andrea and Giovanni, daringly perfected these techniques. Over the next century, the family workshop transformed local clay and colored glazes into peerless sculptures that gleamed with light. Praised during the Renaissance as “almost eternal,” today Della Robbia sculptures are often as vibrantly luminous as when they emerged from the kiln five hundred years ago. The Met has the largest, most significant collection of Della Robbia glazed terracottas in America. Most have remained in storage for decades. For the first time, Rediscovering Della Robbia at The Met features in a single gallery 12 of the Museum’s masterworks by three generations of the Della Robbia family. Rescued from storage, revived through conservation, and reattributed through fresh research, these sculptures are shown with two important loans from a private collector. Another two works are exciting sculptures by Giovanni della Robbia from the Dick Wolf Collection that complement existing works in the Museum’s collection—one is a promised gift and the other, the Mystic Mandorla lunette, recently was gifted to the Museum. Together, the exhibited sculptures span monumental reliefs composed of many interlocking pieces to small statuettes, signaling the scope of the Della Robbias’ art. Collaboration within the Della Robbia workshop fostered innovation. Rediscovering Della Robbia at The Met itself results from a collaborative exchange among curators, conservators, and digital specialists. Highlights include the exhibition’s centerpiece featuring 33 newly conserved interlocking pieces of a 10-foot-tall altarpiece that has been off view for 70 years. These are shown alongside a large, animated virtual reconstruction that uses 3D-scanning technology to suggest how the entire altar originally was assembled. Rediscovering Della\n  →  Glazed terracotta from the Della Robbia workshop.\n\nRAW: This special installation marks the 250th anniversary of the Declaration of Independence, the founding document of the United States of America. Featured works from across The Met offer a wide view of the roots, course, and aftermath of the Revolutionary War (1775–1783)—from early conflicts between colonists and Indigenous peoples to George Washington’s voluntary retirement, in 1797, from his two-term presidency. Rarely seen prints reveal the transatlantic circulation of news about the struggle for independence during a fractious political period. This window into the era’s print culture highlights the global dimensions of the rebellion, the contested ideas about liberty that shaped it, and its consequential outcomes. Also on view are American and European works of art that depict a range of significant individuals. These include the Wampanoag chief Metacomet, whose battles with early colonists laid the groundwork for revolution; the African American poet Phillis Wheatley, who raised her voice against an expansive tyranny in her call for emancipation; patriots and presidents such as Paul Revere and George Washington; the Mohawk leader Thayendanegea, who allied with the British in an effort to retain Indigenous sovereignty; and iconic contributors to the Declaration of Independence John Adams, Benjamin Franklin, and Thomas Jefferson. Together, these artworks acknowledge multiple complex and intertwined histories that continue to resonate in the United States and beyond, some two and half centuries later. This special installation is made possible by Kimba Wood and Frank Richardson.\n  →  Prints and visual material around revolutionary upheaval.\n\nRAW: This special installation, which features some of The Met’s most iconic European paintings, examines how human and nonhuman histories are fundamentally intertwined—and how this fact has been understood over time. Discover how artists such as Pieter Bruegel the Elder and Nicolas Poussin explored humanity’s complex relationship with nature. The paintings on view reveal that people cannot exist outside of natural ecosystems but are profoundly interdependent with the rest of the natural world. Dating from around 1525 to 1775, these paintings trace a shift in European representations of nature from expressions of embeddedness toward assertions of dominance, showing how our conceptions of nature are themselves not “natural” but instead are culturally constructed. The artists’ depictions shape viewers’ experiences of the environments they portray. Overlapping themes include ancient myths that personify natural forces; the relationship between art and science through direct observation of nature; and idealizations of agricultural labor that upheld class, gender, and colonial power structures. As physical objects, paintings alter natural resources like flax, wood, and rare minerals; in turn, these materials continue to have lives of their own. This special installation is made possible by the Sherman Fairchild Foundation.\n  →  Painting through landscape, environment and material relations.\n\nRAW: Most objects are displayed to show their “best” angle meant to impress, sometimes hiding intriguing details. Flip Sides: Seeing Korean Art Anew invites close looking and offers multiple views of the inside, reverse, or hard-to-see aspects of objects. Bringing together approximately 50 objects from The Met collection, with more than half displayed for the first time, this exhibition, with a rotation, shows treasured Korean traditions. By presenting them in ways that give us a fuller picture into each object’s unique form, Flip Sides provides insight into the construction and function of works in metal, wood, ceramic, textiles, and lacquer. A Buddhist sculpture that held offerings inside, a porcelain jar of striking openwork that conceals an inner chamber, a bronze mirror with a delicately incised image, and a king’s lacquer letter box with linings featuring impressive calligraphy are among the featured objects in Flip Sides. During the exhibition, a selection of artworks will come off view and be replaced by new works: Rotation 1: March 16–October 18, 2026 Rotation 2: October 31, 2026–May 31, 2027 The exhibition is made possible by The Kun-Hee Lee Fund for Korean Art.\n  →  Korean objects revealing their reverse or hard-to-see aspects.\n\nRAW: From the earliest hand-built figurines rooted in spiritual beliefs to the vibrant works that define today’s contemporary ceramic art scene, Japanese pottery reflects exceptional creativity and a refined sense of beauty. Its distinctiveness arises from the ingenuity and mastery of the potters, as well as the wide range of wares that have long supported daily life. This exhibition explores Japan’s extensive and rich history of ceramic art through approximately 350 extraordinary works presented in themes that offer fresh perspectives on the diverse forms and functions, from everyday tableware to vessels created for tea masters and elite households to modern sculptural compositions. Japan’s earliest pottery dates back more than 12,000 years, when makers shaped and fired clay vessels for cooking and storage—objects that bear the traces of these early potters’ hands. Expertise transmitted from China and Korea in medieval times facilitated the development of new Japanese techniques and wares. Over time, the reverence for prized ceramics led to finding beauty even through damage. Japanese artisans developed kintsugi, the art of repairing broken ceramics with gold lacquer, restoring the damaged object’s function while making it even more precious and valuable. Japanese cuisine and dining aesthetics inspired vessels designed to harmonize with the color and texture of food. Many porcelains from the Edo period (1615–1868) are embellished with motifs drawn from the natural world or symbols of happiness, longevity, and good fortune. Featuring refined ceramics and other artworks from the Museum’s Harry G. C. Packard Collection, this exhibition celebrates the 50th anniversary of this landmark acquisition that established the foundation of The Met’s Japanese art holdings. By placing ceramics in dialogue with related art forms—including lacquers, textiles, paintings, and woodblock prints—the display inspires curiosity about the multiverse of Japanese ceramics and its broader cultural\n  →  Japanese ceramic traditions across technique, glaze and form.\n\nRAW: Artists and artisans have been intrigued and inspired by the topic of death and visions of life thereafter for millennia. Afterlives: Contemporary Art in the Byzantine Crypt brings together modern-day works that reckon with death and visualize the afterlife and Byzantine Egyptian funerary art and artifacts in part of the Mary and Michael Jaharis Galleries known as the Byzantine Crypt (Gallery 302). The intimate and enchanting gallery with exposed brick walls and arched portals was unveiled in the year 2000 after a renovation that reclaimed the space beneath the Museum’s Grand Staircase. In this transhistorical presentation, the Byzantine Crypt’s religious and secular jewelry, textiles, ivory objects, vessels, and architectural sculpture from Early Christian and Coptic monastic sites are complemented and enriched by contemporary sculptures, works on paper, and installations from the 1960s to present day that similarly serve as memorials, reliquaries, and tokens to ward off evil. As part of the exhibition, Adrian Piper’s editioned work Everything #4 invites viewers to contemplate its otherworldly statement and their reflection in a variety of contexts. It will be installed in the heart of the Byzantine Crypt and five other spaces across The Met Fifth Avenue and The Met Cloisters, listed below. The exhibition is made possible by The Jaharis Family Foundation.\n  →  Contemporary work in the Byzantine galleries.\n\nRAW: The traditional East Asian lunar calendar marks time through a twelve-year cycle, each year represented by the animals of the Chinese zodiac: rat, ox, tiger, rabbit, dragon, snake, horse, ram, monkey, rooster, dog, and pig. First associated with the Chinese calendar in the third century BCE and firmly established by the first century CE, these symbolic creatures are believed to embody certain traits that are manifested in the personalities of people born in that animal’s year. February 17, 2026, marks the beginning of the Year of the Horse, a creature symbolizing power, strength, and vitality. Celebrating the Year of the Horse brings together works from The Met collection to explore the horse’s enduring nature and vital place in Chinese civilization. Domesticated in prehistoric times, this animal has shaped nearly every facet of life—from agriculture and transportation to trade, warfare, sport, and entertainment. In ancient China, horse-drawn chariots transported military commanders and the social elite, while in the Tang dynasty (618–907), tall and robust horses came to embody the strength of the state and cosmopolitan spirit of the empire. In Chinese popular culture, horses are among the most celebrated animals, and in the spiritual realm they serve as noble mounts for divine guardians believed to bring joy, protection, and prosperity to the household. This presentation, featuring a range of expressive works in ceramics, glass, jade, and metal, and woodblock prints, illuminates these roles while celebrating the horse’s power, vitality, and spirit.\n  →  Asian works for the lunar new year.\n\nRAW: In 1668, King Louis XIV of France commissioned the Paris-based Savonnerie manufactory to create the largest carpet ever woven. Composed of 92 individual pieces, the carpet was intended to cover the full span of the Grande Galerie of the Louvre, measuring 440 meters, six times the length of the Hall of Mirrors at Versailles. Not only was it a bold and unprecedented undertaking, but a unique chapter in the history of art. The first ever exhibition about the Savonnerie in the United States, A King’s Carpet sheds new light on The Met’s three carpets made as part of this ambitious scheme. Held in the iconic Wrightsman Galleries, it will explore the tumultuous history of these Baroque masterpieces from their conception and the harsh realities of their production to their dispersal after the French Revolution. A project of unheard-of scale, the weaving of the 92 carpets necessitated the establishment of massive workshops and an expendable workforce of orphans and adolescents with sharp eyesight and nimble fingers. Woven over 20 years, the carpets were never rolled out in the space for which they were intended, Louis XIV having turned his attention away from the Louvre to Versailles. During the Revolution, many were stripped of their royal emblems or sold, some eventually finding new homes with prominent American collectors such as J. P. Morgan and Alva Vanderbilt. This exhibition will present four complete carpets along with a selection of fragments, attesting to the scheme’s segmentation and dispersal. In addition, visitors will be able to observe textile conservators at work in an in-gallery temporary conservation studio as they repair and strengthen one of these monumental textiles.\n  →  Savonnerie carpets and French court display.\n\nRAW: Sublime symbols of changing weather, clouds have long been a source of fascination for artists and scientists alike. In the early 1800s, landscape painters used clouds as visual proof of their ability to capture the fleeting effects of nature in sketches made outdoors, or en plein air, while meteorologists began to study and, for the first time, classify clouds. Beginning in the 1830s, photography promised to capture the sky with unprecedented immediacy and detail, yet early technical limitations fell short of that promise. Photographers responded by painting in skies or manually combining negatives, until chemical and optical advances at the start of the 20th century made possible cloudscape photographs that rivaled paintings. Chasing Clouds follows the remarkable story of how the sky was represented during this period, tracing the depiction of clouds in works that balanced changing artistic conventions with scientific discoveries and new technologies. Opening with oil sketches from the start of the 19th century, and including paintings, drawings, and photographs from the following decades, it comes full circle in the 1920s with American photographer Alfred Stieglitz’s Equivalents, a series of cloud studies that reconciles poetic feeling and naturalistic depiction. The exhibition is made possible by The Robert Mapplethorpe Foundation, Inc.\n  →  Cloud studies across painting, drawing and photography.\n\nRAW: Multidisciplinary artist David Hartt (Canadian, born 1967) transforms John Vanderlyn's immersive historical painting, Panoramic View of the Palace and Gardens of Versailles (1818–19), into a dynamic contemporary installation, offering viewers the opportunity to explore questions of place and perspective. Vanderlyn’s highly detailed rendering of Versailles—among the largest surviving panoramas in the United States—is activated by Hartt’s architectural intervention, bringing past and present into conversation. For this site-specific commission—consisting of two Direct View LED screens and echoing imagery from the panorama itself—Hartt draws on direct documentation of Versailles, the cinematic language of French New Wave Cinema, and photographs of the palace grounds by Eugene Atget to reshape the experience of The Met’s circular gallery space housing the work. Filmed at locations from Versailles to the Boulevard Périphérique and throughout the center of Paris, Peripheries explores the constant reinvention of the French capital. Hartt’s installation reconfigures movement and angles of vision, augmented through an original score by composer and musician Jeff Parker. Visitors are visually lured away from established centers within the city toward the margins—or the “peripheries”—where alternative perspectives and histories are often relegated. By engaging directly with Vanderlyn's panorama, Hartt has created a space to reconsider not only the historical painting itself but also examine ideas of representation and cultural memory within a living environment. The exhibition is made possible by Jan and Warren Adelson in honor of Eugénie Prendergast, and The Modern Circle.\n  →  Architecture, migration and the edges of cities.\n\nRAW: The Parade is an epic cycle of 63 charcoal, pencil, and ink drawings conceived by Si Lewen (1918–2016) in the aftermath of World War II. The work unfolds a visual narrative on war, memory, and the human condition that is informed by the artist's extraordinary life. Born in Poland to Jewish parents and raised in Germany, Lewen fled Nazi persecution with his family in 1933 before immigrating to the United States. While serving in the U.S. Army as one of the Ritchie Boys, a specialized unit of German-speaking soldiers, Lewen arrived at the Buchenwald concentration camp shortly after its liberation in 1945. The Parade is rooted in the artist’s experience of these events as well as his coming of age during the tumultuous years when, as he reflected later, the parades after World War I gave way to the death marches of World War II. Experienced together as a sequence, the drawings carry viewers from military pageantry to conflict, devastation, and mourning through the cumulative force of their imagery. The power of The Parade lies not only in its historical origins but in its ability to speak across generations with urgency, asking viewers to confront the persistent cycles of violence that continue to shape our world. The exhibition's title, There Are No Words, is inspired by Lewen's own description of the format of The Parade as a wordless novel in which he explained: \"there are no words . . . just the picture itself is the narrative.\" At the same time, the title reflects his conviction that the horrors of war ultimately defy language and description.\n  →  Wordless picture sequence on war.\n\nRAW: Lee Krasner (1908–1984) and Jackson Pollock (1912–1956) met as emerging artists in New York in the winter of 1941. They married in 1945 and moved to Springs, Long Island, where they remained entwined personally, artistically, and professionally until Pollock’s untimely death. While Pollock’s reputation historically eclipsed Krasner’s, today, both artists’ practices are rightly recognized as central to the innovations of art from the mid-20th century onwards. This exhibition continues and amplifies this reevaluation, on their own terms and in dynamic relation to each other. Drawing its subtitle, Past Continuous, from a 1976 painting by Krasner, the exhibition traces parallel lives and practices—forged first by lived experience, then shadowed by memory. Krasner, born in Brooklyn to Jewish immigrant parents from what is now Ukraine, and Pollock, raised in Los Angeles and the American West, brought specific geographies and inheritances into a shared artistic context. Their early paths traced distinct strands of American modernism that would ultimately converge in the rupture known as Abstract Expressionism, a movement that valued the translation of inner feelings into dramatic visual action. In the wake of World War II, artists asked why art mattered and what it could be. For Pollock, his breakthrough was the “drip” technique, a radical mode of painting that flourished in a condensed but prolific period. Krasner’s varied practice was typified by ceaseless explorations of abstraction, often cued by her abiding interest in the possibilities of nature and color. Krasner and Pollock: Past Continuous is the first major New York presentation devoted to either artist in more than 20 years. Featuring over 120 works, it is the first exhibition to look at the full arc of their careers together. The exhibition is made possible by Kenneth C. Griffin and Griffin Catalyst, Marina Kellen French, and the Barrie A. and Deedee Wigmore Foundation.\n  →  Lee Krasner and Jackson Pollock, exchange and divergence.\n\nRAW: Can fashion photography be dangerous? Lillian Bassman was told as much when, in 1950, she started making photographs so abstract that you could barely see the clothes. Depicting midcentury style for the pages of magazines, she distilled gowns and girdles to their essential silhouettes; in her photographs, chance gestures and elegant lines convey the sensations of garments, as their details dissolve into atmospheric blur. What Bassman did not show she evoked in her expressive prints—products of darkroom distortion, achieved with tissues, brushes, and bleach. In an earlier era, such an approach might have precluded commercial success. Bassman’s timing, though, could not have been better; in 1941, at age 24, she took a design job at Harper’s Bazaar, where a group of artists and editors were then reimagining how the magazine should look. With them, she helped introduce an avant-garde sensibility to the American newsstand, advancing new possibilities for photography in print. In works from a remarkable gift to The Met, Lillian Bassman: Bazaar and Beyond highlights the influence and audacity of her magazine career. The exhibition flips between the New School in Manhattan and the “New Look” in Paris, charting Bassman’s course from design apprentice to art director and accomplished photographer. Its rare vintage prints, collages, and maquettes lay out an unlikely history of modernism, refashioned for the pages of the popular press. The exhibition is made possible by The Robert Mapplethorpe Foundation, Inc.\n  →  Fashion photographer for Harper's Bazaar.\n\nRAW: Dive into the artistic process of one of history’s most beloved and influential artists. A true titan of the Italian Renaissance, Raffaello di Giovanni Santi (1483–1520)—better known as Raphael—matched ambition with lyricism to create works with both intellectual heft and emotional depth, a necessary skill in the complex political landscape of Renaissance courts. In his short life of only 37 years, he achieved such profound success as a painter, designer, and architect that he was regarded as the pinnacle of artistic perfection for centuries after his death. Raphael: Sublime Poetry is the first comprehensive exhibition on Raphael in the United States, bringing together more than 170 of the artist’s greatest masterpieces and rarely seen treasures to illuminate the brilliance of Raphael’s extraordinary creativity. The son of a painter and poet, Raphael engaged with the foremost writers and thinkers of his age in Rome, displaying a poetic sensibility that captivated his peers and generations that followed. Follow the full breadth of his life and career, from his origins in Urbino to his rise in Florence, where he began to emerge as a peer of Leonardo da Vinci and Michelangelo, to his final, prolific decade at the papal court in Rome. To underscore the range of his genius, this presentation brings together important drawings, paintings, and tapestries from public and private collections across Europe and the United States, many of which have never been shown together. With particular attention to Raphael’s portrayal of women—from his use of nude female models for the first time in Western art to his tender depictions of the Madonna and Child—and recent scientific discoveries made using state-of-the-art technology, this exhibition offers a rare opportunity to experience the genius of an artist who helped shape the course of art history. Wolfe, Gilbert and Ildiko Butler, Debra and Leon Black, Mark Gorenberg and Cathrin Stickney, the Robert Lehman Foundation, Dinah Seiver\n  →  First comprehensive US presentation of Raphael.\n\nRAW: Born in Chippewa City, a remote Native American village on the shore of Lake Superior in northern Minnesota, George Morrison (Wah-wah-ta-ga-nah-gah-boo and Gwe-ki-ge-nah-gah-boo, Grand Portage Chippewa, 1919–2000) overcame innumerable challenges—poverty, a life-threatening childhood illness, social isolation, racial and cultural barriers—to become a leader of the Abstract Expressionist movement, which he collaboratively defined both publicly and behind the scenes. Morrison’s influence as an abstract expressionist painter began in 1943 when he traveled from rural Minnesota to New York City to study at the Art Students League on a scholarship. Immersing himself in the city’s vibrant cultural scenes, he studied painting and drawing, contributed to numerous exhibitions and publications, and openly challenged the mainstream art establishment of his generation. In New York, Morrison formed meaningful connections with artists including Willem de Kooning, Franz Kline, Lois Dodd, and Louise Nevelson, among others. His deep appreciation for urban life—specifically, industrial landscapes, jazz, and literature—permanently shaped his artistic practice and imagery. This exhibition explores how Morrison’s aesthetic inspiration and future trajectory drew from his love of New York, which he called a “Magical City.” Featuring 25 of his most important paintings and drawings from this early period, the exhibition culminates in his Horizon series. It also features rare archival materials that place Morrison at the heart of the Abstract Expressionist movement in 1940s and 1950s New York.\n  →  Ojibwe painter's abstract New York work.\n\nRAW: The hand-held fan was an unexpected muse for some of the most innovative artists in 19th-century Europe. Fans became hugely popular across many levels of society during this period, serving as functional and fashionable objects of adornment and communication. Well-known French Impressionists such as Edgar Degas and Camille Pissarro not only featured this feminine accessory in their work but also adopted it as an experimental format for their art. Fanmania investigates why avant-garde artists incorporated fans into their work and sheds light on themes of gender, courtship, consumerism, and appropriation. Artists were attracted to the semicircular form for myriad reasons, including fascination with fans from Asia and Spain, commercial ambition, and their interest in formal and technical innovation. Displaying more than 75 artworks from across The Met collection, this multimedia exhibition features painted and printed fans from Europe and Asia as well as artworks that depict women wielding fans to explore the phenomenon of “fanmania.”\n  →  Folding fans as fashion and display.\n\nRAW: Emily Sargent’s watercolors—recently rediscovered—capture the world with a clarity and expressiveness that were all her own. This exhibition brings her luminous work into focus, situating it within the creative, complex world of the Sargent family. This unique presentation features watercolors by Emily Sargent (1857–1936), her older brother, renowned portraitist John Singer Sargent (1856–1925), and their mother, Mary Newbold Sargent (1826–1906). As the artistic family traveled seasonally through Europe, Mary encouraged her children’s creative aspirations. The siblings had a close relationship and often sketched and painted side by side. As John Singer Sargent’s bold portraits increasingly garnered critical attention, his younger sister Emily supported his career while building a body of work of her own that remained largely unseen. Drawn entirely from The Met collection, Emily Sargent: Portrait of a Family takes a close look at their art and explores how paths diverged for daughter and son, revealing the challenges women artists faced in the late 19th century. Intended as a complement to The Met’s Sargent and Paris, this exhibition celebrates the recent gift—from the artists’ heirs—of 26 Emily Sargent watercolors, which will be making their debut. This generous gift continues a long legacy of family giving that formed the foundation of the Museum’s extensive Sargent holdings. Emily Sargent: Portrait of a Family is made possible by the William P. Rayner Fund.\n  →  Watercolours by Sargent's sister.\n\nRAW: Before the Brooklyn Bridge became an iconic symbol of New York City, it was a bold idea sketched on paper. With 11,000 drawings stored in the city’s Municipal Archives, its construction is one of the most thoroughly documented engineering projects of the 19th century. Met experts examined a selection of these extraordinary studies through The Met’s Scientific Research Partnerships program—a grant-funded initiative that provides free scientific support to art institutions nationwide. The Brooklyn Bridge Up Close presents seven of these impressive drawings for the first time in forty years, spotlighting the multiyear collaboration between The Met and the Municipal Archives as well as the Museum’s ongoing commitment to sharing resources with New York City institutions. Designed by German engineer John A. Roebling (1806–1869), a pioneer in steel-wire rope technology used for suspension bridges, the Brooklyn Bridge was completed in 1883 by his son, Washington A. Roebling (1837–1926), with help from skilled assistants. After Washington became ill, his wife, Emily Warren Roebling (1843–1903), took over supervision of the project and played a crucial role in its success. The Brooklyn Bridge Up Close offers fresh insights into the physical properties of these monumental drawings, informing future conservation treatments. It also highlights science’s vital role in uncovering new narratives and providing unprecedented access to artists’ creative processes. This special installation is made possible by the Mellon Foundation.\n  →  Bridge construction in drawings and prints.\n\nRAW: American artist Man Ray (1890–1976) was a visionary known for his radical experiments that pushed the limits of photography, painting, sculpture, and film. In the winter of 1921, he pioneered the rayograph, a new twist on a technique used to make photographs without a camera. By placing objects on or near a sheet of light-sensitive paper, which he exposed to light and developed, Man Ray turned recognizable subjects into wonderfully mysterious compositions. Introduced in the period between Dada and Surrealism, the rayographs’ transformative, magical qualities led the poet Tristan Tzara to describe them as capturing the moments “when objects dream.” The exhibition will be the first to situate this signature accomplishment in relation to Man Ray’s larger body of work of the 1910s and 1920s. Drawing from the collections of The Met and more than 50 U.S. and international lenders, the exhibition will feature approximately 60 rayographs and 100 paintings, objects, prints, drawings, films, and photographs—including some of the artist’s most iconic works—to highlight the central role of the rayograph in Man Ray’s boundary-breaking practice. “Before my eyes an image began to form, not quite a simple silhouette of the objects as in a straight photograph, but distorted and refracted … In the morning I examined the results, pinning a couple of the Rayographs—as I decided to call them—on the wall. They looked startlingly new and mysterious.” — Man Ray The exhibition is made possible by the Barrie A. and Deedee Wigmore Foundation. Goldsmith Foundation, The Daniel and Estrellita Brodsky Foundation, The International Council of The Metropolitan Museum of Art, Andrea Krantz and Harvey Sawikin, and Schiaparelli.\n  →  Photographs, rayographs across Dada and Surrealism.\n\nRAW: The traditional East Asian lunar calendar consists of a repeating twelve-year cycle, with each year corresponding to one of the twelve animals in the Chinese zodiac. The association of these creatures with the Chinese calendar began in the third century BCE and became firmly established by the first century CE. The twelve animals are, in sequence: rat, ox, tiger, rabbit, dragon, snake, horse, ram, monkey, rooster, dog, and pig. Each is believed to embody certain traits that are manifested in the personalities of people born in that year. January 29, 2025, marks the beginning of the Year of the Snake, a creature characterized as alert, calm, and smart. Celebrating the Year of the Snake presents a remarkable selection of works drawn from the Museum’s collection illustrating the significant role that the snake plays in Chinese culture, including a 3,000-year-old bronze ritual vessel with a spout formed by joined snakes’ heads, a 13th-century pottery figure of a mischievously smiling snake, and an 18th-century exquisitely painted porcelain cup portraying a scene from the “Legend of the White Snake,” a popular folktale of love and romance between humans and fantastic creatures.\n  →  Asian works featuring the snake.\n\nRAW: Casa Susanna brings together photographs and publications created by and for a community of cross-dressers who met regularly in New York City and the Catskill Mountains throughout the 1960s. Two modest resorts run by Susanna Valenti and her wife, Marie Tornell, provided safe spaces for guests to freely cross-dress en femme during an era of strictly defined gender roles. They used the camera to create and affirm their femme identities, exchanging photographs at gatherings or sharing them by mail. These snapshots—some candid, others playfully performative—were rediscovered at a Manhattan flea market in 2004 and have come to be known as the Casa Susanna photographs. The exhibition also features issues of Transvestia, an underground magazine that published the photographs along with fiction, poetry, makeup and clothing advice, and autobiographical essays by members of the community. During this period, most cross-dressers lived in isolation and shame. The exhibition presents new research into the double lives cross-dressers led as married men with established careers. The photographs also bring to light the type of woman they aimed to embody—such as the “girl next door,” the respectable housewife, the matron—a middle-class ideal of femininity that was both liberating and limiting. Casa Susanna offers insight into a significant pre-Stonewall cross-dressing scene, inviting visitors to understand this world and its connection to the lives of transgender people today. The exhibition is organized by the Art Gallery of Ontario and Les Rencontres d’Arles in collaboration with The Metropolitan Museum of Art. The exhibition is made possible by The Robert Mapplethorpe Foundation, Inc.\n  →  1950s–60s Catskills retreat photographs.\n\nRAW: In ancient Egypt, images of gods weren’t just images—they brought the gods to life. Egyptians believed that it was through their depictions in tombs, temples, and shrines that the deities could enter sacred spaces and become active participants in rituals, offering a vital connection between the human and divine worlds. Over Egypt’s long history, its belief system grew to include more than 1,500 gods with many overlapping forms and traits. Subtle visual cues like what a figure wore, how they posed, or the symbols they carried helped identify them and their roles. Divine Egypt brings together almost 250 works of art and objects, many of them on loan from institutions such as the Museum of Fine Arts, Boston, the Musée du Louvre, Paris, and the Ny Carlsberg Glyptotek, Copenhagen, to examine the imagery associated with the most important deities in ancient Egypt’s massive body of gods. Depictions of the stately falcon-headed Horus, the lion-headed Sakhmet, and the serene, shrouded Osiris reveal the striking ways the kings and people of ancient Egypt recognized and interacted with their gods. While the king had a daily direct relationship with the gods in the inner sanctuaries of great temples, people without such access found ways to connect with their gods through rituals, offerings, and objects of private devotion. This immersive look at how deities were depicted reveals the many roles they played in people’s lives, providing them with meaning in front of life’s uncertainties and the permanence of death. The exhibition is made possible by The John A. Moran Charitable Trust. Cullman, Alaina and Stirling Larkin, and Norby Anderson. The catalogue is made possible by the Kelekian Fund. Cotti.\n  →  Major Egyptian exhibition on twenty deities.\n\nRAW: Ganesha, the son of Shiva and Parvati, is a Brahmanical (Hindu) diety known to clear a path to the gods and remove obstacles in everyday life. He is loved by his devotees (bhakti) for his many traits, including his insatiable appetite for sweet cakes and his role as a dispenser of magic, surprise, and laughter. However, Ganesha is also the lord of ganas (nature deities) and can take on a fearsome aspect in this guise. The seventh- to twenty-first-century works in this exhibition trace his depiction across the Indian subcontinent, the Himalayas, and Southeast Asia. Featuring 24 works across sculptures, paintings, musical instruments, ritual implements, and photography, the exhibition emphasizes the vitality and exuberance of Ganesha as the bringer of new beginnings. The exhibition is made possible by the Florence and Herbert Irving Fund for Asian Art Exhibitions. During the exhibition, a selection of artworks will come off view and be replaced by new works: Rotation 1: November 19, 2022–June 11, 2023 Rotation 2: June 17, 2023–June 11, 2024 Rotation 3: June 13, 2024–January 4, 2026\n  →  Depictions of Ganesha across Asian art.\n\nRAW: Enter the spellbinding world of visionary Spanish painter Francisco de Zurbarán. Spend time with his paintings, celebrated for their vivid naturalism and deep emotional power. Move between soaring altarpieces and exquisite still lifes in the first major UK exhibition of this great artist from Baroque Seville. A peer of Murillo and Velázquez, Zurbarán stands out for his drama, mystery and vision. From the rind of a lemon to the timeless gaze of a saint, he finds an intensity in the ordinary. Strong light and deep shadow bring real faces, soft fabrics, fresh fruit and flowers to life. His paintings unite stillness, focus and faith. The exhibition brings together works from major galleries across Europe and the US that span Zurbarán’s career from his first religious commissions to paintings made for private devotion. Stand in front of monumental works that can still move and inspire us today. ‘Zurbarán’ is at the National Gallery, Sainsbury Wing between 2 May and 23 August 2026. Tickets are required. The exhibition is organised by the National Gallery, London, Musée du Louvre, Paris and the Art Institute of Chicago.\n  →  First UK exhibition of Zurbarán.\n\nRAW: See the reunion of two of Impressionism's most celebrated paintings In the summer of 1869, Monet and Renoir – then young, ambitious artists and close friends – set up their easels side by side at La Grenouillère, a fashionable riverside resort just outside Paris. Working 'en plein air’ (out-of-doors), the artists painted the same lively scene of fashionable Parisians at leisure – though their artworks reveal remarkably different approaches. For the first time in nearly twenty years, the National Gallery is reuniting two of these celebrated paintings created at La Grenouillère, side by side once more. Look closely at each brushstroke and compare the artists' individual Impressionist style and witness a close friendship that helped shape one of the most influential movements in Western art. The free display will remain on view until mid-September, before Renoir's painting is incorporated into the 'Renoir and Love' (3 October 2026 – 31 January 2027) exhibition at the National Gallery. The reunion of the two paintings has been made possible thanks to the generous loan of Renoir's ‘La Grenouillère’ from Nationalmuseum, Stockholm.\n  →  Two Impressionist paintings at the same motif.\n\nRAW: Discover the breathtaking landscapes of one of Austria’s greatest painters, Ferdinand Georg Waldmüller (1793–1865). Stroll through forests, scale rugged peaks and marvel at majestic skies across Austria and Sicily. Take in the great trees of Vienna’s Prater Park, the magnificent lakes and mountains of the Salzkammergut region and the tranquil hills and ruins of Sicily. Pause, reflect and wonder at pictures alive with intense colour and light. See why Waldmüller’s work can be compared to the Pre-Raphaelites. Admire the precise brushstrokes which shape each leaf, twig and flower. Explore how he found beauty in nature’s imperfections, through his images of aged trunks and bare branches. Find serenity in the heart of London at this first-ever exhibition dedicated to Waldmüller's landscapes.\n  →  First UK exhibition of Waldmüller.\n\nRAW: Celebrate children's creativity in this exhibition of artworks by UK primary schools As part of our annual Take One Picture programme, children from across the UK have made artworks inspired by ‘A Regatta on the Grand Canal’ by Canaletto. The painting shows a colourful boat race taking place in Venice. Crowds of people cheer on the gondolas as they race towards the finish line. Children have made a wide range of imaginative projects, all coming from their own questions and ideas about the painting. Who is going to win the race? What’s under the water? Why do the boats look like dragons? This year’s exhibition features artworks from 35 primary schools and is on display in the Roden Centre for Creative Learning.\n  →  Children's artworks inspired by Canaletto.\n\nRAW: Fall in love with Renoir and his Impressionist paintings at the National Gallery. Discover Renoir’s gift for showing love, friendship, and everyday emotion in this Impressionist exhibition. See couples waltzing in the summer air and lovers stealing a glance, families sharing a quiet moment and friends raising a glass, all through the eyes of an artist unmatched in capturing the complexities of how people connect. Experience Renoir at his peak in the 1860s to 1880s, experimenting with style and theme to become an innovator of Impressionism. Walk with him through Montmartre in his iconic painting 'Bal au Moulin de la Galette' (1876) from the Musée d’Orsay, Paris, on display in the UK for the first time. Explore the sun-dappled gardens and swirling dance halls of Paris through 40 paintings, brought together from collections across the world. Linked through friendship and love, enjoy the tenderness and joy of some of Renoir’s most modern, uplifting and admired paintings.\n  →  Renoir gathered around the theme of love.\n\nRAW: For the first time in history, see all of Jan van Eyck’s portraits together. Only once, only at the National Gallery. Portraiture as we know it begins with van Eyck. His vision and skill launched painting into a new era of unrivalled realism. Watchful eyes, a hint of stubble, wrinkles, flushed cheeks. Van Eyck captured his subjects in all their intimate details. Though these people sat for their portraits 600 years ago, they feel alive today. ‘Van Eyck: The Portraits’ brings together from across Europe all nine of the artist’s known painted portraits, making up half of his surviving works worldwide. Breathing life into van Eyck’s world, the exhibition introduces the men and women he spent his life around. They are not kings, queens and aristocrats; they are successful craftsmen, merchants and the artist’s relatives. This is a story of people. This is the moment when access to art widened. The exhibition marks the first and only time these works can be brought together. And this incredible display can only happen here, at the Gallery. Join us in autumn 2026 for this once-in-a-lifetime exhibition.\n  →  All of Van Eyck's portraits together.\n\nRAW: Across Germany’s major cities, a new generation of artists emerged between 1900 and 1918 to change the rules of painting. They were the German Expressionists. Made up of two pioneering groups – Die Brücke (The Bridge) and Der Blaue Reiter (The Blue Rider) – these young artists painted raw emotions on canvas with a new intensity. Die Brücke was formed by a group of self-taught artists. Rebelling against conservative society, they lived and worked together in the bohemian corners of Dresden and other cities, before moving to Berlin, Germany’s rapidly modernising capital. For them, colour became a way to defy tradition and express themselves in new ways. Der Blaue Reiter came together in Munich around the painters Wassily Kandinsky and Gabriele Münter. The group divided their time between the bustling Munich streets and the lush landscapes around rural Murnau, 40 miles south of the city. There, the lakes and mountains fed their creative vision, full of bright colours and striking shapes.\n  →  Fifty German Expressionist works.\n\nRAW: See the works of the master of horse painting, George Stubbs Step into the world of George Stubbs, the visionary British painter. Marvel at his monumental portrait of a rearing racehorse, ‘Scrub’. In the 1750s, Stubbs spent 18 months in a remote barn in Horkstow, Lincolnshire. Hidden away, he devoted his time to studying and drawing the anatomy of horses. What resulted was the most thorough study on the subject for over a hundred years. Incredibly, Stubbs’s pictures of horses are still some of the most accurate ever painted, all while capturing their unique characters. In this exhibition, you’ll meet one of these horses, Scrub. Painted by Stubbs around 1762, we see Scrub rearing in a landscape backdrop — notably without a rider. In a nearby room is another monumental horse painting by Stubbs, this time of Scrub’s now famous contemporary, ‘Whistlejacket’. Painted around the same time, these are two of the first life-size portraits to depict horses without a human presence in British history. The paintings changed the spirit of equine art forever. ‘Stubbs: Portrait of a Horse’ will focus on the creation of ‘Scrub’, which will be joined by other paintings and drawings by the artist. Join us in spring 2026 to get a closer look at Stubbs’s groundbreaking work.\n  →  George Stubbs, master of horse painting.\n\nRAW: In an interplay of light and darkness, Joseph Wright of Derby conjures sublime pictures of discovery and learning. 'Wright of Derby: From the Shadows' is the first major exhibition dedicated to the British artist’s ‘candlelight’ paintings. We celebrate and look again at his most admired works. Illuminated faces gather around a variety of objects – from classical sculptures and scientific instruments to bones, bladders and animals. Through his unflinching scenes of people watching, Wright of Derby proposes moral questions about acts of looking. The strong light and deep shadows create drama, reminding us of great painters from earlier centuries like Caravaggio. Challenging the traditionally held view of Wright of Derby as a figurehead of the Enlightenment, this exhibition contributes to the ongoing re-evaluation of the artist, portraying him not merely as a ‘painter of light’. More than virtuoso scenes of dramatic light and shade, Wright of Derby used the night-time to explore deeper and more sombre themes, including death, melancholy, morality, scepticism and the sublime. With over twenty works, including other paintings, mezzotints, works on paper and objects the exhibition explores both Wright of Derby’s artistic practice and the historic context of scientific and artistic development in which they were made. Watch, along with the people he paints, as his scenes of spectacle and wonder unfold.\n  →  Joseph Wright of Derby's candlelight paintings.\n\nRAW: The sower, the woodcutter, a shepherd girl. These are the subjects that made French artist Jean-Francois Millet famous. Marking the 150th anniversary of his death, this is an opportunity to see some of Millet’s best-loved paintings and drawings. Born into a farming family in Normandy, Millet moved to the village of Barbizon in 1849 where he put the people who spent their life working on the land, often the poorest of the poor in 19th-century France, at the heart of his work. He knew these people and his realistic, unsentimental approach to painting them was completely new. See his iconic 'L’Angelus' (1859) from the Musée d’Orsay, Paris, a painting typical of the dignified way he captured the working people of his age. A husband and wife stand with their heads bowed. Lit by an almost ethereal, filtered light, they’ve stopped working in the fields to say the Angelus prayer. Admired and copied by Vincent van Gogh, he inspired Impressionists and Post-Impressionist artists including Edgas Degas and Camille Pissarro. His combination of subject and effects of light and tone saw his popularity soar at the end of the 19th and beginning of the 20th century. Experience the beauty and quiet power of Millet’s work – an artist who created some of the most realist yet timeless paintings of the 19th century.\n  →  The subjects that made Millet famous.\n\nRAW: See the painting 'The Courtyard of a House in Delft' by Pieter de Hooch through the eyes of a child. Take One Picture is the National Gallery's programme for primary schools. Each year, children make and exhibit artworks in response to one painting in our collection. This year’s painting, by 17th-century Dutch artist de Hooch, has inspired a wide range of projects, from wicker sculptures and cardboard houses to clay tiles and baked apple pies! Presented across three sites in and around the National Gallery, this year's exhibition can be enjoyed as artwork displays and as a digital augmented reality trail.\n  →  Children's artworks inspired by de Hooch.\n\nRAW: See the first UK exhibition of Mexico’s much-loved artist, José María Velasco. Velasco, working in Mexico in the 19th century, was a man of many interests. He was fascinated by advances in geology, the archaeology of his home country, the study of local flora, and the increasing presence of industrialisation. He painted the sweeping landscapes of the Valley of Mexico, the home of modern-day Mexico City, with exquisite detail. His impressive panoramic views of the valley reveal allusions to Mexico's historic past and its rapidly modernising present. Velasco was keenly aware of his country’s industrialisation, capturing expanding train lines and factories alongside botanically accurate studies of plants. His scientific eye inspired his art, and his love of geology is clear to see in his detailed depictions of rocks and volcanoes.\n  →  Mexico's landscape painter.\n\nRAW: Be blown away by Van Gogh’s most spectacular paintings in our once-in-a-century exhibition. Walk with a pair of lovers beneath a starry night. Look up at swirling clouds and cypress trees swaying in the wind. Stay a little while in Van Gogh’s favourite park, the ‘Poet’s Garden’, or under a shady tree in Saint-Rémy. We’re bringing together your most loved of Van Gogh’s paintings from across the globe, some of which are rarely seen in public. They will be paired together with his extraordinary drawings. Over just two years in the south of France, Van Gogh revolutionised his style in a symphony of poetic colour and texture. He was inspired by poets, writers and artists. We look at this time in Arles and Saint-Rémy as a decisive period in his career. His desire to tell stories produced a landscape of poetic imagination and romantic love on an ambitious scale. See up-close his ‘Starry Night over the Rhône’ (1888, Musée d’Orsay) and ‘The Yellow House’ (1888, Van Gogh Museum), as well as our own ‘Sunflowers’ (1888) and ‘Van Gogh's Chair’ (1889), among many others. Join us in celebrating our 200th birthday with Van Gogh’s ‘Poets and Lovers’.\n  →  Once-in-a-century Van Gogh exhibition.\n\nRAW: Immerse yourself in 200 years of extraordinary National Gallery stories. From a resident family of 14 and an intrepid travelling agent to ground-breaking scientists and a wartime pianist, NG Stories tells the history of the National Gallery through the people who made us what we are today. There’s a slate mine in Wales where paintings were safely stored during the Second World War. A guard dog who became a member of staff. And a Keeper’s family, with 14 children, who lived in the building and kept diaries. You’ll discover some of the untold personal stories of the Gallery and the special memories we have been privileged to help create for our visitors. From childhood adventures to life-changing first art encounters, our visitors have always been at the heart of what we do. Through magical soundscapes and immersive digital interactions, you'll experience the work of the many people here at the Gallery who help to care for the paintings and see how this work has changed over the years. This experience, both online and in the Gallery, uses digital technology to tell you the unexpected human stories which have shaped the past and present of our 200-year history.\n  →  Two hundred years of Gallery history.\n\nRAW: David Hockney, in his own words, has always been a looker. Throughout his career, Hockney has found inspiration in the work of other artists. He never tires of looking at paintings. For him, there’s magic in it every time, whether that’s enjoying a picture in a gallery or a much-loved poster at home. This very personal show brings together two Hockney paintings, one showing his mother and father and the other depicting his friend, curator Henry Geldzahler. They are displayed with the thread that ties them together, Piero della Francesca’s ‘The Baptism of Christ’. ‘My Parents’ and ‘Looking at Pictures on a Screen’ both include images of paintings from the National Gallery, a place Hockney knows and has loved throughout his long career. The artists whose portraits and landscapes line the walls are to him, his contemporaries. Their paintings inspire him today as much as any other influence on his work. The exhibition, part of our Bicentenary celebrations, is a chance to slow down, to take in what’s in front of us and enjoy life-enhancing art in the Gallery. Just like Hockney’s parents and friend Geldzahler, let’s take a longer look.\n  →  Hockney against Piero della Francesca.\n\nRAW: A cyclist cheekily sticking out her tongue, tough youths on Amsterdam's Nieuwendijk, young women in miniskirts. From The Netherlands to Cuba and Japan, Ed van der Elsken chased the same unfiltered energy. Different streets, a different time - and yet you recognise it. From his first steps as a photojournalist to the design of his final photo book With handwritten notes, contact prints, experiments from the darkroom Who was the man behind the camera? A journey through his work and life\n  →  Unfiltered street energy across decades.\n\nRAW: 150 drawings by the illustrator who gave post-war Netherlands a visual language all of its own Jip and Janneke, Pim and Pom, Pluk van de Petteflet. This summer the Rijksmuseum brings together some 150 original drawings by illustrator Fiep Westendorp. From early sketches to the illustrations that have stayed with generations of children.\n  →  150 original drawings by the illustrator.\n\nRAW: This summer, the Rijksmuseum Gardens are home to the work of Carel Visser, the most influential Dutch sculptor of the twentieth century. Carel Visser (1928–2015) had little use for traditional sculpting materials like marble, stone or wood With a cutting torch and welding equipment, he shaped sculptures from steel plates and beams Much of his work stands in public spaces: on squares, in parks and city centres across the Netherlands\n  →  Most influential Dutch sculptor of the twentieth century.\n\nRAW: In this intimate fashion presentation, 24 worn, altered and reused garments take centre stage. Signs of wear, repair and craftsmanship tell their story: from 17th-century embroidered mules to a dress worn for generations by the Six family.\n  →  Dress and textiles: garments from 1640 to 1930.\n\nRAW: One hundred years ago, Willem de Kooning left the Netherlands for a new life in New York, where he became one of the most influential artists of the 20th century. This autumn, he returns, with a major retrospective of his drawings, complemented by a selection of celebrated paintings and sculptures. Alongside the exhibition, two of his most iconic paintings will be displayed in the Gallery of Honour.\n  →  120 works tracing De Kooning's process.\n\nRAW: Kadir van Lohuizen photographs the energy transition on and around the North Sea From offshore wind farms in the open sea to heavily secured data centers, the energy transition is taking place on a scale that is almost impossible to comprehend, largely beyond our view. Photographer and filmmaker Kadir van Lohuizen shows how the North Sea and the surrounding countries are changing at a breakneck speed due to the rising demand for energy.\n  →  Annual commission to a Dutch photographer.\n\nRAW: With works by Caravaggio, Bernini, Rodin, Bourgeois, Brancusi and more Passion, desire, lust, jealousy, cunning and deceit. The Rijksmuseum takes you on a journey into one of the greatest and most important sources of inspiration for artists: The Metamorphoses by the poet Ovid. The exhibition Metamorphoses is made possible by The Bennink Foundation/Rijksmuseum Fonds, Blockbusterfonds, Rijksmuseum International Circle, Rijksmuseum Patrons and the Ministry of Education, Culture and Science.\n  →  Ovid: Bernini, Titian to Rodin, Magritte, Bourgeois.\n\nRAW: At a time when AI is becoming increasingly sophisticated, you may ask yourself: when is a photograph real or fake? Yet images have been manipulated, often with surprising ease, since the very beginnings of photography. In FAKE! you will explore 50 historical images from our collection that reveal creative and deceptive visual illusions.\n  →  Early photocollages and photomontages.\n\nRAW: The Rijksmuseum presents two versions of Steve McQueen’s 34-hour video artwork, Occupied City.\n  →  Amsterdam under occupation, Steve McQueen.\n\nRAW: What was life really like in the 17th century? That’s the museum’s most-asked question. Now, the time has come to find out. At Home in the 17th Century offers an up-close experience of daily life 400 years ago. Immerse yourself in a full day of the 17th century as you walk among the nine diorama-style displays that make up this exhibition — packed with personal stories and unique objects.\n  →  Domestic life with Rembrandt, Hals, Vermeer.\n\nRAW: Discover how colonial and contemporary perspectives converge in photographs from the Indian subcontinent. Past meets present in the Crossings exhibition.\n  →  Photography from the Indian subcontinent.\n\nRAW: Internationally acclaimed artist Fiona Tan is given carte blanche at the Rijksmuseum. Step into the world of Monomania.\n  →  The artist's view on the collection.\n\nRAW: From Shiva and the Buddha to wine casks and weapons. Everything about bronze triggers your senses. For centuries, this material has played a central role in the traditions of Asia. Now you too can experience the beauty of bronze art at last.\n  →  Four thousand years of Asian bronze.\n\nRAW: Across the Netherlands, major music festivals draw vast, exuberant crowds. In this series, Eddo Hartmann photographs the individual festivalgoer, both one with the throng and lost against the backdrop of the Dutch events industry.\n  →  Dutch festivals photographed.\n\nRAW: “I made sculpture because what interested me in painting was the clarification of my ideas. I changed medium and worked in clay as a respite from painting when I had done absolutely all that I could for the moment. Which is to say that it was always for the purpose of organization. It was done to give order to my feelings, to seek a method that completely suited me. When I found it in sculpture, it helped me in painting.” Acquavella Galleries is pleased to present Matisse: The Pursuit of Harmony, an exhibition featuring fifty paintings, works on paper, and sculpture by Henri Matisse on loan from museums, foundations, and private collections. On view from April 9 through May 22, 2026, the exhibition traces Matisse’s investigation of form in two and three dimensions, from paintings and sculptures made at the start of the 20th century through the next five decades of his career. Although Acquavella has dealt in exceptional works by Matisse for over sixty years, this marks the gallery’s first exhibition devoted to the French artist since 1973. Henri Matisse (1869–1954) is widely regarded as the unparalleled modernist master of color, having revolutionized art with his luminous palette and lyrical color harmonies, but his experimentation with form was equally central to his artistic pursuits. In each chapter of his career, Matisse worked to refine and essentialize his approach to form and the figure. In his own words: “A work of art must be harmonious in its entirety: any superfluous detail would replace some other essential detail in the mind of the spectator.” Simplified, rhythmic forms, often inspired by the graceful, flowing lines of the arabesque, were integral to Matisse’s lifelong pursuit of harmony and balance in his art. The presentation begins with two early sculptures, The Serf (1900–04) and Madeleine I (1901), and his closely related painting Male Model (1900) and drawing Study for Madeleine (c. 1901). Of the more than eighty sculptures Matisse created, more\n  →  New York. Matisse's investigation of form.\n\nRAW: The exhibition brings together an expansive dialogue of artists, from Impressionist and modern masters to leading contemporary figures including Jules de Balincourt, Fernando Botero, Will Cotton, Giorgio de Chirico, Edgar Degas, Raoul Dufy, Derek Fordjour, Lucian Freud, Marino Marini, Tomokazu Matsuyama, Joel Mesler, Sarah Miska, Pablo Picasso, Roy Lichtenstein, Robert Longo, Tom Otterness, Susan Rothenberg, Laurie Simmons, Hank Willis Thomas, and Summer Wheat. Acquavella Galleries is pleased to present Soft Reins, a group exhibition exploring the enduring significance of the horse as a powerful symbol and artistic muse, highlighting how the animal has inspired art, mythology, and storytelling throughout art history. Guest curated by the artist Tomokazu Matsuyama, Soft Reins will be on view at Acquavella’s Palm Beach gallery from February 6 through March 22, 2026. An opening reception and panel discussion will also be held at the gallery on the evening of February 6th. The title Soft Reins refers to a dynamic between a horse and its rider: when drawing gently on the reins, the horse responds naturally and without resistance. This intuitive ability and connection between horse and rider mirrors the dynamic between the artist and muse, presenting the horse as an enigmatic source of inspiration across cultures and histories. By presenting a diverse array of artists and media, Soft Reins underscores the horse's lasting impact on the artistic imagination. It highlights its capacity to convey profound messages across distinct cultures and eras, making it a dynamic subject for ever-changing times. The exhibition brings together an expansive dialogue of artists, from Impressionist and modern masters to leading contemporary figures including Jules de Balincourt, Fernando Botero, Will Cotton, Giorgio de Chirico, Edgar Degas, Raoul Dufy, Derek Fordjour, Lucian Freud, Marino Marini, Tomokazu Matsuyama, Joel Mesler, Sarah Miska, Pablo Picasso, Roy Lichtenstein, Robert Longo, Tom\n  →  Palm Beach. Horse and equestrian.\n\nRAW: “I think good paintings are moving images, because they’re not static. Great paintings move.” To read Sarah Messerschmidt's catalogue essay, please click here. Acquavella Galleries is pleased to present All the Way, Nicole Wittenberg’s second solo exhibition with the gallery and her first at Acquavella’s New York location. The exhibition will be on view from October 16 through December 5, 2025. A reception for the artist will be held the evening of Wednesday, October 29, from 5:00 to 7:00 pm. Wittenberg’s return to Acquavella this fall follows the artist’s three solo museum exhibitions over this summer: Maison La Roche, Fondation Le Corbusier, Paris; the Ogunquit Museum of American Art, Ogunquit, Maine; and the Center for Maine Contemporary Art, Rockland, Maine. Several works from Wittenberg’s museum exhibitions in Rockland and Ogunquit will appear in All the Way. All the Way explores painting’s ability to capture the sensation of a singular moment extended over time. Nicole Wittenberg's painting practice takes scenes, elements, and encounters with the natural world as its subject matter. Her landscapes and twisting florals explore the medium’s ability to capture temporal moments as impressions that retain the energy of the experience.\n  →  New York. First solo.\n\nRAW: \"Everything is connected, and everything is one. Painting, for me, is a way of knowing who I am. Tracing that history back, it became clear to me that I, too, am made of stardust; and that realization felt profoundly natural. The primeval landscapes I have encountered in my life, too, if traced back far enough, were once stardust.\" Acquavella Galleries is pleased to present Stardust, a solo exhibition of fifteen paintings by the Japanese artist Yuka Kashihara in its Palm Beach gallery, on view from October 15 through December 8, 2025. This suite of acrylic and oil paintings on canvas marks a continuation of the artist’s interest in imagining the otherworldly, while looking even farther to the cosmos. Her work is often sparked by instigating moments and views observed while traveling or walking, which she then blends with conjured vistas. In her new paintings, Kashihara explores our connection with the ancient and cosmic, combining the two ideas by exploring the origin of all organic matter, beginning deep in space. Kashihara cites Marcus Chown’s book, The Magic Furnace, as an inspiration for her new work. He states: “Every atom in our bodies has an extraordinary history. Our blood, our food, our books, our clothes–everything contains atoms forged in blistering furnaces deep inside stars, which were blown into space by those stars’ cataclysmic explosions and deaths…The birth of every atom was marked by cosmic events on an enormous scale, against a backdrop of unimaginable heat and cold, brightness and darkness, space and time.” The artist’s newest body of work draws on this idea of celestial kinship.\n  →  Palm Beach. Recent paintings.\n\nRAW: \"Painting is an urge that swallows you whole. You don't know exactly where you're going. You lose yourself completely and you end up doing something you had forgotten, or something you wanted to do without knowing how you got there. A miracle that repeats itself differently each time. It's a primitive thing, a vital thing. I felt it right away when I was painting beside my mother at twelve years old.\" Acquavella Galleries is pleased to present Miquel Barceló, the renowned Spanish artist’s fourth solo exhibition with the gallery. The exhibition presents over two dozen new paintings and a selection of recent ceramic works, featuring the artist’s signature use of layered materiality, vivid color, and richly textured surfaces. The exhibition is on view April 24 to May 30, 2025 at Acquavella’s New York location. Over the past four and a half decades, the Spanish artist Miquel Barceló (b. 1957) has explored a diverse range of media, including painting, works on paper, ceramic, bronze sculpture, large-scale installation, and performance. In addition to his deep-rooted connection to Spain and his native Mallorca, Barceló draws inspiration from his global travels, continuously experimenting with new materials and techniques influenced by ancient and contemporary cultural traditions. Throughout his practice, the artist’s fascination with the natural world has been central, resulting in textured canvases filled with earthly materiality, tactile surfaces, and compositions inspired by the effects of light and ever-changing colors of the sea. In his latest series of paintings, Barceló deepens his engagement with organic subject matter, drawing inspiration from the sea surrounding Mallorca, where he lives and works in addition to Paris. In densely layered surfaces, Barceló’s new “still life” paintings feature scenes filled with tropical fish, crabs, shells, crustaceans, and marine vegetation that emerge from layers of muted chromatic grays in brilliant hues of red and blue. Traces\n  →  New York. Recent work.\n\nRAW: \"Picasso: the word is synonymous with art. For years, I’ve studied so many systems. McDonald’s, architecture of Le Corbusier and the Bauhaus, military-industrial systems. For me, it was a way of trying to understand Picasso the way I would understand a battleship or a skyscraper. To understand how something is made. So, working with Picassos and understanding them is a way of taking them apart.\" New York, NY (October 7, 2024) – Acquavella Galleries is pleased to present our fifth solo exhibition with Tom Sachs. Titled Bronze, the exhibition features new and recent bronze sculptures by the artist and will be on view at our New York gallery from November 7—December 13, 2024. In this exhibition, Sachs continues his formal investigation and exploration of the modernist canon. Guided by the iconoclastic spirit and wit of Marcel Duchamp’s iconic “readymades,” Sachs employs his signature bricolage technique to reimagine sculptures by Pablo Picasso and Constantin Brâncuși. Drawing on an interplay between technical production and quotidian materials, these sculptures question traditional conceptions of what constitutes a work of art. Previous bodies of work have also engaged the annals of modernism, including Sachs’s take on Piet Mondrian’s abstractions in the 1990s, recreated out of duct tape and plywood; foamcore interpretations of Le Corbusier's housing complexes in the aughts; and, more recently, the reimagining of Picasso’s paintings, particularly from the so-called “war years” period between 1937 and 1945. Bronze features twelve sculptures, each constructed from a bricolage of found, everyday objects, which have been cast in bronze and painted with enamel. Drawing from Picasso’s sculpted oeuvre, Sachs’s new works are in dialogue with sculptures the Spanish artist created from the 1930s through the early 1950s, many of which were also assemblage sculptures constructed out of found materials.\n  →  New York. Bricolage in bronze.\n\nRAW: “It is a personal challenge to bring drawing to the extreme and see how far my eyes and fingers can go.” New York, NY­­–July 24th, 2024– Acquavella Galleries is pleased to present Drawing on Canvas, an exhibition of new and recent works by the artist Jacob El Hanani. In his fifth solo exhibition with the gallery, El Hanani displays a masterful dedication to the craft that he has honed over the past 50 years. Constructing abstract pen and ink drawings that involve the artist applying thousands of marks by hand, El Hanani continues his trademark practice in Drawing on Canvas while incorporating his recent shift from working on paper to working on gessoed canvas on a much larger scale. The subtle, amorphous surfaces of these canvases upon closer inspection reveal dense webs of lines and patterns, built from repeated, rudimentary marks—often simple lines or circles. As the elemental forms grow into increasingly complex patterns, the entire canvas transforms into something much more than a summation of its parts. Day by day, El Hanani slowly creates these drawings over the course of months, his ceaseless labor equally as impressive as the resulting artworks. El Hanani’s work is informed by the meditative rigor found in the Jewish practices and traditions in which he was raised. Most clearly, the artist is in dialogue with micrography, an ancient art of calligrams that once decorated Hebrew Bibles and religious manuscripts. Like these historic drawings, each small mark on El Hanani’s canvases is a gesture in storytelling and world-building.\n  →  New York. Microscopically fine line drawing.\n";
+const SUMMARY_EXAMPLES="RAW: From clapping hands and tapping feet to beatboxing and whistling, the human body is a musical instrument. Musical instruments, in turn, often draw their form and decoration from our bodies. Around the world and across time, instruments emerge as powerful vehicles that represent our voices, actions, and identity not only in music but throughout the visual arts, literature, religion, pop culture, and mythology. Musical Bodies is the first major exhibition to explore the relationship between musical instruments and the body by bringing together some 130 instruments, paintings, sculptures, drawings, and more to illuminate how we express who we are, what we value, and what we believe. With works from The Met collection and institutions and collectors around the world, the exhibition explores 4,000 years of art and music history, from ancient Egyptian rattles and musical masterpieces by Titian and Degas to instrument-inspired apparel and one of Prince’s most notable guitars. Musical Bodies will resonate with visitors of all ages, whether you are a musician, a devoted listener, or simply curious about human expression. The exhibition is made possible by Barbara Tober, the Diane W. and James E. Burke Fund, the William Randolph Hearst Foundation, and the Gail and Parker Gilbert Fund. The catalogue is made possible by the Mary C. and James W. Fosburgh Publications Fund.\n  →  Instruments as sculptural and bodily objects from the Met's collection.\n\nRAW: The Costume Institute’s spring 2026 exhibition explores depictions of the dressed body across The Met’s vast collection, pairing garments with artworks to reveal the inherent relationship between clothing and the body. Focusing primarily on Western art from prehistory to the present, Costume Art presents connections between garments from The Costume Institute and objects from the Museum’s other collecting areas. Pairings between fashions and artworks will present a spectrum of connections and experiences: from the formal to the conceptual, the aesthetic to the political, the individual to the universal, the illustrative to the symbolic, and the playful to the profound. These pairings are organized into a series of thematic body types that reflect their pervasiveness and endurance through time and cultures. Costume Art is the inaugural exhibition in the new, nearly 12,000-square-foot galleries adjacent to the Great Hall. This space will display The Costume Institute’s annual spring show and, at times, shows from the Museum’s other curatorial departments, including those that explore the intersection of fashion and art. To access a large-print version of the exhibition text, click here\n  →  Costume Institute spring show. Inaugurates new fashion galleries.\n\nRAW: In co-organization with the Fondation Giacometti, this presentation brings together for the first time at The Met the work of Alberto Giacometti (1901–1966) in one of New York's most iconic spaces. The installation of 14 works in bronze and plaster, emblematic pieces from the collection of the Fondation Giacometti in Paris together with three from The Met collection, places the work of one of the great sculptors of the 20th century in dialogue with the ancient civilization that strongly influenced his art and his practice. Throughout his career, Giacometti showed a particular fascination for the art of ancient Egypt. The Egyptian statues he saw in Italy as a young artist made a lasting impression on his visual repertoire, and after he moved to Paris, he regularly visited the Egyptian galleries of the Louvre. His formal dialogue with Egypt can be seen in sketches of walking figures in profile, which were later realized in such works as Walking Woman (I) (1932). At The Met, this elegant figure will be installed in the entrance hall of the Temple of Dendur. The Temple of Dendur was completed in 10 BCE as a commission by Caesar Augustus shortly after he became emperor of Rome. Gifted from Egypt to the United States in 1965, it has been one of the most beloved works of art at The Met since it opened to the public in 1978. In ancient Egypt, the terrace before the temple functioned as an open meeting place between the deity and larger crowds. At The Met, Giacometti's figures will stand alone or in groups on the temple platform—a presentation that echoes the artist's own compositions of figures as well as the life around the temple. The exhibition is made possible by the Kate W. Cassidy Foundation.\n  →  Giacometti's elongated figures alongside the Egyptian temple.\n\nRAW: The word Orient is derived from the Latin Oriens, which means the direction of the rising sun—the east. Orientalism: Between Fact and Fantasy explores notions of “the East” in the 19th century, when globalism, shaped by colonialism and imperialism, fueled unprecedented encounters, connections, and exchanges in Europe and the Middle East. “Hard power” mingled with “soft power,” as accelerated travel, rapid technological change, and shifting geopolitics hastened artistic exchange between distant regions and different cultures. Beginning with Napoleon’s conquest of Egypt in 1798 and culminating in the paintings of Ottoman renaissance man Osman Hamdi Bey, this exhibition tells the story of how Islamic works of art made their way to European dealers, collectors, international expositions, and museums, introducing a new visual language to artists, architects, and designers. Deep admiration for the sophisticated techniques and visual language of Islamic art led Owen Jones and other influential figures to transform architecture and design in Europe and America. Artists such as Jean Auguste Dominique Ingres, Eugène Delacroix, and Jean-Léon Gérôme visited lands and people across the Mediterranean or imagined them from afar. They sometimes depicted what they saw and at other times conjured distant places through memory and imagination, often using Islamic objects to stage their paintings. Orientalism: Between Fact and Fantasy is the first exhibition at The Met to explore Orientalism as its central focus, presenting not only easel paintings but also drawings, photographs, illustrated books, architecture, arms and armor, textiles, garments, glassware, ceramics, and metalwork. Highlighting The Met collection, it features approximately 180 objects from 12 Met departments along with rarely seen loans from the U.S. and abroad. Displayed across four galleries that straddle the departments of European Paintings and Islamic Art, the presentation invites visitors to approach the exhibit\n  →  Nineteenth-century European depictions of the Middle East and North Africa.\n\nRAW: Renaissance sculpture in Florence was forever changed around 1440 when Luca della Robbia created a secret formula for making glazed terracotta reliefs and statuary. Luca and his heirs, Andrea and Giovanni, daringly perfected these techniques. Over the next century, the family workshop transformed local clay and colored glazes into peerless sculptures that gleamed with light. Praised during the Renaissance as “almost eternal,” today Della Robbia sculptures are often as vibrantly luminous as when they emerged from the kiln five hundred years ago. The Met has the largest, most significant collection of Della Robbia glazed terracottas in America. Most have remained in storage for decades. For the first time, Rediscovering Della Robbia at The Met features in a single gallery 12 of the Museum’s masterworks by three generations of the Della Robbia family. Rescued from storage, revived through conservation, and reattributed through fresh research, these sculptures are shown with two important loans from a private collector. Another two works are exciting sculptures by Giovanni della Robbia from the Dick Wolf Collection that complement existing works in the Museum’s collection—one is a promised gift and the other, the Mystic Mandorla lunette, recently was gifted to the Museum. Together, the exhibited sculptures span monumental reliefs composed of many interlocking pieces to small statuettes, signaling the scope of the Della Robbias’ art. Collaboration within the Della Robbia workshop fostered innovation. Rediscovering Della Robbia at The Met itself results from a collaborative exchange among curators, conservators, and digital specialists. Highlights include the exhibition’s centerpiece featuring 33 newly conserved interlocking pieces of a 10-foot-tall altarpiece that has been off view for 70 years. These are shown alongside a large, animated virtual reconstruction that uses 3D-scanning technology to suggest how the entire altar originally was assembled. Rediscovering Della\n  →  Glazed terracotta from the Della Robbia workshop.\n\nRAW: This special installation marks the 250th anniversary of the Declaration of Independence, the founding document of the United States of America. Featured works from across The Met offer a wide view of the roots, course, and aftermath of the Revolutionary War (1775–1783)—from early conflicts between colonists and Indigenous peoples to George Washington’s voluntary retirement, in 1797, from his two-term presidency. Rarely seen prints reveal the transatlantic circulation of news about the struggle for independence during a fractious political period. This window into the era’s print culture highlights the global dimensions of the rebellion, the contested ideas about liberty that shaped it, and its consequential outcomes. Also on view are American and European works of art that depict a range of significant individuals. These include the Wampanoag chief Metacomet, whose battles with early colonists laid the groundwork for revolution; the African American poet Phillis Wheatley, who raised her voice against an expansive tyranny in her call for emancipation; patriots and presidents such as Paul Revere and George Washington; the Mohawk leader Thayendanegea, who allied with the British in an effort to retain Indigenous sovereignty; and iconic contributors to the Declaration of Independence John Adams, Benjamin Franklin, and Thomas Jefferson. Together, these artworks acknowledge multiple complex and intertwined histories that continue to resonate in the United States and beyond, some two and half centuries later. This special installation is made possible by Kimba Wood and Frank Richardson.\n  →  Prints and visual material around revolutionary upheaval.\n\nRAW: This special installation, which features some of The Met’s most iconic European paintings, examines how human and nonhuman histories are fundamentally intertwined—and how this fact has been understood over time. Discover how artists such as Pieter Bruegel the Elder and Nicolas Poussin explored humanity’s complex relationship with nature. The paintings on view reveal that people cannot exist outside of natural ecosystems but are profoundly interdependent with the rest of the natural world. Dating from around 1525 to 1775, these paintings trace a shift in European representations of nature from expressions of embeddedness toward assertions of dominance, showing how our conceptions of nature are themselves not “natural” but instead are culturally constructed. The artists’ depictions shape viewers’ experiences of the environments they portray. Overlapping themes include ancient myths that personify natural forces; the relationship between art and science through direct observation of nature; and idealizations of agricultural labor that upheld class, gender, and colonial power structures. As physical objects, paintings alter natural resources like flax, wood, and rare minerals; in turn, these materials continue to have lives of their own. This special installation is made possible by the Sherman Fairchild Foundation.\n  →  Painting through landscape, environment and material relations.\n\nRAW: Most objects are displayed to show their “best” angle meant to impress, sometimes hiding intriguing details. Flip Sides: Seeing Korean Art Anew invites close looking and offers multiple views of the inside, reverse, or hard-to-see aspects of objects. Bringing together approximately 50 objects from The Met collection, with more than half displayed for the first time, this exhibition, with a rotation, shows treasured Korean traditions. By presenting them in ways that give us a fuller picture into each object’s unique form, Flip Sides provides insight into the construction and function of works in metal, wood, ceramic, textiles, and lacquer. A Buddhist sculpture that held offerings inside, a porcelain jar of striking openwork that conceals an inner chamber, a bronze mirror with a delicately incised image, and a king’s lacquer letter box with linings featuring impressive calligraphy are among the featured objects in Flip Sides. During the exhibition, a selection of artworks will come off view and be replaced by new works: Rotation 1: March 16–October 18, 2026 Rotation 2: October 31, 2026–May 31, 2027 The exhibition is made possible by The Kun-Hee Lee Fund for Korean Art.\n  →  Korean objects revealing their reverse or hard-to-see aspects.\n\nRAW: From the earliest hand-built figurines rooted in spiritual beliefs to the vibrant works that define today’s contemporary ceramic art scene, Japanese pottery reflects exceptional creativity and a refined sense of beauty. Its distinctiveness arises from the ingenuity and mastery of the potters, as well as the wide range of wares that have long supported daily life. This exhibition explores Japan’s extensive and rich history of ceramic art through approximately 350 extraordinary works presented in themes that offer fresh perspectives on the diverse forms and functions, from everyday tableware to vessels created for tea masters and elite households to modern sculptural compositions. Japan’s earliest pottery dates back more than 12,000 years, when makers shaped and fired clay vessels for cooking and storage—objects that bear the traces of these early potters’ hands. Expertise transmitted from China and Korea in medieval times facilitated the development of new Japanese techniques and wares. Over time, the reverence for prized ceramics led to finding beauty even through damage. Japanese artisans developed kintsugi, the art of repairing broken ceramics with gold lacquer, restoring the damaged object’s function while making it even more precious and valuable. Japanese cuisine and dining aesthetics inspired vessels designed to harmonize with the color and texture of food. Many porcelains from the Edo period (1615–1868) are embellished with motifs drawn from the natural world or symbols of happiness, longevity, and good fortune. Featuring refined ceramics and other artworks from the Museum’s Harry G. C. Packard Collection, this exhibition celebrates the 50th anniversary of this landmark acquisition that established the foundation of The Met’s Japanese art holdings. By placing ceramics in dialogue with related art forms—including lacquers, textiles, paintings, and woodblock prints—the display inspires curiosity about the multiverse of Japanese ceramics and its broader cultural\n  →  Japanese ceramic traditions across technique, glaze and form.\n\nRAW: Artists and artisans have been intrigued and inspired by the topic of death and visions of life thereafter for millennia. Afterlives: Contemporary Art in the Byzantine Crypt brings together modern-day works that reckon with death and visualize the afterlife and Byzantine Egyptian funerary art and artifacts in part of the Mary and Michael Jaharis Galleries known as the Byzantine Crypt (Gallery 302). The intimate and enchanting gallery with exposed brick walls and arched portals was unveiled in the year 2000 after a renovation that reclaimed the space beneath the Museum’s Grand Staircase. In this transhistorical presentation, the Byzantine Crypt’s religious and secular jewelry, textiles, ivory objects, vessels, and architectural sculpture from Early Christian and Coptic monastic sites are complemented and enriched by contemporary sculptures, works on paper, and installations from the 1960s to present day that similarly serve as memorials, reliquaries, and tokens to ward off evil. As part of the exhibition, Adrian Piper’s editioned work Everything #4 invites viewers to contemplate its otherworldly statement and their reflection in a variety of contexts. It will be installed in the heart of the Byzantine Crypt and five other spaces across The Met Fifth Avenue and The Met Cloisters, listed below. The exhibition is made possible by The Jaharis Family Foundation.\n  →  Contemporary work in the Byzantine galleries.\n\nRAW: The traditional East Asian lunar calendar marks time through a twelve-year cycle, each year represented by the animals of the Chinese zodiac: rat, ox, tiger, rabbit, dragon, snake, horse, ram, monkey, rooster, dog, and pig. First associated with the Chinese calendar in the third century BCE and firmly established by the first century CE, these symbolic creatures are believed to embody certain traits that are manifested in the personalities of people born in that animal’s year. February 17, 2026, marks the beginning of the Year of the Horse, a creature symbolizing power, strength, and vitality. Celebrating the Year of the Horse brings together works from The Met collection to explore the horse’s enduring nature and vital place in Chinese civilization. Domesticated in prehistoric times, this animal has shaped nearly every facet of life—from agriculture and transportation to trade, warfare, sport, and entertainment. In ancient China, horse-drawn chariots transported military commanders and the social elite, while in the Tang dynasty (618–907), tall and robust horses came to embody the strength of the state and cosmopolitan spirit of the empire. In Chinese popular culture, horses are among the most celebrated animals, and in the spiritual realm they serve as noble mounts for divine guardians believed to bring joy, protection, and prosperity to the household. This presentation, featuring a range of expressive works in ceramics, glass, jade, and metal, and woodblock prints, illuminates these roles while celebrating the horse’s power, vitality, and spirit.\n  →  Asian works for the lunar new year.\n\nRAW: In 1668, King Louis XIV of France commissioned the Paris-based Savonnerie manufactory to create the largest carpet ever woven. Composed of 92 individual pieces, the carpet was intended to cover the full span of the Grande Galerie of the Louvre, measuring 440 meters, six times the length of the Hall of Mirrors at Versailles. Not only was it a bold and unprecedented undertaking, but a unique chapter in the history of art. The first ever exhibition about the Savonnerie in the United States, A King’s Carpet sheds new light on The Met’s three carpets made as part of this ambitious scheme. Held in the iconic Wrightsman Galleries, it will explore the tumultuous history of these Baroque masterpieces from their conception and the harsh realities of their production to their dispersal after the French Revolution. A project of unheard-of scale, the weaving of the 92 carpets necessitated the establishment of massive workshops and an expendable workforce of orphans and adolescents with sharp eyesight and nimble fingers. Woven over 20 years, the carpets were never rolled out in the space for which they were intended, Louis XIV having turned his attention away from the Louvre to Versailles. During the Revolution, many were stripped of their royal emblems or sold, some eventually finding new homes with prominent American collectors such as J. P. Morgan and Alva Vanderbilt. This exhibition will present four complete carpets along with a selection of fragments, attesting to the scheme’s segmentation and dispersal. In addition, visitors will be able to observe textile conservators at work in an in-gallery temporary conservation studio as they repair and strengthen one of these monumental textiles.\n  →  Savonnerie carpets and French court display.\n\nRAW: Sublime symbols of changing weather, clouds have long been a source of fascination for artists and scientists alike. In the early 1800s, landscape painters used clouds as visual proof of their ability to capture the fleeting effects of nature in sketches made outdoors, or en plein air, while meteorologists began to study and, for the first time, classify clouds. Beginning in the 1830s, photography promised to capture the sky with unprecedented immediacy and detail, yet early technical limitations fell short of that promise. Photographers responded by painting in skies or manually combining negatives, until chemical and optical advances at the start of the 20th century made possible cloudscape photographs that rivaled paintings. Chasing Clouds follows the remarkable story of how the sky was represented during this period, tracing the depiction of clouds in works that balanced changing artistic conventions with scientific discoveries and new technologies. Opening with oil sketches from the start of the 19th century, and including paintings, drawings, and photographs from the following decades, it comes full circle in the 1920s with American photographer Alfred Stieglitz’s Equivalents, a series of cloud studies that reconciles poetic feeling and naturalistic depiction. The exhibition is made possible by The Robert Mapplethorpe Foundation, Inc.\n  →  Cloud studies across painting, drawing and photography.\n\nRAW: Multidisciplinary artist David Hartt (Canadian, born 1967) transforms John Vanderlyn's immersive historical painting, Panoramic View of the Palace and Gardens of Versailles (1818–19), into a dynamic contemporary installation, offering viewers the opportunity to explore questions of place and perspective. Vanderlyn’s highly detailed rendering of Versailles—among the largest surviving panoramas in the United States—is activated by Hartt’s architectural intervention, bringing past and present into conversation. For this site-specific commission—consisting of two Direct View LED screens and echoing imagery from the panorama itself—Hartt draws on direct documentation of Versailles, the cinematic language of French New Wave Cinema, and photographs of the palace grounds by Eugene Atget to reshape the experience of The Met’s circular gallery space housing the work. Filmed at locations from Versailles to the Boulevard Périphérique and throughout the center of Paris, Peripheries explores the constant reinvention of the French capital. Hartt’s installation reconfigures movement and angles of vision, augmented through an original score by composer and musician Jeff Parker. Visitors are visually lured away from established centers within the city toward the margins—or the “peripheries”—where alternative perspectives and histories are often relegated. By engaging directly with Vanderlyn's panorama, Hartt has created a space to reconsider not only the historical painting itself but also examine ideas of representation and cultural memory within a living environment. The exhibition is made possible by Jan and Warren Adelson in honor of Eugénie Prendergast, and The Modern Circle.\n  →  Architecture, migration and the edges of cities.\n\nRAW: The Parade is an epic cycle of 63 charcoal, pencil, and ink drawings conceived by Si Lewen (1918–2016) in the aftermath of World War II. The work unfolds a visual narrative on war, memory, and the human condition that is informed by the artist's extraordinary life. Born in Poland to Jewish parents and raised in Germany, Lewen fled Nazi persecution with his family in 1933 before immigrating to the United States. While serving in the U.S. Army as one of the Ritchie Boys, a specialized unit of German-speaking soldiers, Lewen arrived at the Buchenwald concentration camp shortly after its liberation in 1945. The Parade is rooted in the artist’s experience of these events as well as his coming of age during the tumultuous years when, as he reflected later, the parades after World War I gave way to the death marches of World War II. Experienced together as a sequence, the drawings carry viewers from military pageantry to conflict, devastation, and mourning through the cumulative force of their imagery. The power of The Parade lies not only in its historical origins but in its ability to speak across generations with urgency, asking viewers to confront the persistent cycles of violence that continue to shape our world. The exhibition's title, There Are No Words, is inspired by Lewen's own description of the format of The Parade as a wordless novel in which he explained: \"there are no words . . . just the picture itself is the narrative.\" At the same time, the title reflects his conviction that the horrors of war ultimately defy language and description.\n  →  Wordless picture sequence on war.\n\nRAW: Lee Krasner (1908–1984) and Jackson Pollock (1912–1956) met as emerging artists in New York in the winter of 1941. They married in 1945 and moved to Springs, Long Island, where they remained entwined personally, artistically, and professionally until Pollock’s untimely death. While Pollock’s reputation historically eclipsed Krasner’s, today, both artists’ practices are rightly recognized as central to the innovations of art from the mid-20th century onwards. This exhibition continues and amplifies this reevaluation, on their own terms and in dynamic relation to each other. Drawing its subtitle, Past Continuous, from a 1976 painting by Krasner, the exhibition traces parallel lives and practices—forged first by lived experience, then shadowed by memory. Krasner, born in Brooklyn to Jewish immigrant parents from what is now Ukraine, and Pollock, raised in Los Angeles and the American West, brought specific geographies and inheritances into a shared artistic context. Their early paths traced distinct strands of American modernism that would ultimately converge in the rupture known as Abstract Expressionism, a movement that valued the translation of inner feelings into dramatic visual action. In the wake of World War II, artists asked why art mattered and what it could be. For Pollock, his breakthrough was the “drip” technique, a radical mode of painting that flourished in a condensed but prolific period. Krasner’s varied practice was typified by ceaseless explorations of abstraction, often cued by her abiding interest in the possibilities of nature and color. Krasner and Pollock: Past Continuous is the first major New York presentation devoted to either artist in more than 20 years. Featuring over 120 works, it is the first exhibition to look at the full arc of their careers together. The exhibition is made possible by Kenneth C. Griffin and Griffin Catalyst, Marina Kellen French, and the Barrie A. and Deedee Wigmore Foundation.\n  →  Lee Krasner and Jackson Pollock, exchange and divergence.\n\nRAW: Can fashion photography be dangerous? Lillian Bassman was told as much when, in 1950, she started making photographs so abstract that you could barely see the clothes. Depicting midcentury style for the pages of magazines, she distilled gowns and girdles to their essential silhouettes; in her photographs, chance gestures and elegant lines convey the sensations of garments, as their details dissolve into atmospheric blur. What Bassman did not show she evoked in her expressive prints—products of darkroom distortion, achieved with tissues, brushes, and bleach. In an earlier era, such an approach might have precluded commercial success. Bassman’s timing, though, could not have been better; in 1941, at age 24, she took a design job at Harper’s Bazaar, where a group of artists and editors were then reimagining how the magazine should look. With them, she helped introduce an avant-garde sensibility to the American newsstand, advancing new possibilities for photography in print. In works from a remarkable gift to The Met, Lillian Bassman: Bazaar and Beyond highlights the influence and audacity of her magazine career. The exhibition flips between the New School in Manhattan and the “New Look” in Paris, charting Bassman’s course from design apprentice to art director and accomplished photographer. Its rare vintage prints, collages, and maquettes lay out an unlikely history of modernism, refashioned for the pages of the popular press. The exhibition is made possible by The Robert Mapplethorpe Foundation, Inc.\n  →  Fashion photographer for Harper's Bazaar.\n\nRAW: Dive into the artistic process of one of history’s most beloved and influential artists. A true titan of the Italian Renaissance, Raffaello di Giovanni Santi (1483–1520)—better known as Raphael—matched ambition with lyricism to create works with both intellectual heft and emotional depth, a necessary skill in the complex political landscape of Renaissance courts. In his short life of only 37 years, he achieved such profound success as a painter, designer, and architect that he was regarded as the pinnacle of artistic perfection for centuries after his death. Raphael: Sublime Poetry is the first comprehensive exhibition on Raphael in the United States, bringing together more than 170 of the artist’s greatest masterpieces and rarely seen treasures to illuminate the brilliance of Raphael’s extraordinary creativity. The son of a painter and poet, Raphael engaged with the foremost writers and thinkers of his age in Rome, displaying a poetic sensibility that captivated his peers and generations that followed. Follow the full breadth of his life and career, from his origins in Urbino to his rise in Florence, where he began to emerge as a peer of Leonardo da Vinci and Michelangelo, to his final, prolific decade at the papal court in Rome. To underscore the range of his genius, this presentation brings together important drawings, paintings, and tapestries from public and private collections across Europe and the United States, many of which have never been shown together. With particular attention to Raphael’s portrayal of women—from his use of nude female models for the first time in Western art to his tender depictions of the Madonna and Child—and recent scientific discoveries made using state-of-the-art technology, this exhibition offers a rare opportunity to experience the genius of an artist who helped shape the course of art history. Wolfe, Gilbert and Ildiko Butler, Debra and Leon Black, Mark Gorenberg and Cathrin Stickney, the Robert Lehman Foundation, Dinah Seiver\n  →  First comprehensive US presentation of Raphael.\n\nRAW: Born in Chippewa City, a remote Native American village on the shore of Lake Superior in northern Minnesota, George Morrison (Wah-wah-ta-ga-nah-gah-boo and Gwe-ki-ge-nah-gah-boo, Grand Portage Chippewa, 1919–2000) overcame innumerable challenges—poverty, a life-threatening childhood illness, social isolation, racial and cultural barriers—to become a leader of the Abstract Expressionist movement, which he collaboratively defined both publicly and behind the scenes. Morrison’s influence as an abstract expressionist painter began in 1943 when he traveled from rural Minnesota to New York City to study at the Art Students League on a scholarship. Immersing himself in the city’s vibrant cultural scenes, he studied painting and drawing, contributed to numerous exhibitions and publications, and openly challenged the mainstream art establishment of his generation. In New York, Morrison formed meaningful connections with artists including Willem de Kooning, Franz Kline, Lois Dodd, and Louise Nevelson, among others. His deep appreciation for urban life—specifically, industrial landscapes, jazz, and literature—permanently shaped his artistic practice and imagery. This exhibition explores how Morrison’s aesthetic inspiration and future trajectory drew from his love of New York, which he called a “Magical City.” Featuring 25 of his most important paintings and drawings from this early period, the exhibition culminates in his Horizon series. It also features rare archival materials that place Morrison at the heart of the Abstract Expressionist movement in 1940s and 1950s New York.\n  →  Ojibwe painter's abstract New York work.\n\nRAW: The hand-held fan was an unexpected muse for some of the most innovative artists in 19th-century Europe. Fans became hugely popular across many levels of society during this period, serving as functional and fashionable objects of adornment and communication. Well-known French Impressionists such as Edgar Degas and Camille Pissarro not only featured this feminine accessory in their work but also adopted it as an experimental format for their art. Fanmania investigates why avant-garde artists incorporated fans into their work and sheds light on themes of gender, courtship, consumerism, and appropriation. Artists were attracted to the semicircular form for myriad reasons, including fascination with fans from Asia and Spain, commercial ambition, and their interest in formal and technical innovation. Displaying more than 75 artworks from across The Met collection, this multimedia exhibition features painted and printed fans from Europe and Asia as well as artworks that depict women wielding fans to explore the phenomenon of “fanmania.”\n  →  Folding fans as fashion and display.\n\nRAW: Emily Sargent’s watercolors—recently rediscovered—capture the world with a clarity and expressiveness that were all her own. This exhibition brings her luminous work into focus, situating it within the creative, complex world of the Sargent family. This unique presentation features watercolors by Emily Sargent (1857–1936), her older brother, renowned portraitist John Singer Sargent (1856–1925), and their mother, Mary Newbold Sargent (1826–1906). As the artistic family traveled seasonally through Europe, Mary encouraged her children’s creative aspirations. The siblings had a close relationship and often sketched and painted side by side. As John Singer Sargent’s bold portraits increasingly garnered critical attention, his younger sister Emily supported his career while building a body of work of her own that remained largely unseen. Drawn entirely from The Met collection, Emily Sargent: Portrait of a Family takes a close look at their art and explores how paths diverged for daughter and son, revealing the challenges women artists faced in the late 19th century. Intended as a complement to The Met’s Sargent and Paris, this exhibition celebrates the recent gift—from the artists’ heirs—of 26 Emily Sargent watercolors, which will be making their debut. This generous gift continues a long legacy of family giving that formed the foundation of the Museum’s extensive Sargent holdings. Emily Sargent: Portrait of a Family is made possible by the William P. Rayner Fund.\n  →  Watercolours by Sargent's sister.\n\nRAW: Before the Brooklyn Bridge became an iconic symbol of New York City, it was a bold idea sketched on paper. With 11,000 drawings stored in the city’s Municipal Archives, its construction is one of the most thoroughly documented engineering projects of the 19th century. Met experts examined a selection of these extraordinary studies through The Met’s Scientific Research Partnerships program—a grant-funded initiative that provides free scientific support to art institutions nationwide. The Brooklyn Bridge Up Close presents seven of these impressive drawings for the first time in forty years, spotlighting the multiyear collaboration between The Met and the Municipal Archives as well as the Museum’s ongoing commitment to sharing resources with New York City institutions. Designed by German engineer John A. Roebling (1806–1869), a pioneer in steel-wire rope technology used for suspension bridges, the Brooklyn Bridge was completed in 1883 by his son, Washington A. Roebling (1837–1926), with help from skilled assistants. After Washington became ill, his wife, Emily Warren Roebling (1843–1903), took over supervision of the project and played a crucial role in its success. The Brooklyn Bridge Up Close offers fresh insights into the physical properties of these monumental drawings, informing future conservation treatments. It also highlights science’s vital role in uncovering new narratives and providing unprecedented access to artists’ creative processes. This special installation is made possible by the Mellon Foundation.\n  →  Bridge construction in drawings and prints.\n\nRAW: American artist Man Ray (1890–1976) was a visionary known for his radical experiments that pushed the limits of photography, painting, sculpture, and film. In the winter of 1921, he pioneered the rayograph, a new twist on a technique used to make photographs without a camera. By placing objects on or near a sheet of light-sensitive paper, which he exposed to light and developed, Man Ray turned recognizable subjects into wonderfully mysterious compositions. Introduced in the period between Dada and Surrealism, the rayographs’ transformative, magical qualities led the poet Tristan Tzara to describe them as capturing the moments “when objects dream.” The exhibition will be the first to situate this signature accomplishment in relation to Man Ray’s larger body of work of the 1910s and 1920s. Drawing from the collections of The Met and more than 50 U.S. and international lenders, the exhibition will feature approximately 60 rayographs and 100 paintings, objects, prints, drawings, films, and photographs—including some of the artist’s most iconic works—to highlight the central role of the rayograph in Man Ray’s boundary-breaking practice. “Before my eyes an image began to form, not quite a simple silhouette of the objects as in a straight photograph, but distorted and refracted … In the morning I examined the results, pinning a couple of the Rayographs—as I decided to call them—on the wall. They looked startlingly new and mysterious.” — Man Ray The exhibition is made possible by the Barrie A. and Deedee Wigmore Foundation. Goldsmith Foundation, The Daniel and Estrellita Brodsky Foundation, The International Council of The Metropolitan Museum of Art, Andrea Krantz and Harvey Sawikin, and Schiaparelli.\n  →  Photographs, rayographs across Dada and Surrealism.\n\nRAW: The traditional East Asian lunar calendar consists of a repeating twelve-year cycle, with each year corresponding to one of the twelve animals in the Chinese zodiac. The association of these creatures with the Chinese calendar began in the third century BCE and became firmly established by the first century CE. The twelve animals are, in sequence: rat, ox, tiger, rabbit, dragon, snake, horse, ram, monkey, rooster, dog, and pig. Each is believed to embody certain traits that are manifested in the personalities of people born in that year. January 29, 2025, marks the beginning of the Year of the Snake, a creature characterized as alert, calm, and smart. Celebrating the Year of the Snake presents a remarkable selection of works drawn from the Museum’s collection illustrating the significant role that the snake plays in Chinese culture, including a 3,000-year-old bronze ritual vessel with a spout formed by joined snakes’ heads, a 13th-century pottery figure of a mischievously smiling snake, and an 18th-century exquisitely painted porcelain cup portraying a scene from the “Legend of the White Snake,” a popular folktale of love and romance between humans and fantastic creatures.\n  →  Asian works featuring the snake.\n\nRAW: Casa Susanna brings together photographs and publications created by and for a community of cross-dressers who met regularly in New York City and the Catskill Mountains throughout the 1960s. Two modest resorts run by Susanna Valenti and her wife, Marie Tornell, provided safe spaces for guests to freely cross-dress en femme during an era of strictly defined gender roles. They used the camera to create and affirm their femme identities, exchanging photographs at gatherings or sharing them by mail. These snapshots—some candid, others playfully performative—were rediscovered at a Manhattan flea market in 2004 and have come to be known as the Casa Susanna photographs. The exhibition also features issues of Transvestia, an underground magazine that published the photographs along with fiction, poetry, makeup and clothing advice, and autobiographical essays by members of the community. During this period, most cross-dressers lived in isolation and shame. The exhibition presents new research into the double lives cross-dressers led as married men with established careers. The photographs also bring to light the type of woman they aimed to embody—such as the “girl next door,” the respectable housewife, the matron—a middle-class ideal of femininity that was both liberating and limiting. Casa Susanna offers insight into a significant pre-Stonewall cross-dressing scene, inviting visitors to understand this world and its connection to the lives of transgender people today. The exhibition is organized by the Art Gallery of Ontario and Les Rencontres d’Arles in collaboration with The Metropolitan Museum of Art. The exhibition is made possible by The Robert Mapplethorpe Foundation, Inc.\n  →  1950s–60s Catskills retreat photographs.\n\nRAW: In ancient Egypt, images of gods weren’t just images—they brought the gods to life. Egyptians believed that it was through their depictions in tombs, temples, and shrines that the deities could enter sacred spaces and become active participants in rituals, offering a vital connection between the human and divine worlds. Over Egypt’s long history, its belief system grew to include more than 1,500 gods with many overlapping forms and traits. Subtle visual cues like what a figure wore, how they posed, or the symbols they carried helped identify them and their roles. Divine Egypt brings together almost 250 works of art and objects, many of them on loan from institutions such as the Museum of Fine Arts, Boston, the Musée du Louvre, Paris, and the Ny Carlsberg Glyptotek, Copenhagen, to examine the imagery associated with the most important deities in ancient Egypt’s massive body of gods. Depictions of the stately falcon-headed Horus, the lion-headed Sakhmet, and the serene, shrouded Osiris reveal the striking ways the kings and people of ancient Egypt recognized and interacted with their gods. While the king had a daily direct relationship with the gods in the inner sanctuaries of great temples, people without such access found ways to connect with their gods through rituals, offerings, and objects of private devotion. This immersive look at how deities were depicted reveals the many roles they played in people’s lives, providing them with meaning in front of life’s uncertainties and the permanence of death. The exhibition is made possible by The John A. Moran Charitable Trust. Cullman, Alaina and Stirling Larkin, and Norby Anderson. The catalogue is made possible by the Kelekian Fund. Cotti.\n  →  Major Egyptian exhibition on twenty deities.\n\nRAW: Ganesha, the son of Shiva and Parvati, is a Brahmanical (Hindu) diety known to clear a path to the gods and remove obstacles in everyday life. He is loved by his devotees (bhakti) for his many traits, including his insatiable appetite for sweet cakes and his role as a dispenser of magic, surprise, and laughter. However, Ganesha is also the lord of ganas (nature deities) and can take on a fearsome aspect in this guise. The seventh- to twenty-first-century works in this exhibition trace his depiction across the Indian subcontinent, the Himalayas, and Southeast Asia. Featuring 24 works across sculptures, paintings, musical instruments, ritual implements, and photography, the exhibition emphasizes the vitality and exuberance of Ganesha as the bringer of new beginnings. The exhibition is made possible by the Florence and Herbert Irving Fund for Asian Art Exhibitions. During the exhibition, a selection of artworks will come off view and be replaced by new works: Rotation 1: November 19, 2022–June 11, 2023 Rotation 2: June 17, 2023–June 11, 2024 Rotation 3: June 13, 2024–January 4, 2026\n  →  Depictions of Ganesha across Asian art.\n\nRAW: Enter the spellbinding world of visionary Spanish painter Francisco de Zurbarán. Spend time with his paintings, celebrated for their vivid naturalism and deep emotional power. Move between soaring altarpieces and exquisite still lifes in the first major UK exhibition of this great artist from Baroque Seville. A peer of Murillo and Velázquez, Zurbarán stands out for his drama, mystery and vision. From the rind of a lemon to the timeless gaze of a saint, he finds an intensity in the ordinary. Strong light and deep shadow bring real faces, soft fabrics, fresh fruit and flowers to life. His paintings unite stillness, focus and faith. The exhibition brings together works from major galleries across Europe and the US that span Zurbarán’s career from his first religious commissions to paintings made for private devotion. Stand in front of monumental works that can still move and inspire us today. ‘Zurbarán’ is at the National Gallery, Sainsbury Wing between 2 May and 23 August 2026.\n  →  First UK exhibition of Zurbarán.\n\nRAW: See the reunion of two of Impressionism's most celebrated paintings In the summer of 1869, Monet and Renoir – then young, ambitious artists and close friends – set up their easels side by side at La Grenouillère, a fashionable riverside resort just outside Paris. Working 'en plein air’ (out-of-doors), the artists painted the same lively scene of fashionable Parisians at leisure – though their artworks reveal remarkably different approaches. For the first time in nearly twenty years, the National Gallery is reuniting two of these celebrated paintings created at La Grenouillère, side by side once more. Look closely at each brushstroke and compare the artists' individual Impressionist style and witness a close friendship that helped shape one of the most influential movements in Western art. The free display will remain on view until mid-September, before Renoir's painting is incorporated into the 'Renoir and Love' (3 October 2026 – 31 January 2027) exhibition at the National Gallery. The reunion of the two paintings has been made possible thanks to the generous loan of Renoir's ‘La Grenouillère’ from Nationalmuseum, Stockholm.\n  →  Two Impressionist paintings at the same motif.\n\nRAW: Discover the breathtaking landscapes of one of Austria’s greatest painters, Ferdinand Georg Waldmüller (1793–1865). Stroll through forests, scale rugged peaks and marvel at majestic skies across Austria and Sicily. Take in the great trees of Vienna’s Prater Park, the magnificent lakes and mountains of the Salzkammergut region and the tranquil hills and ruins of Sicily. Pause, reflect and wonder at pictures alive with intense colour and light. See why Waldmüller’s work can be compared to the Pre-Raphaelites. Admire the precise brushstrokes which shape each leaf, twig and flower. Explore how he found beauty in nature’s imperfections, through his images of aged trunks and bare branches. Find serenity in the heart of London at this first-ever exhibition dedicated to Waldmüller's landscapes.\n  →  First UK exhibition of Waldmüller.\n\nRAW: Celebrate children's creativity in this exhibition of artworks by UK primary schools As part of our annual Take One Picture programme, children from across the UK have made artworks inspired by ‘A Regatta on the Grand Canal’ by Canaletto. The painting shows a colourful boat race taking place in Venice. Crowds of people cheer on the gondolas as they race towards the finish line. Children have made a wide range of imaginative projects, all coming from their own questions and ideas about the painting. Who is going to win the race? What’s under the water? Why do the boats look like dragons? This year’s exhibition features artworks from 35 primary schools and is on display in the Roden Centre for Creative Learning.\n  →  Children's artworks inspired by Canaletto.\n\nRAW: Enhance your visit with an audio tour that brings Renoir’s world to life. Explore the exhibition at your own pace and listen as curators reveal the stories, techniques and tender moments behind each painting. Available in English, French, BSL and Audio Described. Please bring your own mobile device and headphones. Step into Renoir's world of love, friendship and Parisian charm through a curated collection of French-inspired gifts and art prints. Find elegant homeware designed in France, romantic keepsakes and souvenirs inspired by the exhibition.\n  →  Renoir gathered around the theme of love.\n\nRAW: Hear from curators and Gallery experts as they breathe life into Van Eyck’s world. Please bring your own mobile device and headphones to enjoy the free tour. In English, French, Dutch (Flemish), BSL and Audio Described. Our latest selection of gifts, homeware, books, and stationery celebrates the extraordinary detail, rich colour, and hidden stories of Jan van Eyck’s paintings - from his use of jewel tones to his distinctive signature.\n  →  All of Van Eyck's portraits together.\n\nRAW: Across Germany’s major cities, a new generation of artists emerged between 1900 and 1918 to change the rules of painting. They were the German Expressionists. Made up of two pioneering groups – Die Brücke (The Bridge) and Der Blaue Reiter (The Blue Rider) – these young artists painted raw emotions on canvas with a new intensity. Die Brücke was formed by a group of self-taught artists. Rebelling against conservative society, they lived and worked together in the bohemian corners of Dresden and other cities, before moving to Berlin, Germany’s rapidly modernising capital. For them, colour became a way to defy tradition and express themselves in new ways. Der Blaue Reiter came together in Munich around the painters Wassily Kandinsky and Gabriele Münter. The group divided their time between the bustling Munich streets and the lush landscapes around rural Murnau, 40 miles south of the city. There, the lakes and mountains fed their creative vision, full of bright colours and striking shapes.\n  →  Fifty German Expressionist works.\n\nRAW: See the works of the master of horse painting, George Stubbs Step into the world of George Stubbs, the visionary British painter. Marvel at his monumental portrait of a rearing racehorse, ‘Scrub’. In the 1750s, Stubbs spent 18 months in a remote barn in Horkstow, Lincolnshire. Hidden away, he devoted his time to studying and drawing the anatomy of horses. What resulted was the most thorough study on the subject for over a hundred years. Incredibly, Stubbs’s pictures of horses are still some of the most accurate ever painted, all while capturing their unique characters. In this exhibition, you’ll meet one of these horses, Scrub. Painted by Stubbs around 1762, we see Scrub rearing in a landscape backdrop — notably without a rider. In a nearby room is another monumental horse painting by Stubbs, this time of Scrub’s now famous contemporary, ‘Whistlejacket’. Painted around the same time, these are two of the first life-size portraits to depict horses without a human presence in British history. The paintings changed the spirit of equine art forever. ‘Stubbs: Portrait of a Horse’ will focus on the creation of ‘Scrub’, which will be joined by other paintings and drawings by the artist. Join us in spring 2026 to get a closer look at Stubbs’s groundbreaking work.\n  →  George Stubbs, master of horse painting.\n\nRAW: In an interplay of light and darkness, Joseph Wright of Derby conjures sublime pictures of discovery and learning. 'Wright of Derby: From the Shadows' is the first major exhibition dedicated to the British artist’s ‘candlelight’ paintings. We celebrate and look again at his most admired works. Illuminated faces gather around a variety of objects – from classical sculptures and scientific instruments to bones, bladders and animals. Through his unflinching scenes of people watching, Wright of Derby proposes moral questions about acts of looking. The strong light and deep shadows create drama, reminding us of great painters from earlier centuries like Caravaggio. Challenging the traditionally held view of Wright of Derby as a figurehead of the Enlightenment, this exhibition contributes to the ongoing re-evaluation of the artist, portraying him not merely as a ‘painter of light’. More than virtuoso scenes of dramatic light and shade, Wright of Derby used the night-time to explore deeper and more sombre themes, including death, melancholy, morality, scepticism and the sublime. With over twenty works, including other paintings, mezzotints, works on paper and objects the exhibition explores both Wright of Derby’s artistic practice and the historic context of scientific and artistic development in which they were made. Watch, along with the people he paints, as his scenes of spectacle and wonder unfold.\n  →  Joseph Wright of Derby's candlelight paintings.\n\nRAW: The sower, the woodcutter, a shepherd girl. These are the subjects that made French artist Jean-Francois Millet famous. Marking the 150th anniversary of his death, this is an opportunity to see some of Millet’s best-loved paintings and drawings. Born into a farming family in Normandy, Millet moved to the village of Barbizon in 1849 where he put the people who spent their life working on the land, often the poorest of the poor in 19th-century France, at the heart of his work. He knew these people and his realistic, unsentimental approach to painting them was completely new. See his iconic 'L’Angelus' (1859) from the Musée d’Orsay, Paris, a painting typical of the dignified way he captured the working people of his age. A husband and wife stand with their heads bowed. Lit by an almost ethereal, filtered light, they’ve stopped working in the fields to say the Angelus prayer. Admired and copied by Vincent van Gogh, he inspired Impressionists and Post-Impressionist artists including Edgas Degas and Camille Pissarro. His combination of subject and effects of light and tone saw his popularity soar at the end of the 19th and beginning of the 20th century. Experience the beauty and quiet power of Millet’s work – an artist who created some of the most realist yet timeless paintings of the 19th century.\n  →  The subjects that made Millet famous.\n\nRAW: See the painting 'The Courtyard of a House in Delft' by Pieter de Hooch through the eyes of a child. Take One Picture is the National Gallery's programme for primary schools. Each year, children make and exhibit artworks in response to one painting in our collection. This year’s painting, by 17th-century Dutch artist de Hooch, has inspired a wide range of projects, from wicker sculptures and cardboard houses to clay tiles and baked apple pies! Presented across three sites in and around the National Gallery, this year's exhibition can be enjoyed as artwork displays and as a digital augmented reality trail.\n  →  Children's artworks inspired by de Hooch.\n\nRAW: See the first UK exhibition of Mexico’s much-loved artist, José María Velasco. Velasco, working in Mexico in the 19th century, was a man of many interests. He was fascinated by advances in geology, the archaeology of his home country, the study of local flora, and the increasing presence of industrialisation. He painted the sweeping landscapes of the Valley of Mexico, the home of modern-day Mexico City, with exquisite detail. His impressive panoramic views of the valley reveal allusions to Mexico's historic past and its rapidly modernising present. Velasco was keenly aware of his country’s industrialisation, capturing expanding train lines and factories alongside botanically accurate studies of plants. His scientific eye inspired his art, and his love of geology is clear to see in his detailed depictions of rocks and volcanoes.\n  →  Mexico's landscape painter.\n\nRAW: Be blown away by Van Gogh’s most spectacular paintings in our once-in-a-century exhibition. Walk with a pair of lovers beneath a starry night. Look up at swirling clouds and cypress trees swaying in the wind. Stay a little while in Van Gogh’s favourite park, the ‘Poet’s Garden’, or under a shady tree in Saint-Rémy. We’re bringing together your most loved of Van Gogh’s paintings from across the globe, some of which are rarely seen in public. They will be paired together with his extraordinary drawings. Over just two years in the south of France, Van Gogh revolutionised his style in a symphony of poetic colour and texture. He was inspired by poets, writers and artists. We look at this time in Arles and Saint-Rémy as a decisive period in his career. His desire to tell stories produced a landscape of poetic imagination and romantic love on an ambitious scale. See up-close his ‘Starry Night over the Rhône’ (1888, Musée d’Orsay) and ‘The Yellow House’ (1888, Van Gogh Museum), as well as our own ‘Sunflowers’ (1888) and ‘Van Gogh's Chair’ (1889), among many others. Join us in celebrating our 200th birthday with Van Gogh’s ‘Poets and Lovers’.\n  →  Once-in-a-century Van Gogh exhibition.\n\nRAW: Immerse yourself in 200 years of extraordinary National Gallery stories. From a resident family of 14 and an intrepid travelling agent to ground-breaking scientists and a wartime pianist, NG Stories tells the history of the National Gallery through the people who made us what we are today. There’s a slate mine in Wales where paintings were safely stored during the Second World War. A guard dog who became a member of staff. And a Keeper’s family, with 14 children, who lived in the building and kept diaries. You’ll discover some of the untold personal stories of the Gallery and the special memories we have been privileged to help create for our visitors. From childhood adventures to life-changing first art encounters, our visitors have always been at the heart of what we do. Through magical soundscapes and immersive digital interactions, you'll experience the work of the many people here at the Gallery who help to care for the paintings and see how this work has changed over the years. This experience, both online and in the Gallery, uses digital technology to tell you the unexpected human stories which have shaped the past and present of our 200-year history.\n  →  Two hundred years of Gallery history.\n\nRAW: David Hockney, in his own words, has always been a looker. Throughout his career, Hockney has found inspiration in the work of other artists. He never tires of looking at paintings. For him, there’s magic in it every time, whether that’s enjoying a picture in a gallery or a much-loved poster at home. This very personal show brings together two Hockney paintings, one showing his mother and father and the other depicting his friend, curator Henry Geldzahler. They are displayed with the thread that ties them together, Piero della Francesca’s ‘The Baptism of Christ’. ‘My Parents’ and ‘Looking at Pictures on a Screen’ both include images of paintings from the National Gallery, a place Hockney knows and has loved throughout his long career. The artists whose portraits and landscapes line the walls are to him, his contemporaries. Their paintings inspire him today as much as any other influence on his work. The exhibition, part of our Bicentenary celebrations, is a chance to slow down, to take in what’s in front of us and enjoy life-enhancing art in the Gallery. Just like Hockney’s parents and friend Geldzahler, let’s take a longer look.\n  →  Hockney against Piero della Francesca.\n\nRAW: A cyclist cheekily sticking out her tongue, tough youths on Amsterdam's Nieuwendijk, young women in miniskirts. From The Netherlands to Cuba and Japan, Ed van der Elsken chased the same unfiltered energy. Different streets, a different time - and yet you recognise it. From his first steps as a photojournalist to the design of his final photo book With handwritten notes, contact prints, experiments from the darkroom Who was the man behind the camera? A journey through his work and life\n  →  Unfiltered street energy across decades.\n\nRAW: 150 drawings by the illustrator who gave post-war Netherlands a visual language all of its own Jip and Janneke, Pim and Pom, Pluk van de Petteflet. This summer the Rijksmuseum brings together some 150 original drawings by illustrator Fiep Westendorp. From early sketches to the illustrations that have stayed with generations of children.\n  →  150 original drawings by the illustrator.\n\nRAW: This summer, the Rijksmuseum Gardens are home to the work of Carel Visser, the most influential Dutch sculptor of the twentieth century. Carel Visser (1928–2015) had little use for traditional sculpting materials like marble, stone or wood With a cutting torch and welding equipment, he shaped sculptures from steel plates and beams Much of his work stands in public spaces: on squares, in parks and city centres across the Netherlands\n  →  Most influential Dutch sculptor of the twentieth century.\n\nRAW: In this intimate fashion presentation, 24 worn, altered and reused garments take centre stage. Signs of wear, repair and craftsmanship tell their story: from 17th-century embroidered mules to a dress worn for generations by the Six family.\n  →  Dress and textiles: garments from 1640 to 1930.\n\nRAW: One hundred years ago, Willem de Kooning left the Netherlands for a new life in New York, where he became one of the most influential artists of the 20th century. This autumn, he returns, with a major retrospective of his drawings, complemented by a selection of celebrated paintings and sculptures. Alongside the exhibition, two of his most iconic paintings will be displayed in the Gallery of Honour.\n  →  120 works tracing De Kooning's process.\n\nRAW: Kadir van Lohuizen photographs the energy transition on and around the North Sea From offshore wind farms in the open sea to heavily secured data centers, the energy transition is taking place on a scale that is almost impossible to comprehend, largely beyond our view. Photographer and filmmaker Kadir van Lohuizen shows how the North Sea and the surrounding countries are changing at a breakneck speed due to the rising demand for energy.\n  →  Annual commission to a Dutch photographer.\n\nRAW: With works by Caravaggio, Bernini, Rodin, Bourgeois, Brancusi and more Passion, desire, lust, jealousy, cunning and deceit. The Rijksmuseum takes you on a journey into one of the greatest and most important sources of inspiration for artists: The Metamorphoses by the poet Ovid.\n  →  Ovid: Bernini, Titian to Rodin, Magritte, Bourgeois.\n\nRAW: At a time when AI is becoming increasingly sophisticated, you may ask yourself: when is a photograph real or fake? Yet images have been manipulated, often with surprising ease, since the very beginnings of photography. In FAKE! you will explore 50 historical images from our collection that reveal creative and deceptive visual illusions.\n  →  Early photocollages and photomontages.\n\nRAW: The Rijksmuseum presents two versions of Steve McQueen’s 34-hour video artwork, Occupied City.\n  →  Amsterdam under occupation, Steve McQueen.\n\nRAW: A day in the life during the time of Rembrandt, Frans Hals and Vermeer What was life really like in the 17th century? That’s the museum’s most-asked question. Now, the time has come to find out. At Home in the 17th Century offers an up-close experience of daily life 400 years ago. Immerse yourself in a full day of the 17th century as you walk among the nine diorama-style displays that make up this exhibition — packed with personal stories and unique objects.\n  →  Domestic life with Rembrandt, Hals, Vermeer.\n\nRAW: Discover how colonial and contemporary perspectives converge in photographs from the Indian subcontinent. Past meets present in the Crossings exhibition.\n  →  Photography from the Indian subcontinent.\n\nRAW: Internationally acclaimed artist Fiona Tan is given carte blanche at the Rijksmuseum. Step into the world of Monomania.\n  →  The artist's view on the collection.\n\nRAW: From Shiva and the Buddha to wine casks and weapons. Everything about bronze triggers your senses. For centuries, this material has played a central role in the traditions of Asia. Now you too can experience the beauty of bronze art at last.\n  →  Four thousand years of Asian bronze.\n\nRAW: Across the Netherlands, major music festivals draw vast, exuberant crowds. In this series, Eddo Hartmann photographs the individual festivalgoer, both one with the throng and lost against the backdrop of the Dutch events industry.\n  →  Dutch festivals photographed.\n\nRAW: “I made sculpture because what interested me in painting was the clarification of my ideas. I changed medium and worked in clay as a respite from painting when I had done absolutely all that I could for the moment. Which is to say that it was always for the purpose of organization. It was done to give order to my feelings, to seek a method that completely suited me. When I found it in sculpture, it helped me in painting.” Acquavella Galleries is pleased to present Matisse: The Pursuit of Harmony, an exhibition featuring fifty paintings, works on paper, and sculpture by Henri Matisse on loan from museums, foundations, and private collections. On view from April 9 through May 22, 2026, the exhibition traces Matisse’s investigation of form in two and three dimensions, from paintings and sculptures made at the start of the 20th century through the next five decades of his career. Although Acquavella has dealt in exceptional works by Matisse for over sixty years, this marks the gallery’s first exhibition devoted to the French artist since 1973. Henri Matisse (1869–1954) is widely regarded as the unparalleled modernist master of color, having revolutionized art with his luminous palette and lyrical color harmonies, but his experimentation with form was equally central to his artistic pursuits. In each chapter of his career, Matisse worked to refine and essentialize his approach to form and the figure. In his own words: “A work of art must be harmonious in its entirety: any superfluous detail would replace some other essential detail in the mind of the spectator.” Simplified, rhythmic forms, often inspired by the graceful, flowing lines of the arabesque, were integral to Matisse’s lifelong pursuit of harmony and balance in his art. The presentation begins with two early sculptures, The Serf (1900–04) and Madeleine I (1901), and his closely related painting Male Model (1900) and drawing Study for Madeleine (c. 1901). Of the more than eighty sculptures Matisse created, more\n  →  New York. Matisse's investigation of form.\n\nRAW: The exhibition brings together an expansive dialogue of artists, from Impressionist and modern masters to leading contemporary figures including Jules de Balincourt, Fernando Botero, Will Cotton, Giorgio de Chirico, Edgar Degas, Raoul Dufy, Derek Fordjour, Lucian Freud, Marino Marini, Tomokazu Matsuyama, Joel Mesler, Sarah Miska, Pablo Picasso, Roy Lichtenstein, Robert Longo, Tom Otterness, Susan Rothenberg, Laurie Simmons, Hank Willis Thomas, and Summer Wheat. Acquavella Galleries is pleased to present Soft Reins, a group exhibition exploring the enduring significance of the horse as a powerful symbol and artistic muse, highlighting how the animal has inspired art, mythology, and storytelling throughout art history. Guest curated by the artist Tomokazu Matsuyama, Soft Reins will be on view at Acquavella’s Palm Beach gallery from February 6 through March 22, 2026. An opening reception and panel discussion will also be held at the gallery on the evening of February 6th. The title Soft Reins refers to a dynamic between a horse and its rider: when drawing gently on the reins, the horse responds naturally and without resistance. This intuitive ability and connection between horse and rider mirrors the dynamic between the artist and muse, presenting the horse as an enigmatic source of inspiration across cultures and histories. By presenting a diverse array of artists and media, Soft Reins underscores the horse's lasting impact on the artistic imagination. It highlights its capacity to convey profound messages across distinct cultures and eras, making it a dynamic subject for ever-changing times. The exhibition brings together an expansive dialogue of artists, from Impressionist and modern masters to leading contemporary figures including Jules de Balincourt, Fernando Botero, Will Cotton, Giorgio de Chirico, Edgar Degas, Raoul Dufy, Derek Fordjour, Lucian Freud, Marino Marini, Tomokazu Matsuyama, Joel Mesler, Sarah Miska, Pablo Picasso, Roy Lichtenstein, Robert Longo, Tom\n  →  Palm Beach. Horse and equestrian.\n\nRAW: “I think good paintings are moving images, because they’re not static. Great paintings move.” To read Sarah Messerschmidt's catalogue essay, please click here. Acquavella Galleries is pleased to present All the Way, Nicole Wittenberg’s second solo exhibition with the gallery and her first at Acquavella’s New York location. The exhibition will be on view from October 16 through December 5, 2025. A reception for the artist will be held the evening of Wednesday, October 29, from 5:00 to 7:00 pm. Wittenberg’s return to Acquavella this fall follows the artist’s three solo museum exhibitions over this summer: Maison La Roche, Fondation Le Corbusier, Paris; the Ogunquit Museum of American Art, Ogunquit, Maine; and the Center for Maine Contemporary Art, Rockland, Maine. Several works from Wittenberg’s museum exhibitions in Rockland and Ogunquit will appear in All the Way. All the Way explores painting’s ability to capture the sensation of a singular moment extended over time. Nicole Wittenberg's painting practice takes scenes, elements, and encounters with the natural world as its subject matter. Her landscapes and twisting florals explore the medium’s ability to capture temporal moments as impressions that retain the energy of the experience.\n  →  New York. First solo.\n\nRAW: \"Everything is connected, and everything is one. Painting, for me, is a way of knowing who I am. Tracing that history back, it became clear to me that I, too, am made of stardust; and that realization felt profoundly natural. The primeval landscapes I have encountered in my life, too, if traced back far enough, were once stardust.\" Acquavella Galleries is pleased to present Stardust, a solo exhibition of fifteen paintings by the Japanese artist Yuka Kashihara in its Palm Beach gallery, on view from October 15 through December 8, 2025. This suite of acrylic and oil paintings on canvas marks a continuation of the artist’s interest in imagining the otherworldly, while looking even farther to the cosmos. Her work is often sparked by instigating moments and views observed while traveling or walking, which she then blends with conjured vistas. In her new paintings, Kashihara explores our connection with the ancient and cosmic, combining the two ideas by exploring the origin of all organic matter, beginning deep in space. Kashihara cites Marcus Chown’s book, The Magic Furnace, as an inspiration for her new work. He states: “Every atom in our bodies has an extraordinary history. Our blood, our food, our books, our clothes–everything contains atoms forged in blistering furnaces deep inside stars, which were blown into space by those stars’ cataclysmic explosions and deaths…The birth of every atom was marked by cosmic events on an enormous scale, against a backdrop of unimaginable heat and cold, brightness and darkness, space and time.” The artist’s newest body of work draws on this idea of celestial kinship.\n  →  Palm Beach. Recent paintings.\n\nRAW: \"Painting is an urge that swallows you whole. You don't know exactly where you're going. You lose yourself completely and you end up doing something you had forgotten, or something you wanted to do without knowing how you got there. A miracle that repeats itself differently each time. It's a primitive thing, a vital thing. I felt it right away when I was painting beside my mother at twelve years old.\" Acquavella Galleries is pleased to present Miquel Barceló, the renowned Spanish artist’s fourth solo exhibition with the gallery. The exhibition presents over two dozen new paintings and a selection of recent ceramic works, featuring the artist’s signature use of layered materiality, vivid color, and richly textured surfaces. The exhibition is on view April 24 to May 30, 2025 at Acquavella’s New York location. Over the past four and a half decades, the Spanish artist Miquel Barceló (b. 1957) has explored a diverse range of media, including painting, works on paper, ceramic, bronze sculpture, large-scale installation, and performance. In addition to his deep-rooted connection to Spain and his native Mallorca, Barceló draws inspiration from his global travels, continuously experimenting with new materials and techniques influenced by ancient and contemporary cultural traditions. Throughout his practice, the artist’s fascination with the natural world has been central, resulting in textured canvases filled with earthly materiality, tactile surfaces, and compositions inspired by the effects of light and ever-changing colors of the sea. In his latest series of paintings, Barceló deepens his engagement with organic subject matter, drawing inspiration from the sea surrounding Mallorca, where he lives and works in addition to Paris. In densely layered surfaces, Barceló’s new “still life” paintings feature scenes filled with tropical fish, crabs, shells, crustaceans, and marine vegetation that emerge from layers of muted chromatic grays in brilliant hues of red and blue. Traces\n  →  New York. Recent work.\n\nRAW: \"Picasso: the word is synonymous with art. For years, I’ve studied so many systems. McDonald’s, architecture of Le Corbusier and the Bauhaus, military-industrial systems. For me, it was a way of trying to understand Picasso the way I would understand a battleship or a skyscraper. To understand how something is made. So, working with Picassos and understanding them is a way of taking them apart.\" New York, NY (October 7, 2024) – Acquavella Galleries is pleased to present our fifth solo exhibition with Tom Sachs. Titled Bronze, the exhibition features new and recent bronze sculptures by the artist and will be on view at our New York gallery from November 7—December 13, 2024. In this exhibition, Sachs continues his formal investigation and exploration of the modernist canon. Guided by the iconoclastic spirit and wit of Marcel Duchamp’s iconic “readymades,” Sachs employs his signature bricolage technique to reimagine sculptures by Pablo Picasso and Constantin Brâncuși. Drawing on an interplay between technical production and quotidian materials, these sculptures question traditional conceptions of what constitutes a work of art. Previous bodies of work have also engaged the annals of modernism, including Sachs’s take on Piet Mondrian’s abstractions in the 1990s, recreated out of duct tape and plywood; foamcore interpretations of Le Corbusier's housing complexes in the aughts; and, more recently, the reimagining of Picasso’s paintings, particularly from the so-called “war years” period between 1937 and 1945. Bronze features twelve sculptures, each constructed from a bricolage of found, everyday objects, which have been cast in bronze and painted with enamel. Drawing from Picasso’s sculpted oeuvre, Sachs’s new works are in dialogue with sculptures the Spanish artist created from the 1930s through the early 1950s, many of which were also assemblage sculptures constructed out of found materials.\n  →  New York. Bricolage in bronze.\n\nRAW: “It is a personal challenge to bring drawing to the extreme and see how far my eyes and fingers can go.” New York, NY­­–July 24th, 2024– Acquavella Galleries is pleased to present Drawing on Canvas, an exhibition of new and recent works by the artist Jacob El Hanani. In his fifth solo exhibition with the gallery, El Hanani displays a masterful dedication to the craft that he has honed over the past 50 years. Constructing abstract pen and ink drawings that involve the artist applying thousands of marks by hand, El Hanani continues his trademark practice in Drawing on Canvas while incorporating his recent shift from working on paper to working on gessoed canvas on a much larger scale. The subtle, amorphous surfaces of these canvases upon closer inspection reveal dense webs of lines and patterns, built from repeated, rudimentary marks—often simple lines or circles. As the elemental forms grow into increasingly complex patterns, the entire canvas transforms into something much more than a summation of its parts. Day by day, El Hanani slowly creates these drawings over the course of months, his ceaseless labor equally as impressive as the resulting artworks. El Hanani’s work is informed by the meditative rigor found in the Jewish practices and traditions in which he was raised. Most clearly, the artist is in dialogue with micrography, an ancient art of calligrams that once decorated Hebrew Bibles and religious manuscripts. Like these historic drawings, each small mark on El Hanani’s canvases is a gesture in storytelling and world-building.\n  →  New York. Microscopically fine line drawing.\n";
 // ===== END SHARED =====
 
 // ── ADD BY LINK (docs/add_by_link.md) ──────────────────────────────────────
@@ -3334,6 +3541,9 @@ function finishName(pg){
   if(lr&&lr.titleDrop){ const b=base.replace(lr.titleDrop,"").trim()||base; if(b!==base)rule("titleDrop"); base=b; }
   // Quotation marks round the whole name (linkRead.unquote; "Mostra “Rothko a Firenze”").
   if(lr&&lr.unquote){ const b=base.replace(/^[“"«‘']\s*(.+?)\s*[”"»’']$/u,"$1"); if(b!==base)rule("unquote"); base=b; }
+  // A venue whose heading joins artist, title and dates with marks it hides from view (linkRead.hiddenJoiners;
+  // Cheim & Read: "Louise Bourgeois : Spiral ,"): the colon closed up, the dangling comma dropped (her decision).
+  if(lr&&lr.hiddenJoiners){ const b=base.replace(/\s+:\s*/g,": ").replace(/\s*,\s*$/,"").trim()||base; if(b!==base)rule("hiddenJoiners"); base=b; }
   // A doubled colon is the venue's typo (NGA, Souvenirs of the Gilded Age).
   if(/\s*:{2,}/.test(base)){ base=base.replace(/\s*:{2,}/g,":"); rule("doubled-colon"); }
   // HTML codes the site left in its heading are decoded, as in the rest of the page ("S&eacute;rusier", Łazienki).
@@ -3458,7 +3668,7 @@ function pageResult(pg){
   let tracked=false; try{ tracked=[...new URL(url).searchParams.keys()].some(k=>TRACKING_PARAM.test(k)); }catch{}
   const link=lr&&lr.cleanLink?String(url).split(/[?#]/)[0]:tracked?withoutTracking(url):url;
   if(link!==url)rule(lr&&lr.cleanLink?"cleanLink":"tracking");
-  return{ok:true,base:pg.base,between:pg.between,under,afterDates,start:range.start||"",end:range.end||"",raw:pg.raw.slice(0,LINK_RAW_CHARS),site:site||(REG[vc]&&REG[vc].names.full)||withoutWww(host),link,noDates:!!found.noDates,scriptDates:!!found.scriptDates,orderUnknown:!!found.orderUnknown,shown:found.shown||"",shownWhy:found.shownWhy||"",dateLine:found.noDates&&!found.shown?"":pg.dateLine,dateNote:DATES.closedEarlyNote(range)};
+  return{ok:true,base:pg.base,between:pg.between,under,afterDates,start:range.start||"",end:range.end||"",raw:pg.raw.slice(0,LINK_RAW_CHARS),site:site||(REG[vc]&&REG[vc].names.full)||withoutWww(host),link,noDates:!!found.noDates,scriptDates:!!found.scriptDates,orderUnknown:!!found.orderUnknown,shown:found.shown||(range.start&&!range.end&&range.shownText)||"",shownWhy:found.shownWhy||(range.start&&!range.end&&range.shownText&&range.shownWhy)||"",dateLine:found.noDates&&!found.shown?"":pg.dateLine,dateNote:DATES.closedEarlyNote(range)};
 }
 
 // A venue's title from its own headings (linkRead.title). "pieces": the heading is the "##"
@@ -4006,7 +4216,8 @@ function pasteRest(o,page){
 // words are already cut out of the text, so no lifespan can be among them.
 function pasteDates(page,words,vc){
   const r=words?DATES.findDateRange(words,{looseSingles:true,slashes:true,anyYear:true,venue:vc}):{start:"",end:""};
-  if(r.start||r.end)return{...page,start:r.start||"",end:r.end||"",noDates:false,dateLine:words,dateNote:DATES.closedEarlyNote(r)};
+  if(r.start||r.end)return{...page,start:r.start||"",end:r.end||"",noDates:false,dateLine:words,dateNote:DATES.closedEarlyNote(r),
+    ...(r.start&&!r.end&&r.shownText?{shown:r.shownText,shownWhy:r.shownWhy||""}:{})};
   return{...page,noDates:true,orderUnknown:!!r.orderUnknown,shown:r.shownText||"",shownWhy:r.shownWhy||"",dateLine:words||""};
 }
 // The Paste boxes waiting, kept in the page's store as she types, one document each like the
@@ -5172,8 +5383,11 @@ function foldDuplicateRows(raws){
     for(const f of ["title","startDate","endDate","summary"]){
       const a=seen[f], b=row[f];
       if(!b) continue;                       // nothing to add
-      if(!a){ seen[f]=b; continue; }         // fill a gap — no judgement at all
+      const aAssumed=!!(seen.shown&&seen.shown[f]), bAssumed=!!(row.shown&&row.shown[f]);
+      if(!a||(aAssumed&&!bAssumed)){ seen[f]=b; seen.shown={...seen.shown,[f]:(row.shown||{})[f]}; continue; }  // a gap, or a real date over an assumed one
+      if(bAssumed&&!aAssumed) continue;      // an assumed date never over a real one
       if(a===b) continue;                    // agreement
+      if(aAssumed){ seen.shownFor={...seen.shownFor,[f]:{...((seen.shownFor||{})[f]||{[a]:seen.shown[f]}),[b]:row.shown[f]}}; }
       // A REAL DISAGREEMENT. Keep both; the card offers the fuller one first.
       seen.conflicts=seen.conflicts||{};
       if(!seen.conflicts[f]) seen.conflicts[f]=[a];
@@ -5188,6 +5402,18 @@ function foldDuplicateRows(raws){
 // The note on a card whose file date is not YYYY-MM-DD; `which` is "Start" or "End".
 function unreadableDateNote(which,value){
   return say(W.unreadableDate,{which,value});
+}
+// The venue's words for an assumed date, kept on the card and the ledger row only when there are any.
+const shownFields=(startShown,endShown)=>({...(startShown?{startShown}:{}),...(endShown?{endShown}:{})});
+// A date on a matched card: blank → Fill; a real date over an assumed one, or another assumption →
+// Change; an assumed date never over a real one, nor over the same assumed day (docs/app.md, "Assumed dates").
+function considerDate(upd,field,label,match,cand){
+  const key=field==="startDate"?"startShown":"endShown";
+  const o=match[field]||"", n=cand[field]||"", oShown=match[key]||"", nShown=cand[key]||"";
+  if(!n)return;
+  if(nShown&&o&&!oShown)return;
+  if(o&&o===n&&!(oShown&&!nShown))return;
+  upd.push({field,label,oldVal:o,newVal:n,shown:nShown,oldShown:o?oShown:"",kind:o?"change":"fill"});
 }
 // `rows` is her ledger as it stands; the cards are what the file would change in it.
 function analyzeProForma(text,rows,ignoredKeys,opts){
@@ -5238,6 +5464,13 @@ function analyzeProForma(text,rows,ignoredKeys,opts){
     if(sd&&!isValidYMD(sd)){notes.push(unreadableDateNote(W.start,sd));sd="";}
     if(ed&&!isValidYMD(ed)){notes.push(unreadableDateNote(W.end,ed));ed="";}
     if(url&&!urlLooksValid(url)){notes.push(say(W.linkGarbled,{url}));url="";}
+    // A month or season with no day: its assumed day, the venue's words kept (DATES.assumedDates).
+    const shown={};
+    if(!sd||!ed){
+      const a=DATES.assumedDates(DATES.shownInNote(rowNote),{start:sd,end:ed,southern:southernVenue(vc)});
+      if(a&&a.end){ed=a.end;shown.endDate=a.endShown;}
+      if(a&&a.start){sd=a.start;shown.startDate=a.startShown;}
+    }
     // Quarantined: dropped before anything else sees it. Counted, never silent.
     if(ignoredKeys&&ignoredKeys.has(ignoreKeyFor(vc,url,title))){ blocked++; continue; }
     // The same show at a new address: its new address is quarantined too (`moved`), and it stays out.
@@ -5245,7 +5478,7 @@ function analyzeProForma(text,rows,ignoredKeys,opts){
       moved[ignoreKeyFor(vc,url,title)]={venueId:vc,title,startDate:sd,endDate:ed,at:new Date().toISOString(),state:"blocked"};
       blocked++; continue;
     }
-    parsed.push({venueCode:vc,title,startDate:sd,endDate:ed,summary:get(r,"summary"),url,topic:topicOf(rowNote),
+    parsed.push({venueCode:vc,title,startDate:sd,endDate:ed,shown,summary:get(r,"summary"),url,topic:topicOf(rowNote),
                  rowNotes:rowNote?[((opts&&opts.notePrefix!=null)?opts.notePrefix:W.sweeperNote)+rowNote]:[],parseNotes:notes,line});
   }
 
@@ -5271,7 +5504,8 @@ function analyzeProForma(text,rows,ignoredKeys,opts){
     // Say when rows were folded, so the count matches the file.
     if(p.mergedFrom) notes.push(say(W.rowsCombined,{rows:p.mergedFrom.join(", ")}));
 
-    const cand={museumId:vc,title,startDate:sd||null,endDate:ed||null,summary,exUrl:url};
+    const pick=(f,v)=>((p.shownFor||{})[f]||{})[v]||(p.shown||{})[f]||null;
+    const cand={museumId:vc,title,startDate:sd||null,endDate:ed||null,...shownFields(sd&&pick("startDate",sd),ed&&pick("endDate",ed)),summary,exUrl:url,...(p.shownFor?{shownFor:p.shownFor}:{})};
     const exact=url?rows.find(x=>x.museumId===vc&&x.exUrl&&x.exUrl===url):null;
     const match=exact||rows.find(x=>sameExhibition(x,cand));
 
@@ -5292,8 +5526,8 @@ function analyzeProForma(text,rows,ignoredKeys,opts){
     { const sq=v=>String(v||"").replace(/\s+/g," ").trim();
       if(title&&match.title&&sq(title)!==sq(match.title))
         upd.push({field:"title",label:W.title,oldVal:String(match.title),newVal:String(title),kind:"change"}); }
-    consider("startDate",W.startDate,match.startDate,sd);
-    consider("endDate",W.endDate,match.endDate,ed);
+    considerDate(upd,"startDate",W.startDate,match,cand);
+    considerDate(upd,"endDate",W.endDate,match,cand);
     consider("summary",W.description,match.summary,summary);
     consider("exUrl",W.linkBox,match.exUrl,url);
     if(!upd.length&&!choices){ silent++; continue; }  // identical — nothing to propose
@@ -5340,19 +5574,20 @@ function isUndecidedCard(p,dec){
   return !Object.values(dec.fields||{}).some(v=>v);
 }
 
-// ===== "PROBABLY NOT FOR YOU" — her design (CLAUDE.md §2.2.7) =====
-// Compression labels a NEW show in a topic she always quarantines, writing one
+// ===== POTENTIAL QUARANTINES — her design (CLAUDE.md §2.2.7) =====
+// Surfaces new shows she would likely quarantine. The step: compression gives a NEW show
+// a topic label when it is in a topic she always quarantines, writing one
 // sentence into the row's notes ("Topic: Asian art."; TOPICS in scraper/compress.js, the
 // sentence and its reading in scraper/pro_forma.js).
 // Such a new show, with nothing odd about it, goes in its own section, pre-set to
 // Never add; she clicks Add to keep one. Odd cases stay odd: they need her eye.
 const topicOf=PRO_FORMA.topicOf;
-function isTopicCard(p){
+function isPotentialQuarantine(p){
   return !!(p&&p.type==="add"&&p.topic&&!p.merged&&!p.choices&&p.cand&&p.cand.exUrl);
 }
-function topicPresets(props){
+function potentialQuarantinePresets(props){
   const d={};
-  (props||[]).forEach((p,i)=>{ if(isTopicCard(p))d[i]={mode:"never"}; });
+  (props||[]).forEach((p,i)=>{ if(isPotentialQuarantine(p))d[i]={mode:"never"}; });
   return d;
 }
 
@@ -5562,27 +5797,39 @@ function labelWhy(ask){
   return say(W.claudeDidntAnswer,{code:code||"unknown"});
 }
 // Labels shows ({i, venue, title, dates, summary}) in batches. onBatch(done,total) reports
-// progress. Returns {labels: Map i → label, batches: [{shows, labelled, tries, why}]}.
-async function labelPeriods(shows,onBatch,waits=LABEL_WAITS){
+// progress. Returns {labels: Map i → label, batches: [{shows, labelled, tries, why}], stopped}.
+// An import also passes onAsk(batch) — the batch now being asked, from 1 — onWait(seconds,
+// {batch, code, why}) — each wait before Claude is asked again — and stopped(), checked before
+// every ask and through every wait (Cancel).
+async function labelPeriods(shows,onBatch,waits=LABEL_WAITS,{onAsk,onWait,stopped}={}){
   const labels=new Map(), batches=[];
+  const isStopped=()=>!!(stopped&&stopped());
+  const wait=async(ms,why)=>{
+    const end=Date.now()+ms;
+    while(!isStopped()&&Date.now()<end){ if(onWait)onWait(Math.ceil((end-Date.now())/1000),why); await pause(Math.min(1000,end-Date.now())); }
+    if(onAsk&&!isStopped())onAsk(why.batch);
+  };
   const ask=async b=>{
+    if(isStopped())return;
     b.tries++;
     const res=await readResults(periodPrompt(b.batch));
-    if(!res.ok){ b.why=labelWhy(res); b.stop=res.code==="not_granted"||res.code==="unavailable"; return; }
+    if(!res.ok){ b.why=labelWhy(res); b.code=res.code||"unknown"; b.stop=res.code==="not_granted"||res.code==="unavailable"; return; }
+    b.code=null;
     const want=new Set(b.batch.map(s=>s.i));
     for(const [i,v] of periodAnswers(res.data))if(want.has(i)&&!labels.has(i)){ labels.set(i,v); b.labelled++; }
     b.why=b.labelled<b.batch.length?say(W.leftOutOfAnswer,{n:b.batch.length-b.labelled}):null;
   };
   for(let n=0;n<shows.length;n+=PERIOD_BATCH){
-    const b={batch:shows.slice(n,n+PERIOD_BATCH),labelled:0,tries:0,why:null,stop:false};
+    const b={batch:shows.slice(n,n+PERIOD_BATCH),no:n/PERIOD_BATCH+1,labelled:0,tries:0,why:null,code:null,stop:false};
+    if(onAsk)onAsk(b.no);
     await ask(b);
-    for(const ms of waits.retry){ if(b.labelled||b.stop)break; await pause(ms); await ask(b); }
+    for(const ms of waits.retry){ if(b.labelled||b.stop||isStopped())break; await wait(ms,{batch:b.no,code:b.code,why:b.why}); await ask(b); }
     batches.push(b);
     if(onBatch)onBatch(Math.min(n+PERIOD_BATCH,shows.length),shows.length);
   }
   const left=batches.filter(b=>!b.labelled&&!b.stop);
-  if(left.length){ await pause(waits.lastGo); for(const b of left)await ask(b); }
-  return {labels,batches:batches.map(b=>({shows:b.batch.length,labelled:b.labelled,tries:b.tries,why:b.why}))};
+  if(left.length&&!isStopped()){ await wait(waits.lastGo,{batch:left[0].no,code:left[0].code,why:left[0].why}); for(const b of left){ if(onAsk&&!isStopped())onAsk(b.no); await ask(b); } }
+  return {labels,batches:batches.map(b=>({shows:b.batch.length,labelled:b.labelled,tries:b.tries,why:b.why})),stopped:isStopped()};
 }
 // Her line after a Label: all done, or how many were not and why.
 function labelSummary(total,batches){
@@ -5694,7 +5941,7 @@ function partialApplyWords({acceptedCount,undecidedCount}){
   };
 }
 function makeLedgerRow(c,now){
-  return {id:showId(c.museumId,c.title),museumId:c.museumId,title:c.title,startDate:c.startDate||null,endDate:c.endDate||null,summary:c.summary||"",exUrl:c.exUrl||(MU[c.museumId]?.listUrl||""),interested:true,watching:false,acquiring:null,looked:false,hasCatalogue:"unknown",catalogueTitle:null,isbn13:null,publisher:null,publisherUrl:null,publisherResult:null,shopUrl:null,shopState:null,shopChange:null,addedAt:now,editedAt:null,
+  return {id:showId(c.museumId,c.title),museumId:c.museumId,title:c.title,startDate:c.startDate||null,endDate:c.endDate||null,...shownFields(c.startShown,c.endShown),summary:c.summary||"",exUrl:c.exUrl||(MU[c.museumId]?.listUrl||""),interested:true,watching:false,acquiring:null,looked:false,hasCatalogue:"unknown",catalogueTitle:null,isbn13:null,publisher:null,publisherUrl:null,publisherResult:null,shopUrl:null,shopState:null,shopChange:null,addedAt:now,editedAt:null,
     ...(labelDone(c)?{period:c.period,periodYear:c.periodYear,periodResponse:!!c.periodResponse,periodArtist:c.periodArtist||"",themes:c.themes,labelledAt:c.labelledAt||now}:{})};
 }
 // Apply whatever she picked where the stitched file disagreed with itself.
@@ -5706,12 +5953,22 @@ const withChoices=(cand,dec)=>{
   for(const f of Object.keys(c)){
     const v=c[f];
     if(f==="title")out.title=v;
-    else if(f==="startDate")out.startDate=v||null;
-    else if(f==="endDate")out.endDate=v||null;
+    else if(f==="startDate"||f==="endDate"){
+      out[f]=v||null;
+      // An assumed date picked keeps its words; a real one drops them.
+      const k=f==="startDate"?"startShown":"endShown", w=((cand.shownFor||{})[f]||{})[v];
+      if(w)out[k]=w; else delete out[k];
+    }
     else if(f==="summary")out.summary=v;
   }
   return out;
 };
+// A date applied from a card carries its words when assumed, and loses old ones when real.
+function datesShownOn(patch,u){
+  const k=u.field==="startDate"?"startShown":u.field==="endDate"?"endShown":null;
+  if(!k)return;
+  if(u.shown)patch[k]=u.shown; else delete patch[k];
+}
 // PARTIAL IS A PARAMETER, NOT A SECOND COPY OF THIS FUNCTION. `partial` changes
 // nothing about what is written; it only counts what was left behind for the green
 // bar. One copy of the ledger write.
@@ -5739,7 +5996,7 @@ function applyCards(rows,proposals,decisions,partial){
     // fill / change
     if(dec.mode==="addnew"){ addRow(makeLedgerRow(withChoices(p.cand,dec),now)); return; }
     const m=byId.get(p.matchId); if(!m)return; const patch={...m}; let hit=false;
-    p.upd.forEach((u,j)=>{ if((dec.fields||{})[j]==="accept"){ patch[u.field]=u.newVal; if(u.kind==="fill")filled++; else changed++; hit=true; } });
+    p.upd.forEach((u,j)=>{ if((dec.fields||{})[j]==="accept"){ patch[u.field]=u.newVal; datesShownOn(patch,u); if(u.kind==="fill")filled++; else changed++; hit=true; } });
     if(hit){ patch.editedAt=now; byId.set(p.matchId,patch); touched.push(p.matchId); }
   });
   let quarantineAdd=null;
@@ -5897,7 +6154,7 @@ async function readShows(input,occVenues,{progress,stopped}){
       tape.row={title,museumId:vc,exUrl:url};
       got.push({venue_code:vc,title,start_date:page.start,end_date:page.end,
         summary:a.summary?composeSummary(cardTitle(a.english,vc),ANSWER_CHECK.withoutPlaceOpener(a.summary,title,REG[vc]?REG[vc].read.places:[])):"",url:page.link,
-        notes:[page.noDates?(page.orderUnknown?DATES.ORDER_UNKNOWN_NOTE:page.shown?DATES.shownOnlyNote(page.shown,page.shownWhy):page.scriptDates?SCRIPT_DATES_NOTE:DATES.NO_DATES_NOTE):"",page.dateNote||"",
+        notes:[page.noDates?(page.orderUnknown?DATES.ORDER_UNKNOWN_NOTE:page.shown?DATES.shownOnlyNote(page.shown,page.shownWhy):page.scriptDates?SCRIPT_DATES_NOTE:DATES.NO_DATES_NOTE):page.shown?DATES.shownOnlyNote(page.shown,page.shownWhy):"",page.dateNote||"",
           ask.ok?"":say(W.descriptionNotWritten,{why:ask.detail.replace(/\s+\[.*$/,"")})].filter(Boolean).join(" ")});
     }catch(e){ fails.push({url,why:say(W.couldntReadIt,{why:String((e&&e.message)||e)})}); }
     finally{
@@ -6080,11 +6337,11 @@ function starInk(){
 }
 
 // Closing Window on the counts line (her decision): Yes-wanted catalogues whose show
-// closed 3–12 months ago.
+// closed in the last 12 months (her ask, 61.2; it was 3–12).
 function inClosingWindow(r){
   if(!r||!r.interested||r.acquiring!=="yes")return false;
   const t=tierFor(r);
-  return t==="closing"||t==="urgent";
+  return t==="fresh"||t==="closing"||t==="urgent";
 }
 
 function tierFor(r){
@@ -6284,9 +6541,11 @@ const ISBN13_STANDALONE=/(?<![0-9])(97[89]\d{10})(?![0-9])/g;
 const MON3=W.monthsShort;
 const fmtDate=d=>{if(!d)return null;const x=new Date(d+"T00:00:00");if(isNaN(x))return d;return x.getDate()+" "+MON3[x.getMonth()]+" "+x.getFullYear();};
 function fmtRefresh(iso){if(!iso)return W.never;const d=new Date(iso);if(isNaN(d))return W.never;const mon=MON3[d.getMonth()];let h=d.getHours();const ap=h<12?"am":"pm";h=h%12;if(h===0)h=12;const mm=String(d.getMinutes()).padStart(2,"0");return mon+" "+d.getDate()+", "+d.getFullYear()+" "+h+":"+mm+ap;}
+// An assumed date as the card shows it: the venue's words, then the day assumed (docs/app.md, "Assumed dates").
+const assumedText=(shown,iso)=>say(W.assumedDate,{shown,date:fmtDate(iso)});
 // A sweep moment on two lines, the date then the time, so every row of the Details table wraps the same way.
 function momentLines(label,iso){const t=fmtRefresh(iso),i=t.lastIndexOf(" ");return i<0?label+t:<>{label+t.slice(0,i)}<br/>{t.slice(i+1)}</>;}
-function dateRange(r){const a=fmtDate(r.startDate),b=fmtDate(r.endDate);if(a&&b)return a+" \u2014 "+b;if(b)return say(W.until,{date:b});if(a){const st=new Date(r.startDate+"T00:00:00");const past=!isNaN(st)&&st<=new Date();return past?say(W.openSince,{date:a}):say(W.opens,{date:a});}return W.datesUnknown;}
+function dateRange(r){const a=r.startShown&&r.startDate?assumedText(r.startShown,r.startDate):fmtDate(r.startDate),b=r.endShown&&r.endDate?assumedText(r.endShown,r.endDate):fmtDate(r.endDate);if(a&&b)return a+" \u2014 "+b;if(b)return r.endShown?b:say(W.until,{date:b});if(a){if(r.startShown)return a;const st=new Date(r.startDate+"T00:00:00");const past=!isNaN(st)&&st<=new Date();return past?say(W.openSince,{date:a}):say(W.opens,{date:a});}return W.datesUnknown;}
 
 // The shop link searches by the EXHIBITION's title (her decision): shops index the
 // show's name; resellers use the ISBN or the book's title. Booko: booko.au/<isbn>,
@@ -6628,14 +6887,15 @@ function resetQuestion(rowsCount,dirty,cloudNotSaving){
   return null;
 }
 // Load's job: read the text of a ledger backup file. Hands back {error} with the sentence to show,
-// or the rows, the quarantine that came with them, the last run, and the two sentences about it
+// or the rows, the quarantine that came with them, the last run, the Library's books (null from a file
+// saved before the Library), and the two sentences about it
 // (note: the screen's line when no cloud safety copy spoke first; debug: the debug line).
 function readLedgerFile(text){
   let d;
   try{d=JSON.parse(text);}catch{return {error:W.fileUnreadable};}
   if(!(d&&Array.isArray(d.rows)))return {error:W.fileNoLedger};
   const rows=d.rows.map(r=>({...r,watching:r.watching||false})),ignored=Array.isArray(d.ignored)?d.ignored:[];
-  return {rows,ignored,lastRun:d.lastRun||null,
+  return {rows,ignored,lastRun:d.lastRun||null,books:Array.isArray(d.books)?d.books:null,
     note:say(W.loadedNote,{n:d.rows.length}),
     debug:say(W.loadedDebug,{n:d.rows.length})};
 }
@@ -6734,14 +6994,15 @@ async function cloudListSnapshots(n){
 }
 async function cloudReadSnapshot(rec){ return cloudReadParts(SNAP_PARTS,rec); }
 
-// WHAT COUNTS AS THE SAME LEDGER. Exhibitions compared by id with their keys
+// WHAT COUNTS AS THE SAME LEDGER. Exhibitions and the Library's books compared by id with their keys
 // in a fixed order, and the quarantine list as a set. `lastRun` and the export
 // stamps are left out: they say when a file was made, not what is in it.
 function ledgerFingerprintText(d){
   const canon=v=>Array.isArray(v)?v.map(canon):(v&&typeof v==="object")?Object.keys(v).sort().reduce((o,k)=>{o[k]=canon(v[k]);return o;},{}):v;
   const rows=(d&&Array.isArray(d.rows)?d.rows:[]).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
   const ign=(d&&Array.isArray(d.ignored)?d.ignored:[]).map(x=>JSON.stringify(canon(x))).sort();
-  return JSON.stringify({rows:canon(rows),ignored:ign});
+  const books=(d&&Array.isArray(d.books)?d.books:[]).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  return JSON.stringify({rows:canon(rows),ignored:ign,books:canon(books)});
 }
 // How two ledgers differ, in words she can act on. Null when they are the same.
 function ledgerDifference(a,b){
@@ -6759,7 +7020,12 @@ function ledgerDifference(a,b){
   let qDiff=0;
   for(const [k,v] of QA){ if(QB.get(k)!==v)qDiff++; }
   for(const k of QB.keys()) if(!QA.has(k))qDiff++;
-  return {onlyA,onlyB,changed,quarantineDiffers:ledgerFingerprintText({ignored:a.ignored})!==ledgerFingerprintText({ignored:b.ignored}),qa,qb,qDiff};
+  // The Library's books that differ, counted by id: in one only, or in both but not identical.
+  const BA=byId({rows:a.books}),BB=byId({rows:b.books});
+  let booksDiffer=0;
+  for(const [k,v] of BA){ if(BB.get(k)!==v)booksDiffer++; }
+  for(const k of BB.keys()) if(!BA.has(k))booksDiffer++;
+  return {onlyA,onlyB,changed,booksDiffer,quarantineDiffers:ledgerFingerprintText({ignored:a.ignored})!==ledgerFingerprintText({ignored:b.ignored}),qa,qb,qDiff};
 }
 // Every failure that has its own fix gets its own sentence (mcpTrouble's rule).
 function cloudTrouble(e,verb){
@@ -6839,6 +7105,21 @@ async function storeDelete(path,o){
   const db=await storeWritable(o);
   await storeRef(db,path).delete();
 }
+// THE FILE STORAGE'S DOOR — picture files (covers) kept by the page, beside the store; the same refusals as a store
+// write. Returns the file's id.
+async function fileUpload(blob){
+  const a=await useCap("assets");
+  if(!a)throw storeNo("no_store");
+  if(cloudReadOnly)throw storeNo("read_only");
+  const r=await a.upload(blob,{type:"image/jpeg"});
+  return r.id;
+}
+async function fileDelete(id){
+  const a=await useCap("assets");
+  if(!a)throw storeNo("no_store");
+  if(cloudReadOnly)throw storeNo("read_only");
+  await a.delete(id);
+}
 // The store for a write, or the rule that refuses it.
 async function storeWritable(o){
   if(o&&o.part&&STORE_UNREAD.has(o.part))throw storeNo("unread");
@@ -6850,6 +7131,7 @@ async function storeWritable(o){
 // "mine": this copy may edit (the record now names it). "other": another copy
 // is editing. Reads the record, then writes it — so it is also the heartbeat. The one write a
 // read-only copy may make (claim:true). Throws when the store cannot be reached.
+// A test-page build drops the "other" line, so a test page never locks (build/build_app.js).
 async function cloudSessionClaim(now){
   const t=now||Date.now();
   let cur=null;
@@ -6921,7 +7203,7 @@ async function cloudSaveLatest(tr,latest,tell){
       const fp=ledgerFingerprintText(d);
       if(fp===tr.fp)continue;
       tell("saving");
-      const text=JSON.stringify({rows:d.rows,ignored:d.ignored,lastRun:d.lastRun,savedAt:new Date().toISOString()});
+      const text=JSON.stringify({rows:d.rows,ignored:d.ignored,lastRun:d.lastRun,books:d.books||[],savedAt:new Date().toISOString()});
       const info={rows:d.rows.length,quarantined:d.ignored.length};
       let rec;
       try{ rec=await cloudSaveLive(text,info,tr.prev); }
@@ -6939,7 +7221,7 @@ async function cloudSaveLatest(tr,latest,tell){
 }
 // Before a whole ledger replaces the cloud copy (Load, Reset): the same → said so (the
 // trial's check); different → the cloud copy is kept as a safety snapshot first, and if
-// that fails nothing is replaced. `incoming` is {rows,ignored}; `reason` "import" or "reset";
+// that fails nothing is replaced. `incoming` is {rows,ignored,books}; `reason` "import" or "reset";
 // `noted` hears the breakdown for the diagnostic before the snapshot is taken. Hands back `check`,
 // the line to show (null for none); `said`, true when that line says what was loaded (then
 // "Loaded N exhibitions" is not shown — her decision); `snapped` when a safety copy was taken;
@@ -6961,9 +7243,10 @@ async function cloudCheckBeforeReplace(tr,incoming,reason,noted){
   if(diff.onlyA)bits.push(say(W.diffOnlyCloud,{n:diff.onlyA,s:diff.onlyA===1?"":"s"}));
   if(diff.onlyB)bits.push(say(W.diffOnlyIn,{n:diff.onlyB,where:reason==="reset"?W.theStarterSet:W.thisFile}));
   if(diff.changed)bits.push(say(W.diffChanged,{n:diff.changed}));
+  if(diff.booksDiffer)bits.push(say(W.diffBooks,{n:diff.booksDiffer,s:diff.booksDiffer===1?"":"s"}));
   if(diff.quarantineDiffers)bits.push(say(W.diffQuarantine,{n:diff.qDiff,y:diff.qDiff===1?"y":"ies",cloud:diff.qa,here:diff.qb}));
   // Never "0 differences" beside a ledger that does differ.
-  const n=Math.max(1,diff.onlyA+diff.onlyB+diff.changed+(diff.quarantineDiffers?diff.qDiff:0));
+  const n=Math.max(1,diff.onlyA+diff.onlyB+diff.changed+diff.booksDiffer+(diff.quarantineDiffers?diff.qDiff:0));
   const what=reason==="reset"?W.theStarterSetCap:W.theFileLoaded;
   const head=say(W.differsFromCloud,{what,when,n,s:n===1?"":"s"});
   noted(say(W.comparedWithCloud,{when,bits:bits.join(", ")}));
@@ -6974,11 +7257,12 @@ async function cloudCheckBeforeReplace(tr,incoming,reason,noted){
     return {check:head+say(W.snapshotNotTaken,{why:cloudTrouble(e,"save"),what:reason==="reset"?W.it:W.yourFile}),said:false,failed:e};
   }
 }
-// OPEN THE CLOUD COPY: the ledger it holds, as the screen opens it, and the line to show.
+// OPEN THE CLOUD COPY: the ledger it holds, as the screen opens it, and the line to show. `books` is null
+// from a copy saved before the Library.
 function cloudOpening(tr,rec,data){
   const out={rows:(data.rows||[]).map(r=>({...r,watching:r.watching||false})),lastRun:data.lastRun||null,
     info:say(W.openedCloudCopy,{when:localReadable(rec.savedAt),n:(data.rows||[]).length}),
-    ignored:Array.isArray(data.ignored)?data.ignored:[]};
+    ignored:Array.isArray(data.ignored)?data.ignored:[],books:Array.isArray(data.books)?data.books:null};
   tr.prev=rec; tr.fp=ledgerFingerprintText(data);
   return out;
 }
@@ -7018,13 +7302,13 @@ async function cloudRollback(tr,s,all,{current,started}){
   try{
     let curText=null,curRows=0,curQ=0;
     const d=current();
-    if(d){ curText=JSON.stringify({rows:d.rows,ignored:d.ignored,lastRun:d.lastRun,savedAt:new Date().toISOString()}); curRows=d.rows.length; curQ=d.ignored.length; }
+    if(d){ curText=JSON.stringify({rows:d.rows,ignored:d.ignored,lastRun:d.lastRun,books:d.books||[],savedAt:new Date().toISOString()}); curRows=d.rows.length; curQ=d.ignored.length; }
     else{ const live=await cloudReadLive(); if(live.rec){ curText=live.text; const cd=JSON.parse(live.text); curRows=cd.rows.length; curQ=(cd.ignored||[]).length; tr.prev=live.rec; } }
     if(curText)await cloudTakeSnapshot(curText,{label:rollbackSafetyLabel(s.at),kind:"safety",rows:curRows,quarantined:curQ});
     const data=JSON.parse(await cloudReadSnapshot(s));
     return {rows:(data.rows||[]).map(r=>({...r,watching:r.watching||false})),lastRun:data.lastRun||null,
       info:say(W.rolledBack,{title:snapTitle(s,all),when:localReadable(s.at),n:(data.rows||[]).length}),
-      ignored:Array.isArray(data.ignored)?data.ignored:[]};
+      ignored:Array.isArray(data.ignored)?data.ignored:[],books:Array.isArray(data.books)?data.books:null};
   }catch(e){ return {why:cloudRollbackNotDone(e)}; }
 }
 function cloudRollbackNotDone(e){ return say(W.rollbackNotDone,{why:cloudTrouble(e,"read")}); }
@@ -7063,15 +7347,16 @@ async function saveShrinkQuestion(count){
 // Cloud Saves — same name and content. The cloud copy is written while the file question
 // is open, so a cancelled file cannot take it with it. Each half reports itself; a plain browser download never
 // clears the unsaved state. Never a click-triggered "Saved" tick.
-// The file: its moment, description, name and text, from the ledger and the description typed.
+// The file: its moment, description, name and text, from the ledger (the Library's books in it, never
+// their covers — her decision) and the description typed.
 // {note} when it cannot be built.
-function saveFile({rows,ignored,lastRun,typed}){
+function saveFile({rows,ignored,lastRun,books,typed}){
   const at=new Date().toISOString();
   const label=saveDescription(typed);
   const filename=ledgerFileName(typed,at);
   let data;
   try{
-    data=JSON.stringify({rows,ignored,lastRun,exportedAt:at,exportedLocal:localReadable(at),...(label?{label}:{})},null,2);
+    data=JSON.stringify({rows,ignored,lastRun,books:books||[],exportedAt:at,exportedLocal:localReadable(at),...(label?{label}:{})},null,2);
   }catch(e){ return {note:{ok:false,text:say(W.fileNotBuilt,{why:String(e?.message||e)})}}; }
   return {rows,ignored,at,label,filename,data};
 }
@@ -9365,7 +9650,7 @@ function localReadable(iso){return fmtRefresh(iso||new Date().toISOString());}
 // set is designed, not inverted: a warm near-black ground, `soft` kept light.
 const PALETTES={
   light:{bg:"#E8E4DE",card:"#F5F2ED",ink:"#1E1B18",soft:"#78736C",rule:"#CBC5BB",
-         action:"#2D4A3F",accent:"#A13823",owned:"#7B5EA7",muted:"#B5AFA6",
+         action:"#2D4A3F",accent:"#A13823",title:"#A13823",owned:"#7B5EA7",muted:"#B5AFA6",
          drawer:"#DDD8D0",body:"#3D3730",dim:"#ECEAE6",panel:"#ECE8E1",
          warnBg:"#F7E4C4",warnEdge:"#B5791A",warnInk:"#6B4A1E",
          okBg:"#D8EAE4",okEdge:"#2D6B5A",okInk:"#1F4C40",
@@ -9373,7 +9658,7 @@ const PALETTES={
          rejectInk:"#8A6D3B",neverInk:"#7A4A4A",star:"#B8860B",buyNext:"#C0281E",onAction:"#fff",
          scrim:"rgba(20,18,16,0.45)"},
   dark: {bg:"#1A1815",card:"#232019",ink:"#EDE8E0",soft:"#A8A29A",rule:"#3A352E",
-         action:"#5E9E85",accent:"#E2735A",owned:"#B79BE0",muted:"#6A645C",
+         action:"#5E9E85",accent:"#E2735A",title:"#A13823",owned:"#B79BE0",muted:"#6A645C",
          drawer:"#2A2620",body:"#D6D0C6",dim:"#201D18",panel:"#262219",
          warnBg:"#3A2E14",warnEdge:"#C79A3E",warnInk:"#F0D9A4",
          okBg:"#16302A",okEdge:"#4E9B80",okInk:"#A6DCC6",
@@ -9457,6 +9742,8 @@ function PeriodScrubber({groups,C,onJump}){
 
 // How many ledger cards are drawn at first, and how many more as she scrolls.
 const DRAW_STEP=200;
+// A book's arrow: the cards drawn before and after its exhibition, and how many more come at a time either way.
+const LAND_BEFORE=4, LAND_AFTER=12, LAND_STEP=30;
 // The card's link buttons (Museum shop, Publisher, the bookstores), in a palette's colours.
 const linkButton=C=>({fontSize:11,fontWeight:500,color:C.ink,background:C.card,border:"1px solid "+C.rule,borderRadius:3,padding:"4px 9px",textDecoration:"none",display:"inline-block",whiteSpace:"nowrap"});
 // A pattern from the words list with a link or bold words in a gap (sayParts).
@@ -9472,7 +9759,7 @@ function DigitalLink({r,C,lnk}){
 // ONE LEDGER CARD. Memoised: a mark redraws only the card it changed, so every prop
 // must keep its identity between renders (act, chip, pBtn, lnk, TH are held stable in App;
 // a venue's MU entry is replaced, never edited, so `mu` changes when its shop does).
-const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,rechecking,lookLabel,said,relabelling,digitalOpen,C,TH,chip,pBtn,lnk,act}){
+const LedgerCard=React.memo(function LedgerCard({r,mu,onShelf,goShelf,isOpen,isBusy,busy,rechecking,lookLabel,said,relabelling,digitalOpen,C,TH,chip,pBtn,lnk,act}){
   const t=tierFor(r),tier=TH[t],mo=moSince(r.endDate),noCat=r.looked&&r.hasCatalogue==="no",isAcq=r.acquiring==="acquired",dismissed=!r.interested;
   const searchingLabel=lookLabel||W.searching;
   // Two buttons share one busy row; only the one pressed shows progress.
@@ -9492,7 +9779,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
   const vl=r.looked&&r.hasCatalogue==="yes"?versionBlocks(r):null;
   const picked=!vl||(Number.isInteger(r.editionPick)&&!!r.editions[r.editionPick]);
   if(dismissed)return(
-    <article style={{background:C.dim,border:"1px solid "+C.rule,borderLeft:"4px solid "+C.muted,borderRadius:5,padding:"10px 14px",opacity:0.55}}>
+    <article data-ex-id={r.id} style={{background:C.dim,border:"1px solid "+C.rule,borderLeft:"4px solid "+C.muted,borderRadius:5,padding:"10px 14px",opacity:0.55}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline"}}>
         <span style={{fontSize:9,letterSpacing:"0.14em",textTransform:"uppercase",color:C.soft}}>{mu?.card}</span>
         <button onClick={()=>act("restore",r.id)} style={{background:"none",border:"1px solid "+C.action,borderRadius:3,color:C.action,fontSize:10,fontWeight:500,cursor:"pointer",padding:"2px 8px"}}>{W.restore}</button>
@@ -9502,7 +9789,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
     </article>
   );
   return(
-    <article style={{background:C.card,border:"1px solid "+C.rule,borderLeft:"4px solid "+(noCat?C.muted:isAcq?C.owned:tier.ink),borderRadius:5,overflow:"hidden"}}>
+    <article data-ex-id={r.id} style={{background:C.card,border:"1px solid "+C.rule,borderLeft:"4px solid "+(noCat?C.muted:isAcq?C.owned:tier.ink),borderRadius:5,overflow:"hidden"}}>
       <div style={{padding:"12px 14px"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:6}}>
           <span style={{fontSize:9,letterSpacing:"0.14em",textTransform:"uppercase",color:C.soft,marginTop:2}}>{mu?.card}</span>
@@ -9527,10 +9814,11 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
         {!noCat&&!isAcq&&mo!==null&&mo>0&&(
           <div style={{margin:"8px 0 6px"}}>
             <div style={{position:"relative",height:5,background:C.drawer,borderRadius:3}}>
-              <div style={{height:"100%",width:Math.min(100,(mo/12)*100)+"%",background:tier.ink,borderRadius:3}}/>
-              {[3,6].map(k=><span key={k} style={{position:"absolute",left:(k/12*100)+"%",top:-2,width:1,height:10,background:C.soft,opacity:0.5}}/>)}
+              <div style={{height:"100%",width:(mo>12?100:mo<=6?mo/6*50:50+(mo-6)/6*25)+"%",background:tier.ink,borderRadius:3}}/>
+              {[25,50,75].map(k=><span key={k} style={{position:"absolute",left:k+"%",top:-2,width:1,height:10,background:C.soft,opacity:0.5}}/>)}
             </div>
-            <div style={{display:"flex",justifyContent:"space-between",fontSize:8.5,color:C.soft,marginTop:3,letterSpacing:"0.05em"}}><span>{W.barClosed}</span><span>{W.bar3}</span><span>{W.bar6}</span><span>{W.bar12}</span></div>
+            {/* Notches at 3, 6 and 12 months, each word under its own; past 12 the bar runs to the end. */}
+            <div style={{position:"relative",height:12,fontSize:8.5,color:C.soft,marginTop:3,letterSpacing:"0.05em",whiteSpace:"nowrap"}}><span style={{position:"absolute",left:0}}>{W.barClosed}</span><span style={{position:"absolute",left:"25%",transform:"translateX(-50%)"}}>{W.bar3}</span><span style={{position:"absolute",left:"50%",transform:"translateX(-50%)"}}>{W.bar6}</span><span style={{position:"absolute",left:"75%",transform:"translateX(-50%)"}}>{W.bar12}</span></div>
           </div>
         )}
                 <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap",paddingTop:8,borderTop:"1px solid "+C.rule}}>
@@ -9538,9 +9826,14 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
           <button onClick={()=>act("setAcq",r.id,"yes")} style={chip(r.acquiring==="yes")}>{W.yes}</button>
           <button onClick={()=>act("setAcq",r.id,"no")} style={chip(r.acquiring==="no")}>{W.no}</button>
           <button onClick={()=>act("setAcq",r.id,"acquired")} style={chip(r.acquiring==="acquired")}>{W.acquired}</button>
-          <button onClick={()=>act("toggleOpen",r.id)} style={{marginLeft:"auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>
+          {/* An owned card's arrow to its book on the shelf (her design), at the row's right; Catalogue keeps its place. */}
+          {isAcq&&onShelf&&<button onClick={()=>goShelf(r.id)} aria-label={W.goToBook} title={W.goToBook} style={{marginLeft:"auto",flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"4px 2px",color:C.action}}><GoIcon/></button>}
+          {(()=>{ const btn=<button onClick={()=>act("toggleOpen",r.id)} style={{marginLeft:"auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>
             {isOpen?W.hide:(r.looked&&r.hasCatalogue==="yes")?W.catalogueFound+(r.digitalUrl?W.plusDigital:""):(r.looked&&r.hasCatalogue==="no")?(r.digitalUrl?W.catalogueNoneDigitalOnly:W.catalogueNone):W.catalogue}
-          </button>
+          </button>;
+            // Beside the arrow, Catalogue sits in a box that takes the rest of its line, so it stays at the right
+            // whether it shares the arrow's line or drops below it.
+            return isAcq&&onShelf?<div style={{flex:"1 0 auto",display:"flex"}}>{btn}</div>:btn; })()}
         </div>
       </div>
       {isOpen&&(
@@ -9562,7 +9855,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
               {said&&<div style={{marginTop:6,fontSize:11,color:said.failed?TH.urgent.ink:C.soft,fontWeight:said.failed?700:400}}>{said.text}</div>}
               </>}/>
           ):(
-            <CatalogueBox r={r} mu={mu} C={C} TH={TH} lnk={lnk} isAcq={isAcq} noShop={noShop} vl={vl} picked={picked}
+            <CatalogueBox r={r} mu={mu} C={C} TH={TH} lnk={lnk} noShop={noShop} vl={vl} picked={picked}
               onPick={i=>act("setPick",r.id,i)} actions={<>
               <div style={{marginTop:8,display:"flex",flexWrap:"wrap",gap:14}}>
                 <button onClick={()=>act("findOneCat",r.id)} disabled={busy} style={{background:"none",border:"none",color:C.soft,fontSize:10.5,textDecoration:"underline",cursor:"pointer",padding:0}}>{againLabel}</button>
@@ -9587,7 +9880,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
 // THE CATALOGUE BOX: a found catalogue in the card's drawer — the shop line, the book (or her
 // version blocks) and the buy buttons. One copy, drawn by the app and by the Catalogue Blocks
 // Check page; `actions` is the Search again / Re-check row the caller draws.
-function CatalogueBox({r,mu,C,TH,lnk,isAcq,noShop,vl,picked,onPick,actions}){
+function CatalogueBox({r,mu,C,TH,lnk,noShop,vl,picked,onPick,actions}){
   return(
     <div>
       {/* A missing button cannot report anything, so the card says what the
@@ -9653,12 +9946,8 @@ function CatalogueBox({r,mu,C,TH,lnk,isAcq,noShop,vl,picked,onPick,actions}){
       </>)}
       {picked?(<>
         <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
-          {isAcq?(
-            <>
-              {r.shopUrl&&<a href={r.shopUrl} target="_blank" rel="noopener noreferrer" style={lnk}>{shopLinkLabel(r.shopState)} {"\u2197"}</a>}
-              {r.publisherUrl&&<a href={r.publisherUrl} target="_blank" rel="noopener noreferrer" style={lnk}>{publisherLinkLabel(r.publisherResult)} {"\u2197"}</a>}
-            </>
-          ):buyLinks(r).map(l=><a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" style={lnk}>{l.name} {"\u2197"}</a>)}
+          {/* An owned card keeps every buy link, to watch the price (her ask). */}
+          {buyLinks(r).map(l=><a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" style={lnk}>{l.name} {"\u2197"}</a>)}
           <DigitalLink r={r} C={C} lnk={lnk}/>
         </div>
       </>):(<>
@@ -9723,7 +10012,7 @@ function markDigital(rows,id,href,now){ const r=rows.find(x=>x.id===id); return 
 // Do not regroup: Claude's answer stands for this show until its next Relabel (her design).
 function markKeepPeriod(rows,id,now){ return markRow(rows,id,x=>({...x,periodKeep:true,editedAt:now})); }
 // Every filter at "all clear". A NEW object each call, so the list starts again from the top after every clear.
-function filtersClear(){return{venueF:new Set(),themeF:new Set(),timeF:new Set(),acqWanted:false,acqOwned:false,acq3mo:false,acq6mo:false,acqHasCat:false,acqNoCat:false,acqDigital:false,acqBuyNext:false,bnPeriod:false,bnDate:false,showAll:false,dismissedOnly:false,labelledF:false,watchedF:false,search:""};}
+function filtersClear(){return{venueF:new Set(),themeF:new Set(),timeF:new Set(),acqWanted:false,acqOwned:false,acq3mo:false,acq6mo:false,acqHasCat:false,acqNoCat:false,acqDigital:false,acqBuyNext:false,closingF:false,bnPeriod:false,bnDate:false,showAll:false,dismissedOnly:false,labelledF:false,watchedF:false,search:""};}
 // Which mode the list is in. `sort` is {sortBy, dateReversed, pinTouched, refreshTouched}.
 function listMode(filters,sort){
   const{acqBuyNext,acqOwned,bnPeriod}=filters,{sortBy,pinTouched}=sort;
@@ -9737,7 +10026,7 @@ function listMode(filters,sort){
 }
 // The list: filtered, searched and sorted.
 function listView(rows,filters,sort,byArtist){
-  const{venueF,themeF,timeF,acqWanted,acqOwned,acq3mo,acq6mo,acqHasCat,acqNoCat,acqDigital,acqBuyNext,bnPeriod,bnDate,showAll,dismissedOnly,labelledF,watchedF,search}=filters;
+  const{venueF,themeF,timeF,acqWanted,acqOwned,acq3mo,acq6mo,acqHasCat,acqNoCat,acqDigital,acqBuyNext,closingF,bnPeriod,bnDate,showAll,dismissedOnly,labelledF,watchedF,search}=filters;
   const{sortBy,dateReversed,pinTouched,refreshTouched}=sort;
   const{bnOnly,periodView}=listMode(filters,sort);
     const sq=foldText(search).trim();
@@ -9766,7 +10055,10 @@ function listView(rows,filters,sort,byArtist){
       // Acquiring filters stack as AND across the axes, OR within an axis. Owned beside Wanted or Buy next shows
       // both lists, as two venues do (her decision); Buy next is the part of Wanted she has put in her order.
       if(acqWanted||acqOwned||acqBuyNext){if(!((acqOwned&&r.acquiring==="acquired")||(acqWanted&&r.acquiring==="yes"&&(!acqBuyNext||isBuyNext(r)))||(acqBuyNext&&!acqWanted&&isBuyNext(r))))return false;}
-      if(acq3mo||acq6mo){if(!((acq3mo&&t==="closing")||(acq6mo&&(t==="urgent"||t==="lapsed"))))return false;}
+      // The Closing Window count, tapped (her ask): the shows it counts.
+      if(closingF&&!inClosingWindow(r))return false;
+      // <6 mos and 6-12 mos (her ask): closed up to 6 months ago, and 6 to 12; together, the Closing Window.
+      if(acq3mo||acq6mo){if(!((acq3mo&&(t==="fresh"||t==="closing"))||(acq6mo&&t==="urgent")))return false;}
       // Has, No and Digital catalogue widen one another: a card shows when it matches any one chosen.
       if(acqHasCat||acqNoCat||acqDigital){if(!((acqHasCat&&r.looked&&r.hasCatalogue==="yes")||(acqNoCat&&r.looked&&r.hasCatalogue==="no")||(acqDigital&&r.digitalUrl)))return false;}
       return true;
@@ -9865,25 +10157,32 @@ async function recheckShopJob(found,hooks,latest){
     card:{id,text:out.said,failed:!out.ok}};
 }
 
-// Every new show gets its period while she reviews the cards: one ask for
-// the import, written onto the card (docs/periods.md). A miss leaves the card without
-// one, for Label to fill later. `props` are the import's cards. Hands back nothing when there is
-// no new show, else {labels: Map card index → label, at, said} (labelsOntoCards writes them).
-async function labelCardsJob(props){
+// Every new show gets its period before the review opens: one ask for the import, written
+// onto the card (docs/periods.md). A miss leaves the card without one, for Label to fill later.
+// `props` are the import's cards; `progress` takes each progress line {done,total,label};
+// `stopped()` is Cancel. Hands back {props} unchanged when there is no new show, else
+// {props: the cards with their labels, said, stopped}.
+async function labelCardsJob(props,{progress,stopped}={}){
   const shows=[];
   props.forEach((p,i)=>{ if(p.type==="add")shows.push(periodShow(i,p.cand)); });
-  if(!shows.length)return null;
+  if(!shows.length)return {props};
+  // Her wording: "Labelling periods… 40 of 90 (batch 2)" — the batch only when there is more than one;
+  // while Claude is asked again, "— Claude didn't answer batch 2 (upstream_error). Asking again in 13 seconds."
+  const many=shows.length>PERIOD_BATCH;
+  const show=(done,batch,extra)=>progress&&progress({done,total:shows.length,
+    label:W.labellingPeriods+" "+say(W.labelCount,{done,total:shows.length})+(many&&batch?say(W.labelBatchNo,{n:batch}):"")+(extra||"")});
+  let done=0, batch=1; show(0,1);
   // Not words: the lookup log's name and title for the record.
   const tape=tapeStart("Label import cards",{title:shows.length+" new shows"});
-  const {labels,batches}=await labelPeriods(shows);
-  const said=labelSummary(shows.length,batches);
-  saveLookupTape(tape,{ok:said.ok,said:said.text,detail:JSON.stringify(batches)});
+  const res=await labelPeriods(shows,d=>{ done=d; },LABEL_WAITS,{stopped,
+    onAsk:n=>{ batch=n; show(done,n); },
+    onWait:(s,w)=>show(done,w.batch," "+say(W.labelAskingAgain,{s,why:w.code?say(W.labelNoAnswerBatch,{n:w.batch,code:w.code}):String(w.why||"").replace(/\.$/,"")}))});
+  const said=res.stopped?{ok:false,text:W.labelDidntFinish}:labelSummary(shows.length,res.batches);
+  saveLookupTape(tape,{ok:said.ok,said:said.text,detail:JSON.stringify(res.batches)});
   const at=new Date().toISOString();
-  return {labels,at,said};
+  if(!res.stopped)show(shows.length,0);   // the bar seen full before the review opens
+  return {props:props.map((p,i)=>res.labels.has(i)?{...p,cand:{...p.cand,...res.labels.get(i),labelledAt:at}}:p),said,stopped:res.stopped,asked:res.labels.size>0};
 }
-// The labels onto the import's cards — only if they are still the same cards (`cur` is the cards
-// as they stand now, `props` the cards that were labelled).
-const labelsOntoCards=(cur,props,{labels,at})=>cur!==props?cur:props.map((p,i)=>labels.has(i)?{...p,cand:{...p.cand,...labels.get(i),labelledAt:at}}:p);
 // Label: every show (stage 3: the whole ledger, her decision) with no period or no themes yet, dismissed ones
 // included. Fills only; a labelled show is never relabelled. Not an edit of hers: editedAt stays.
 // What there is to label: {todo}, or {said} when there is nothing.
@@ -9939,12 +10238,11 @@ async function relabelJob(r,latest){
 }
 // "Keep this period"'s line for the card; `r` is the card before the mark.
 const keptPeriodSaid=(id,r)=>({id,failed:false,text:say(W.relabelledKept,{period:periodText(r)})});
-// The title and the toolbar: Load, Save, the theme switch and Import.
-function Toolbar({ui,theme,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
-  const{C,sBtn,pBtn}=ui;
+// The toolbar: Load, Save, the theme switch and Import (Import on the front only: her design). The title is
+// TitleRow (screens/library.jsx), which stays still while the page under it turns.
+function Toolbar({ui,theme,side,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
+  const{sBtn,pBtn}=ui;
   return(<>
-        <div style={{fontSize:10,letterSpacing:"0.18em",textTransform:"uppercase",color:C.soft,marginBottom:4}}>{W.appName}</div>
-        <h1 style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:36,lineHeight:1,fontWeight:500,margin:0,letterSpacing:"-0.02em"}}>{W.headline}<span style={{color:C.accent}}>{W.headlineEnd}</span></h1>
         <div style={{marginTop:14,display:"flex",flexWrap:"wrap",gap:5,alignItems:"center"}}>
           {/* Load and Import (her decision): Load opens a ledger file; Import brings in a
               sweep CSV as cards. */}
@@ -9955,7 +10253,7 @@ function Toolbar({ui,theme,hasLedger,fileRef,refreshFileRef,requestImport,handle
               work. Says what it will DO, not what is currently on. */}
           <button onClick={toggleTheme} title={theme==="dark"?W.switchToLight:W.switchToDark}
             style={{...sBtn,marginLeft:"auto",padding:"5px 9px"}}>{theme==="dark"?W.lightButton:W.darkButton}</button>
-          <button onClick={openImportChoice} style={sBtn}>{W.importButton}</button>
+          {side!=="back"&&<button onClick={openImportChoice} style={sBtn}>{W.importButton}</button>}
           <input ref={refreshFileRef} type="file" accept=".csv,text/csv" onChange={handleRefreshFile} style={{display:"none"}}/>
         </div>
   </>);
@@ -10125,14 +10423,14 @@ function SweepLog({ui,lastSweep,venueSeen,freshWhy,counts}){
   </>);
 }
 // The counts line, with the search icon at its end.
-function CountsRow({ui,counts,toggleSearchBox}){
+function CountsRow({ui,counts,toggleSearchBox,closingF,toggleClosingWindow}){
   const{C,TH}=ui;
   return(
         <div style={{marginTop:10,paddingTop:8,borderTop:"1px solid "+C.rule,display:"flex",gap:14,fontSize:10.5,color:C.soft,flexWrap:"wrap",alignItems:"center"}}>
           <span><b style={{color:C.ink}}>{counts.watched}</b>{W.watched}</span>
           <span><b style={{color:C.ink}}>{counts.wanted}</b>{W.wanted}</span>
           <span><b style={{color:C.owned}}>{counts.owned}</b>{W.owned}</span>
-          <span><b style={{color:TH.urgent.ink}}>{counts.pressing}</b>{W.closingWindowCount}</span>
+          <button onClick={toggleClosingWindow} style={{background:"none",border:"none",cursor:"pointer",padding:0,font:"inherit",color:C.soft,textDecoration:closingF?"underline":"none"}}><b style={{color:TH.urgent.ink}}>{counts.pressing}</b>{W.closingWindowCount}</button>
           <button onClick={toggleSearchBox} style={{marginLeft:"auto",background:"none",border:"none",cursor:"pointer",fontSize:16,color:C.soft,padding:0,lineHeight:1}} title={W.search}>{"\uD83D\uDD0D"}</button>
         </div>
   );
@@ -10228,12 +10526,13 @@ function ShowingRow({ui,filters,toggleWatchedOnly,toggleDismissedOnly,toggleLabe
   );
 }
 // The list of cards: the empty state, the period and band dividers, each card (and the Buy next drag wrapper) and the "more" marker.
-function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,cardState,dragOn,drag,startDrag,cardAct,moreRef}){
+function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,drawFrom,aboveRef,cardState,dragOn,drag,startDrag,cardAct,moreRef,shelfIds,goShelf}){
   const{C,TH,chip,pBtn,lnk}=ui;
   const{sortBy,pinTouched,refreshTouched}=sort;
   const{busyId,busy,rechecking,lookLabel,recheckSaid,relabelId,digitalBox,openCards}=cardState;
   return(
       <div data-card-list="1" style={{maxWidth:760,margin:"0 auto",display:"flex",flexDirection:"column",gap:10}}>
+        {drawFrom>0&&<div ref={aboveRef} style={{height:1}}/>}
         {view.length===0&&<div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,padding:18,fontSize:12.5,color:C.soft}}>{W.nothingMatches}</div>}
         {(()=>{
           const pinnedCount=pinTouched&&!bnOnly?view.filter(x=>refreshTouched.includes(x.id)).length:0;
@@ -10251,14 +10550,15 @@ function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,
           };
           const BAND_LABEL={add_this:W.bandThisImport,add_earlier:W.bandEarlierImports,seed:W.bandOriginalSet,ed_this:W.bandThisImportsEdits,ed_earlier:W.bandEarlierEdits,ed_never:W.bandNeverEdited,lab_this:W.bandThisLabelling,lab_earlier:W.bandEarlierLabellings,lab_stage1:W.bandStage1,lab_never:W.bandNotLabelled};
           const bandDivider=(txt,pk)=><div data-period={pk} style={{display:"flex",alignItems:"center",gap:8,margin:"2px 2px",color:C.soft}}><div style={{flex:1,height:1,background:C.rule}}/><span style={{fontSize:9.5,letterSpacing:"0.1em",textTransform:"uppercase"}}>{txt}</span><div style={{flex:1,height:1,background:C.rule}}/></div>;
-          return view.slice(0,drawLimit).map((r,i)=>{
+          return view.slice(drawFrom,drawLimit).map((r,j)=>{
+          const i=drawFrom+j;
           const brk=(pinTouched&&pinnedCount>0&&pinnedCount<view.length&&i===pinnedCount)?bandDivider(W.bandRestOfList):null;
           let header=null;
           if(periodView&&(i===0||periodOf(view[i-1],byArtist)!==periodOf(r,byArtist)))header=bandDivider(PERIOD_NAME[periodOf(r,byArtist)],periodOf(r,byArtist));
           if(bandMode){const b=bandOf(r);const pb=i>0?bandOf(view[i-1]):null;if(b!==pb)header=bandDivider(BAND_LABEL[b]||"");}
           const lead=brk||header;
           const isBusy=busyId===r.id;
-          const card=<LedgerCard r={r} mu={MU[r.museumId]} isOpen={!!openCards[r.id]} isBusy={isBusy} busy={busy} rechecking={isBusy&&rechecking} lookLabel={isBusy?lookLabel:null}
+          const card=<LedgerCard r={r} mu={MU[r.museumId]} onShelf={shelfIds.has(r.id)} goShelf={goShelf} isOpen={!!openCards[r.id]} isBusy={isBusy} busy={busy} rechecking={isBusy&&rechecking} lookLabel={isBusy?lookLabel:null}
               said={recheckSaid&&recheckSaid.id===r.id?recheckSaid:null} relabelling={relabelId===r.id} digitalOpen={digitalBox===r.id} C={C} TH={TH} chip={chip} pBtn={pBtn} lnk={lnk} act={cardAct}/>;
           // The venue scrubber's mark: a venue's first card, wrapped so the scrubber can find and jump to it.
           if(venueScrub&&(i===0||view[i-1].museumId!==r.museumId))return <React.Fragment key={r.id}>{lead}<div data-period={venueScrubKey(r.museumId)}>{card}</div></React.Fragment>;
@@ -10266,7 +10566,7 @@ function CardList({ui,view,sort,bnOnly,periodView,venueScrub,byArtist,drawLimit,
           // The lifted card follows the finger; the cards it passes slide aside by its height.
           let ds={userSelect:"none",WebkitUserSelect:"none",WebkitTouchCallout:"none",cursor:"grab"};
           if(drag&&r.id===drag.id)ds={...ds,position:"relative",zIndex:5,transform:"translateY("+drag.dy+"px) scale(1.02)",boxShadow:"0 6px 18px rgba(0,0,0,0.28)",borderRadius:5,cursor:"grabbing"};
-          else if(drag){const j=i<drag.from?i:i-1,f=j<drag.to?j:j+1;ds={...ds,transform:"translateY("+((f-i)*(drag.h+10))+"px)",transition:"transform 150ms ease"};}
+          else if(drag){const k=j<drag.from?j:j-1,f=k<drag.to?k:k+1;ds={...ds,transform:"translateY("+((f-j)*(drag.h+10))+"px)",transition:"transform 150ms ease"};}
           return <div key={r.id} data-buynext={r.id} onMouseDown={e=>startDrag(e,r.id)} onTouchStart={e=>startDrag(e,r.id)} onContextMenu={e=>e.preventDefault()} style={ds}>{card}</div>;
         });})()}
         {view.length>drawLimit&&<div ref={moreRef} style={{height:1}}/>}
@@ -10284,11 +10584,11 @@ function SelectedWordsButton({ui,selPick,searchPick}){
   </>);
 }
 // Return to top and Jump to bottom, shown once she has scrolled down.
-function JumpButtons({ui,showTop,undo,jumpToBottom}){
+function JumpButtons({ui,showTop,undo,returnToTop,jumpToBottom}){
   const{C}=ui;
   return(<>
       {showTop&&(<>
-        <button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label={W.returnToTop}
+        <button onClick={returnToTop} aria-label={W.returnToTop}
           style={{position:"fixed",bottom:undo?64:20,left:"50%",transform:"translateX(calc(-100% - 5px))",zIndex:998,width:38,height:38,borderRadius:"50%",background:C.card,border:"1px solid "+C.rule,color:C.ink,fontSize:16,lineHeight:1,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}}>{"\u2191"}</button>
         <button onClick={jumpToBottom} aria-label={W.jumpToBottom}
           style={{position:"fixed",bottom:undo?64:20,left:"50%",transform:"translateX(5px)",zIndex:998,width:38,height:38,borderRadius:"50%",background:C.card,border:"1px solid "+C.rule,color:C.ink,fontSize:16,lineHeight:1,cursor:"pointer",boxShadow:"0 2px 8px rgba(0,0,0,0.18)"}}>{"\u2193"}</button>
@@ -10412,7 +10712,7 @@ function ConfirmBox({ui,confirmBox,dismissConfirm,answerConfirm}){
           goes below it. */}
       {confirmBox&&(
         <div style={{position:"fixed",inset:0,background:C.scrim,display:"grid",placeItems:"center",zIndex:1200,padding:16}}>
-          <div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:8,maxWidth:420,padding:"18px 20px",boxShadow:"0 6px 24px rgba(0,0,0,0.25)"}}>
+          <div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:8,maxWidth:confirmBox.small?280:420,padding:"18px 20px",boxShadow:"0 6px 24px rgba(0,0,0,0.25)"}}>
             {/* The heading is the caller's; the default keeps the old wording. */}
             <div style={{fontSize:14,fontWeight:700,color:C.ink,marginBottom:8}}>{confirmBox.title||W.replaceOnScreen}</div>
             {confirmBox.text?<div style={{fontSize:12.5,color:C.body,lineHeight:1.5,marginBottom:16}}>{confirmBox.text}</div>:<div style={{height:8}}/>}
@@ -10441,16 +10741,21 @@ function Footer({ui}){
 function ReadStatus({ui,busy,prog,linkNote,linkFails,failAs}){
   const{C,TH}=ui;
   return(<>
-    {busy&&prog.total>0&&<div style={{marginTop:8}}>
-      <div style={{height:4,background:C.rule,borderRadius:2,overflow:"hidden"}}>
-        <div style={{height:"100%",width:Math.round(100*prog.done/prog.total)+"%",background:C.action}}/></div>
-      <div style={{marginTop:4,fontSize:11,color:C.soft}}>{prog.label}</div>
+    {/* One bar for the whole import (her ask): reading, then labelling, filling as each step ends. */}
+    {busy&&prog.total>0&&<div style={{marginTop:16}}>
+      <div style={{height:6,background:C.rule,borderRadius:3,overflow:"hidden"}}>
+        <div style={{height:"100%",width:Math.round(100*prog.done/prog.total)+"%",background:C.action,transition:"width .4s ease"}}/></div>
+      <div style={{marginTop:6,fontSize:11,color:C.soft}}>{prog.label}</div>
     </div>}
     {linkNote&&<div style={{marginTop:6,fontSize:11.5,color:C.soft,lineHeight:1.45}}>{linkNote}</div>}
     {linkFails.map((f,i)=><div key={i} style={{marginTop:6,fontSize:11.5,color:TH.urgent.ink,lineHeight:1.4,overflowWrap:"anywhere"}}>
       {f.url?failAs(f):""}{f.url?W.failDash:""}{f.why}
     </div>)}
   </>);
+}
+// A CSV import: the labelling's progress, before the review opens.
+function ImportCsvStatus({ui,importMode,busy,prog}){
+  return(<>{importMode==="csv"&&<ReadStatus ui={ui} busy={busy} prog={prog} linkNote={null} linkFails={[]} failAs={()=>""}/>}</>);
 }
 // The pop-up's frame: the dim page behind, the box sized to what it holds, and Cancel. The boxes go inside it.
 function ImportPopup({ui,importMode,cancelImportPopup,children}){
@@ -10599,7 +10904,7 @@ function ProposalCard({ui,p,i,decisions,setCardMode,setChoice,setFieldDec}){
             ? <div style={{fontStyle:"italic",color:C.action}}>{W.willBeAddedSeparately}</div>
             : p.upd.map((u,j)=>{const fd=(dec.fields||{})[j];return(
                 <div key={j} style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:5}}>
-                  <div style={{flex:1,minWidth:0,lineHeight:1.4,overflowWrap:"anywhere"}}><b style={{color:C.ink}}>{u.label}:</b> <span style={{color:C.soft}}>{u.kind==="fill"?say(W.fillValue,{value:u.newVal}):("\u201c"+u.oldVal+"\u201d \u2192 \u201c"+u.newVal+"\u201d")}</span></div>
+                  <div style={{flex:1,minWidth:0,lineHeight:1.4,overflowWrap:"anywhere"}}><b style={{color:C.ink}}>{u.label}:</b> <span style={{color:C.soft}}>{u.kind==="fill"?(u.shown?say(W.fillAssumed,{value:assumedText(u.shown,u.newVal)}):say(W.fillValue,{value:u.newVal})):((u.oldShown?assumedText(u.oldShown,u.oldVal):"\u201c"+u.oldVal+"\u201d")+" \u2192 "+(u.shown?assumedText(u.shown,u.newVal):"\u201c"+u.newVal+"\u201d"))}</span></div>
                   <button onClick={()=>setFieldDec(i,j,"accept")} style={decBtn(fd==="accept",C.okEdge)}>{fd==="accept"?"\u2713 ":""}{W.acceptEdit}</button>
                   <button onClick={()=>setFieldDec(i,j,"reject")} style={decBtn(fd==="reject",C.rejectInk)}>{W.reject}</button>
                 </div>
@@ -10619,7 +10924,7 @@ function ProposalCard({ui,p,i,decisions,setCardMode,setChoice,setFieldDec}){
                 return(
                   <button key={k} onClick={()=>setChoice(i,ch.field,opt)}
                     style={{...decBtn(chosen,C.okEdge),display:"block",width:"100%",textAlign:"left",marginBottom:3,whiteSpace:"normal",lineHeight:1.4}}>
-                    {chosen?"\u2713 ":"\u00a0\u00a0"}{opt&&String(opt).trim()?opt:W.blank}
+                    {chosen?"\u2713 ":"\u00a0\u00a0"}{opt&&String(opt).trim()?(((p.cand.shownFor||{})[ch.field]||{})[opt]?assumedText(p.cand.shownFor[ch.field][opt],opt):opt):W.blank}
                   </button>
                 );
               })}
@@ -10650,8 +10955,8 @@ function ProposalCard({ui,p,i,decisions,setCardMode,setChoice,setFieldDec}){
     );
 }
 // The review's heading and its two counting sentences.
-function ReviewHeading({ui,proposals,tally}){
-  const{C}=ui;
+function ReviewHeading({ui,proposals,reviewSaid,tally}){
+  const{C,TH}=ui;
   return(
             <div style={{padding:"14px 18px",borderBottom:"1px solid "+C.rule}}>
               <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:20,fontWeight:500,color:C.ink}}>{say(W.proposedChanges,{n:proposals.length,s:proposals.length===1?"":"s"})}</div>
@@ -10674,6 +10979,8 @@ function ReviewHeading({ui,proposals,tally}){
                 </div>
                 );
               })()}
+              {/* Not every new show labelled: said before she decides anything (her ask). */}
+              {reviewSaid&&<div style={{marginTop:8,padding:"7px 11px",background:TH.urgent.wash,border:"1px solid "+TH.urgent.ink,borderRadius:4,fontSize:11.5,color:TH.urgent.ink}}>{reviewSaid}</div>}
             </div>
   );
 }
@@ -10702,8 +11009,8 @@ function ReviewBody({ui,proposals,coverage,decisions,setFieldDec,setCardMode,set
                 // No link at all: usable rows, grouped because the link is the only key for
                 // folding and quarantine, so they return fresh every sweep (her decision).
                 const noLink     = byVenue(plain.filter(x=>!x.p.cand||!x.p.cand.exUrl));
-                const notForYou  = byVenue(plain.filter(x=>isTopicCard(x.p)));
-                const ordinary   = plain.filter(x=>x.p.cand&&x.p.cand.exUrl&&!isTopicCard(x.p));
+                const potentialQuarantines  = byVenue(plain.filter(x=>isPotentialQuarantine(x.p)));
+                const ordinary   = plain.filter(x=>x.p.cand&&x.p.cand.exUrl&&!isPotentialQuarantine(x.p));
                 // Venue subheadings inside each band, in the same style and order as below.
                 const byVenueBlocks=list=>allVenues().map(m=>{
                   const grp=list.filter(x=>x.p.venueId===m.id);
@@ -10762,10 +11069,10 @@ function ReviewBody({ui,proposals,coverage,decisions,setFieldDec,setCardMode,set
                       {noLink.length>0&&band("nolink",W.bandNoLink,undefined,noLink.length,true,byVenueBlocks(noLink))}
                     </div>
                   )}
-                  {notForYou.length>0&&(
+                  {potentialQuarantines.length>0&&(
                     <div style={{marginBottom:16,paddingBottom:12,borderBottom:"2px solid "+C.rule}}>
-                      <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,color:C.ink,marginBottom:8}}>{W.notForYou}{"\u00b7"} {notForYou.length}</div>
-                      {byVenueBlocks(notForYou)}
+                      <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,color:C.ink,marginBottom:8}}>{W.potentialQuarantines}{"\u00b7"} {potentialQuarantines.length}</div>
+                      {byVenueBlocks(potentialQuarantines)}
                     </div>
                   )}
                 {ordinary.length>0&&(()=>{
@@ -10858,7 +11165,7 @@ function ReviewButtons({ui,proposals,decisions,cancelRefresh,askPartialApply,pro
 }
 // The review screen. It stays mounted between imports and draws nothing without a review, so the bands
 // and venues she opened stay open from one review to the next.
-function ReviewPanel({ui,proposals,tally,coverage,decisions,setFieldDec,setCardMode,setChoice,cancelRefresh,askPartialApply,proceedRefresh,venuesToConfirm}){
+function ReviewPanel({ui,proposals,reviewSaid,tally,coverage,decisions,setFieldDec,setCardMode,setChoice,cancelRefresh,askPartialApply,proceedRefresh,venuesToConfirm}){
   const{C}=ui;
   // Which triage bands are open: set by what a band asks of her, never its size —
   // markers and combined-for-you open closed; the count shows either way.
@@ -10874,7 +11181,7 @@ function ReviewPanel({ui,proposals,tally,coverage,decisions,setFieldDec,setCardM
   return(
         <div style={{position:"fixed",inset:0,background:"rgba(20,18,16,0.5)",zIndex:1100,display:"flex",flexDirection:"column",padding:16}}>
           <div style={{background:C.bg,borderRadius:8,maxWidth:820,width:"100%",margin:"0 auto",display:"flex",flexDirection:"column",maxHeight:"100%",overflow:"hidden",boxShadow:"0 8px 30px rgba(0,0,0,0.3)"}}>
-            <ReviewHeading ui={ui} proposals={proposals} tally={tally}/>
+            <ReviewHeading ui={ui} proposals={proposals} reviewSaid={reviewSaid} tally={tally}/>
             <ReviewBody ui={ui} proposals={proposals} coverage={coverage} decisions={decisions} setFieldDec={setFieldDec} setCardMode={setCardMode} setChoice={setChoice} openBands={openBands} openVenues={openVenues} flipBand={flipBand} flipVenue={flipVenue} setVenuesOpen={setVenuesOpen}/>
             <ReviewButtons ui={ui} proposals={proposals} decisions={decisions} cancelRefresh={cancelRefresh} askPartialApply={askPartialApply} proceedRefresh={proceedRefresh} venuesToConfirm={venuesToConfirm}/>
           </div>
@@ -10968,6 +11275,8 @@ function useFilters(){
   const toggleBuyNextView=()=>setFilters(f=>({...f,acqBuyNext:!f.acqBuyNext,bnPeriod:false,bnDate:false}));
   const toggleAcq3mo=()=>setFilters(f=>({...f,acq3mo:!f.acq3mo}));
   const toggleAcq6mo=()=>setFilters(f=>({...f,acq6mo:!f.acq6mo}));
+  // The Closing Window count, tapped: the list becomes exactly the shows it counts, every other filter cleared.
+  const toggleClosingWindow=()=>setFilters(f=>f.closingF?{...f,closingF:false}:{...filtersClear(),closingF:true});
   const toggleAcqHasCat=()=>setFilters(f=>({...f,acqHasCat:!f.acqHasCat}));
   const toggleAcqNoCat=()=>setFilters(f=>({...f,acqNoCat:!f.acqNoCat}));
   const toggleAcqDigital=()=>setFilters(f=>({...f,acqDigital:!f.acqDigital}));
@@ -10990,28 +11299,49 @@ function useFilters(){
   };
   return{filters,sort,bnOnly,periodView,venueScrub,viewToken,showSearch,searchRef,sortBy,dateReversed,refreshTouched,pinTouched,
     toggleSet,clearFilters,pickSort,toggleSearchBox,typeSearch,clearSearchText,
-    toggleAcqWanted,toggleAcqOwned,toggleBuyNextView,toggleAcq3mo,toggleAcq6mo,toggleAcqHasCat,toggleAcqNoCat,toggleAcqDigital,
+    toggleAcqWanted,toggleAcqOwned,toggleBuyNextView,toggleAcq3mo,toggleAcq6mo,toggleAcqHasCat,toggleAcqNoCat,toggleAcqDigital,toggleClosingWindow,
     toggleWatchedOnly,toggleDismissedOnly,toggleLabelledOnly,toggleShowAll,searchFor,ledgerLoaded,importApplied};
 }
 // Memory and effects of drawing the list a stretch at a time. It takes the list, the token that changes when
-// a filter or the sort does, and the scrubber's groups; it hands back what the layout draws from and the two jumps.
-function useListDrawing(view,viewToken,scrubGroups){
+// a filter or the sort does, the scrubber's groups and whether the exhibitions side is showing; it hands back what
+// the layout draws from and the jumps.
+function useListDrawing(view,viewToken,scrubGroups,onFront){
   const[showTop,setShowTop]=useState(false); // show the return-to-top button once scrolled down
   useEffect(()=>{const onScroll=()=>setShowTop(window.scrollY>400);window.addEventListener("scroll",onScroll,{passive:true});onScroll();return()=>window.removeEventListener("scroll",onScroll);},[]);
   // DRAWN AS SHE SCROLLS: the first DRAW_STEP cards, then DRAW_STEP more each time the end
   // of the drawn list nears the screen. A new filter, sort or search starts again from the
   // top (viewToken). Jump to bottom draws the rest first. No IntersectionObserver → all.
-  const[drawn,setDrawn]=useState({token:null,n:DRAW_STEP});
-  const drawLimit=typeof IntersectionObserver==="undefined"?Infinity:drawn.token===viewToken?drawn.n:DRAW_STEP;
-  const moreRef=useRef(null);
-  const wantBottom=useRef(false);
+  // A book's arrow draws only a few cards around its exhibition (`from`, `small`): drawing every card above it
+  // held the page blank mid-turn (her video). The rest come LAND_STEP at a time as she scrolls either way.
+  const[drawn,setDrawn]=useState({token:null,n:DRAW_STEP,from:0,small:false});
+  const mine=drawn.token===viewToken;
+  const drawLimit=typeof IntersectionObserver==="undefined"?Infinity:mine?drawn.n:DRAW_STEP;
+  const drawFrom=typeof IntersectionObserver==="undefined"||!mine?0:drawn.from;
+  const step=mine&&drawn.small?LAND_STEP:DRAW_STEP;
+  const moreRef=useRef(null), aboveRef=useRef(null);
   useEffect(()=>{
     const el=moreRef.current;
     if(!el)return;
-    const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting))setDrawn({token:viewToken,n:drawLimit+DRAW_STEP}); },{rootMargin:"1500px 0px"});
+    const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting))setDrawn(d=>({...d,token:viewToken,n:drawLimit+step,from:drawFrom})); },{rootMargin:"1500px 0px"});
     io.observe(el);
     return()=>io.disconnect();
-  },[viewToken,drawLimit,view.length]);
+  },[viewToken,drawLimit,drawFrom,step,view.length,onFront]);
+  // Cards drawn in above the screen: the card she was looking at is held where it was on the screen. Measured by
+  // offsetTop, which the page's turn does not move, less the scroll, which a browser's own anchoring may have moved.
+  const anchor=useRef(null);
+  useEffect(()=>{
+    const el=aboveRef.current;
+    if(!el)return;
+    const io=new IntersectionObserver(es=>{ if(!es.some(e=>e.isIntersecting))return;
+      const first=el.parentElement.querySelector("[data-ex-id]");
+      anchor.current=first?{el:first,at:first.offsetTop-window.scrollY}:null;
+      setDrawn(d=>({...d,token:viewToken,n:drawLimit,from:Math.max(0,drawFrom-LAND_STEP),small:drawFrom-LAND_STEP>0})); },{rootMargin:"1500px 0px"});
+    io.observe(el);
+    return()=>io.disconnect();
+  },[viewToken,drawLimit,drawFrom,onFront]);
+  React.useLayoutEffect(()=>{ const a=anchor.current; if(!a)return; anchor.current=null;
+    if(a.el.isConnected){ const d=a.el.offsetTop-window.scrollY-a.at; if(Math.abs(d)>0.5)window.scrollBy(0,d); } },[drawFrom]);
+  const wantBottom=useRef(false);
   useEffect(()=>{ if(wantBottom.current){ wantBottom.current=false; window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"}); } });
   const wantPeriod=useRef(null);
   const scrollToPeriod=k=>{
@@ -11021,14 +11351,23 @@ function useListDrawing(view,viewToken,scrubGroups){
   useEffect(()=>{ if(wantPeriod.current){ const k=wantPeriod.current; wantPeriod.current=null; scrollToPeriod(k); } });
   const jumpToPeriod=useCallback(k=>{
     const x=scrubGroups.find(g=>g.key===k); if(!x)return;
-    if(x.at>=drawLimit){ wantPeriod.current=k; setDrawn({token:viewToken,n:x.at+DRAW_STEP}); }
+    if(x.at>=drawLimit||x.at<drawFrom){ wantPeriod.current=k; setDrawn({token:viewToken,n:Math.max(drawLimit,x.at+DRAW_STEP),from:Math.min(drawFrom,x.at),small:false}); }
     else scrollToPeriod(k);
-  },[scrubGroups,drawLimit,viewToken]);
+  },[scrubGroups,drawLimit,drawFrom,viewToken]);
   const jumpToBottom=()=>{
-    if(view.length>drawLimit){ wantBottom.current=true; setDrawn({token:viewToken,n:Infinity}); }
+    if(view.length>drawLimit){ wantBottom.current=true; setDrawn({token:viewToken,n:Infinity,from:drawFrom,small:false}); }
     else window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"});
   };
-  return{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom};
+  // Return to top: with the top of the list not drawn (after a book's arrow), the list starts again from its top.
+  const returnToTop=()=>{
+    if(drawFrom>0){ setDrawn({token:viewToken,n:DRAW_STEP,from:0,small:false}); requestAnimationFrame(()=>window.scrollTo({top:0})); }
+    else window.scrollTo({top:0,behavior:"smooth"});
+  };
+  // A book's arrow going to its exhibition, the i-th card: the few cards around it, and whether they are drawn.
+  const around=i=>({from:Math.max(0,i-LAND_BEFORE),n:i+LAND_AFTER});
+  const drawAround=useCallback(i=>{ const w=around(i); setDrawn({token:viewToken,n:w.n,from:w.from,small:true}); },[viewToken]);
+  const drawnAround=i=>{ const w=around(i); return drawFrom===w.from&&drawLimit===w.n; };
+  return{drawLimit,drawFrom,moreRef,aboveRef,showTop,jumpToPeriod,jumpToBottom,returnToTop,drawAround,drawnAround};
 }
 // Drag to reorder in the Buy next view. It is handed whether dragging is on and the action that records a
 // move; it hands back the card being dragged and the gesture's start.
@@ -11145,6 +11484,8 @@ function useSweepLog(){
 // opening reads (the quarantine, then the cloud copy) run before the screen's own: App calls it before its opening effect.
 function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   const[rows,setRows]=useState([]);
+  // The Library's books (docs/library.md): part of the ledger, saved and exported with it; their covers are not.
+  const[books,setBooks]=useState([]);
   const[loaded,setLoaded]=useState(false);
   const[saveErr,setSaveErr]=useState(false);
   const[lastRun,setLastRun]=useState(null);
@@ -11249,9 +11590,11 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   // LOADS (Import, Reset) are NOT unsaved work. Freshly loaded data matches its
   // source, so there's nothing to lose yet. The unsaved warning only appears once
   // you actually change something.
+  // `extra.books`: the ledger's books (null from one saved before the Library: seeded from its Acquired cards).
   const loadLedger=useCallback((next,lr,info,extra,display)=>{
     if(cloudReadOnly&&!display){ showError(RO_LINE); return; }
     setRows(next);
+    setBooks(booksOf(extra&&extra.books,next));
     setLastRun(lr!==undefined?lr:null);
     // A ledger's quarantine is merged in, never switched to (latest decision wins).
     const fromFile=quarantineFromList((extra&&extra.ignored)||[]);
@@ -11272,7 +11615,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   // ── THE CLOUD LEDGER, INSIDE THE APP ──────────────────────────────────────
   // What a save reads: the ledger as it stands on screen — the same three things Save's
   // file holds.
-  cloudLatest.current={rows,ignored,lastRun};
+  cloudLatest.current={rows,ignored,lastRun,books};
 
   // The save (cloudSaveLatest): what it says goes on screen.
   const cloudSaveNow=useCallback(async()=>{
@@ -11288,7 +11631,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
     if(!cloudArmed.current||!rows.length)return;
     const t=setTimeout(cloudSaveNow,600);
     return()=>clearTimeout(t);
-  },[rows,ignored,lastRun,cloudSaveNow]);
+  },[rows,ignored,lastRun,books,cloudSaveNow]);
 
   // Before a whole ledger replaces the cloud copy (Load, Reset): cloudCheckBeforeReplace. Returns
   // true when it put a line on screen about what was loaded; throws when the safety copy could not be
@@ -11304,7 +11647,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   // OPEN THE CLOUD COPY. During the trial, by her button; afterwards, on open.
   function openCloudData(rec,data){
     const o=cloudOpening(cloudT,rec,data);
-    loadLedger(o.rows,o.lastRun,o.info,{ignored:o.ignored},cloudReadOnly);
+    loadLedger(o.rows,o.lastRun,o.info,{ignored:o.ignored,books:o.books},cloudReadOnly);
     setLastSaved(rec); setSaveState("saved"); setSaveErr(null); setCloudCheck(null);
     cloudArmed.current=true;
   }
@@ -11327,7 +11670,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
         if(!r)return;
         try{
           if(r.why){ setSnapWhy(r.why); return; }
-          loadLedger(r.rows,r.lastRun,r.info,{ignored:r.ignored});
+          loadLedger(r.rows,r.lastRun,r.info,{ignored:r.ignored,books:r.books});
           setDirty(true);          // it is in no file yet
           setCloudCheck(null);
           cloudArmed.current=true; // the save that follows makes it the live copy
@@ -11344,7 +11687,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   // AN IMPORT CHECKS THE CLOUD COPY FIRST (guardCloudBeforeReplace), then
   // replaces the screen and arms saving. If the cloud copy differed and could
   // not be kept as a snapshot, the import stops there and says so.
-  function handleImport(e){const file=e.target.files[0];if(!file)return;if(roStop()){e.target.value="";return;}const reader=new FileReader();reader.onload=async()=>{const got=readLedgerFile(reader.result);if(got.error){showError(got.error);return;}const next=got.rows,ign=got.ignored;let said=false;try{said=await guardCloudBeforeReplace({rows:next,ignored:ign},"import");}catch{return;}loadLedger(next,got.lastRun,said?null:got.note,{ignored:ign});cloudArmed.current=true;showDiagnostic(got.debug);};reader.readAsText(file);e.target.value="";}
+  function handleImport(e){const file=e.target.files[0];if(!file)return;if(roStop()){e.target.value="";return;}const reader=new FileReader();reader.onload=async()=>{const got=readLedgerFile(reader.result);if(got.error){showError(got.error);return;}const next=got.rows,ign=got.ignored,bks=booksOf(got.books,next);let said=false;try{said=await guardCloudBeforeReplace({rows:next,ignored:ign,books:bks},"import");}catch{return;}loadLedger(next,got.lastRun,said?null:got.note,{ignored:ign,books:bks});cloudArmed.current=true;showDiagnostic(got.debug);};reader.readAsText(file);e.target.value="";}
 
   // Confirm-before-replace: Import and Reset can wipe the screen in one tap, so
   // they ask first WHENEVER there is unsaved work showing.
@@ -11354,7 +11697,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
     if(ask){askHer({text:ask,act:openFilePicker});}
     else openFilePicker();
   }
-  const doReset=async()=>{if(roStop())return;const seed=resetSeed();try{await guardCloudBeforeReplace({rows:seed.rows,ignored},"reset");}catch{return;}cloudArmed.current=true;loadLedger(seed.rows,null,seed.note);showDiagnostic(seed.debug);};
+  const doReset=async()=>{if(roStop())return;const seed=resetSeed();try{await guardCloudBeforeReplace({rows:seed.rows,ignored,books:[]},"reset");}catch{return;}cloudArmed.current=true;loadLedger(seed.rows,null,seed.note,{books:[]});showDiagnostic(seed.debug);};
   // Reset to Seed always asks while a ledger is on screen (her decision).
   function requestReset(){
     const ask=resetQuestion(rows.length,dirty,cloudNotSaving);
@@ -11371,7 +11714,7 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   }
   async function saveNow(){
     if(saveBusy||!rows.length)return;
-    const f=saveFile({rows,ignored,lastRun,typed:saveLabel});
+    const f=saveFile({rows,ignored,lastRun,books,typed:saveLabel});
     if(f.note){ setSaveNote(f.note); return; }
     setSaveBusy(true);
     try{
@@ -11428,7 +11771,10 @@ function useLedgerDocument({showError,showDiagnostic,ask:askHer,onLoaded}){
   };
   // An import was applied: the reminder to save both (Save and Load clear it).
   const importApplied=done=>setRefreshDone(done);
-  return{rows,loaded,hasLedger,dirty,readOnly,ignored,ignoredByVenue,quarWhy,lastRun,
+  // The Library's books changed (a book saved, deleted, hidden or shown), with the rows when a card's mark
+  // changes in the same step.
+  const commitBooks=(nextBooks,nextRows)=>{ if(roStop())return; setBooks(nextBooks); if(nextRows)setRows(nextRows); setDirty(true); setSaveNote(null); };
+  return{rows,books,commitBooks,loaded,hasLedger,dirty,readOnly,ignored,ignoredByVenue,quarWhy,lastRun,
     cloudLive,cloudCheck,cloudStatus,savedText,saveNote,refreshDone,unconfirmedSave,showUnsavedBanner,
     showSave,saveLabel,saveCloud,saveBusy,showSnaps,snaps,snapWhy,snapBusy,fileRef,
     commit,put,latest,readOnlyStop:roStop,addToQuarantine,releaseFromQuarantine,importApplied,
@@ -11495,8 +11841,9 @@ function useLinkVenues(rows){
 // The card actions (docs/restructure.md, run C5). The screen hands in, by name, the document's rows and actions, the
 // one job flag (whether a job is running, "a job starts", "a job ends", "show this progress" — shared with the
 // import's Read, so it stays in the screen), the error line, the diagnostic, the cards' shown order (for the Buy
-// next move) and the link venues' fillShopSearch; it hands back ONE object, and no raw setter leaves it.
-function useCardActions({rows,commit,put,latest,readOnlyStop:roStop,jobRunning,jobStarts,jobEnds,showProgress,showError,showDiagnostic,shownIds,fillShopSearch}){
+// next move), the link venues' fillShopSearch and the Library's acquiredTap (Yes, No and Acquired go there: they can
+// open a book's form or hide its books); it hands back ONE object, and no raw setter leaves it.
+function useCardActions({rows,commit,put,latest,readOnlyStop:roStop,jobRunning,jobStarts,jobEnds,showProgress,showError,showDiagnostic,shownIds,fillShopSearch,acquiredTap}){
   const[busyId,setBusyId]=useState(null);
   const[lookLabel,setLookLabel]=useState(null); // the progress line while a lookup or Re-check runs (lookupLabel)
   const[labelSaid,setLabelSaid]=useState(null);   // the last Label run's line
@@ -11570,7 +11917,7 @@ function useCardActions({rows,commit,put,latest,readOnlyStop:roStop,jobRunning,j
   const undoDismiss=()=>{if(!undo)return;commit(markRestore(rows,undo.id));setUndo(null);if(undoTimer.current)clearTimeout(undoTimer.current);};
   const restore=id=>commit(markRestore(rows,id));
   const toggleWatch=id=>commit(markWatch(rows,id));
-  const setAcq=(id,v)=>commit(markAcquiring(rows,id,v));
+  const setAcq=(id,v)=>acquiredTap(id,v);
   const toggleBuyNext=id=>commit(markBuyNext(rows,id));
   const moveBuyNext=(id,beforeId,afterId)=>commit(markBuyNextMove(rows,id,beforeId,afterId,shownIds()));
   const setPick=(id,i)=>{ const next=markPick(rows,id,i,new Date().toISOString()); if(next!==rows)commit(next); };
@@ -11596,6 +11943,8 @@ function useCardActions({rows,commit,put,latest,readOnlyStop:roStop,jobRunning,j
 // venuesLookAgain), the one job flag's start, end and progress, the error line and "ask her". It never clears a
 // filter, writes a venue or touches the ledger except through those; it hands back ONE object, no raw setter.
 // App calls it last: its opening reads are the last the page makes.
+// How long the full labelling bar stays before the review opens.
+const LABEL_DONE_MS=900;
 function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documentImportApplied,readOnlyStop:roStop,requestImport,requestOpenCloud,recordSweep,filtersImportApplied,occVenues,hold,dropHeld,addShop,venuesLookAgain,toConfirm,venuesImportApplied,jobStarts,jobEnds,showProgress,showError,ask}){
   // Add by link: one pop-up for CSV and Links, nothing added to the page (her design).
   // importMode: null · "choose" · "links" (the box open below them) · "needLedger" (empty page).
@@ -11620,6 +11969,10 @@ function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documen
   const[coverage,setCoverage]=useState([]);
   const[tally,setTally]=useState(null);
   const[decisions,setDecisions]=useState({}); // proposal index -> "accept"|"reject"|"addnew"
+  // The labelling's line at the top of the review when not every new show was labelled.
+  const[reviewSaid,setReviewSaid]=useState(null);
+  // Labelling before the review opens: on while it runs, stop once Cancel is pressed.
+  const labelRun=useRef({on:false,stop:false});
 
   useEffect(()=>{
     // Add by link: links still waiting in the box.
@@ -11636,7 +11989,7 @@ function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documen
     const file=e.target.files[0]; if(!file)return;
     if(roStop()){ e.target.value=""; return; }
     const reader=new FileReader();
-    reader.onload=()=>{
+    reader.onload=async()=>{
       const res=readSweepFile(String(reader.result||""),rows,ignored);
       if(res.error){showError(res.error);return;}
       if(res.moved)addToQuarantine(res.moved);
@@ -11646,18 +11999,34 @@ function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documen
         showError(res.nothingNew);
         return;
       }
-      showError(null); setProposals(res.props); setCoverage(res.coverage||[]); setTally(res.tally||null); setSeenInFile(res.seen||null); setDecisions(topicPresets(res.props));
-      labelCards(res.props);
+      showError(null);
+      // The pop-up stays open on the labelling's progress; the review opens once it is done.
+      setImportMode("csv");
+      const lab=await labelFirst(res.props);
+      if(lab.stopped)return;
+      setImportMode(null);
+      setProposals(lab.props); setCoverage(res.coverage||[]); setTally(res.tally||null); setSeenInFile(res.seen||null); setDecisions(potentialQuarantinePresets(lab.props));
     };
     reader.readAsText(file); e.target.value="";
   }
 
 
-  // Every new show gets its period while she reviews the cards (labelCardsJob), written onto
-  // the cards only if they are still the same cards.
-  async function labelCards(props){
-    const out=await labelCardsJob(props);
-    if(out&&out.labels.size)setProposals(cur=>labelsOntoCards(cur,props,out));
+  // Every new show gets its period before the review opens (labelCardsJob), its progress in
+  // the pop-up. Hands back {props} with the labels on, or {stopped} after Cancel.
+  // `before`: the steps the bar has already taken (a Read's pages); labelling fills the rest,
+  // one share per batch, so one bar runs from the first page to the last label.
+  async function labelFirst(props,before=0){
+    jobStarts(); labelRun.current={on:true,stop:false};
+    const out=await labelCardsJob(props,{progress:p=>{ if(labelRun.current.stop)return;
+      const batches=Math.ceil(p.total/PERIOD_BATCH);
+      showProgress({...p,done:before+batches*p.done/p.total,total:before+batches}); },stopped:()=>labelRun.current.stop});
+    // The full bar stays a moment, so she sees the labelling finish before the review opens.
+    if(out.asked&&!out.stopped)await pause(LABEL_DONE_MS);
+    labelRun.current={on:false,stop:false};
+    showProgress({done:0,total:0,label:""}); jobEnds();
+    if(out.stopped)return {stopped:true};
+    setReviewSaid(out.said&&!out.said.ok?out.said.text:null);
+    return {props:out.props};
   }
 
   // ── ADD BY LINK — the Read button. The job is readShows (the Links/Pages/Paste parts);
@@ -11667,13 +12036,18 @@ function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documen
     if(input.nothing){ setLinkFails(input.nothing); return; }
     jobStarts(); setLinkNote(null); setLinkFails([]);
     linkRead.current={on:true,stop:false};
-    const out=await readShows(input,occVenues,{progress:showProgress,stopped:()=>linkRead.current.stop});
+    // One bar for the whole import: the pages first, then a share per labelling batch (planned
+    // from the links; fewer new shows only move the bar further when reading ends).
+    const steps=input.urls.length, planned=Math.ceil(steps/PERIOD_BATCH);
+    const out=await readShows(input,occVenues,{progress:p=>showProgress({...p,total:steps+planned}),stopped:()=>linkRead.current.stop});
     // Cancelled mid-Read: nothing from this Read is kept; every link stays in the box.
     if(out.stopped){ linkRead.current={on:false,stop:false}; showProgress({done:0,total:0,label:""}); jobEnds(); setImportMode(null); return; }
     linkRead.current={on:false,stop:false};
     if(out.venuesChanged){ hold(out.venues); }   // held, not stored: see useLinkVenues
-    showProgress({done:0,total:0,label:""}); jobEnds();
     const done=readOutcome(input,out,{pages,pastes,rows,ignored});
+    // The bar stays up into the labelling when there are cards to label; otherwise the Read ends here.
+    if(!done.props||done.finished||done.note){ showProgress({done:0,total:0,label:""}); }
+    jobEnds();
     if(done.moved)addToQuarantine(done.moved);
     // The box (or list) is stored when the import finishes.
     setPending(input.kind,done.pending);
@@ -11687,9 +12061,11 @@ function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documen
     }
     if(done.note){ setLinkNote(done.note); return; }
     if(!done.props)return;
-    setProposals(done.props); setCoverage([]); setTally(done.tally); setSeenInFile(null); setDecisions(topicPresets(done.props));
-    labelCards(done.props);
     linksAtRead.current=done.held;
+    const lab=await labelFirst(done.props,steps);
+    // Cancelled while labelling: as Cancel import on the review — every link goes back in the box.
+    if(lab.stopped){ cancelRefresh(); return; }
+    setProposals(lab.props); setCoverage([]); setTally(done.tally); setSeenInFile(null); setDecisions(potentialQuarantinePresets(lab.props));
     // Done with the pop-up — unless a link could not be read: then it stays
     // under the review, its lines waiting for her when the review closes.
     if(!out.fails.length)setImportMode(null);
@@ -11758,14 +12134,14 @@ function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documen
     commit(out.ledger,new Date().toISOString());
     venuesImportApplied(proposals,decisions);
     setShopScreen(null); setShopAdding(null);
-    setProposals(null); setDecisions({}); setSeenInFile(null); documentImportApplied(out.done);
+    setProposals(null); setDecisions({}); setSeenInFile(null); setReviewSaid(null); documentImportApplied(out.done);
     filtersImportApplied(out.touched);
   }
   // Cancel import after a Read puts every link (or page) it read back (pendingAfterCancel), stored.
   function cancelRefresh(){
     const p=pendingAfterCancel(linksAtRead.current,{linkText,pages,pastes});
     if(p){ setPending(p.kind,p.value); writePending(p.kind,p.value); linksAtRead.current=null; }
-    dropHeld(); setShopScreen(null); setShopAdding(null); setProposals(null); setDecisions({}); setCoverage([]); setTally(null); setSeenInFile(null); }
+    dropHeld(); setShopScreen(null); setShopAdding(null); setProposals(null); setDecisions({}); setCoverage([]); setTally(null); setSeenInFile(null); setReviewSaid(null); }
 
   const openImportChoice=()=>{setLinkNote(null);setImportMode(hasLedger?"choose":"needLedger");};
   // The import pop-up, the review and the shop screen: each button's handler, as the layout carries it.
@@ -11780,7 +12156,7 @@ function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documen
   const clearAllPasteBoxes=()=>{ const l=pasteBoxes([]); setPastes(l); setLinkFails([]); setLinkNote(null); writePendingPastes(l); };
   const addPasteBox=()=>setPastes(l=>[...l,newBox()]);
   const clearPages=()=>{ setPages([]); setLinkFails([]); setLinkNote(null); writePendingPages([]); };
-  const cancelImportPopup=()=>{ if(linkRead.current.on){ linkRead.current.stop=true; showProgress(p=>({...p,label:readStopping(importMode)})); return; } if(!proposals)dropHeld(); setImportMode(null); };
+  const cancelImportPopup=()=>{ if(labelRun.current.on){ labelRun.current.stop=true; showProgress({done:0,total:0,label:""}); setImportMode(null); return; } if(linkRead.current.on){ linkRead.current.stop=true; showProgress(p=>({...p,label:readStopping(importMode)})); return; } if(!proposals)dropHeld(); setImportMode(null); };
   const askPartialApply=(acceptedCount,undecidedCount)=>ask({
     title:partialApplyWords({acceptedCount,undecidedCount}).title,
     text:partialApplyWords({acceptedCount,undecidedCount}).text,
@@ -11789,7 +12165,7 @@ function useImportSession({rows,ignored,hasLedger,commit,addToQuarantine,documen
   const typeShopLink=(id,text)=>setShopAdding({id,text});
   const closeShopAdd=()=>setShopAdding(null);
   const backFromShop=()=>{setShopAdding(null);setShopScreen(null);};
-  return{importMode,shopScreen,shopLooking,shopAdding,linkNote,linkText,linkFails,pages,pastes,pagesFileRef,refreshFileRef,proposals,coverage,tally,decisions,handleRefreshFile,readLinks,pickPages,addShopFor,lookAgain,venuesToConfirm,proceedRefresh,setCardMode,setChoice,setFieldDec,applyRefresh,cancelRefresh,openImportChoice,openCloudFromImport,loadFromImport,chooseCsvImport,pickImportTab,typeLinkText,clearLinkText,typeInPasteBox,clearPasteBox,clearAllPasteBoxes,addPasteBox,clearPages,cancelImportPopup,askPartialApply,toggleShopAdd,typeShopLink,closeShopAdd,backFromShop};
+  return{reviewSaid,importMode,shopScreen,shopLooking,shopAdding,linkNote,linkText,linkFails,pages,pastes,pagesFileRef,refreshFileRef,proposals,coverage,tally,decisions,handleRefreshFile,readLinks,pickPages,addShopFor,lookAgain,venuesToConfirm,proceedRefresh,setCardMode,setChoice,setFieldDec,applyRefresh,cancelRefresh,openImportChoice,openCloudFromImport,loadFromImport,chooseCsvImport,pickImportTab,typeLinkText,clearLinkText,typeInPasteBox,clearPasteBox,clearAllPasteBoxes,addPasteBox,clearPages,cancelImportPopup,askPartialApply,toggleShopAdd,typeShopLink,closeShopAdd,backFromShop};
 }
 
 export default function App(){
@@ -11805,12 +12181,12 @@ export default function App(){
   const{venueSeen,lastSweep,freshWhy,recordSweep}=useSweepLog(); // FIRST: its opening read is the first thing the page reads from its store
   const[confirmBox,setConfirmBox]=useState(null); // {text, act} for confirm-before-replace
   const list=useFilters();
-  const{filters,sort,bnOnly,periodView,venueScrub,viewToken,showSearch,searchRef,sortBy,dateReversed,refreshTouched,pinTouched,toggleSet,clearFilters,pickSort,toggleSearchBox,typeSearch,clearSearchText,toggleAcqWanted,toggleAcqOwned,toggleBuyNextView,toggleAcq3mo,toggleAcq6mo,toggleAcqHasCat,toggleAcqNoCat,toggleAcqDigital,toggleWatchedOnly,toggleDismissedOnly,toggleLabelledOnly,toggleShowAll,searchFor,ledgerLoaded,importApplied}=list;
-  const{venueF,themeF,timeF,acqWanted,acqOwned,acq3mo,acq6mo,acqHasCat,acqNoCat,acqDigital,acqBuyNext,bnPeriod,bnDate,showAll,dismissedOnly,labelledF,watchedF,search}=filters;
+  const{filters,sort,bnOnly,periodView,venueScrub,viewToken,showSearch,searchRef,sortBy,dateReversed,refreshTouched,pinTouched,toggleSet,clearFilters,pickSort,toggleSearchBox,typeSearch,clearSearchText,toggleAcqWanted,toggleAcqOwned,toggleBuyNextView,toggleAcq3mo,toggleAcq6mo,toggleAcqHasCat,toggleAcqNoCat,toggleAcqDigital,toggleClosingWindow,toggleWatchedOnly,toggleDismissedOnly,toggleLabelledOnly,toggleShowAll,searchFor,ledgerLoaded,importApplied}=list;
+  const{venueF,themeF,timeF,acqWanted,acqOwned,acq3mo,acq6mo,acqHasCat,acqNoCat,acqDigital,acqBuyNext,closingF,bnPeriod,bnDate,showAll,dismissedOnly,labelledF,watchedF,search}=filters;
   // The ledger as a document (the hook: app/screens/use_ledger_document.jsx). Called after the sweep log and the
   // filters and before the import session below, so the store's reads keep their order.
   const doc=useLedgerDocument({showError:setError,showDiagnostic:setDebug,ask:setConfirmBox,onLoaded:ledgerLoaded});
-  const{rows,loaded,hasLedger,readOnly,ignored,ignoredByVenue,quarWhy,cloudLive,cloudCheck,cloudStatus,savedText,saveNote,refreshDone,unconfirmedSave,showUnsavedBanner,
+  const{rows,books,commitBooks,loaded,hasLedger,readOnly,ignored,ignoredByVenue,quarWhy,cloudLive,cloudCheck,cloudStatus,savedText,saveNote,refreshDone,unconfirmedSave,showUnsavedBanner,
     showSave,saveLabel,saveCloud,saveBusy,showSnaps,snaps,snapWhy,snapBusy,fileRef,
     commit,put,latest,readOnlyStop:roStop,releaseFromQuarantine,addToQuarantine,
     requestImport,handleImport,requestOpenCloud,requestReset,handleSave,toggleSavePanel,closeSavePanel,typeSaveLabel,chooseSaveCloud,
@@ -11826,8 +12202,11 @@ export default function App(){
   // handed fillShopSearch) and before the Buy next drag (it is handed moveBuyNext). The job flag stays here, shared
   // with the import's Read; the hook gets it as named things.
   const jobStarts=()=>setBusy(true), jobEnds=()=>setBusy(false), showProgress=p=>setProg(p);
+  // The Library (the hook: app/screens/use_library.jsx): the back of the page, and Acquired on a card. Called before
+  // the card actions, which are handed its acquiredTap. It reads the store only when the Library is first opened.
+  const lib=useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask:setConfirmBox,showError:setError});
   const{cardState,cardAct,labelSaid,labelLedger,undo,undoDismiss,moveBuyNext,forgetSaid}=useCardActions({rows,commit,put,latest,readOnlyStop:roStop,
-    jobRunning:busy,jobStarts,jobEnds,showProgress,showError:setError,showDiagnostic:setDebug,shownIds:()=>view.map(r=>r.id),fillShopSearch});
+    jobRunning:busy,jobStarts,jobEnds,showProgress,showError:setError,showDiagnostic:setDebug,shownIds:()=>view.map(r=>r.id),fillShopSearch,acquiredTap:lib.acquiredTap});
   // Words selected anywhere on the page (her design): a button beside them searches them, exactly as typed.
   const[selPick,setSelPick]=useState(null);
   const dragOn=bnOnly&&!bnPeriod&&!bnDate&&!readOnly;
@@ -11888,7 +12267,7 @@ export default function App(){
 
   // The import session (the hook: app/screens/use_import_session.jsx): the pop-up, the review and the shop screen.
   // Called here, where the opening effect sat, so its reads (the pending links, pages, pastes) are still the last.
-  const{importMode,shopScreen,shopLooking,shopAdding,linkNote,linkText,linkFails,pages,pastes,pagesFileRef,refreshFileRef,proposals,coverage,tally,decisions,
+  const{reviewSaid,importMode,shopScreen,shopLooking,shopAdding,linkNote,linkText,linkFails,pages,pastes,pagesFileRef,refreshFileRef,proposals,coverage,tally,decisions,
     handleRefreshFile,readLinks,pickPages,addShopFor,lookAgain,venuesToConfirm,proceedRefresh,setCardMode,setChoice,setFieldDec,applyRefresh,cancelRefresh,
     openImportChoice,openCloudFromImport,loadFromImport,chooseCsvImport,pickImportTab,typeLinkText,clearLinkText,typeInPasteBox,clearPasteBox,clearAllPasteBoxes,addPasteBox,clearPages,cancelImportPopup,askPartialApply,toggleShopAdd,typeShopLink,closeShopAdd,backFromShop}=useImportSession({
     rows,ignored,hasLedger,commit,addToQuarantine,documentImportApplied:doc.importApplied,readOnlyStop:roStop,requestImport,requestOpenCloud,recordSweep,filtersImportApplied:importApplied,
@@ -11904,7 +12283,20 @@ export default function App(){
   // The scrubber's periods: the view's groups in order, each with its first card's place.
   const scrubGroups=useMemo(()=>periodView?scrubGroupsOf(view,periodView,byArtist):venueScrubGroupsOf(view,venueScrub),[view,periodView,byArtist,venueScrub]);
   const themeCount=useMemo(()=>themeCounts(rows,filters,sort,byArtist),[rows,byArtist,sortBy,filters,pinTouched,refreshTouched,dateReversed]);
-  const{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom}=useListDrawing(view,viewToken,scrubGroups);
+  const{drawLimit,drawFrom,moreRef,aboveRef,showTop,jumpToPeriod,jumpToBottom,returnToTop,drawAround,drawnAround}=useListDrawing(view,viewToken,scrubGroups,lib.side==="front");
+  // A book's arrow (her design; docs/library.md): the card closes; a filter hiding the exhibition is cleared and the
+  // few cards around it drawn (not every card above it: the page sat blank mid-turn), then the page turns and lands.
+  const[goEx,setGoEx]=useState(null);
+  const goToExhibition=id=>{ lib.closeBook(); if(!view.some(r=>r.id===id))clearFilters(); setGoEx(id); };
+  useEffect(()=>{ if(!goEx)return; const i=view.findIndex(r=>r.id===goEx);
+    if(i>=0&&!drawnAround(i)){ drawAround(i); return; }
+    setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit,drawFrom]);
+  // The way back (her design): an owned card's arrow turns to its book on the shelf. The cards on the shelf, and the
+  // arrow's action held still so the cards need not redraw.
+  const shelfIds=useMemo(()=>new Set(books.filter(b=>!b.hidden).map(b=>b.rowId)),[books]);
+  const libNow=useRef(lib); libNow.current=lib;
+  const themeNow=useRef(theme); themeNow.current=theme;
+  const goShelf=useCallback(id=>libNow.current.goToBook(id,PALETTES[themeNow.current].action),[]);
 
   const counts=useMemo(()=>listCounts(rows),[rows]);
 
@@ -11939,15 +12331,23 @@ export default function App(){
   return(
     <div style={{fontFamily:"'Inter',system-ui,sans-serif",background:C.bg,color:C.ink,minHeight:"100vh",padding:"20px 16px 60px"}}>
       <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+      <div style={{maxWidth:760,margin:"0 auto"}}><TitleRow ui={ui} side={lib.side} turn={()=>lib.turn()}/></div>
+      <div ref={lib.stageRef}><div ref={lib.sideRef}>
+      {lib.side==="back"?<div style={{maxWidth:760,margin:"0 auto"}}>
+        <Toolbar ui={ui} theme={theme} side="back" hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
+        <SavePanel ui={ui} showSave={showSave} hasLedger={hasLedger} saveLabel={saveLabel} saveCloud={saveCloud} saveBusy={saveBusy} typeSaveLabel={typeSaveLabel} chooseSaveCloud={chooseSaveCloud} handleSave={handleSave} closeSavePanel={closeSavePanel}/>
+        <Banners ui={ui} hasLedger={hasLedger} refreshDone={null} unconfirmedSave={unconfirmedSave} showUnsavedBanner={false} storeUnread={storeUnread} quarWhy={null} busy={busy} prog={prog} importMode={importMode} labelSaid={null} readOnly={readOnly} error={error}/>
+        <LibraryShelf ui={ui} lib={lib}/>
+      </div>:<>
       <header style={{maxWidth:760,margin:"0 auto 14px"}}>
-        <Toolbar ui={ui} theme={theme} hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
+        <Toolbar ui={ui} theme={theme} side="front" hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
         <SavePanel ui={ui} showSave={showSave} hasLedger={hasLedger} saveLabel={saveLabel} saveCloud={saveCloud} saveBusy={saveBusy} typeSaveLabel={typeSaveLabel} chooseSaveCloud={chooseSaveCloud} handleSave={handleSave} closeSavePanel={closeSavePanel}/>
         <StatusLines ui={ui} cloudStatus={cloudStatus} hasLedger={hasLedger} cloudLive={cloudLive} requestOpenCloud={requestOpenCloud} savedText={savedText} cloudCheck={cloudCheck} dismissCloudCheck={dismissCloudCheck} saveNote={saveNote}/>
         <Banners ui={ui} hasLedger={hasLedger} refreshDone={refreshDone} unconfirmedSave={unconfirmedSave} showUnsavedBanner={showUnsavedBanner} storeUnread={storeUnread} quarWhy={quarWhy} busy={busy} prog={prog} importMode={importMode} labelSaid={labelSaid} readOnly={readOnly} error={error}/>
         <DiagnosticBox ui={ui} debug={debug}/>
         <SweepLog ui={ui} lastSweep={lastSweep} venueSeen={venueSeen} freshWhy={freshWhy} counts={counts}/>
 
-        <CountsRow ui={ui} counts={counts} toggleSearchBox={toggleSearchBox}/>
+        <CountsRow ui={ui} counts={counts} toggleSearchBox={toggleSearchBox} closingF={closingF} toggleClosingWindow={toggleClosingWindow}/>
         <SearchRow ui={ui} showSearch={showSearch} search={search} searchRef={searchRef} typeSearch={typeSearch} clearSearchText={clearSearchText}/>
       </header>
 
@@ -11960,14 +12360,17 @@ export default function App(){
         <ShowingRow ui={ui} filters={filters} toggleWatchedOnly={toggleWatchedOnly} toggleDismissedOnly={toggleDismissedOnly} toggleLabelledOnly={toggleLabelledOnly} toggleShowAll={toggleShowAll} clearFilters={clearFilters}/>
       </div>
 
-      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef}/>
-      {scrubGroups.length>0&&<PeriodScrubber groups={scrubGroups} C={C} onJump={jumpToPeriod}/>}
-      <SelectedWordsButton ui={ui} selPick={selPick} searchPick={searchPick}/>
-      <JumpButtons ui={ui} showTop={showTop} undo={undo} jumpToBottom={jumpToBottom}/>
-      <UndoBar ui={ui} undo={undo} undoDismiss={undoDismiss}/>
+      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} drawFrom={drawFrom} aboveRef={aboveRef} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef} shelfIds={shelfIds} goShelf={goShelf}/>
       <ToolsRow ui={ui} requestReset={requestReset} labelLedger={labelLedger} toggleResetCards={toggleResetCards} toggleCloudSaves={toggleCloudSaves} toggleQuarantine={toggleQuarantine}/>
       <CloudSaves ui={ui} showSnaps={showSnaps} snaps={snaps} snapWhy={snapWhy} snapBusy={snapBusy} downloadSnapshot={downloadSnapshot} requestRollback={requestRollback}/>
       <ResetAndQuarantine ui={ui} rows={rows} showIgnored={showIgnored} ignored={ignored} ignoredByVenue={ignoredByVenue} quarWhy={quarWhy} showResetCards={showResetCards} resetQuery={resetQuery} typeResetQuery={typeResetQuery} askResetCard={askResetCard} releaseFromQuarantine={releaseFromQuarantine}/>
+      </>}
+      </div></div>
+      {lib.side==="front"&&scrubGroups.length>0&&<PeriodScrubber groups={scrubGroups} C={C} onJump={jumpToPeriod}/>}
+      <SelectedWordsButton ui={ui} selPick={selPick} searchPick={searchPick}/>
+      <JumpButtons ui={ui} showTop={showTop} undo={undo} returnToTop={lib.side==="front"?returnToTop:()=>window.scrollTo({top:0,behavior:"smooth"})} jumpToBottom={lib.side==="front"?jumpToBottom:()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}/>
+      <UndoBar ui={ui} undo={undo} undoDismiss={undoDismiss}/>
+      <BookBox ui={ui} lib={lib} goToExhibition={goToExhibition}/>
       {/* The import pop-up (her design; docs/add_by_link.md): CSV and Links, and a small
           Cancel. Under the review (1100) so cards open on top; under the confirm box (1200). */}
       <ImportPopup ui={ui} importMode={importMode} cancelImportPopup={cancelImportPopup}>
@@ -11975,9 +12378,10 @@ export default function App(){
         <ImportTabs ui={ui} importMode={importMode} busy={busy} chooseCsvImport={chooseCsvImport} pickImportTab={pickImportTab}/>
         <ImportPaste ui={ui} importMode={importMode} busy={busy} pastes={pastes} typeInPasteBox={typeInPasteBox} clearPasteBox={clearPasteBox} clearAllPasteBoxes={clearAllPasteBoxes} addPasteBox={addPasteBox} readLinks={readLinks} prog={prog} linkNote={linkNote} linkFails={linkFails}/>
         <ImportPages ui={ui} importMode={importMode} busy={busy} pages={pages} pagesFileRef={pagesFileRef} pickPages={pickPages} clearPages={clearPages} readLinks={readLinks} prog={prog} linkNote={linkNote} linkFails={linkFails}/>
+        <ImportCsvStatus ui={ui} importMode={importMode} busy={busy} prog={prog}/>
         <ImportLinks ui={ui} importMode={importMode} busy={busy} linkText={linkText} typeLinkText={typeLinkText} clearLinkText={clearLinkText} readLinks={readLinks} prog={prog} linkNote={linkNote} linkFails={linkFails}/>
       </ImportPopup>
-      <ReviewPanel ui={ui} proposals={proposals} tally={tally} coverage={coverage} decisions={decisions} setFieldDec={setFieldDec} setCardMode={setCardMode} setChoice={setChoice} cancelRefresh={cancelRefresh} askPartialApply={askPartialApply} proceedRefresh={proceedRefresh} venuesToConfirm={venuesToConfirm}/>
+      <ReviewPanel ui={ui} proposals={proposals} reviewSaid={reviewSaid} tally={tally} coverage={coverage} decisions={decisions} setFieldDec={setFieldDec} setCardMode={setCardMode} setChoice={setChoice} cancelRefresh={cancelRefresh} askPartialApply={askPartialApply} proceedRefresh={proceedRefresh} venuesToConfirm={venuesToConfirm}/>
       {/* The shop screen (her design): one card per new venue with an unconfirmed shop;
           the ledger moves only when every card is answered. Over the review (1100),
           under the confirm box (1200). */}
@@ -11987,3 +12391,534 @@ export default function App(){
     </div>
   );
 }
+// THE LIBRARY (her design; docs/library.md). A book is its own record, tied to an exhibition card by
+// `rowId`, keeping its own copy of the book's facts: a later search never changes them. The exhibition's
+// title, venue and dates are always read from the card. The editions the catalogue search found for a
+// card, card's book first, each with what the search learned of it: {isbn,title,publisher,lang,binding}.
+function bookEditions(row){
+  if(!row)return [];
+  const vs=Array.isArray(row.editions)?row.editions.filter(v=>v&&v.isbn13):[];
+  const ordered=versionOrder(vs,row.museumId).map(i=>vs[i]);
+  const out=[],seen=new Set();
+  const add=(isbn,v)=>{ if(!isbn||seen.has(isbn))return; seen.add(isbn);
+    out.push({isbn,title:(v&&v.title)||row.catalogueTitle||row.title||"",publisher:(v&&v.publisher)||(isbn===row.isbn13?row.publisher:"")||"",
+      lang:(v&&v.lang)||"",binding:v&&(v.binding==="hardcover"||v.binding==="paperback")?v.binding:""}); };
+  if(row.isbn13)add(row.isbn13,vs.find(v=>v.isbn13===row.isbn13));
+  for(const v of ordered)add(v.isbn13,v);
+  return out;
+}
+// A book's facts from one edition; Hardcover unless the edition says Paperback (her decision).
+const bookFromEdition=(e,row)=>({title:(e&&e.title)||(row&&(row.catalogueTitle||row.title))||"",isbn:(e&&e.isbn)||"",
+  publisher:(e&&e.publisher)||"",lang:(e&&e.lang)||"",binding:(e&&e.binding)||"hardcover"});
+// The book made for a card already owned has a fixed id, so the cover a session fetched for it can be
+// stored ahead (covers/<id>).
+const seededBookId=rowId=>"b-"+rowId;
+// A ledger saved before the Library (no `books` in it): one book for every card marked Acquired, its facts
+// from the card's book, the purchase details empty.
+function seedBooks(rows){
+  return (rows||[]).filter(r=>r.acquiring==="acquired").map(r=>({id:seededBookId(r.id),rowId:r.id,
+    ...bookFromEdition(bookEditions(r)[0],r),pick:bookEditions(r)[0]?bookEditions(r)[0].isbn:null,
+    extra:false,date:"",from:"",price:"",gst:"",postage:"",cond:"new"}));
+}
+// The books a loaded ledger brings: its own, or, from a ledger saved before the Library, the seeded ones.
+const booksOf=(books,rows)=>Array.isArray(books)?books:seedBooks(rows);
+const newBookId=()=>"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// A price as typed ("78.75"), as a number; null when none.
+const bookMoney=v=>{ const s=String(v??"").trim(); if(!s)return null; const n=Number(s); return isFinite(n)?n:null; };
+// GST chosen or shipping entered: the card then shows the total as well as the book's price.
+const bookHasPostage=b=>(bookMoney(b.postage)||0)>0||!!b.gst;
+// The GST choices (her ask; sellers charge it differently): 10% on the book price, or 10% on the book and its
+// shipping. "Clear" empties the choice.
+// Each: [value, its words in the list, its word in the narrow box ("book", shown capitalised)].
+const bookGstRates=[["book",W.gstBook,W.bookBook],["all",W.gstAll,W.gstAllShort]];
+// The book's price as the card shows it: with its 10% GST when GST is chosen (either way, the book carries it).
+function bookPriceShown(b){
+  const p=bookMoney(b.price);
+  if(p===null)return null;
+  return b.gst==="book"||b.gst==="all"?Math.round(p*110)/100:p;
+}
+// The total: book price and shipping (stored as `postage`), plus GST as chosen, to the cent; null when none is known.
+// A book saved at 62.1 holds a percentage on both ("10" or "15").
+function bookTotal(b){
+  const p=bookMoney(b.price)||0, s=bookMoney(b.postage)||0;
+  if(bookMoney(b.price)===null&&!bookHasPostage(b))return null;
+  const g=b.gst==="book"?p*0.1:b.gst==="all"?(p+s)*0.1:(p+s)*(bookMoney(b.gst)||0)/100;
+  return Math.round((p+s+g)*100)/100;
+}
+const bookDollars=n=>n===null||n===undefined?"":"$"+Number(n).toFixed(2);
+// A Library date, month first ("Jun 14, 2024").
+function bookDate(d){
+  if(!d)return "";
+  const x=new Date(d+"T00:00:00");
+  return isNaN(x)?"":W.monthsShort[x.getMonth()]+" "+x.getDate()+", "+x.getFullYear();
+}
+// The exhibition's run on a book's card, month first.
+function bookRun(row){
+  const a=bookDate(row.startDate),b=bookDate(row.endDate);
+  return a&&b?a+" – "+b:b?say(W.until,{date:b}):a?say(W.bookFrom,{date:a}):"";
+}
+// English is assumed and never shown (her decision); any other language, or two, is.
+const bookLangShown=l=>/^\s*english\s*$/i.test(String(l||""))?"":String(l||"").trim();
+// On the shelf "Hard cover" and "Soft cover" (her ask), the stored value still "paperback".
+const bookBindingWord=b=>b==="hardcover"?W.hardCover:b==="paperback"?W.softCover:"";
+// An edition's binding in the catalogue search's own words, so the form's edition list matches it (her ask).
+const bookEditionWord=b=>b==="hardcover"?W.hardcover:b==="paperback"?W.paperback:"";
+// The ISBN as typed: empty is allowed; otherwise a 10 or 13 with a valid check digit, kept as 13.
+function bookIsbn(typed){
+  const d=String(typed||"").toUpperCase().replace(/[^0-9X]/g,"");
+  if(!d)return {isbn:""};
+  const i=toIsbn13(d);
+  return i?{isbn:i}:{bad:true};
+}
+// Not words: the sellers she buys from most, first in the From list after "+ Add" (her decision); her own
+// past sellers follow.
+const BOOK_SELLERS=["Amazon","AbeBooks","Alibris"];
+function bookSellers(books,current){
+  const past=[...new Set((books||[]).map(b=>String(b.from||"").trim()).filter(Boolean))].filter(s=>!BOOK_SELLERS.includes(s)).sort((a,b)=>a.localeCompare(b));
+  const all=[...BOOK_SELLERS,...past];
+  return current&&!all.includes(current)?[...all,current]:all;
+}
+// The shelf: every book not hidden whose card is in the ledger, filtered by theme chips, in her sort.
+// Bought: newest first; Price: cheapest first, by the total; Period: the front's Period sort (`periodCompare`), one copy.
+// `rev` reverses. A missing date or price goes last either way.
+function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
+  let b=(books||[]).filter(x=>!x.hidden&&rowsById.has(x.rowId)).map(x=>({b:x,r:rowsById.get(x.rowId)}));
+  if(themes&&themes.size)b=b.filter(x=>themeMatch(x.r,themes));
+  const byTitle=(x,y)=>String(x.b.title).localeCompare(String(y.b.title));
+  const dir=rev?-1:1;
+  if(sort==="price")b.sort((x,y)=>{ const a=bookTotal(x.b),c=bookTotal(y.b); return (a===null)-(c===null)||dir*((a||0)-(c||0))||byTitle(x,y); });
+  else if(sort==="period")b.sort((x,y)=>{ const a=PERIOD_RANK[periodOf(x.r,byArtist)]===undefined,c=PERIOD_RANK[periodOf(y.r,byArtist)]===undefined;
+    return (a!==c?dir*(a?1:-1):(a?0:dir*periodCompare(x.r,y.r,byArtist)))
+      ||String(x.b.rowId).localeCompare(String(y.b.rowId))||byTitle(x,y); });   // one exhibition's books side by side (her ask)
+  else b.sort((x,y)=>(!x.b.date)-(!y.b.date)||dir*String(y.b.date||"").localeCompare(String(x.b.date||""))||byTitle(x,y));
+  return b;
+}
+// A book saved from the form: added, or put in place of the one with its id.
+function markBookSave(books,book){
+  const i=(books||[]).findIndex(x=>x.id===book.id);
+  return i<0?[...(books||[]),book]:books.map(x=>x.id===book.id?book:x);
+}
+const markBookDelete=(books,id)=>(books||[]).filter(x=>x.id!==id);
+// A card no longer owned: its books are hidden, kept with every detail (her decision); owned again, they
+// come back.
+const markBooksHidden=(books,rowId,hide)=>(books||[]).map(x=>x.rowId!==rowId?x:hide?{...x,hidden:true}:(({hidden,...rest})=>rest)(x));
+// Covers are picture files in the page's own file storage; the store keeps one record per book, {asset: the file's
+// id}, never the picture itself. Never in her ledger or its files (her decision).
+const COVERS_COLL="covers";
+// Not words: the address the page's file storage serves a file at.
+const coverSrc=asset=>"/_blob/"+asset;
+// Every cover, {bookId: address}, and the records still holding a picture written out as text ({img}, before
+// covers were files), to be moved; an empty read when the store cannot be read.
+async function coversRead(){
+  try{
+    const l=await storeList(COVERS_COLL), shown={}, toMove=[];
+    for(const d of l){ const v=d.data||{};
+      if(v.asset)shown[d.id]=coverSrc(v.asset); else if(v.img){ shown[d.id]=v.img; toMove.push({id:d.id,img:v.img}); } }
+    return {shown,toMove};
+  }catch{ return {shown:{},toMove:[]}; }
+}
+// Her picture (a JPEG file) saved for a book: the file kept, its record pointed at it, the book's old file removed.
+// Returns the new picture's address.
+async function coverWrite(id,blob){
+  const path=COVERS_COLL+"/"+id;
+  const old=await storeRead(path).catch(()=>null);
+  const asset=await fileUpload(blob);
+  await storeWrite(path,{asset});
+  const was=old&&old.exists&&old.data&&old.data.asset;
+  if(was&&was!==asset)await fileDelete(was).catch(()=>{});
+  return coverSrc(asset);
+}
+// The covers still held as text turned back into their JPEG files and kept as files, one by one; returns
+// {bookId: address} for those moved. A cover that fails stays as it was, to be tried at the next opening.
+async function coversMove(toMove){
+  const out={};
+  for(const c of toMove||[]){
+    try{ out[c.id]=await coverWrite(c.id,coverFileOf(c.img)); }catch{}
+  }
+  return out;
+}
+// A picture written out as text (a data address) back into its file, byte for byte.
+function coverFileOf(img){
+  const m=/^data:([^;,]+);base64,(.*)$/.exec(String(img));
+  if(!m)throw {code:"invalid_request"};
+  const bin=atob(m[2]), bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new Blob([bytes],{type:m[1]});
+}
+// A deleted book's cover: its file and its record.
+async function coverDelete(id){
+  try{
+    const path=COVERS_COLL+"/"+id, old=await storeRead(path);
+    if(old.exists&&old.data&&old.data.asset)await fileDelete(old.data.asset);
+    await storeDelete(path);
+  }catch{}
+}
+// The shelf icon: three books, one leaning (her pick, weight "C").
+function ShelfIcon({C,size}){
+  return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={C.soft} strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+    <rect x="3" y="5" width="3.5" height="14"/><rect x="7.5" y="3" width="3.5" height="16"/><path d="M12.6 6.3l3.3-1.1 4.4 13.2-3.3 1.1z"/><path d="M2 21h20"/></svg>);
+}
+// The title, which stays still while the page under it turns, and the shelf icon on its baseline at the right.
+function TitleRow({ui,side,turn}){
+  const{C}=ui;
+  const label=side==="back"?W.exhibitionsIcon:W.libraryIcon;
+  return(
+    <div style={{display:"flex",alignItems:"flex-end",justifyContent:"space-between",gap:10}}>
+      <h1 style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:36,lineHeight:1,fontWeight:500,margin:0,letterSpacing:"-0.02em"}}>{W.headline}<span style={{color:C.title}}>{W.headlineEnd}</span></h1>
+      <button onClick={turn} aria-label={label} title={label} style={{background:"none",border:"none",cursor:"pointer",padding:4,margin:"0 -4px 0 0",lineHeight:0,borderRadius:4}}><ShelfIcon C={C} size={22}/></button>
+    </div>
+  );
+}
+// The small tick beside a chosen word or edition (never solid black: her decision).
+const TICK=C=><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke={C.action} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",display:"block"}}><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>;
+const CHEVRON=(C,open)=><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke={C.soft} strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{flex:"none",transition:"transform 120ms ease",transform:open?"rotate(180deg)":"none"}}><path d="M2 3.5l3 3 3-3"/></svg>;
+// The arrow between a book and its exhibition card: an arrow going into a card (her pick, "C"), the same size on both
+// sides. Cropped to its drawn edge, line included; `style` places it.
+const GoIcon=({style})=><svg width="18" height="13.125" viewBox="0 3.25 24 17.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block",flex:"none",...style}}><rect x="9" y="4" width="11" height="16" rx="1.5"/><path d="M2.5 12h10"/><path d="M9.5 9l3 3-3 3"/></svg>;
+// Not words: lowers the 13.125px arrow, set on a line, so its middle meets the middle of the line's capitals.
+const CAP_CENTRE="translateY(calc((13.125px - 1cap) / 2))";
+// The separator between facts on one line: a small, light middle dot (her decision).
+const DOT=C=><span style={{color:C.soft,padding:"0 .4em",fontWeight:400}}>{"·"}</span>;
+// Facts on one line, the light dot between them; nothing for a missing one.
+const dotted=(C,parts)=>{ const p=parts.filter(Boolean); return p.map((x,i)=><React.Fragment key={i}>{i?DOT(C):null}{x}</React.Fragment>); };
+// A cover: her picture from the store, or a plain tile with the title.
+function BookCover({C,img,title,small}){
+  if(img)return <img src={img} alt="" style={{maxWidth:"100%",maxHeight:"100%",display:"block",boxShadow:"0 1px 3px rgba(0,0,0,.35)"}}/>;
+  return <div style={{width:"100%",height:"100%",background:C.card,border:"1px solid "+C.rule,display:"flex",alignItems:"center",justifyContent:"center",padding:small?3:8,fontFamily:"'Fraunces',Georgia,serif",fontSize:small?7:11,lineHeight:1.25,color:C.soft,textAlign:"center",overflow:"hidden"}}>{title}</div>;
+}
+// The short purchase line in the list: date bought · price · where from.
+const boughtLine=(C,b)=>dotted(C,[bookDate(b.date),bookDollars(bookTotal(b)),b.from]);
+// The back of the page: View, Sort and Theme, then the grid or the list. Period sort shows the period dividers.
+function LibraryShelf({ui,lib}){
+  const{C,chip}=ui;
+  const{view,sort,rev,themeF,shelf,covers}=lib;
+  const lab={fontSize:9,letterSpacing:"0.12em",textTransform:"uppercase",color:C.soft,marginRight:2};
+  const row={display:"flex",gap:4,flexWrap:"wrap",alignItems:"center"};
+  const arrow=k=>sort!==k?"":(k==="price")!==rev?" ↑":" ↓";
+  const byArtist=artistPeriods([...lib.rowsById.values()]);
+  const div=(x,i)=>sort==="period"&&(i===0||periodOf(shelf[i-1].r,byArtist)!==periodOf(x.r,byArtist))?
+    <div style={{gridColumn:"1/-1",display:"flex",alignItems:"center",gap:8,margin:"2px 2px",color:C.soft}}><div style={{flex:1,height:1,background:C.rule}}/><span style={{fontSize:9.5,letterSpacing:"0.1em",textTransform:"uppercase"}}>{PERIOD_NAME[periodOf(x.r,byArtist)]||W.bandNotLabelled}</span><div style={{flex:1,height:1,background:C.rule}}/></div>:null;
+  return(<>
+    <div style={{margin:"14px 0 12px",display:"flex",flexDirection:"column",gap:5}}>
+      <div style={row}><span style={lab}>{W.viewRow}</span>
+        <button onClick={()=>lib.pickView("grid")} style={chip(view==="grid")}>{W.viewGrid}</button>
+        <button onClick={()=>lib.pickView("list")} style={chip(view==="list")}>{W.viewList}</button></div>
+      <div style={row}><span style={lab}>{W.sortRow}</span>
+        {[["period",W.sortPeriod],["bought",W.sortBought],["price",W.sortPrice]].map(([k,l])=><button key={k} onClick={()=>lib.pickSort(k)} style={chip(sort===k)}>{l+arrow(k)}</button>)}</div>
+      <div style={row}><span style={lab}>{W.themeRow}</span>
+        {THEME_CHIPS.filter(([k])=>lib.shelfThemes.has(k)).map(([k,l])=><button key={k} onClick={()=>lib.toggleTheme(k)} style={chip(themeF.has(k))}>{l}</button>)}</div>
+    </div>
+    {!shelf.length?<div style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,padding:18,fontSize:12.5,color:C.soft}}>{W.nothingMatches}</div>
+    :view==="grid"?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(98px,1fr))",gap:"18px 14px"}}>
+      {shelf.map((x,i)=><React.Fragment key={x.b.id}>{div(x,i)}
+        <button data-book-id={x.b.id} onClick={()=>lib.openBook(x.b.id)} style={{background:"none",border:"none",padding:0,cursor:"pointer",color:C.ink,textAlign:"left",display:"flex",flexDirection:"column",gap:6}}>
+          <div style={{aspectRatio:"5/7",display:"flex",alignItems:"center",justifyContent:"center",width:"100%"}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title}/></div>
+          <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:12,lineHeight:1.25,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{x.b.title}</div>
+        </button></React.Fragment>)}</div>
+    :<div style={{display:"grid",gridTemplateColumns:"1fr",gap:10}}>
+      {shelf.map((x,i)=><React.Fragment key={x.b.id}>{div(x,i)}
+        <button onClick={()=>lib.openBook(x.b.id)} style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,display:"flex",gap:12,padding:"10px 12px",alignItems:"center",cursor:"pointer",textAlign:"left",width:"100%",color:C.ink}}>
+          <div style={{width:44,flex:"none",aspectRatio:"5/7",display:"flex",alignItems:"center"}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title} small/></div>
+          <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:3}}>
+            <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,lineHeight:1.25,fontWeight:500}}>{x.b.title}</div>
+            <div style={{fontSize:11,color:C.soft,lineHeight:1.4}}>{(MU[x.r.museumId]||{}).card||""}</div>
+            <div style={{fontSize:11,color:C.body}}>{boughtLine(C,x.b)}</div>
+          </div>
+        </button></React.Fragment>)}</div>}
+  </>);
+}
+// A drop-down in the form: the field shows the choice; tapped, a short list opens just under it, in the card,
+// the chosen word with a small tick at the right. `add` puts "+ Add" first (the From list).
+function BookDrop({C,inp,name,opts,value,open,add,clear,cap,lib}){
+  return(<div style={{position:"relative"}}>
+    <button type="button" onClick={()=>lib.toggleDrop(name)} aria-haspopup="listbox" aria-expanded={open}
+      style={{...inp,display:"flex",alignItems:"center",justifyContent:"space-between",gap:6,textAlign:"left",cursor:"pointer",borderColor:open?C.soft:C.rule,textTransform:cap?"capitalize":"none",...(clear?{gap:2,paddingRight:5}:{})}}>
+      <span style={{whiteSpace:"nowrap",overflow:"hidden",textTransform:clear?"capitalize":undefined}}>{(o=>o[2]||o[1])(opts.find(o=>o[0]===value)||[null," "])}</span>{CHEVRON(C,open)}</button>
+    {open&&<div role="listbox" style={{position:"absolute",left:clear?"auto":0,right:0,minWidth:clear?"max-content":undefined,...(clear?{bottom:"calc(100% + 3px)"}:{top:"calc(100% + 3px)"}),zIndex:5,background:C.card,border:"1px solid "+C.rule,borderRadius:4,padding:"3px 0",boxShadow:"0 4px 14px rgba(0,0,0,0.22)",display:"flex",flexDirection:"column",maxHeight:212,overflow:"auto"}}>
+      {[...(add?[[null,W.plusAdd]]:[]),...(clear?[["",W.clear]]:[]),...opts].map(([k,l])=><button key={String(k)} type="button" role="option" aria-selected={k===value} onClick={()=>lib.pickDrop(name,k)}
+        style={{flex:"none",background:"none",border:"none",textAlign:"left",padding:"0 8px",height:34,fontSize:12.5,color:clear&&k===""?C.soft:k===value?C.ink:C.body,cursor:"pointer",textTransform:cap?"capitalize":"none",display:"flex",alignItems:"center",justifyContent:"space-between",gap:6}}>{l}{k===value&&k!==null&&k!==""?TICK(C):null}</button>)}
+    </div>}
+  </div>);
+}
+// The book's pop-up, in the app's confirm-box style: its card, or Edit's form in its place. Close returns her
+// exactly where she was.
+function BookBox({ui,lib,goToExhibition}){
+  const{C,sBtn,pBtn}=ui;
+  const fileRef=useRef(null);
+  const{M}=lib;
+  if(!M)return null;
+  const lab={display:"block",fontSize:9,letterSpacing:"0.12em",textTransform:"uppercase",color:C.soft,marginBottom:4};
+  const sec={paddingTop:9,marginTop:9,borderTop:"1px solid "+C.rule};
+  const sv={fontSize:12.5,lineHeight:1.5,color:C.body};
+  const inp={padding:"5px 8px",fontSize:12.5,border:"1px solid "+C.rule,borderRadius:4,background:C.card,color:C.ink,fontFamily:"inherit",width:"100%",lineHeight:1.45,boxSizing:"border-box"};
+  const f={display:"flex",flexDirection:"column",gap:4,marginTop:10};
+  const two={display:"grid",gridTemplateColumns:"1fr 1fr",gap:8};
+  const covBox={width:84,flex:"none",aspectRatio:"5/7",display:"flex",alignItems:"flex-start"};
+  const titleSt={fontFamily:"'Fraunces',Georgia,serif",fontSize:18,lineHeight:1.2,fontWeight:500,letterSpacing:"-0.01em",margin:"-4px 0 0"};
+  let body;
+  if(M.mode==="card"){
+    const b=lib.books.find(x=>x.id===M.id), r=b&&lib.rowsById.get(b.rowId);
+    if(!b||!r)return null;
+    const total=bookTotal(b);
+    // Bought: "date · $86.63 · $106.43 all in" (the book with its GST, then the total; the price alone with no GST or shipping), then where from, then "Used" on
+    // its own line; New is not shown (her decision).
+    const price=bookHasPostage(b)?dotted(C,[bookDollars(bookPriceShown(b)),say(W.bookShipped,{total:bookDollars(total)})]):bookDollars(bookMoney(b.price));
+    const line1=dotted(C,[bookDate(b.date),price]);
+    const bk=[b.publisher,b.isbn?W.isbnLabel+(fmtIsbn(b.isbn)||b.isbn):"",dotted(C,[bookLangShown(b.lang),bookBindingWord(b.binding)])].filter(x=>Array.isArray(x)?x.length:x);
+    const bought=[bookDate(b.date)||bookMoney(b.price)!==null?line1:null,b.from||null,b.cond==="used"?W.condUsed:null].filter(Boolean);
+    body=<>
+      <div style={{display:"flex",gap:20,alignItems:"flex-start",marginBottom:12}}>
+        <div style={covBox}><BookCover C={C} img={lib.covers[b.id]} title={b.title}/></div>
+        <div style={{flex:1,alignSelf:"stretch",display:"flex",flexDirection:"column",justifyContent:"space-between",gap:12}}>
+          <h2 style={titleSt}>{b.title}</h2>
+          <button onClick={lib.editBook} style={{...pBtn,alignSelf:"flex-end"}}>{W.bookEdit}</button>
+        </div>
+      </div>
+      {/* The exhibition's title wraps beside the arrow to its card, the arrow centred on the capitals of the title's
+          first line (her ask): set on the line, then lowered by half of what it stands above the capitals. Venue and
+          run each on their own line. */}
+      <div style={sec}><span style={lab}>{W.bookExhibition}</span><div style={sv}>
+        <div style={{display:"flex",gap:12,alignItems:"baseline"}}>
+          <div style={{flex:1,minWidth:0}}>
+            <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:14,color:C.ink}}>{r.title}</div>
+            {(MU[r.museumId]||{}).card&&<div>{MU[r.museumId].card}</div>}
+            {bookRun(r)&&<div>{bookRun(r)}</div>}
+          </div>
+          <button onClick={()=>goToExhibition(r.id)} aria-label={W.goToExhibition} title={W.goToExhibition} style={{flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"0 2px",margin:"0 -2px 0 0",color:C.action,fontFamily:"'Fraunces',Georgia,serif",fontSize:14}}><GoIcon style={{transform:CAP_CENTRE}}/></button>
+        </div>
+        <button onClick={lib.addAnother} style={{display:"block",margin:"6px 0 0 auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>{W.addAnotherBook}</button>
+      </div></div>
+      {bk.length>0&&<div style={sec}><span style={lab}>{W.bookBook}</span><div style={sv}>{bk.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
+      {bought.length>0&&<div style={sec}><span style={lab}>{W.sortBought}</span><div style={sv}>{bought.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
+      {b.notes&&<div style={sec}><span style={lab}>{W.bookNotes}</span><div style={{...sv,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{b.notes}</div></div>}
+      <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}><button onClick={lib.closeBook} style={sBtn}>{W.bookClose}</button></div>
+    </>;
+  }else{
+    const F=M.F, r=lib.rowsById.get(F.rowId);
+    if(!r)return null;
+    const head=F.extra?F.title:(F.title||r.catalogueTitle||r.title);
+    const cover=F.cover?F.cover.url:(M.id?lib.covers[M.id]:null);
+    const total=say(W.bookTotalIs,{total:bookDollars(bookTotal(F)||0)});
+    body=<div onClick={e=>{ if(F.open&&!e.target.closest("[aria-haspopup],[role=listbox]"))lib.closeDrop(); }}>
+      <div style={{display:"flex",gap:20,alignItems:"flex-start",marginBottom:12}}>
+        <div style={covBox}><BookCover C={C} img={cover} title={head}/></div>
+        <div style={{display:"flex",flexDirection:"column",gap:12,alignItems:"flex-start"}}>
+          <h2 style={titleSt}>{head}</h2>
+          <button onClick={()=>fileRef.current&&fileRef.current.click()} style={sBtn}>{W.changeCover}</button>
+          <input ref={fileRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>{ const x=e.target.files&&e.target.files[0]; e.target.value=""; lib.chooseCover(x); }}/>
+        </div>
+      </div>
+      {F.eds.length>0&&<div style={f}><span style={lab}>{W.bookEdition}</span><div style={{display:"flex",flexDirection:"column",gap:4}}>
+        {[...F.eds.map(e=>[e.isbn,<><span style={{whiteSpace:"nowrap",flex:"none"}}>{fmtIsbn(e.isbn)}</span><span>{dotted(C,[e.lang,bookEditionWord(e.binding)]).length?dotted(C,[e.lang,bookEditionWord(e.binding)]):e.title}</span></>]),[null,W.plusAdd]].map(([k,l])=>
+          <button key={String(k)} onClick={()=>lib.pickEdition(k)} style={{display:"flex",gap:8,alignItems:"baseline",textAlign:"left",padding:"5px 8px",border:"1px solid "+(F.pick===k?C.action:C.rule),borderRadius:4,background:"transparent",color:F.pick===k?C.ink:C.soft,fontSize:11,fontWeight:500,cursor:"pointer"}}>
+            {l}{F.pick===k?<span style={{alignSelf:"center",marginLeft:"auto"}}>{TICK(C)}</span>:null}</button>)}
+      </div></div>}
+      <div style={f}><span style={lab}>{W.title}</span><input style={inp} value={F.title} onChange={e=>lib.typeField("title",e.target.value)}/></div>
+      <div style={f}><span style={lab}>{W.isbnLabel.trim()}</span><input style={inp} inputMode="numeric" maxLength={14} value={F.isbn} onChange={e=>lib.typeField("isbn",e.target.value)}/></div>
+      <div style={two}>
+        <div style={f}><span style={lab}>{W.publisher}</span><input style={inp} value={F.publisher} onChange={e=>lib.typeField("publisher",e.target.value)}/></div>
+        <div style={f}><span style={lab}>{W.bookLanguage}</span><input style={inp} value={F.lang} onChange={e=>lib.typeField("lang",e.target.value)}/></div>
+      </div>
+      <div style={two}>
+        <div style={f}><span style={lab}>{W.bookBinding}</span><BookDrop C={C} inp={inp} lib={lib} name="binding" open={F.open==="binding"} value={F.binding} opts={[["hardcover",W.hardCover],["paperback",W.softCover]]}/></div>
+        <div style={f}><span style={lab}>{W.bookCondition}</span><BookDrop C={C} inp={inp} lib={lib} name="cond" cap open={F.open==="cond"} value={F.cond} opts={[["new",W.condNew],["used",W.condUsed]]}/></div>
+      </div>
+      <div style={two}>
+        <div style={f}><span style={lab}>{W.sortBought}</span><div style={{position:"relative"}}><div style={inp}>{bookDate(F.date)}{" "}</div>
+          <input type="date" value={F.date} aria-label={W.sortBought} onChange={e=>lib.typeField("date",e.target.value)} onClick={e=>{ try{e.target.showPicker();}catch{} }} style={{position:"absolute",inset:0,opacity:0,width:"100%",height:"100%",cursor:"pointer"}}/></div></div>
+        <div style={f}><span style={lab}>{W.bookSeller}</span>{F.fromNew?<input style={inp} autoFocus value={F.from} onChange={e=>lib.typeField("from",e.target.value)}/>
+          :<BookDrop C={C} inp={inp} lib={lib} name="from" open={F.open==="from"} value={F.from} add opts={bookSellers(lib.books,F.from).map(s=>[s,s])}/>}</div>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto",gap:8,alignItems:"end"}}>
+        <div style={f}><span style={lab}>{W.sortPrice}</span><input style={inp} inputMode="decimal" value={F.price} onChange={e=>lib.typeField("price",e.target.value)}/></div>
+        <div style={f}><span style={lab}>{W.bookPostage}</span><input style={inp} inputMode="decimal" value={F.postage} onChange={e=>lib.typeField("postage",e.target.value)}/></div>
+        <div style={f}><span style={lab}>{W.bookGst}</span><BookDrop C={C} inp={inp} lib={lib} name="gst" open={F.open==="gst"} value={F.gst||""} clear opts={bookGstRates}/></div>
+        {/* As wide as "Total $000.00", so the boxes keep their size from total to total under $1,000. */}
+        <span style={{whiteSpace:"nowrap",textAlign:"right",minWidth:"6.6em",fontVariantNumeric:"tabular-nums",fontSize:11,color:C.soft,lineHeight:1.45,padding:"6px 0"}}>{total}</span>
+      </div>
+      {/* Notes: a box two lines tall to start, the text wrapping inside it; it grows with the text, never scrolling. */}
+      <div style={f}><span style={lab}>{W.bookNotes}</span><textarea style={{...inp,resize:"none",overflow:"hidden",minHeight:"calc(2.9em + 12px)",display:"block"}} rows={2} value={F.notes}
+        ref={t=>{ if(t){ t.style.height="auto"; t.style.height=t.scrollHeight+2+"px"; } }} onChange={e=>lib.typeField("notes",e.target.value)}/></div>
+      {F.err&&<div style={{marginTop:10,padding:"7px 11px",border:"1px solid "+C.accent,borderRadius:4,fontSize:11.5,color:C.accent}}>{F.err}</div>}
+      <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}>
+        {M.id&&<button onClick={lib.deleteBook} style={{marginRight:"auto",background:"none",border:"none",color:C.soft,fontSize:11,textDecoration:"underline",cursor:"pointer",padding:0}}>{W.bookDelete}</button>}
+        <button onClick={lib.cancelEdit} style={sBtn}>{W.cancel}</button>
+        <button onClick={lib.saveBook} style={pBtn}>{W.save}</button>
+      </div>
+    </div>;
+  }
+  // Under the confirm box (1200), which asks before a delete. As tall as the screen allows, so the form fits without scrolling.
+  return(<div onClick={e=>{ if(e.target===e.currentTarget&&M.mode==="card")lib.closeBook(); }} style={{position:"fixed",inset:0,background:C.scrim,display:"grid",placeItems:"center",padding:"10px 16px",zIndex:1150}}>
+    <div role="dialog" aria-modal="true" style={{background:C.card,border:"1px solid "+C.rule,borderRadius:8,width:"100%",maxWidth:420,maxHeight:"calc(100dvh - 20px)",overflow:"auto",padding:"18px 20px",boxShadow:"0 6px 24px rgba(0,0,0,0.25)",boxSizing:"border-box"}}>{body}</div>
+  </div>);
+}
+// The Library (her design; docs/library.md). The screen hands in, by name, the ledger's rows and books and the
+// document's commitBooks, the read-only stop, the confirm box and the error line; it hands back ONE object and no
+// raw setter leaves it. Acquired on an exhibition card comes here (acquiredTap), so the card itself is unchanged.
+function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,showError}){
+  const[side,setSide]=useState("front");
+  const[view,setView]=useState("grid");
+  const[sort,setSort]=useState("bought");
+  const[rev,setRev]=useState(false);
+  const[themeF,setThemeF]=useState(()=>new Set());
+  const[covers,setCovers]=useState({});
+  const coversAsked=useRef(false);
+  // The open book: {mode:"card",id} or {mode:"edit",id (null for a new book),back (the card to return to),F}.
+  const[M,setM]=useState(null);
+  const rowsById=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
+  const byArtist=useMemo(()=>artistPeriods(rows),[rows]);
+  const shelf=useMemo(()=>shelfBooks(books,rowsById,{sort,rev,themes:themeF,byArtist}),[books,rowsById,sort,rev,themeF,byArtist]);
+  // The shelf's theme chips: the themes her books have, Ex-themes always, and any chip that is on (her ask).
+  const shelfThemes=useMemo(()=>{ const all=shelfBooks(books,rowsById,{sort,rev,byArtist});
+    return new Set(THEME_CHIPS.map(([k])=>k).filter(k=>k==="exthemes"||themeF.has(k)||all.some(x=>themeMatch(x.r,new Set([k]))))); },[books,rowsById,themeF,byArtist]);
+  // Covers are read from the store once, when the Library is first opened; any still held as text are then moved
+  // into picture files (coversMove), never by a read-only copy.
+  useEffect(()=>{ if(side!=="back"||coversAsked.current)return; coversAsked.current=true;
+    coversRead().then(async({shown,toMove})=>{ setCovers(o=>({...shown,...o}));
+      if(readOnly||!toMove.length)return; const moved=await coversMove(toMove); setCovers(o=>({...o,...moved})); }); },[side]);
+
+  // THE TURN (her design): the title stays; the page under it swings on the screen's vertical centre line, like a
+  // tabletop mirror, front (exhibitions) to back (the Library). Each side keeps its scroll place. Reduce-motion: a
+  // plain switch. `stageRef` holds the turning page, `sideRef` the side on it.
+  // `land` (a card's id, or a show's books' ids, from an arrow): the side opens with it second on the screen, the card or row of
+  // covers before it at the top (her ask; first, it is at the top), and marks it briefly in `ink`; a tall card before
+  // it gives way, so it is never below the middle. Places are measured with the side laid flat: measured mid-turn they
+  // came out wrong.
+  const scrollAt=useRef({front:0,back:0});
+  const stageRef=useRef(null), sideRef=useRef(null), turning=useRef(false);
+  function turn(land,ink){
+    if(turning.current)return;
+    const to=side==="front"?"back":"front", st=stageRef.current, sd=sideRef.current;
+    scrollAt.current[side]=window.scrollY;
+    let hit=[];
+    const place=()=>{ let y=scrollAt.current[to]||0;
+      const key=to==="front"?"data-ex-id":"data-book-id";
+      const ids=land?[].concat(land):[];
+      const els=[...document.querySelectorAll("["+key+"]")].filter(x=>ids.includes(x.getAttribute(key)));
+      if(els.length){ const t=sd?sd.style.transform:""; if(sd)sd.style.transform="none";
+        const top=Math.min(...els.map(x=>x.getBoundingClientRect().top)), above=[...document.querySelectorAll("["+key+"]")].map(x=>x.getBoundingClientRect().top).filter(v=>v<top-1);
+        y=window.scrollY+(above.length?Math.max(Math.max(...above),top-window.innerHeight/2):top)-8;
+        if(sd)sd.style.transform=t; hit=els; }
+      window.scrollTo(0,y); };
+    // A card is outlined at its edge; a book's cover and title a little outside theirs.
+    const mark=()=>hit.forEach(el=>{
+      if(to==="front"){ el.style.transition=MARK_FADE; el.style.boxShadow="0 0 0 2px "+ink; setTimeout(()=>{ el.style.boxShadow=""; },1600); return; }
+      el.style.transition=MARK_FADE_BOOK; el.style.outlineOffset="4px"; el.style.outline=MARK_LINE+ink;
+      setTimeout(()=>{ el.style.outlineColor="transparent"; setTimeout(()=>{ el.style.outline=""; },650); },1600); });
+    const swap=()=>{ setSide(to); requestAnimationFrame(()=>{ place(); mark(); }); };
+    let reduce=false; try{ reduce=matchMedia("(prefers-reduced-motion: reduce)").matches; }catch{}
+    if(reduce||!st||!sd){ swap(); return; }
+    turning.current=true;
+    const aim=()=>{ const y=window.scrollY+window.innerHeight/2-(st.getBoundingClientRect().top+window.scrollY);
+      st.style.perspective="2400px"; st.style.overflow="hidden"; st.style.perspectiveOrigin="50% "+y+"px"; sd.style.transformOrigin="50% "+y+"px"; };
+    aim(); sd.style.transition=TURN_IN; sd.style.transform="rotateY(90deg)";
+    setTimeout(()=>{
+      sd.style.transition="none"; setSide(to);
+      requestAnimationFrame(()=>{ place(); aim(); sd.style.transform="rotateY(-90deg)"; void sd.offsetWidth;
+        sd.style.transition=TURN_OUT; sd.style.transform="rotateY(0deg)";
+        setTimeout(()=>{ sd.style.transition=""; sd.style.transform=""; st.style.perspective=""; st.style.overflow=""; turning.current=false; mark(); },260); });
+    },250);
+  }
+
+  // An exhibition card's arrow (her design): the shelf in Grid; a theme chip hiding the book turned off. One book:
+  // by Bought, newest first, landing on it. Two or more: by Period, where one show's books sit together, landing on
+  // them all (her decision).
+  function goToBook(rowId,ink){
+    const mine=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!mine.length||side!=="front")return;
+    const r=rowsById.get(rowId);
+    setView("grid"); setSort(mine.length>1?"period":"bought"); setRev(false);
+    if(themeF.size&&r&&!themeMatch(r,themeF))setThemeF(new Set());
+    turn(mine.map(x=>x.id),ink);
+  }
+
+  // Grid opens sorted by Bought, newest first; List by Period, oldest first (her decision).
+  const pickView=v=>{ setView(v); setSort(v==="grid"?"bought":"period"); setRev(false); };
+  const pickSort=k=>{ if(sort===k)setRev(x=>!x); else{ setSort(k); setRev(false); } };
+  const toggleTheme=k=>setThemeF(s=>{ const n=new Set(s); n.has(k)?n.delete(k):n.add(k); return n; });
+
+  const openBook=id=>setM({mode:"card",id});
+  const closeBook=()=>setM(null);
+  // The form, always one: a book to change, or a new one for a card (`extra`: another book from the same show,
+  // its boxes empty and no editions offered).
+  function startEdit(b,{rowId,extra,back}={}){
+    const row=rowsById.get(b?b.rowId:rowId);
+    if(!row)return;
+    const eds=extra||(b&&b.extra)?[]:bookEditions(row);
+    const base=b||(extra?{title:"",isbn:"",publisher:"",lang:"",binding:"hardcover"}:bookFromEdition(eds[0],row));
+    setM({mode:"edit",id:b?b.id:null,back:back||null,F:{rowId:row.id,extra:!!(extra||(b&&b.extra)),eds,
+      pick:b?(b.pick??null):(eds[0]?eds[0].isbn:null),
+      title:base.title||"",isbn:fmtIsbn(base.isbn)||base.isbn||"",publisher:base.publisher||"",lang:base.lang||"",binding:base.binding||"hardcover",
+      date:b?b.date||"":today(),from:b?b.from||"":"",fromNew:false,price:b?b.price||"":"",gst:b?(b.gst==="10"?"all":b.gst)||"":"",postage:b?b.postage||"":"",cond:b?b.cond||"new":"new",notes:b?b.notes||"":"",
+      cover:null,err:null,open:null}});
+  }
+  const editBook=()=>{ const b=books.find(x=>x.id===M.id); if(b)startEdit(b); };
+  const addAnother=()=>{ const b=books.find(x=>x.id===M.id); if(b)startEdit(null,{rowId:b.rowId,extra:true,back:b.id}); };
+  const setF=ch=>setM(m=>m&&m.mode==="edit"?{...m,F:{...m.F,...ch,err:null}}:m);
+  const typeField=(k,v)=>setF({[k]:k==="isbn"?(()=>{ const d=String(v).toUpperCase().replace(/[^0-9X]/g,"").slice(0,13); return d.length===13?d.slice(0,3)+"-"+d.slice(3):d; })()
+    :k==="price"||k==="postage"?String(v).replace(/[^0-9.]/g,""):v});
+  const toggleDrop=k=>setM(m=>m&&m.mode==="edit"?{...m,F:{...m.F,open:m.F.open===k?null:k}}:m);
+  const closeDrop=()=>setM(m=>m&&m.mode==="edit"&&m.F.open?{...m,F:{...m.F,open:null}}:m);
+  const pickDrop=(k,v)=>setM(m=>{ if(!m||m.mode!=="edit")return m;
+    const ch=k==="binding"?{binding:v}:k==="cond"?{cond:v}:k==="gst"?{gst:v}:v===null?{fromNew:true,from:""}:{from:v,fromNew:false};
+    return {...m,F:{...m.F,...ch,open:null,err:null}}; });
+  // An edition picked fills the boxes below it; "+ Add" empties them for one not listed.
+  const pickEdition=isbn=>setM(m=>{ if(!m||m.mode!=="edit")return m;
+    const e=isbn?m.F.eds.find(x=>x.isbn===isbn):null, f=e?bookFromEdition(e,rowsById.get(m.F.rowId)):{title:"",isbn:"",publisher:"",lang:"",binding:"hardcover"};
+    return {...m,F:{...m.F,pick:isbn||null,title:f.title,isbn:fmtIsbn(f.isbn)||"",publisher:f.publisher,lang:f.lang,binding:f.binding,err:null}}; });
+  // Her photo, shrunk to the size a cover is shown at, as a JPEG file; shown in the form until Save keeps it.
+  const chooseCover=file=>{ if(!file)return;
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{ const k=Math.min(1,480/Math.max(img.width,img.height)),c=document.createElement("canvas");
+      c.width=Math.round(img.width*k); c.height=Math.round(img.height*k); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u); c.toBlob(b=>{ if(b)setF({cover:{blob:b,url:URL.createObjectURL(b)}}); },"image/jpeg",0.82); };
+    img.src=u; };
+  function saveBook(){
+    if(roStop())return;
+    const F=M.F, isbn=bookIsbn(F.isbn);
+    if(isbn.bad){ setM({...M,F:{...F,err:W.bookIsbnBad}}); return; }
+    if(!F.title.trim()){ setM({...M,F:{...F,err:W.bookNeedsTitle}}); return; }
+    const now=new Date().toISOString(), old=M.id?books.find(x=>x.id===M.id):null;
+    const b={...(old||{}),id:M.id||newBookId(),rowId:F.rowId,extra:F.extra,pick:F.pick,title:F.title.trim(),isbn:isbn.isbn,publisher:F.publisher.trim(),
+      lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,notes:F.notes.trim(),
+      ...(old?{editedAt:now}:{addedAt:now})};
+    const row=rowsById.get(F.rowId);
+    commitBooks(markBookSave(books,b),row&&row.acquiring!=="acquired"?markAcquiring(rows,F.rowId,"acquired"):null);
+    if(F.cover){ setCovers(c=>({...c,[b.id]:F.cover.url}));
+      coverWrite(b.id,F.cover.blob).then(src=>setCovers(c=>({...c,[b.id]:src}))).catch(e=>showError(say(W.coverNotKept,{why:String((e&&(e.message||e.code))||e)}))); }
+    setM({mode:"card",id:b.id});
+  }
+  const cancelEdit=()=>setM(m=>m&&(m.id||m.back)?{mode:"card",id:m.id||m.back}:null);
+  // Delete asks first (her wording), then the book is gone for good; the last book of a card going leaves it Wanted.
+  const deleteBook=()=>{ const id=M.id, b=books.find(x=>x.id===id); if(!b)return;
+    ask({title:W.deleteBookQuestion,yes:W.confirm,small:true,act:()=>{
+      if(roStop())return;
+      const next=markBookDelete(books,id);
+      commitBooks(next,next.some(x=>x.rowId===b.rowId)?null:markAcquiring(rows,b.rowId,"yes"));
+      coverDelete(id); setCovers(c=>{ const n={...c}; delete n[id]; return n; });
+      setM(null); }}); };
+
+  // ACQUIRED ON AN EXHIBITION CARD (her design). Tapping Acquired opens the form, or brings back the books hidden
+  // when the card stopped being owned. Leaving Acquired while the card has books on the shelf asks first, then hides
+  // them; anything else is the plain mark.
+  function acquiredTap(id,v){
+    if(roStop())return;
+    const r=rowsById.get(id); if(!r)return;
+    const next=r.acquiring===v?null:v, mine=books.filter(x=>x.rowId===id);
+    if(next==="acquired"){
+      if(mine.some(x=>x.hidden)){ commitBooks(markBooksHidden(books,id,false),markAcquiring(rows,id,v)); return; }
+      startEdit(null,{rowId:id}); return;
+    }
+    const shown=mine.filter(x=>!x.hidden);
+    if(r.acquiring==="acquired"&&shown.length){
+      ask({title:W.notAcquiredQuestion,text:shown.length>1?W.booksHiddenMany:W.booksHiddenOne,yes:W.confirm,
+        act:()=>commitBooks(markBooksHidden(books,id,true),markAcquiring(rows,id,v))});
+      return;
+    }
+    commitBooks(books,markAcquiring(rows,id,v));
+  }
+  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,shelfThemes,rowsById,M,books,
+    pickView,pickSort,toggleTheme,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
+    saveBook,cancelEdit,deleteBook,acquiredTap,goToBook};
+}
+// Not words: the turn's CSS timings.
+const TURN_IN="transform 240ms ease-in", TURN_OUT="transform 240ms ease-out", MARK_FADE="box-shadow 600ms ease", MARK_FADE_BOOK="outline-color 600ms ease", MARK_LINE="2px solid ";

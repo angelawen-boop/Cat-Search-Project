@@ -19,12 +19,12 @@ export default function App(){
   const{venueSeen,lastSweep,freshWhy,recordSweep}=useSweepLog(); // FIRST: its opening read is the first thing the page reads from its store
   const[confirmBox,setConfirmBox]=useState(null); // {text, act} for confirm-before-replace
   const list=useFilters();
-  const{filters,sort,bnOnly,periodView,venueScrub,viewToken,showSearch,searchRef,sortBy,dateReversed,refreshTouched,pinTouched,toggleSet,clearFilters,pickSort,toggleSearchBox,typeSearch,clearSearchText,toggleAcqWanted,toggleAcqOwned,toggleBuyNextView,toggleAcq3mo,toggleAcq6mo,toggleAcqHasCat,toggleAcqNoCat,toggleAcqDigital,toggleWatchedOnly,toggleDismissedOnly,toggleLabelledOnly,toggleShowAll,searchFor,ledgerLoaded,importApplied}=list;
-  const{venueF,themeF,timeF,acqWanted,acqOwned,acq3mo,acq6mo,acqHasCat,acqNoCat,acqDigital,acqBuyNext,bnPeriod,bnDate,showAll,dismissedOnly,labelledF,watchedF,search}=filters;
+  const{filters,sort,bnOnly,periodView,venueScrub,viewToken,showSearch,searchRef,sortBy,dateReversed,refreshTouched,pinTouched,toggleSet,clearFilters,pickSort,toggleSearchBox,typeSearch,clearSearchText,toggleAcqWanted,toggleAcqOwned,toggleBuyNextView,toggleAcq3mo,toggleAcq6mo,toggleAcqHasCat,toggleAcqNoCat,toggleAcqDigital,toggleClosingWindow,toggleWatchedOnly,toggleDismissedOnly,toggleLabelledOnly,toggleShowAll,searchFor,ledgerLoaded,importApplied}=list;
+  const{venueF,themeF,timeF,acqWanted,acqOwned,acq3mo,acq6mo,acqHasCat,acqNoCat,acqDigital,acqBuyNext,closingF,bnPeriod,bnDate,showAll,dismissedOnly,labelledF,watchedF,search}=filters;
   // The ledger as a document (the hook: app/screens/use_ledger_document.jsx). Called after the sweep log and the
   // filters and before the import session below, so the store's reads keep their order.
   const doc=useLedgerDocument({showError:setError,showDiagnostic:setDebug,ask:setConfirmBox,onLoaded:ledgerLoaded});
-  const{rows,loaded,hasLedger,readOnly,ignored,ignoredByVenue,quarWhy,cloudLive,cloudCheck,cloudStatus,savedText,saveNote,refreshDone,unconfirmedSave,showUnsavedBanner,
+  const{rows,books,commitBooks,loaded,hasLedger,readOnly,ignored,ignoredByVenue,quarWhy,cloudLive,cloudCheck,cloudStatus,savedText,saveNote,refreshDone,unconfirmedSave,showUnsavedBanner,
     showSave,saveLabel,saveCloud,saveBusy,showSnaps,snaps,snapWhy,snapBusy,fileRef,
     commit,put,latest,readOnlyStop:roStop,releaseFromQuarantine,addToQuarantine,
     requestImport,handleImport,requestOpenCloud,requestReset,handleSave,toggleSavePanel,closeSavePanel,typeSaveLabel,chooseSaveCloud,
@@ -40,8 +40,11 @@ export default function App(){
   // handed fillShopSearch) and before the Buy next drag (it is handed moveBuyNext). The job flag stays here, shared
   // with the import's Read; the hook gets it as named things.
   const jobStarts=()=>setBusy(true), jobEnds=()=>setBusy(false), showProgress=p=>setProg(p);
+  // The Library (the hook: app/screens/use_library.jsx): the back of the page, and Acquired on a card. Called before
+  // the card actions, which are handed its acquiredTap. It reads the store only when the Library is first opened.
+  const lib=useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask:setConfirmBox,showError:setError});
   const{cardState,cardAct,labelSaid,labelLedger,undo,undoDismiss,moveBuyNext,forgetSaid}=useCardActions({rows,commit,put,latest,readOnlyStop:roStop,
-    jobRunning:busy,jobStarts,jobEnds,showProgress,showError:setError,showDiagnostic:setDebug,shownIds:()=>view.map(r=>r.id),fillShopSearch});
+    jobRunning:busy,jobStarts,jobEnds,showProgress,showError:setError,showDiagnostic:setDebug,shownIds:()=>view.map(r=>r.id),fillShopSearch,acquiredTap:lib.acquiredTap});
   // Words selected anywhere on the page (her design): a button beside them searches them, exactly as typed.
   const[selPick,setSelPick]=useState(null);
   const dragOn=bnOnly&&!bnPeriod&&!bnDate&&!readOnly;
@@ -102,7 +105,7 @@ export default function App(){
 
   // The import session (the hook: app/screens/use_import_session.jsx): the pop-up, the review and the shop screen.
   // Called here, where the opening effect sat, so its reads (the pending links, pages, pastes) are still the last.
-  const{importMode,shopScreen,shopLooking,shopAdding,linkNote,linkText,linkFails,pages,pastes,pagesFileRef,refreshFileRef,proposals,coverage,tally,decisions,
+  const{reviewSaid,importMode,shopScreen,shopLooking,shopAdding,linkNote,linkText,linkFails,pages,pastes,pagesFileRef,refreshFileRef,proposals,coverage,tally,decisions,
     handleRefreshFile,readLinks,pickPages,addShopFor,lookAgain,venuesToConfirm,proceedRefresh,setCardMode,setChoice,setFieldDec,applyRefresh,cancelRefresh,
     openImportChoice,openCloudFromImport,loadFromImport,chooseCsvImport,pickImportTab,typeLinkText,clearLinkText,typeInPasteBox,clearPasteBox,clearAllPasteBoxes,addPasteBox,clearPages,cancelImportPopup,askPartialApply,toggleShopAdd,typeShopLink,closeShopAdd,backFromShop}=useImportSession({
     rows,ignored,hasLedger,commit,addToQuarantine,documentImportApplied:doc.importApplied,readOnlyStop:roStop,requestImport,requestOpenCloud,recordSweep,filtersImportApplied:importApplied,
@@ -118,7 +121,20 @@ export default function App(){
   // The scrubber's periods: the view's groups in order, each with its first card's place.
   const scrubGroups=useMemo(()=>periodView?scrubGroupsOf(view,periodView,byArtist):venueScrubGroupsOf(view,venueScrub),[view,periodView,byArtist,venueScrub]);
   const themeCount=useMemo(()=>themeCounts(rows,filters,sort,byArtist),[rows,byArtist,sortBy,filters,pinTouched,refreshTouched,dateReversed]);
-  const{drawLimit,moreRef,showTop,jumpToPeriod,jumpToBottom}=useListDrawing(view,viewToken,scrubGroups);
+  const{drawLimit,drawFrom,moreRef,aboveRef,showTop,jumpToPeriod,jumpToBottom,returnToTop,drawAround,drawnAround}=useListDrawing(view,viewToken,scrubGroups,lib.side==="front");
+  // A book's arrow (her design; docs/library.md): the card closes; a filter hiding the exhibition is cleared and the
+  // few cards around it drawn (not every card above it: the page sat blank mid-turn), then the page turns and lands.
+  const[goEx,setGoEx]=useState(null);
+  const goToExhibition=id=>{ lib.closeBook(); if(!view.some(r=>r.id===id))clearFilters(); setGoEx(id); };
+  useEffect(()=>{ if(!goEx)return; const i=view.findIndex(r=>r.id===goEx);
+    if(i>=0&&!drawnAround(i)){ drawAround(i); return; }
+    setGoEx(null); lib.turn(i>=0?goEx:null,PALETTES[theme].action); },[goEx,view,drawLimit,drawFrom]);
+  // The way back (her design): an owned card's arrow turns to its book on the shelf. The cards on the shelf, and the
+  // arrow's action held still so the cards need not redraw.
+  const shelfIds=useMemo(()=>new Set(books.filter(b=>!b.hidden).map(b=>b.rowId)),[books]);
+  const libNow=useRef(lib); libNow.current=lib;
+  const themeNow=useRef(theme); themeNow.current=theme;
+  const goShelf=useCallback(id=>libNow.current.goToBook(id,PALETTES[themeNow.current].action),[]);
 
   const counts=useMemo(()=>listCounts(rows),[rows]);
 
@@ -153,15 +169,23 @@ export default function App(){
   return(
     <div style={{fontFamily:"'Inter',system-ui,sans-serif",background:C.bg,color:C.ink,minHeight:"100vh",padding:"20px 16px 60px"}}>
       <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+      <div style={{maxWidth:760,margin:"0 auto"}}><TitleRow ui={ui} side={lib.side} turn={()=>lib.turn()}/></div>
+      <div ref={lib.stageRef}><div ref={lib.sideRef}>
+      {lib.side==="back"?<div style={{maxWidth:760,margin:"0 auto"}}>
+        <Toolbar ui={ui} theme={theme} side="back" hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
+        <SavePanel ui={ui} showSave={showSave} hasLedger={hasLedger} saveLabel={saveLabel} saveCloud={saveCloud} saveBusy={saveBusy} typeSaveLabel={typeSaveLabel} chooseSaveCloud={chooseSaveCloud} handleSave={handleSave} closeSavePanel={closeSavePanel}/>
+        <Banners ui={ui} hasLedger={hasLedger} refreshDone={null} unconfirmedSave={unconfirmedSave} showUnsavedBanner={false} storeUnread={storeUnread} quarWhy={null} busy={busy} prog={prog} importMode={importMode} labelSaid={null} readOnly={readOnly} error={error}/>
+        <LibraryShelf ui={ui} lib={lib}/>
+      </div>:<>
       <header style={{maxWidth:760,margin:"0 auto 14px"}}>
-        <Toolbar ui={ui} theme={theme} hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
+        <Toolbar ui={ui} theme={theme} side="front" hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
         <SavePanel ui={ui} showSave={showSave} hasLedger={hasLedger} saveLabel={saveLabel} saveCloud={saveCloud} saveBusy={saveBusy} typeSaveLabel={typeSaveLabel} chooseSaveCloud={chooseSaveCloud} handleSave={handleSave} closeSavePanel={closeSavePanel}/>
         <StatusLines ui={ui} cloudStatus={cloudStatus} hasLedger={hasLedger} cloudLive={cloudLive} requestOpenCloud={requestOpenCloud} savedText={savedText} cloudCheck={cloudCheck} dismissCloudCheck={dismissCloudCheck} saveNote={saveNote}/>
         <Banners ui={ui} hasLedger={hasLedger} refreshDone={refreshDone} unconfirmedSave={unconfirmedSave} showUnsavedBanner={showUnsavedBanner} storeUnread={storeUnread} quarWhy={quarWhy} busy={busy} prog={prog} importMode={importMode} labelSaid={labelSaid} readOnly={readOnly} error={error}/>
         <DiagnosticBox ui={ui} debug={debug}/>
         <SweepLog ui={ui} lastSweep={lastSweep} venueSeen={venueSeen} freshWhy={freshWhy} counts={counts}/>
 
-        <CountsRow ui={ui} counts={counts} toggleSearchBox={toggleSearchBox}/>
+        <CountsRow ui={ui} counts={counts} toggleSearchBox={toggleSearchBox} closingF={closingF} toggleClosingWindow={toggleClosingWindow}/>
         <SearchRow ui={ui} showSearch={showSearch} search={search} searchRef={searchRef} typeSearch={typeSearch} clearSearchText={clearSearchText}/>
       </header>
 
@@ -174,14 +198,17 @@ export default function App(){
         <ShowingRow ui={ui} filters={filters} toggleWatchedOnly={toggleWatchedOnly} toggleDismissedOnly={toggleDismissedOnly} toggleLabelledOnly={toggleLabelledOnly} toggleShowAll={toggleShowAll} clearFilters={clearFilters}/>
       </div>
 
-      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef}/>
-      {scrubGroups.length>0&&<PeriodScrubber groups={scrubGroups} C={C} onJump={jumpToPeriod}/>}
-      <SelectedWordsButton ui={ui} selPick={selPick} searchPick={searchPick}/>
-      <JumpButtons ui={ui} showTop={showTop} undo={undo} jumpToBottom={jumpToBottom}/>
-      <UndoBar ui={ui} undo={undo} undoDismiss={undoDismiss}/>
+      <CardList ui={ui} view={view} sort={sort} bnOnly={bnOnly} periodView={periodView} venueScrub={venueScrub} byArtist={byArtist} drawLimit={drawLimit} drawFrom={drawFrom} aboveRef={aboveRef} cardState={cardState} dragOn={dragOn} drag={drag} startDrag={startDrag} cardAct={cardAct} moreRef={moreRef} shelfIds={shelfIds} goShelf={goShelf}/>
       <ToolsRow ui={ui} requestReset={requestReset} labelLedger={labelLedger} toggleResetCards={toggleResetCards} toggleCloudSaves={toggleCloudSaves} toggleQuarantine={toggleQuarantine}/>
       <CloudSaves ui={ui} showSnaps={showSnaps} snaps={snaps} snapWhy={snapWhy} snapBusy={snapBusy} downloadSnapshot={downloadSnapshot} requestRollback={requestRollback}/>
       <ResetAndQuarantine ui={ui} rows={rows} showIgnored={showIgnored} ignored={ignored} ignoredByVenue={ignoredByVenue} quarWhy={quarWhy} showResetCards={showResetCards} resetQuery={resetQuery} typeResetQuery={typeResetQuery} askResetCard={askResetCard} releaseFromQuarantine={releaseFromQuarantine}/>
+      </>}
+      </div></div>
+      {lib.side==="front"&&scrubGroups.length>0&&<PeriodScrubber groups={scrubGroups} C={C} onJump={jumpToPeriod}/>}
+      <SelectedWordsButton ui={ui} selPick={selPick} searchPick={searchPick}/>
+      <JumpButtons ui={ui} showTop={showTop} undo={undo} returnToTop={lib.side==="front"?returnToTop:()=>window.scrollTo({top:0,behavior:"smooth"})} jumpToBottom={lib.side==="front"?jumpToBottom:()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"})}/>
+      <UndoBar ui={ui} undo={undo} undoDismiss={undoDismiss}/>
+      <BookBox ui={ui} lib={lib} goToExhibition={goToExhibition}/>
       {/* The import pop-up (her design; docs/add_by_link.md): CSV and Links, and a small
           Cancel. Under the review (1100) so cards open on top; under the confirm box (1200). */}
       <ImportPopup ui={ui} importMode={importMode} cancelImportPopup={cancelImportPopup}>
@@ -189,9 +216,10 @@ export default function App(){
         <ImportTabs ui={ui} importMode={importMode} busy={busy} chooseCsvImport={chooseCsvImport} pickImportTab={pickImportTab}/>
         <ImportPaste ui={ui} importMode={importMode} busy={busy} pastes={pastes} typeInPasteBox={typeInPasteBox} clearPasteBox={clearPasteBox} clearAllPasteBoxes={clearAllPasteBoxes} addPasteBox={addPasteBox} readLinks={readLinks} prog={prog} linkNote={linkNote} linkFails={linkFails}/>
         <ImportPages ui={ui} importMode={importMode} busy={busy} pages={pages} pagesFileRef={pagesFileRef} pickPages={pickPages} clearPages={clearPages} readLinks={readLinks} prog={prog} linkNote={linkNote} linkFails={linkFails}/>
+        <ImportCsvStatus ui={ui} importMode={importMode} busy={busy} prog={prog}/>
         <ImportLinks ui={ui} importMode={importMode} busy={busy} linkText={linkText} typeLinkText={typeLinkText} clearLinkText={clearLinkText} readLinks={readLinks} prog={prog} linkNote={linkNote} linkFails={linkFails}/>
       </ImportPopup>
-      <ReviewPanel ui={ui} proposals={proposals} tally={tally} coverage={coverage} decisions={decisions} setFieldDec={setFieldDec} setCardMode={setCardMode} setChoice={setChoice} cancelRefresh={cancelRefresh} askPartialApply={askPartialApply} proceedRefresh={proceedRefresh} venuesToConfirm={venuesToConfirm}/>
+      <ReviewPanel ui={ui} proposals={proposals} reviewSaid={reviewSaid} tally={tally} coverage={coverage} decisions={decisions} setFieldDec={setFieldDec} setCardMode={setCardMode} setChoice={setChoice} cancelRefresh={cancelRefresh} askPartialApply={askPartialApply} proceedRefresh={proceedRefresh} venuesToConfirm={venuesToConfirm}/>
       {/* The shop screen (her design): one card per new venue with an unconfirmed shop;
           the ledger moves only when every card is answered. Over the review (1100),
           under the confirm box (1200). */}

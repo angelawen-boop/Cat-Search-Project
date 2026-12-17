@@ -40,6 +40,8 @@ const prepared = 'const { useState, useEffect, useMemo, useCallback, useRef } = 
   + fs.readFileSync(JSX, 'utf8')
       .replace(/^import React.*$/m, '')
       .replace(/^export default function App\(\)\{/m, 'function App(){')
+      // The labelling's waits shrink to milliseconds here; the period tests hold her real ones.
+      .replace('const LABEL_WAITS={retry:[15000,60000],lastGo:60000};', 'const LABEL_WAITS={retry:[5,5],lastGo:5};')
       // These cases start from a store that has met no venue: the register's names and rules stay, the
       // records its entries were filed from go (venues/register.js, `filed`).
       // The Thyssen is these cases' venue whose shop the finder must find and she must confirm, so
@@ -1064,8 +1066,8 @@ function runtime() {
     const over = fn('occasionalOver');
     const P = 'occ-museodelprado-es', prado = fn('occVenue')(P, over({ [P]: { id: P, short: 'Madrid Prado', name: 'Museo Nacional del Prado' } })[P]);
     ok(fn('occVenueId')('www.museodelprado.es') === P && own[P].chip && prado.chip === 'Prado' && prado.card === 'Prado'
-      && order.indexOf('khm') + 1 === order.indexOf(P),
-      'AL-085:  the Prado: chip "Prado" right after KHM, cards "Prado" (her decision), never the store\'s "Madrid Prado"', JSON.stringify([prado.chip, prado.card]));
+      && order.indexOf('mfab') + 1 === order.indexOf(P),
+      'AL-085:  the Prado: chip "Prado" right after Budapest (after KHM, her decision), cards "Prado" (her decision), never the store\'s "Madrid Prado"', JSON.stringify([prado.chip, prado.card]));
     const F = 'occ-staedelmuseum-de';
     ok(fn('occVenueId')('www.staedelmuseum.de') === F && own[F].chip === 'Frankfurt' && card(F) === 'Städel Frankfurt' && order.indexOf(D) + 1 === order.indexOf(F),
       'AL-049:  the Städel: chip "Frankfurt" right after Dresden, cards "Städel Frankfurt" (her decision)');

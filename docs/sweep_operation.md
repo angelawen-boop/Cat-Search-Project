@@ -72,7 +72,7 @@ scraper/output/run_2026-09-10_183045/
 
 ### Who sweeps what — in code, not a habit
 
-`machineVenues()` decides; the machine is worked out from the proxy (present in
+`machineVenues()` decides (`machineOf()` for one venue); the machine is worked out from the proxy (present in
 the container, absent on her laptop); `--home` / `--container` force it; the run
 announces which it thinks it is. **Each venue's recipe is the one record of its machine:**
 `route: 'local'` her laptop, `route: 'none'` neither (the Ashmolean, added by link only — her decision),
@@ -97,7 +97,7 @@ Design: the HEADED block in `sweep_prototype.js`; `pacing.test.js` H-001 to H-00
 - **B — THE DEFAULT (her decision).** She opens Chrome, warms it up,
   LEAVES IT OPEN; the sweep attaches and works in a tab of its own, closing only
   its own tabs. No Chrome open → nothing asked, the run says so; never falls
-  back to A. **Clean at all four.**
+  back to A. **Clean at all six.**
 - **A — `--launch-chrome`.** The sweep launches Chrome, which announces it is
   driven by a program. Stopped part-way at MoMA and d'Orsay; kept, not default.
 - **C — her everyday Chrome and profile. Rejected** (§4.2).
@@ -114,7 +114,7 @@ Design: the HEADED block in `sweep_prototype.js`; `pacing.test.js` H-001 to H-00
 
 **Her decisions:** never split one venue across days, and no slower pace.
 **Open with her:** whether several Cloudflare venues may be spread across days
-(she has run all four in one afternoon, clean).
+(she once ran four of them in one afternoon, clean).
 
 ### Pacing — her machine only (her approval)
 

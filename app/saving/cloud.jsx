@@ -132,14 +132,15 @@ async function cloudReadSnapshot(rec){ return cloudReadParts(SNAP_PARTS,rec); }
 //@piece ledgerFingerprintText
 
 
-// WHAT COUNTS AS THE SAME LEDGER. Exhibitions compared by id with their keys
+// WHAT COUNTS AS THE SAME LEDGER. Exhibitions and the Library's books compared by id with their keys
 // in a fixed order, and the quarantine list as a set. `lastRun` and the export
 // stamps are left out: they say when a file was made, not what is in it.
 function ledgerFingerprintText(d){
   const canon=v=>Array.isArray(v)?v.map(canon):(v&&typeof v==="object")?Object.keys(v).sort().reduce((o,k)=>{o[k]=canon(v[k]);return o;},{}):v;
   const rows=(d&&Array.isArray(d.rows)?d.rows:[]).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
   const ign=(d&&Array.isArray(d.ignored)?d.ignored:[]).map(x=>JSON.stringify(canon(x))).sort();
-  return JSON.stringify({rows:canon(rows),ignored:ign});
+  const books=(d&&Array.isArray(d.books)?d.books:[]).slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  return JSON.stringify({rows:canon(rows),ignored:ign,books:canon(books)});
 }
 //@piece ledgerDifference
 
@@ -159,7 +160,12 @@ function ledgerDifference(a,b){
   let qDiff=0;
   for(const [k,v] of QA){ if(QB.get(k)!==v)qDiff++; }
   for(const k of QB.keys()) if(!QA.has(k))qDiff++;
-  return {onlyA,onlyB,changed,quarantineDiffers:ledgerFingerprintText({ignored:a.ignored})!==ledgerFingerprintText({ignored:b.ignored}),qa,qb,qDiff};
+  // The Library's books that differ, counted by id: in one only, or in both but not identical.
+  const BA=byId({rows:a.books}),BB=byId({rows:b.books});
+  let booksDiffer=0;
+  for(const [k,v] of BA){ if(BB.get(k)!==v)booksDiffer++; }
+  for(const k of BB.keys()) if(!BA.has(k))booksDiffer++;
+  return {onlyA,onlyB,changed,booksDiffer,quarantineDiffers:ledgerFingerprintText({ignored:a.ignored})!==ledgerFingerprintText({ignored:b.ignored}),qa,qb,qDiff};
 }
 //@piece cloudTrouble
 
@@ -198,6 +204,7 @@ const CLOUD_SESSION_ID=cloudNewId("t");
 // "mine": this copy may edit (the record now names it). "other": another copy
 // is editing. Reads the record, then writes it — so it is also the heartbeat. The one write a
 // read-only copy may make (claim:true). Throws when the store cannot be reached.
+// A test-page build drops the "other" line, so a test page never locks (build/build_app.js).
 async function cloudSessionClaim(now){
   const t=now||Date.now();
   let cur=null;

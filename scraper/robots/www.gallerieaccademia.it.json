@@ -1,9 +1,8 @@
 {
   "host": "www.gallerieaccademia.it",
   "url": "https://www.gallerieaccademia.it/robots.txt",
-  "fetchedAt": "2026-11-27T08:08:57.609Z",
-  "status": 200,
-  "readable": true,
-  "server": "nginx",
-  "sha": "7b98f767dd34"
+  "fetchedAt": "2026-12-14T14:57:37.261Z",
+  "status": null,
+  "readable": false,
+  "why": "request to https://www.gallerieaccademia.it/robots.txt failed, reason: read ECONNRESET"
 }

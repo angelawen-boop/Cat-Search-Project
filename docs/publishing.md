@@ -19,26 +19,49 @@ else. **Built on `main` for publishing, it first files the venues waiting in the
 (docs/restructure.md, "The venue register"): it stops until the session has read the store's `venues/occasional` and the
 venue review page's `names` into files (it prints the two reads), then files both into
 `venues/register.js`, joins, runs the fact check, and rebuilds the venue review page
-(`build/dist/venue_review.html`, published to her review page). When anything was filed it prints the
-one-line FYI for her. `--local`: a build to check only, never published, files nothing. Built on `main` it prints the steps for her app; built on `claude/ledger-cloud` it sets the
+(`build/dist/venue_review.html`). **The review page is republished only when it differs from the page last published**
+(her decision: no venue step on a publish that changes nothing about venues); the fingerprint of the live one is
+`build/venue_review.published`, recorded by `node build/venue_review.js --published` after it is published. When
+anything was filed it prints the one-line FYI for her. `--local`: a build to check only, never published, files nothing. Built on `main` it prints the steps for her app; built on `claude/ledger-cloud` it sets the
 retired test page's title instead. No read first. A session's first publish is refused as not
 viewed — sometimes with a saved copy to read in full first (prove by script that it is an earlier build of this same
 page) — then once more as resent unchanged; the next goes through. Later ones go straight through.
 
 ## What is live now
 
-**Live: 60 in her app** (59.2's work, published as 60) — the main screen rebuilt as pieces and hooks (no change she sees), a picked Theme
-chip's count, the venue scrubber for the Occ groups, "Still in the museum shop." after a Re-check (`docs/app.md`); one
-letter fold, one price rule, the Uffizi searched under its Italian name, the Prado's and V&A's link rules
-(`docs/restructure.md`, "The fixes after item 4"); after her test round, the Uffizi's shop taken out of its entry (it
-sells no books). 
+**Live: 62.10 in her app** — the Library's Period sort is the front's own (`periodCompare`), so both views put the
+same shows in the same order, by the art's year inside a period (her decision: one order).
 
-**59** — the venue register: every venue's facts in one home in the code, her names wherever a venue is
-named, Find catalogue searching each venue by its full name, the `art-watch-` file names for saved ledgers and safety
-copies; the venues waiting in her store filed into the code at the publish (`docs/restructure.md`).
+**62.9** — the card's closing bar: notches at 3, 6 and 12 months, each word under its own notch, the
+bar full only past 12 months; a Notes box at the end of a book's form (two lines to start, growing with the text), shown on
+the book's card; the book's pop-up as tall as the screen allows, so the form fits without scrolling (`docs/app.md`,
+"Screen decisions"; `docs/library.md`).
 
-**58** — Links, Pages and Paste send the whole import to Claude in one request; never the title reworded; a written-in
-shop never asked on the shop screen (`docs/add_by_link.md`, `docs/compression.md`).
+**62.7–62.8** — the arrow centred on the title's capitals; the same arrow on an owned card goes to its book on the
+shelf (Grid, by Bought, the search's book outlined; two or more books by Period, all outlined); the Period sort keeps
+one exhibition's books side by side; the arrow to an exhibition draws only the cards around it, so the page no longer
+sits blank mid-turn (`docs/library.md`).
+
+**62–62.6 — the Library** (`docs/library.md`): the shelf icon beside the title turns the page over to the books she
+owns, and Acquired on a card opens the purchase form (62); covers as real JPEG files in the page's file storage, the
+`assets` capability declared with the four (62.2); the form's Price, Shipping and GST boxes and Hard cover / Soft cover
+(62.1–62.4); a shelf book's arrow to its exhibition card, owned cards keeping every buy link, "$… total" (was "all in"),
+the shelf's own theme chips (62.5–62.6). Also at 62, the title is "Art Watch" alone, in the big lettering (the "Before
+it goes out of print" heading and the small name above it gone); "Watch" in the light-mode red, the same in dark mode
+(her ask; `title` in the palettes).
+
+**61–61.3** — assumed dates (61; `docs/app.md`, "Assumed dates"); tapping the Closing Window count shows exactly the
+shows it counts (61.1); the Closing Window is every Yes-wanted show closed in the last 12 months, its chips "<6 mos" and
+"6-12 mos" (61.2, her ask; `docs/app.md`, "The counts line"); Cheim & Read's hidden joining marks dropped (61.3, her
+decision; `hiddenJoiners`, `docs/add_by_link.md`).
+
+**60–60.4** — 59.2's work (60; `docs/restructure.md`, "Done — the plan to 60"); Budapest (`mfab`) swept, chip after KHM,
+and a quarantined show its venue moves stays out (60.1; `docs/app.md` §4); Budapest's shop shelf and search (60.2;
+`docs/app.md`, "Shop addresses"); the "Probably not for you" pile headed "Potential quarantines" (60.3;
+`docs/compression.md`); every import labels its new shows' periods before the review opens, one bar in the import pop-up
+(60.4; `docs/periods.md`). **59** — the venue register (`docs/restructure.md`), and the `art-watch-` file names for saved
+ledgers and safety copies. **58** — one request to Claude for a whole Links, Pages or Paste import (`docs/add_by_link.md`,
+`docs/compression.md`).
 
 Every earlier version's decisions live in its area's doc (`docs/app.md`, `docs/add_by_link.md`, `docs/periods.md`,
 `docs/catalogue_versions.md`, `docs/scraper.md`); the version-by-version text is in git (`git log -p --

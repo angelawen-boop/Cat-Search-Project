@@ -12,7 +12,7 @@ function DigitalLink({r,C,lnk}){
 // ONE LEDGER CARD. Memoised: a mark redraws only the card it changed, so every prop
 // must keep its identity between renders (act, chip, pBtn, lnk, TH are held stable in App;
 // a venue's MU entry is replaced, never edited, so `mu` changes when its shop does).
-const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,rechecking,lookLabel,said,relabelling,digitalOpen,C,TH,chip,pBtn,lnk,act}){
+const LedgerCard=React.memo(function LedgerCard({r,mu,onShelf,goShelf,isOpen,isBusy,busy,rechecking,lookLabel,said,relabelling,digitalOpen,C,TH,chip,pBtn,lnk,act}){
   const t=tierFor(r),tier=TH[t],mo=moSince(r.endDate),noCat=r.looked&&r.hasCatalogue==="no",isAcq=r.acquiring==="acquired",dismissed=!r.interested;
   const searchingLabel=lookLabel||W.searching;
   // Two buttons share one busy row; only the one pressed shows progress.
@@ -32,7 +32,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
   const vl=r.looked&&r.hasCatalogue==="yes"?versionBlocks(r):null;
   const picked=!vl||(Number.isInteger(r.editionPick)&&!!r.editions[r.editionPick]);
   if(dismissed)return(
-    <article style={{background:C.dim,border:"1px solid "+C.rule,borderLeft:"4px solid "+C.muted,borderRadius:5,padding:"10px 14px",opacity:0.55}}>
+    <article data-ex-id={r.id} style={{background:C.dim,border:"1px solid "+C.rule,borderLeft:"4px solid "+C.muted,borderRadius:5,padding:"10px 14px",opacity:0.55}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline"}}>
         <span style={{fontSize:9,letterSpacing:"0.14em",textTransform:"uppercase",color:C.soft}}>{mu?.card}</span>
         <button onClick={()=>act("restore",r.id)} style={{background:"none",border:"1px solid "+C.action,borderRadius:3,color:C.action,fontSize:10,fontWeight:500,cursor:"pointer",padding:"2px 8px"}}>{W.restore}</button>
@@ -42,7 +42,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
     </article>
   );
   return(
-    <article style={{background:C.card,border:"1px solid "+C.rule,borderLeft:"4px solid "+(noCat?C.muted:isAcq?C.owned:tier.ink),borderRadius:5,overflow:"hidden"}}>
+    <article data-ex-id={r.id} style={{background:C.card,border:"1px solid "+C.rule,borderLeft:"4px solid "+(noCat?C.muted:isAcq?C.owned:tier.ink),borderRadius:5,overflow:"hidden"}}>
       <div style={{padding:"12px 14px"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:6}}>
           <span style={{fontSize:9,letterSpacing:"0.14em",textTransform:"uppercase",color:C.soft,marginTop:2}}>{mu?.card}</span>
@@ -67,10 +67,11 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
         {!noCat&&!isAcq&&mo!==null&&mo>0&&(
           <div style={{margin:"8px 0 6px"}}>
             <div style={{position:"relative",height:5,background:C.drawer,borderRadius:3}}>
-              <div style={{height:"100%",width:Math.min(100,(mo/12)*100)+"%",background:tier.ink,borderRadius:3}}/>
-              {[3,6].map(k=><span key={k} style={{position:"absolute",left:(k/12*100)+"%",top:-2,width:1,height:10,background:C.soft,opacity:0.5}}/>)}
+              <div style={{height:"100%",width:(mo>12?100:mo<=6?mo/6*50:50+(mo-6)/6*25)+"%",background:tier.ink,borderRadius:3}}/>
+              {[25,50,75].map(k=><span key={k} style={{position:"absolute",left:k+"%",top:-2,width:1,height:10,background:C.soft,opacity:0.5}}/>)}
             </div>
-            <div style={{display:"flex",justifyContent:"space-between",fontSize:8.5,color:C.soft,marginTop:3,letterSpacing:"0.05em"}}><span>{W.barClosed}</span><span>{W.bar3}</span><span>{W.bar6}</span><span>{W.bar12}</span></div>
+            {/* Notches at 3, 6 and 12 months, each word under its own; past 12 the bar runs to the end. */}
+            <div style={{position:"relative",height:12,fontSize:8.5,color:C.soft,marginTop:3,letterSpacing:"0.05em",whiteSpace:"nowrap"}}><span style={{position:"absolute",left:0}}>{W.barClosed}</span><span style={{position:"absolute",left:"25%",transform:"translateX(-50%)"}}>{W.bar3}</span><span style={{position:"absolute",left:"50%",transform:"translateX(-50%)"}}>{W.bar6}</span><span style={{position:"absolute",left:"75%",transform:"translateX(-50%)"}}>{W.bar12}</span></div>
           </div>
         )}
                 <div style={{display:"flex",alignItems:"center",gap:5,flexWrap:"wrap",paddingTop:8,borderTop:"1px solid "+C.rule}}>
@@ -78,9 +79,14 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
           <button onClick={()=>act("setAcq",r.id,"yes")} style={chip(r.acquiring==="yes")}>{W.yes}</button>
           <button onClick={()=>act("setAcq",r.id,"no")} style={chip(r.acquiring==="no")}>{W.no}</button>
           <button onClick={()=>act("setAcq",r.id,"acquired")} style={chip(r.acquiring==="acquired")}>{W.acquired}</button>
-          <button onClick={()=>act("toggleOpen",r.id)} style={{marginLeft:"auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>
+          {/* An owned card's arrow to its book on the shelf (her design), at the row's right; Catalogue keeps its place. */}
+          {isAcq&&onShelf&&<button onClick={()=>goShelf(r.id)} aria-label={W.goToBook} title={W.goToBook} style={{marginLeft:"auto",flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"4px 2px",color:C.action}}><GoIcon/></button>}
+          {(()=>{ const btn=<button onClick={()=>act("toggleOpen",r.id)} style={{marginLeft:"auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>
             {isOpen?W.hide:(r.looked&&r.hasCatalogue==="yes")?W.catalogueFound+(r.digitalUrl?W.plusDigital:""):(r.looked&&r.hasCatalogue==="no")?(r.digitalUrl?W.catalogueNoneDigitalOnly:W.catalogueNone):W.catalogue}
-          </button>
+          </button>;
+            // Beside the arrow, Catalogue sits in a box that takes the rest of its line, so it stays at the right
+            // whether it shares the arrow's line or drops below it.
+            return isAcq&&onShelf?<div style={{flex:"1 0 auto",display:"flex"}}>{btn}</div>:btn; })()}
         </div>
       </div>
       {isOpen&&(
@@ -102,7 +108,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
               {said&&<div style={{marginTop:6,fontSize:11,color:said.failed?TH.urgent.ink:C.soft,fontWeight:said.failed?700:400}}>{said.text}</div>}
               </>}/>
           ):(
-            <CatalogueBox r={r} mu={mu} C={C} TH={TH} lnk={lnk} isAcq={isAcq} noShop={noShop} vl={vl} picked={picked}
+            <CatalogueBox r={r} mu={mu} C={C} TH={TH} lnk={lnk} noShop={noShop} vl={vl} picked={picked}
               onPick={i=>act("setPick",r.id,i)} actions={<>
               <div style={{marginTop:8,display:"flex",flexWrap:"wrap",gap:14}}>
                 <button onClick={()=>act("findOneCat",r.id)} disabled={busy} style={{background:"none",border:"none",color:C.soft,fontSize:10.5,textDecoration:"underline",cursor:"pointer",padding:0}}>{againLabel}</button>
@@ -129,7 +135,7 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,isOpen,isBusy,busy,recheck
 // THE CATALOGUE BOX: a found catalogue in the card's drawer — the shop line, the book (or her
 // version blocks) and the buy buttons. One copy, drawn by the app and by the Catalogue Blocks
 // Check page; `actions` is the Search again / Re-check row the caller draws.
-function CatalogueBox({r,mu,C,TH,lnk,isAcq,noShop,vl,picked,onPick,actions}){
+function CatalogueBox({r,mu,C,TH,lnk,noShop,vl,picked,onPick,actions}){
   return(
     <div>
       {/* A missing button cannot report anything, so the card says what the
@@ -195,12 +201,8 @@ function CatalogueBox({r,mu,C,TH,lnk,isAcq,noShop,vl,picked,onPick,actions}){
       </>)}
       {picked?(<>
         <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
-          {isAcq?(
-            <>
-              {r.shopUrl&&<a href={r.shopUrl} target="_blank" rel="noopener noreferrer" style={lnk}>{shopLinkLabel(r.shopState)} {"\u2197"}</a>}
-              {r.publisherUrl&&<a href={r.publisherUrl} target="_blank" rel="noopener noreferrer" style={lnk}>{publisherLinkLabel(r.publisherResult)} {"\u2197"}</a>}
-            </>
-          ):buyLinks(r).map(l=><a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" style={lnk}>{l.name} {"\u2197"}</a>)}
+          {/* An owned card keeps every buy link, to watch the price (her ask). */}
+          {buyLinks(r).map(l=><a key={l.name} href={l.href} target="_blank" rel="noopener noreferrer" style={lnk}>{l.name} {"\u2197"}</a>)}
           <DigitalLink r={r} C={C} lnk={lnk}/>
         </div>
       </>):(<>

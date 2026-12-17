@@ -6,16 +6,23 @@
 function ReadStatus({ui,busy,prog,linkNote,linkFails,failAs}){
   const{C,TH}=ui;
   return(<>
-    {busy&&prog.total>0&&<div style={{marginTop:8}}>
-      <div style={{height:4,background:C.rule,borderRadius:2,overflow:"hidden"}}>
-        <div style={{height:"100%",width:Math.round(100*prog.done/prog.total)+"%",background:C.action}}/></div>
-      <div style={{marginTop:4,fontSize:11,color:C.soft}}>{prog.label}</div>
+    {/* One bar for the whole import (her ask): reading, then labelling, filling as each step ends. */}
+    {busy&&prog.total>0&&<div style={{marginTop:16}}>
+      <div style={{height:6,background:C.rule,borderRadius:3,overflow:"hidden"}}>
+        <div style={{height:"100%",width:Math.round(100*prog.done/prog.total)+"%",background:C.action,transition:"width .4s ease"}}/></div>
+      <div style={{marginTop:6,fontSize:11,color:C.soft}}>{prog.label}</div>
     </div>}
     {linkNote&&<div style={{marginTop:6,fontSize:11.5,color:C.soft,lineHeight:1.45}}>{linkNote}</div>}
     {linkFails.map((f,i)=><div key={i} style={{marginTop:6,fontSize:11.5,color:TH.urgent.ink,lineHeight:1.4,overflowWrap:"anywhere"}}>
       {f.url?failAs(f):""}{f.url?W.failDash:""}{f.why}
     </div>)}
   </>);
+}
+//@piece ImportCsvStatus
+
+// A CSV import: the labelling's progress, before the review opens.
+function ImportCsvStatus({ui,importMode,busy,prog}){
+  return(<>{importMode==="csv"&&<ReadStatus ui={ui} busy={busy} prog={prog} linkNote={null} linkFails={[]} failAs={()=>""}/>}</>);
 }
 //@piece ImportPopup
 

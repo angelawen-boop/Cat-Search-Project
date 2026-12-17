@@ -25,7 +25,7 @@ function ProposalCard({ui,p,i,decisions,setCardMode,setChoice,setFieldDec}){
             ? <div style={{fontStyle:"italic",color:C.action}}>{W.willBeAddedSeparately}</div>
             : p.upd.map((u,j)=>{const fd=(dec.fields||{})[j];return(
                 <div key={j} style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:5}}>
-                  <div style={{flex:1,minWidth:0,lineHeight:1.4,overflowWrap:"anywhere"}}><b style={{color:C.ink}}>{u.label}:</b> <span style={{color:C.soft}}>{u.kind==="fill"?say(W.fillValue,{value:u.newVal}):("\u201c"+u.oldVal+"\u201d \u2192 \u201c"+u.newVal+"\u201d")}</span></div>
+                  <div style={{flex:1,minWidth:0,lineHeight:1.4,overflowWrap:"anywhere"}}><b style={{color:C.ink}}>{u.label}:</b> <span style={{color:C.soft}}>{u.kind==="fill"?(u.shown?say(W.fillAssumed,{value:assumedText(u.shown,u.newVal)}):say(W.fillValue,{value:u.newVal})):((u.oldShown?assumedText(u.oldShown,u.oldVal):"\u201c"+u.oldVal+"\u201d")+" \u2192 "+(u.shown?assumedText(u.shown,u.newVal):"\u201c"+u.newVal+"\u201d"))}</span></div>
                   <button onClick={()=>setFieldDec(i,j,"accept")} style={decBtn(fd==="accept",C.okEdge)}>{fd==="accept"?"\u2713 ":""}{W.acceptEdit}</button>
                   <button onClick={()=>setFieldDec(i,j,"reject")} style={decBtn(fd==="reject",C.rejectInk)}>{W.reject}</button>
                 </div>
@@ -45,7 +45,7 @@ function ProposalCard({ui,p,i,decisions,setCardMode,setChoice,setFieldDec}){
                 return(
                   <button key={k} onClick={()=>setChoice(i,ch.field,opt)}
                     style={{...decBtn(chosen,C.okEdge),display:"block",width:"100%",textAlign:"left",marginBottom:3,whiteSpace:"normal",lineHeight:1.4}}>
-                    {chosen?"\u2713 ":"\u00a0\u00a0"}{opt&&String(opt).trim()?opt:W.blank}
+                    {chosen?"\u2713 ":"\u00a0\u00a0"}{opt&&String(opt).trim()?(((p.cand.shownFor||{})[ch.field]||{})[opt]?assumedText(p.cand.shownFor[ch.field][opt],opt):opt):W.blank}
                   </button>
                 );
               })}
@@ -78,8 +78,8 @@ function ProposalCard({ui,p,i,decisions,setCardMode,setChoice,setFieldDec}){
 //@piece ReviewHeading
 
 // The review's heading and its two counting sentences.
-function ReviewHeading({ui,proposals,tally}){
-  const{C}=ui;
+function ReviewHeading({ui,proposals,reviewSaid,tally}){
+  const{C,TH}=ui;
   return(
             <div style={{padding:"14px 18px",borderBottom:"1px solid "+C.rule}}>
               <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:20,fontWeight:500,color:C.ink}}>{say(W.proposedChanges,{n:proposals.length,s:proposals.length===1?"":"s"})}</div>
@@ -102,6 +102,8 @@ function ReviewHeading({ui,proposals,tally}){
                 </div>
                 );
               })()}
+              {/* Not every new show labelled: said before she decides anything (her ask). */}
+              {reviewSaid&&<div style={{marginTop:8,padding:"7px 11px",background:TH.urgent.wash,border:"1px solid "+TH.urgent.ink,borderRadius:4,fontSize:11.5,color:TH.urgent.ink}}>{reviewSaid}</div>}
             </div>
   );
 }
@@ -132,8 +134,8 @@ function ReviewBody({ui,proposals,coverage,decisions,setFieldDec,setCardMode,set
                 // No link at all: usable rows, grouped because the link is the only key for
                 // folding and quarantine, so they return fresh every sweep (her decision).
                 const noLink     = byVenue(plain.filter(x=>!x.p.cand||!x.p.cand.exUrl));
-                const notForYou  = byVenue(plain.filter(x=>isTopicCard(x.p)));
-                const ordinary   = plain.filter(x=>x.p.cand&&x.p.cand.exUrl&&!isTopicCard(x.p));
+                const potentialQuarantines  = byVenue(plain.filter(x=>isPotentialQuarantine(x.p)));
+                const ordinary   = plain.filter(x=>x.p.cand&&x.p.cand.exUrl&&!isPotentialQuarantine(x.p));
                 // Venue subheadings inside each band, in the same style and order as below.
                 const byVenueBlocks=list=>allVenues().map(m=>{
                   const grp=list.filter(x=>x.p.venueId===m.id);
@@ -192,10 +194,10 @@ function ReviewBody({ui,proposals,coverage,decisions,setFieldDec,setCardMode,set
                       {noLink.length>0&&band("nolink",W.bandNoLink,undefined,noLink.length,true,byVenueBlocks(noLink))}
                     </div>
                   )}
-                  {notForYou.length>0&&(
+                  {potentialQuarantines.length>0&&(
                     <div style={{marginBottom:16,paddingBottom:12,borderBottom:"2px solid "+C.rule}}>
-                      <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,color:C.ink,marginBottom:8}}>{W.notForYou}{"\u00b7"} {notForYou.length}</div>
-                      {byVenueBlocks(notForYou)}
+                      <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,color:C.ink,marginBottom:8}}>{W.potentialQuarantines}{"\u00b7"} {potentialQuarantines.length}</div>
+                      {byVenueBlocks(potentialQuarantines)}
                     </div>
                   )}
                 {ordinary.length>0&&(()=>{
@@ -292,7 +294,7 @@ function ReviewButtons({ui,proposals,decisions,cancelRefresh,askPartialApply,pro
 
 // The review screen. It stays mounted between imports and draws nothing without a review, so the bands
 // and venues she opened stay open from one review to the next.
-function ReviewPanel({ui,proposals,tally,coverage,decisions,setFieldDec,setCardMode,setChoice,cancelRefresh,askPartialApply,proceedRefresh,venuesToConfirm}){
+function ReviewPanel({ui,proposals,reviewSaid,tally,coverage,decisions,setFieldDec,setCardMode,setChoice,cancelRefresh,askPartialApply,proceedRefresh,venuesToConfirm}){
   const{C}=ui;
   // Which triage bands are open: set by what a band asks of her, never its size —
   // markers and combined-for-you open closed; the count shows either way.
@@ -308,7 +310,7 @@ function ReviewPanel({ui,proposals,tally,coverage,decisions,setFieldDec,setCardM
   return(
         <div style={{position:"fixed",inset:0,background:"rgba(20,18,16,0.5)",zIndex:1100,display:"flex",flexDirection:"column",padding:16}}>
           <div style={{background:C.bg,borderRadius:8,maxWidth:820,width:"100%",margin:"0 auto",display:"flex",flexDirection:"column",maxHeight:"100%",overflow:"hidden",boxShadow:"0 8px 30px rgba(0,0,0,0.3)"}}>
-            <ReviewHeading ui={ui} proposals={proposals} tally={tally}/>
+            <ReviewHeading ui={ui} proposals={proposals} reviewSaid={reviewSaid} tally={tally}/>
             <ReviewBody ui={ui} proposals={proposals} coverage={coverage} decisions={decisions} setFieldDec={setFieldDec} setCardMode={setCardMode} setChoice={setChoice} openBands={openBands} openVenues={openVenues} flipBand={flipBand} flipVenue={flipVenue} setVenuesOpen={setVenuesOpen}/>
             <ReviewButtons ui={ui} proposals={proposals} decisions={decisions} cancelRefresh={cancelRefresh} askPartialApply={askPartialApply} proceedRefresh={proceedRefresh} venuesToConfirm={venuesToConfirm}/>
           </div>

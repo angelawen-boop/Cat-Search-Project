@@ -12,15 +12,17 @@ Confirmed by her on real files, not only by fixtures.
   (filled as the "Recently opened" tag, edged in the action green) puts them in the search bar exactly as typed (not artist-aware — her decision), then lands at the start of the cards.
   A web page cannot add to Android's own text menu, so the button is the app's own (`selPick`, `searchPick`). It sits 32px
   under the LAST line of the selection, below Android's handles (a handle over it once took her tap; nothing logs taps).
-- **The name, Art Watch** (live at 57): page title, small header line, footer, read-only line; the big line stays
-  "Before it goes out of print" (her decision, for now).
-- **The counts line:** Watched · Wanted · Owned · Closing Window (Yes-wanted catalogues closed 3–12 months ago,
-  `inClosingWindow`), with Tracked and Dismissed inside "Details". "Reset cards" clears one card's lookup.
+- **The name, Art Watch:** page title, footer, read-only line, and since 62 the big title itself — "Art Watch" alone,
+  "Watch" in the light-mode red in both modes (her ask; `title` in the palettes); the "Before it goes out of print"
+  heading and the small name above it are gone.
+- **The counts line:** Watched · Wanted · Owned · Closing Window (Yes-wanted catalogues closed in the last 12 months,
+  `inClosingWindow`), with Tracked and Dismissed inside "Details". Tapping Closing Window shows exactly the shows
+  it counts, every other filter cleared; it is underlined while on, and a second tap turns it off (her ask, live at 61.1).
+  The chips "<6 mos" and "6-12 mos" (her ask, 61.2) split it in two, so together they show exactly the count; a wanted
+  show closed over a year has no chip. "Reset cards" clears one card's lookup.
 
-- **Loading and saving, refreshing, reading a stitched file:** §2 and §3 below. **Never put back a click-triggered green tick**
-  (§2).
-- **The ledger will not move until every card is decided** — a hard block.
-  Rejecting counts as deciding. **Permanent design.** Beside it sits the
+- **Loading and saving, refreshing, reading a stitched file:** §2 and §3 below.
+- **The ledger will not move until every card is decided** (§3, below). Beside it sits the
   **partial-apply button** (applies only the cards decided so far, asks first,
   says what it leaves behind) — **stays until she says, her decision:** she
   imports new venues in batches of 50–100 cards and needs to work them in
@@ -36,7 +38,7 @@ Confirmed by her on real files, not only by fixtures.
   coming back is correct.** Never propose remembering rejections.
 - **Buy next** (her design): on a Yes card, a dot left of the star, drawn
   to the star's measured size (`starInk`) — hollow off, red on. Leaving Yes clears
-  it. Acquiring row: Wanted · Owned · Buy next · 3+ mos · 6+ mos · Has catalogue · No catalogue · Digital catalogue (her order, 56.1). **No count
+  it. Acquiring row: Wanted · Owned · Buy next · <6 mos · 6-12 mos · Has catalogue · No catalogue · Digital catalogue (her order, 56.1). **No count
   anywhere.** **Her order** (her design): in the Buy next view she holds a card
   (touch ~0.45s, a buzz on Android where the page is allowed one) or presses it
   (mouse) and drags it; a swipe before the hold scrolls; buttons and links keep
@@ -278,7 +280,7 @@ Each replaced a real failure. Card wording is in the code.
   the design working. A ticket is never a catalogue (`isTicketLink`); a web-found shop
   link is opened before it is filed (`confirmShopLink`).
 - **Not in the shop** reads "Not in the museum shop — shop link opens the general store."
-  at every venue with a shop. A venue with none (`borghese`, `capo`, `dellav`, `uffizi`) reads only
+  at every venue with a shop. A venue with none ("Shop addresses" below) reads only
   "Venue has no shop.", grey, no shop link, no Re-check; its lookup goes straight to the
   web. **Booko** (last buy link; no "AU" on any bookseller button, her decision) is `booko.au/<isbn>`, else its title search.
 - **Read in code before Claude:** a book's link on a shelf (`bookLinkOnShelf`: the one
@@ -366,8 +368,14 @@ a venue is recognised as a publisher, and named, under either.
   in the same call — five covers MAD's 68 books. Menil and Morgan answer
   `?page=2`; Tate's `?sz=96` serves all at once. C-026 to C-031.
 - **A venue blocked for sweeping says nothing about its shop** — moma, brit,
-  morgan, met and artic shops all answered the reader first time. KHM and MAM
-  are the blocked shops.
+  morgan, met and artic shops all answered the reader first time; the blocked shops
+  are under "A blocked shop says so" above.
+- **Budapest (`mfab`)** — its shop's shelf and search were read live through Parallel before they were written in (her
+  ask: a swept venue's shop is checked at intake, not at her first lookup). Each language edition is its own book page,
+  with its language and ISBN. The search finds the edition whose title matches the words searched — the English one for
+  an English title; an edition in another language can only be caught by the shelf. **OPEN — the shelf's two known
+  limits, accepted for now (her decision):** only the first five of its pages are read (`SHELF_DEPTH`), and Parallel
+  once returned a weeks-old copy of its first page, where the newest books sit (no setting forces a fresh copy).
 - **A thin answer from a page is not proof the page is thin** — the Met's
   results page first read as navigation only.
 
@@ -410,6 +418,31 @@ offline, and shows proposals by venue: **Add**, **Fill/Change** (per field, with
 note, never dropped. To correct: reject the bad rows, fix those cells at the
 source, feed the whole file again; applied rows stay silent.
 
+### Assumed dates — a month or season with no day (her decision)
+
+A date the venue gives as a month or season with no day, on one side of the run, gets an assumed day; the
+card shows the venue's words and the day: `“Through Spring 2027” (assumed 31 May 2027)`, `“Opens Spring 2027”
+(assumed 1 Mar 2027)`, `1 Aug 2026 — “Summer 2027” (assumed 31 Aug 2027)`. Months three letters. The assumed day
+is the real date to the app — tiers, the Closing Window, the out-of-print stages, sorting, quarantine matching —
+and counts like any other (her decision). It reverses her earlier rule for these dates only ("a day never
+invented"); the sweep's note quoting the page stays (her decision).
+- **The day:** closing → the month's or season's last day; opening → its first. The side comes from the word
+  before it (through, until, ends… / opens, from, since…) or a dash after a real opening date. No such word
+  ("Spring 2027", a bare "March / 2026"), early/mid/late, no year, ongoing: no date.
+- **Seasons by hemisphere** (the venue's country, else its address ending; `southernVenue`). A season across new
+  year (northern winter, southern summer) is fixed by the other date: closing → the first end of February after
+  the opening; opening → the last 1 December before the closing; no other date → no date (her decision).
+- **One owner:** `DATES.assumedDates` (`dates.js`), from the words the sweep's note quotes (`shownInNote`), at the
+  intake (`analyzeProForma`) — so every way in (CSV, Links, Pages, Paste) and old files alike. The CSV keeps the
+  date columns blank; the reader quotes the side word with the month or season.
+- **On the ledger row:** `startShown` / `endShown`, the venue's words; present only on an assumed date. They travel
+  with Export, Load and the cloud saves as any field.
+- **Later imports:** a real date over an assumed one → a Change card (also on the same day, to drop the words);
+  another season → a Change card; the same assumption → nothing; an assumed date never over a real one; folding
+  two runs, the real date wins (`considerDate`, `foldDuplicateRows`, `datesShownOn`). Cards already in her ledger
+  are not updated (her decision): they fill at their next import.
+- Proven: `scraper/fixtures/assumed_dates.js` (AD-01 to AD-23).
+
 ### Reading a stitched file
 
 The stitch stays dumb; all judgement is in the app, where she sees it.
@@ -443,8 +476,8 @@ reconciled start closed); the count sits on the header.
 
 ### The ledger will not move until every card is decided
 
-A hard block (her decision): skipping undecided cards silently loses a session's
-reading. **Rejecting is deciding.** The button says what is missing ("323 still
+A hard block and a permanent design (her decision): skipping undecided cards silently
+loses a session's reading. **Rejecting is deciding.** The button says what is missing ("323 still
 to decide"). `countDecisions` lives outside the component so fixtures reach it;
 it and the jump-to-undecided button share `isUndecidedCard` (18g). Fixtures 18
 to 18g. The partial-apply button beside it: the top of this doc, fixture 18h.
@@ -498,6 +531,8 @@ Quarantine adds a "you'd said never to add" term. **Every term stays.**
   beside the venue's count.
 - Quarantine shelf 12.5px in body ink; "Remove from quarantine"; toggle reads
   "Quarantine - 3" on its own row. A quarantine that can't save is a banner.
+- **The card's closing bar** (62.9): notches at 3, 6 and 12 months, a quarter of the bar apart, each word under its own
+  notch; the bar fills half by 6 months, three quarters by 12, and runs to the end past 12.
 - **Dark mode:** a Dark / Light button; first visit follows the machine, her
   pick then wins on that device (browser storage, wrapped). Every colour is named
   (`PALETTES`, `TIER_SETS`); the dark set is designed, not inverted. The shell

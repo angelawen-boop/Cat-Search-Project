@@ -78,7 +78,7 @@ async function cloudSaveLatest(tr,latest,tell){
       const fp=ledgerFingerprintText(d);
       if(fp===tr.fp)continue;
       tell("saving");
-      const text=JSON.stringify({rows:d.rows,ignored:d.ignored,lastRun:d.lastRun,savedAt:new Date().toISOString()});
+      const text=JSON.stringify({rows:d.rows,ignored:d.ignored,lastRun:d.lastRun,books:d.books||[],savedAt:new Date().toISOString()});
       const info={rows:d.rows.length,quarantined:d.ignored.length};
       let rec;
       try{ rec=await cloudSaveLive(text,info,tr.prev); }
@@ -98,7 +98,7 @@ async function cloudSaveLatest(tr,latest,tell){
 
 // Before a whole ledger replaces the cloud copy (Load, Reset): the same → said so (the
 // trial's check); different → the cloud copy is kept as a safety snapshot first, and if
-// that fails nothing is replaced. `incoming` is {rows,ignored}; `reason` "import" or "reset";
+// that fails nothing is replaced. `incoming` is {rows,ignored,books}; `reason` "import" or "reset";
 // `noted` hears the breakdown for the diagnostic before the snapshot is taken. Hands back `check`,
 // the line to show (null for none); `said`, true when that line says what was loaded (then
 // "Loaded N exhibitions" is not shown — her decision); `snapped` when a safety copy was taken;
@@ -120,9 +120,10 @@ async function cloudCheckBeforeReplace(tr,incoming,reason,noted){
   if(diff.onlyA)bits.push(say(W.diffOnlyCloud,{n:diff.onlyA,s:diff.onlyA===1?"":"s"}));
   if(diff.onlyB)bits.push(say(W.diffOnlyIn,{n:diff.onlyB,where:reason==="reset"?W.theStarterSet:W.thisFile}));
   if(diff.changed)bits.push(say(W.diffChanged,{n:diff.changed}));
+  if(diff.booksDiffer)bits.push(say(W.diffBooks,{n:diff.booksDiffer,s:diff.booksDiffer===1?"":"s"}));
   if(diff.quarantineDiffers)bits.push(say(W.diffQuarantine,{n:diff.qDiff,y:diff.qDiff===1?"y":"ies",cloud:diff.qa,here:diff.qb}));
   // Never "0 differences" beside a ledger that does differ.
-  const n=Math.max(1,diff.onlyA+diff.onlyB+diff.changed+(diff.quarantineDiffers?diff.qDiff:0));
+  const n=Math.max(1,diff.onlyA+diff.onlyB+diff.changed+diff.booksDiffer+(diff.quarantineDiffers?diff.qDiff:0));
   const what=reason==="reset"?W.theStarterSetCap:W.theFileLoaded;
   const head=say(W.differsFromCloud,{what,when,n,s:n===1?"":"s"});
   noted(say(W.comparedWithCloud,{when,bits:bits.join(", ")}));
@@ -135,11 +136,12 @@ async function cloudCheckBeforeReplace(tr,incoming,reason,noted){
 }
 //@piece cloudOpening
 
-// OPEN THE CLOUD COPY: the ledger it holds, as the screen opens it, and the line to show.
+// OPEN THE CLOUD COPY: the ledger it holds, as the screen opens it, and the line to show. `books` is null
+// from a copy saved before the Library.
 function cloudOpening(tr,rec,data){
   const out={rows:(data.rows||[]).map(r=>({...r,watching:r.watching||false})),lastRun:data.lastRun||null,
     info:say(W.openedCloudCopy,{when:localReadable(rec.savedAt),n:(data.rows||[]).length}),
-    ignored:Array.isArray(data.ignored)?data.ignored:[]};
+    ignored:Array.isArray(data.ignored)?data.ignored:[],books:Array.isArray(data.books)?data.books:null};
   tr.prev=rec; tr.fp=ledgerFingerprintText(data);
   return out;
 }
@@ -189,13 +191,13 @@ async function cloudRollback(tr,s,all,{current,started}){
   try{
     let curText=null,curRows=0,curQ=0;
     const d=current();
-    if(d){ curText=JSON.stringify({rows:d.rows,ignored:d.ignored,lastRun:d.lastRun,savedAt:new Date().toISOString()}); curRows=d.rows.length; curQ=d.ignored.length; }
+    if(d){ curText=JSON.stringify({rows:d.rows,ignored:d.ignored,lastRun:d.lastRun,books:d.books||[],savedAt:new Date().toISOString()}); curRows=d.rows.length; curQ=d.ignored.length; }
     else{ const live=await cloudReadLive(); if(live.rec){ curText=live.text; const cd=JSON.parse(live.text); curRows=cd.rows.length; curQ=(cd.ignored||[]).length; tr.prev=live.rec; } }
     if(curText)await cloudTakeSnapshot(curText,{label:rollbackSafetyLabel(s.at),kind:"safety",rows:curRows,quarantined:curQ});
     const data=JSON.parse(await cloudReadSnapshot(s));
     return {rows:(data.rows||[]).map(r=>({...r,watching:r.watching||false})),lastRun:data.lastRun||null,
       info:say(W.rolledBack,{title:snapTitle(s,all),when:localReadable(s.at),n:(data.rows||[]).length}),
-      ignored:Array.isArray(data.ignored)?data.ignored:[]};
+      ignored:Array.isArray(data.ignored)?data.ignored:[],books:Array.isArray(data.books)?data.books:null};
   }catch(e){ return {why:cloudRollbackNotDone(e)}; }
 }
 //@piece cloudRollbackNotDone
@@ -242,15 +244,16 @@ async function saveShrinkQuestion(count){
 // Cloud Saves — same name and content. The cloud copy is written while the file question
 // is open, so a cancelled file cannot take it with it. Each half reports itself; a plain browser download never
 // clears the unsaved state. Never a click-triggered "Saved" tick.
-// The file: its moment, description, name and text, from the ledger and the description typed.
+// The file: its moment, description, name and text, from the ledger (the Library's books in it, never
+// their covers — her decision) and the description typed.
 // {note} when it cannot be built.
-function saveFile({rows,ignored,lastRun,typed}){
+function saveFile({rows,ignored,lastRun,books,typed}){
   const at=new Date().toISOString();
   const label=saveDescription(typed);
   const filename=ledgerFileName(typed,at);
   let data;
   try{
-    data=JSON.stringify({rows,ignored,lastRun,exportedAt:at,exportedLocal:localReadable(at),...(label?{label}:{})},null,2);
+    data=JSON.stringify({rows,ignored,lastRun,books:books||[],exportedAt:at,exportedLocal:localReadable(at),...(label?{label}:{})},null,2);
   }catch(e){ return {note:{ok:false,text:say(W.fileNotBuilt,{why:String(e?.message||e)})}}; }
   return {rows,ignored,at,label,filename,data};
 }

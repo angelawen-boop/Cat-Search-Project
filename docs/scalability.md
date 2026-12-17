@@ -12,7 +12,7 @@ Her ledger of 24 Sep (`docs/ledger_2026-09-24/`, 352 rows): 220 KB as JSON,
 
 Growth (a guess): the first sweeps back-filled everything open since the
 1 July 2024 lookback. Later sweeps add mostly new shows — perhaps 400–700 a
-year across 28 venues. Her second full sweep's Add count gives the real rate.
+year across the swept venues. Her second full sweep's Add count gives the real rate.
 
 ## What scales and what doesn't
 

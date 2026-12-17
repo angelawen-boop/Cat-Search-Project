@@ -1,7 +1,7 @@
 # The compression step — design and evidence
 
-**Read this only when changing compression.** Built, tested and signed off; the
-running rules are in `docs/scraper.md` §9 and the prompts in
+**Read this only when changing compression.** Built, tested and signed off; every
+rule is here (`docs/scraper.md` §9 points here), the prompts in
 `scraper/compress_prompt.md`. Full history in git.
 
 ---
@@ -99,11 +99,12 @@ one-line rows, examples folded in (44% fewer tokens than pretty JSON); run one c
 and look at it first. `--check` gates `--apply` (missing index, over length, a code
 fence, an HTML fragment).
 
-## "Probably not for you" — topic labels on new shows
+## Potential quarantines — new shows she would likely quarantine
 
-Compression labels a NEW show in a topic she always quarantines (Prompt D, `TOPICS` in `scraper/compress.js`).
+The import screen surfaces potential quarantines. The step behind it: compression gives a NEW show in a topic she
+always quarantines a topic label (Prompt D, `TOPICS` in `scraper/compress.js`).
 Asian art wins over any other label; the Met's rotations are never labelled (her decisions). Code writes
-"Topic: …" into the notes. On import those cards go in "Probably not for you · N", after Odd cases, pre-set to
+"Topic: …" into the notes. On import those cards go in "Potential quarantines · N", after Odd cases, pre-set to
 Never add; Add keeps one. `scraper/topic_eval.js` re-scores the labeller on her decisions. Tests TP-, TP-A,
 AD-009–010. Her next monthly import is the check (CLAUDE.md §2.2.7).
 
@@ -129,9 +130,8 @@ AD-009–010. Her next monthly import is the check (CLAUDE.md §2.2.7).
   so the model was not the cause; removing the title line or the other answer keys changed nothing. On the new rules,
   title words in a description fell from about half to about an eighth, none mostly title, no name off the page.
   The check alone catches only a pure restatement (1 of the 8); the rule does the work. AC-007, AC-008, AL-062d.
-- **Process is enforced by a hook:** `.claude/hooks/confirm-subagent.js`, matching both `Task` and `Agent`, starts a
-  sub-agent without asking only within her standing permission (one at a time, a named model no higher than Opus, effort
-  low or medium); anything else asks, with the approval text leading with the MODEL and its effort.
+- **Process is enforced by a hook:** `.claude/hooks/confirm-subagent.js`, matching both `Task` and `Agent`, always asks
+  before a sub-agent starts (the standing permission is withdrawn), the approval text leading with the MODEL and its effort.
 
 ## Rejected — do not re-propose
 

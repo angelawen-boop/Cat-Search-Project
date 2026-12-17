@@ -87,7 +87,7 @@ const VENUES = [
     shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
-    filed: { addedAt: "2026-10-09T13:32:40.150Z", aka: ["NGA"], city: "Washington, DC", confirmed: true, country: "United States", english: true, finder: 3, foundBy: "a search", host: "www.nga.gov", id: "occ-nga-gov", name: "National Gallery of Art", pageShop: "https://shop.nga.gov/", shelfKind: "catalogues", shop: "found", shopCatalogues: "https://shop.nga.gov/collections/books-exhibition-catalogs", shopHome: "https://shop.nga.gov/", shopSearch: "https://shop.nga.gov/search?q=", turnedDown: [], why: null } },
+    filed: { addedAt: "2026-10-09T13:32:40.150Z", aka: ["NGA"], city: "Washington, DC", confirmed: true, country: "United States", english: true, finder: 3, foundBy: "a search", gallery: false, host: "www.nga.gov", id: "occ-nga-gov", name: "National Gallery of Art", pageShop: "https://shop.nga.gov/", shelfKind: "catalogues", shop: "found", shopCatalogues: "https://shop.nga.gov/collections/books-exhibition-catalogs", shopHome: "https://shop.nga.gov/", shopSearch: "https://shop.nga.gov/search?q=", short: "NG Washington", turnedDown: [], why: null } },
 
   // The whole Publications shelf: the Frick files some show books outside "Exhibition catalogues" (her finding).
   { id: "frick", kind: "swept",
@@ -167,7 +167,7 @@ const VENUES = [
     shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: ["Yale University Press"], inStock: null },
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
-    filed: { addedAt: "2026-10-17T06:44:41.407Z", confirmed: true, english: true, finder: 3, foundBy: "the shop's menu", host: "britishart.yale.edu", id: "occ-britishart-yale-edu", name: "Yale Center for British Art", pageShop: "", shelfKind: "publications", shop: "found", shopCatalogues: "https://secure.touchnet.net/C20510_ustores/web/store_cat.jsp?STOREID=7&CATID=16&SINGLESTORE=true", shopHome: "https://secure.touchnet.net/C20510_ustores/web/store_main.jsp?STOREID=7&SINGLESTORE=true", shopSearch: null, turnedDown: [], why: null } },
+    filed: { addedAt: "2026-10-17T06:44:41.407Z", aka: [], city: "New Haven", confirmed: true, country: "United States", english: true, finder: 3, foundBy: "the shop's menu", host: "britishart.yale.edu", id: "occ-britishart-yale-edu", name: "Yale Center for British Art", pageShop: "", searchRule: 2, shelfKind: "publications", shop: "found", shopCatalogues: "https://secure.touchnet.net/C20510_ustores/web/store_cat.jsp?STOREID=7&CATID=16&SINGLESTORE=true", shopHome: "https://secure.touchnet.net/C20510_ustores/web/store_main.jsp?STOREID=7&SINGLESTORE=true", shopSearch: null, short: "Yale CBA", turnedDown: [], why: null } },
 
   { id: "brit", kind: "swept",
     names: { card: "British Museum", chip: "British Museum", group: null, full: "The British Museum", inEnglish: null, aka: [], replaced: [], hers: true },
@@ -276,7 +276,16 @@ const VENUES = [
     sweep: { exBase: null, listUrl: null },
     filed: null },
 
-  // The Prado: chip and card "Prado", right after KHM; "Prado Madrid" is the card name it replaced (her decision).
+  // Budapest's Museum of Fine Arts: chip "Budapest" right after KHM, cards "Budapest Fine Arts" (her decision).
+  { id: "mfab", kind: "swept",
+    names: { card: "Budapest Fine Arts", chip: "Budapest", group: null, full: "Sz\u00e9pm\u0171v\u00e9szeti M\u00fazeum", inEnglish: "Museum of Fine Arts, Budapest", aka: [], replaced: [], hers: true },
+    city: "Budapest", country: "Hungary", english: false, language: "Hungarian",
+    shop: { home: "https://muzeumshop.com/", catalogues: "https://muzeumshop.com/konyvek-folyoiratok/muzeumi-kiadvanyok/szm", search: "https://muzeumshop.com/kereses?description=0&keyword=", unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: "https://www.mfab.hu/exhibitions/", listUrl: "https://www.mfab.hu/exhibitions/" },
+    filed: null },
+
+  // The Prado: chip and card "Prado", right after Budapest (after KHM until Budapest came; her decision); "Prado Madrid" is the card name it replaced (her decision).
   // Its dates are month first (DATE_ORDER, dates.js); its all-number dates: "6/9/2026 - 9/27/2026". A description
   // cut short behind its "+" toggle ends "… | \+": the scrap leaves the passage, the cut sentence stays
   // (`stripTrailing`). The "Curator:" / "Curators:" credit under the description never reaches it (`skipParagraph`).
@@ -583,6 +592,15 @@ const VENUES = [
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T13:05:23.753Z", aka: ["Pace", "PaceWildenstein"], city: "New York", confirmed: true, country: "United States", english: true, englishPicked: false, finder: 3, foundBy: "the shop's lists", gallery: true, host: "www.pacegallery.com", id: "occ-pacegallery-com", name: "Pace Gallery", pageShop: "https://shop.pacegallery.com/", searchRule: 2, shelfKind: "books", shop: "found", shopAdded: false, shopCatalogues: "https://shop.pacegallery.com/collections/publications", shopEnglishUnread: null, shopHome: "https://shop.pacegallery.com/", shopSearch: "https://shop.pacegallery.com/search?q=", short: "Pace New York", turnedDown: [], why: null } },
 
+  // Its show headings join artist, title and dates with hidden marks: tidied (her decision; hiddenJoiners).
+  { id: "occ-cheimread-com", kind: "manual",
+    names: { card: "Cheim & Read", chip: null, group: null, full: "Cheim & Read", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "New York", country: "United States", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: { hiddenJoiners: true }, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T12:48:42.297Z", aka: [], city: "New York", confirmed: true, country: "United States", english: true, englishPicked: false, finder: 3, foundBy: "her link", gallery: true, host: "cheimread.com", id: "occ-cheimread-com", name: "Cheim & Read", pageShop: "", searchRule: 2, shelfKind: null, shop: "found", shopAdded: true, shopCatalogues: "https://cheimread.com/publications/", shopEnglishUnread: null, shopHome: "https://cheimread.com/", shopSearch: null, short: "Cheim & Read", turnedDown: [], why: null } },
+
   // NGV writes two-digit years ("4 Sep 26 – 31 Jan 27").
   { id: "occ-ngv-vic-gov-au", kind: "manual",
     names: { card: "National Gallery Victoria", chip: null, group: null, full: "National Gallery of Victoria", inEnglish: null, aka: [], replaced: [], hers: true },
@@ -648,6 +666,30 @@ const VENUES = [
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T13:26:10.388Z", aka: [], city: "St Albans", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, gallery: false, host: "www.stalbansmuseums.org.uk", id: "occ-stalbansmuseums-org-uk", name: "St Albans Museum + Gallery", pageShop: "http://maltingsshoppingcentre.co.uk/", searchRule: 2, shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "St Albans Museum + Gallery", turnedDown: [], why: null } },
+
+  { id: "occ-fruitmarket-co-uk", kind: "manual",
+    names: { card: "Fruitmarket Edinburgh", chip: null, group: null, full: "The Fruitmarket Gallery", inEnglish: null, aka: ["Fruitmarket"], replaced: [], hers: false },
+    city: "Edinburgh", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T12:43:44.793Z", aka: ["Fruitmarket"], city: "Edinburgh", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's list of sections", gallery: false, host: "www.fruitmarket.co.uk", id: "occ-fruitmarket-co-uk", name: "The Fruitmarket Gallery", pageShop: "https://www.fruitmarket.co.uk/shop/", searchRule: 2, shelfKind: "publications", shop: "found", shopAdded: false, shopCatalogues: "https://fruitmarketbookshop.myshopify.com/collections/fruitmarket-titles", shopEnglishUnread: null, shopHome: "https://fruitmarketbookshop.myshopify.com/", shopSearch: "https://fruitmarketbookshop.myshopify.com/search?q=", short: "Fruitmarket Edinburgh", turnedDown: [], why: null } },
+
+  { id: "occ-hauserwirth-com", kind: "manual",
+    names: { card: "Hauser & Wirth London", chip: null, group: null, full: "Hauser & Wirth", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "London", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-04T06:22:14.038Z", aka: [], city: "London", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's lists", gallery: true, host: "www.hauserwirth.com", id: "occ-hauserwirth-com", name: "Hauser & Wirth", pageShop: "https://shop.hauserwirth.com/collections/editions/", searchRule: 2, shelfKind: "books", shop: "found", shopAdded: false, shopCatalogues: "https://shop.hauserwirth.com/collections/exhibition-related-books-1", shopEnglishUnread: null, shopHome: "https://shop.hauserwirth.com/", shopSearch: "https://shop.hauserwirth.com/search?q=", short: "Hauser & Wirth London", turnedDown: [], why: null } },
+
+  { id: "occ-holburne-org", kind: "manual",
+    names: { card: "Holburne Bath", chip: null, group: null, full: "The Holburne Museum", inEnglish: null, aka: ["Holburne Museum of Art"], replaced: [], hers: false },
+    city: "Bath", country: "United Kingdom", english: true, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-08T00:38:57.123Z", aka: ["Holburne Museum of Art"], city: "Bath", confirmed: true, country: "United Kingdom", english: true, englishPicked: false, finder: 3, foundBy: "the shop's front page", gallery: false, host: "holburne.org", id: "occ-holburne-org", name: "The Holburne Museum", pageShop: "http://shop.holburne.org/", searchRule: 2, shelfKind: "front", shop: "found", shopAdded: false, shopCatalogues: "https://shop.holburne.org/", shopEnglishUnread: null, shopHome: "https://shop.holburne.org/", shopSearch: "https://shop.holburne.org/search?q=", short: "Holburne Bath", turnedDown: [], why: null } },
 
   { id: "occ-hlmd-de", kind: "manual",
     names: { card: "Darmstadt Landesmuseum", chip: null, group: null, full: "Hessisches Landesmuseum Darmstadt", inEnglish: null, aka: ["HLMD"], replaced: [], hers: false },
@@ -741,6 +783,22 @@ const VENUES = [
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T14:56:24.821Z", aka: ["Rodin Museum"], city: "Paris", confirmed: true, country: "France", english: false, englishPicked: false, finder: 3, foundBy: "a search", gallery: false, host: "www.musee-rodin.fr", id: "occ-musee-rodin-fr", name: "Mus\u00e9e Rodin", pageShop: "https://boutique.musee-rodin.fr/en/", searchRule: 2, shelfKind: "catalogues", shop: "found", shopAdded: false, shopCatalogues: "https://boutique.musee-rodin.fr/en/25-exhibition-catalogues", shopEnglishUnread: null, shopHome: "https://boutique.musee-rodin.fr/", shopSearch: null, short: "Rodin Museum Paris", turnedDown: [], why: null } },
+
+  { id: "occ-fondation-giacometti-fr", kind: "manual",
+    names: { card: "Institut Giacometti Paris", chip: null, group: null, full: "Institut Giacometti", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "Paris", country: "France", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-11-19T11:47:43.883Z", aka: [], city: "Paris", confirmed: true, country: "France", english: false, englishPicked: false, finder: 3, foundBy: "her link", gallery: false, host: "www.fondation-giacometti.fr", id: "occ-fondation-giacometti-fr", name: "Institut Giacometti", pageShop: "", searchRule: null, shelfKind: null, shop: "found", shopAdded: true, shopCatalogues: "https://www.fondation-giacometti.com/en/our-publications/exhibition-catalog", shopEnglishUnread: null, shopHome: "https://www.fondation-giacometti.com/", shopSearch: null, short: "Institut Giacometti Paris", turnedDown: [], why: null } },
+
+  { id: "occ-musee-orangerie-fr", kind: "manual",
+    names: { card: "Orangerie Paris", chip: null, group: null, full: "Mus\u00e9e de l'Orangerie", inEnglish: null, aka: ["Orangerie Museum"], replaced: [], hers: false },
+    city: "Paris", country: "France", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-08T01:45:00.932Z", aka: ["Orangerie Museum"], city: "Paris", confirmed: true, country: "France", english: false, englishPicked: false, finder: 3, foundBy: "a search", gallery: false, host: "www.musee-orangerie.fr", id: "occ-musee-orangerie-fr", name: "Mus\u00e9e de l'Orangerie", pageShop: "https://boutique.musee-orangerie.fr/en/?par=1050", searchRule: 2, shelfKind: "catalogues", shop: "found", shopAdded: false, shopCatalogues: "https://boutique.musee-orangerie.fr/en/products/410001-exhibition-catalogues", shopEnglishUnread: null, shopHome: "https://boutique.musee-orangerie.fr/", shopSearch: "https://boutique.musee-orangerie.fr/search?q=", short: "Orangerie Paris", turnedDown: [], why: null } },
 
   // Written in, her decision: a shop drawn by script (its page's code holds no books, only a frame and a
   // script) gets its best section written in and `shopUnseen` "script": a lookup there reads "contents
@@ -843,6 +901,38 @@ const VENUES = [
     read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
     sweep: { exBase: null, listUrl: null },
     filed: { addedAt: "2026-11-12T15:07:54.734Z", aka: ["National Gallery of Parma"], city: "Parma", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "www.parmaitaly.it", id: "occ-parmaitaly-it", name: "Galleria Nazionale di Parma", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Galleria Nazionale Parma", turnedDown: [], why: null } },
+
+  { id: "occ-museocivico-como-it", kind: "manual",
+    names: { card: "Pinacoteca Civica Como", chip: null, group: null, full: "Pinacoteca Civica di Como", inEnglish: null, aka: ["Civic Art Gallery of Como", "Musei Civici di Como"], replaced: [], hers: false },
+    city: "Como", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-07T23:04:46.687Z", aka: ["Civic Art Gallery of Como", "Musei Civici di Como"], city: "Como", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "museocivico.como.it", id: "occ-museocivico-como-it", name: "Pinacoteca Civica di Como", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Pinacoteca Civica Como", turnedDown: [], why: null } },
+
+  { id: "occ-scuderiequirinale-it", kind: "manual",
+    names: { card: "Scuderie del Quirinale Rome", chip: null, group: null, full: "Scuderie del Quirinale", inEnglish: null, aka: [], replaced: [], hers: false },
+    city: "Rome", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-07T13:38:57.871Z", aka: [], city: "Rome", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "scuderiequirinale.it", id: "occ-scuderiequirinale-it", name: "Scuderie del Quirinale", pageShop: "", searchRule: 2, shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Scuderie del Quirinale Rome", turnedDown: [], why: null } },
+
+  { id: "occ-museopoldipezzoli-it", kind: "manual",
+    names: { card: "Poldi Pezzoli Milan", chip: null, group: null, full: "Museo Poldi Pezzoli", inEnglish: null, aka: ["Poldi Pezzoli Museum"], replaced: [], hers: false },
+    city: "Milan", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-09T12:32:22.166Z", aka: ["Poldi Pezzoli Museum"], city: "Milan", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "museopoldipezzoli.it", id: "occ-museopoldipezzoli-it", name: "Museo Poldi Pezzoli", pageShop: "", shelfKind: null, shop: "none", shopAdded: false, shopCatalogues: null, shopEnglishUnread: null, shopHome: null, shopSearch: null, short: "Poldi Pezzoli Milan", turnedDown: [], why: null } },
+
+  { id: "occ-palazzomagnani-it", kind: "manual",
+    names: { card: "Palazzo Magnani Reggio Emilia", chip: null, group: null, full: "Palazzo Magnani", inEnglish: null, aka: ["Fondazione Palazzo Magnani"], replaced: [], hers: false },
+    city: "Reggio Emilia", country: "Italy", english: false, language: null,
+    shop: { home: null, catalogues: null, search: null, unseen: null, queries: [], named: null, rankAsOwn: [], inStock: null },
+    read: { link: null, sites: [], dateOrder: null, spacedYear: false, places: [], placeOwner: null, titleCaps: null, subtitleUnderHeading: false },
+    sweep: { exBase: null, listUrl: null },
+    filed: { addedAt: "2026-12-09T12:27:02.906Z", aka: ["Fondazione Palazzo Magnani"], city: "Reggio Emilia", confirmed: true, country: "Italy", english: false, englishPicked: false, finder: 3, gallery: false, host: "www.palazzomagnani.it", id: "occ-palazzomagnani-it", name: "Palazzo Magnani", pageShop: "", searchRule: 2, shelfKind: "front", shop: "found", shopAdded: false, shopCatalogues: "https://www.palazzomagnani.it/myfpm/bookshop", shopEnglishUnread: null, shopHome: "https://www.palazzomagnani.it/myfpm/bookshop", shopSearch: null, short: "Palazzo Magnani Reggio Emilia", turnedDown: [], why: null } },
 
   { id: "occ-museothyssen-org", kind: "manual",
     names: { card: "Thyssen-Bornemisza", chip: null, group: null, full: "Museo Nacional Thyssen-Bornemisza", inEnglish: null, aka: ["Museo Thyssen-Bornemisza", "Thyssen-Bornemisza National Museum", "Museo Thyssen"], replaced: [], hers: false },
@@ -955,6 +1045,6 @@ const VENUES = [
 
 // When her review page's names were last filed: a name she typed before this is already in the
 // entries above (or was replaced by a later word of hers), so a publish files only newer ones.
-const NAMES_FILED_AT = "2026-11-15T10:23:16.303Z";
+const NAMES_FILED_AT = "2026-12-17T00:17:38.874Z";
 
 module.exports = { VENUES, NAMES_FILED_AT };

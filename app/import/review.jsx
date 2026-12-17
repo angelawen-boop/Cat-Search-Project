@@ -1,4 +1,4 @@
-//@ The review cards' decisions, 'Probably not for you', partial apply, counts, the shop screen's answers, and which venues' shop answers are kept.
+//@ The review cards' decisions, potential quarantines, partial apply, counts, the shop screen's answers, and which venues' shop answers are kept.
 //@piece isUndecidedCard
 
 
@@ -15,23 +15,24 @@ function isUndecidedCard(p,dec){
 //@piece topicOf
 
 
-// ===== "PROBABLY NOT FOR YOU" — her design (CLAUDE.md §2.2.7) =====
-// Compression labels a NEW show in a topic she always quarantines, writing one
+// ===== POTENTIAL QUARANTINES — her design (CLAUDE.md §2.2.7) =====
+// Surfaces new shows she would likely quarantine. The step: compression gives a NEW show
+// a topic label when it is in a topic she always quarantines, writing one
 // sentence into the row's notes ("Topic: Asian art."; TOPICS in scraper/compress.js, the
 // sentence and its reading in scraper/pro_forma.js).
 // Such a new show, with nothing odd about it, goes in its own section, pre-set to
 // Never add; she clicks Add to keep one. Odd cases stay odd: they need her eye.
 const topicOf=PRO_FORMA.topicOf;
-//@piece isTopicCard
+//@piece isPotentialQuarantine
 
-function isTopicCard(p){
+function isPotentialQuarantine(p){
   return !!(p&&p.type==="add"&&p.topic&&!p.merged&&!p.choices&&p.cand&&p.cand.exUrl);
 }
-//@piece topicPresets
+//@piece potentialQuarantinePresets
 
-function topicPresets(props){
+function potentialQuarantinePresets(props){
   const d={};
-  (props||[]).forEach((p,i)=>{ if(isTopicCard(p))d[i]={mode:"never"}; });
+  (props||[]).forEach((p,i)=>{ if(isPotentialQuarantine(p))d[i]={mode:"never"}; });
   return d;
 }
 //@piece cardOutcome
@@ -170,7 +171,7 @@ function partialApplyWords({acceptedCount,undecidedCount}){
 //@piece makeLedgerRow
 
 function makeLedgerRow(c,now){
-  return {id:showId(c.museumId,c.title),museumId:c.museumId,title:c.title,startDate:c.startDate||null,endDate:c.endDate||null,summary:c.summary||"",exUrl:c.exUrl||(MU[c.museumId]?.listUrl||""),interested:true,watching:false,acquiring:null,looked:false,hasCatalogue:"unknown",catalogueTitle:null,isbn13:null,publisher:null,publisherUrl:null,publisherResult:null,shopUrl:null,shopState:null,shopChange:null,addedAt:now,editedAt:null,
+  return {id:showId(c.museumId,c.title),museumId:c.museumId,title:c.title,startDate:c.startDate||null,endDate:c.endDate||null,...shownFields(c.startShown,c.endShown),summary:c.summary||"",exUrl:c.exUrl||(MU[c.museumId]?.listUrl||""),interested:true,watching:false,acquiring:null,looked:false,hasCatalogue:"unknown",catalogueTitle:null,isbn13:null,publisher:null,publisherUrl:null,publisherResult:null,shopUrl:null,shopState:null,shopChange:null,addedAt:now,editedAt:null,
     ...(labelDone(c)?{period:c.period,periodYear:c.periodYear,periodResponse:!!c.periodResponse,periodArtist:c.periodArtist||"",themes:c.themes,labelledAt:c.labelledAt||now}:{})};
 }
 //@piece withChoices
@@ -184,12 +185,24 @@ const withChoices=(cand,dec)=>{
   for(const f of Object.keys(c)){
     const v=c[f];
     if(f==="title")out.title=v;
-    else if(f==="startDate")out.startDate=v||null;
-    else if(f==="endDate")out.endDate=v||null;
+    else if(f==="startDate"||f==="endDate"){
+      out[f]=v||null;
+      // An assumed date picked keeps its words; a real one drops them.
+      const k=f==="startDate"?"startShown":"endShown", w=((cand.shownFor||{})[f]||{})[v];
+      if(w)out[k]=w; else delete out[k];
+    }
     else if(f==="summary")out.summary=v;
   }
   return out;
 };
+//@piece datesShownOn
+
+// A date applied from a card carries its words when assumed, and loses old ones when real.
+function datesShownOn(patch,u){
+  const k=u.field==="startDate"?"startShown":u.field==="endDate"?"endShown":null;
+  if(!k)return;
+  if(u.shown)patch[k]=u.shown; else delete patch[k];
+}
 //@piece applyCards
 
 // PARTIAL IS A PARAMETER, NOT A SECOND COPY OF THIS FUNCTION. `partial` changes
@@ -219,7 +232,7 @@ function applyCards(rows,proposals,decisions,partial){
     // fill / change
     if(dec.mode==="addnew"){ addRow(makeLedgerRow(withChoices(p.cand,dec),now)); return; }
     const m=byId.get(p.matchId); if(!m)return; const patch={...m}; let hit=false;
-    p.upd.forEach((u,j)=>{ if((dec.fields||{})[j]==="accept"){ patch[u.field]=u.newVal; if(u.kind==="fill")filled++; else changed++; hit=true; } });
+    p.upd.forEach((u,j)=>{ if((dec.fields||{})[j]==="accept"){ patch[u.field]=u.newVal; datesShownOn(patch,u); if(u.kind==="fill")filled++; else changed++; hit=true; } });
     if(hit){ patch.editedAt=now; byId.set(p.matchId,patch); touched.push(p.matchId); }
   });
   let quarantineAdd=null;

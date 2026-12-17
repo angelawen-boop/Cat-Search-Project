@@ -3,7 +3,7 @@
 **Repo:** `angelawen-boop/Cat-Search-Project`
 
 She collects art-exhibition catalogues. They go out of print fast once a show closes, then resale prices climb. **Art Watch**
-tracks temporary exhibitions at 28 museums and galleries and shows how close each catalogue is to its likely out-of-print
+tracks temporary exhibitions at 29 museums and galleries and shows how close each catalogue is to its likely out-of-print
 window, so she can buy before it is too late.
 
 Two components, and they are **coupled**:
@@ -137,19 +137,21 @@ read from the marker rows — why the last attempt brought nothing. When the two
 **Every venue has returned rows at least once.** **`ashmolean` is no longer swept** — added by link only (her decision;
 `docs/venues.md`).
 
-**Menil and Cincinnati refuse the container since 19 Nov** — both Cloudflare bot protection, newly switched on (still
-refused at the first page on 27 Nov). **Both moved to her laptop and settled headed (her decision)** — each one's first headed sweep was clean, every page
-answered (`docs/sweep_records/`; `docs/sweep_operation.md`, "Headed venues").
+**Access and pace — settled for the six Cloudflare venues:** paced sweeps from her laptop, in a visible Chrome on a profile
+she has browsed in, are clean at all six (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`). Menil and
+Cincinnati joined them when Cloudflare began refusing the container (19 Nov); both settled headed (her decision), each
+one's first headed sweep clean, every page answered (`docs/sweep_records/`).
 
-**Access and pace — settled for the four Cloudflare venues:** paced sweeps from her laptop, in a visible Chrome on a profile
-she has browsed in, are clean at all four (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`).
+**Budapest (`mfab`), her addition, is live in her app, its shop's shelf and search checked live.** The
+shelf's two limits she accepted: `docs/app.md`, "Shop addresses". Container venue. Its one-time first sweep back to 2010 is
+ready for her to import (`scraper/output/run_2026-11-28_114802/sweep_compressed.csv`; `docs/venues.md`).
 
 #### Her decisions, per venue — `docs/venues.md`
 
 What is excluded or kept at each venue, her counts, and the Capodimonte arrangement are in `docs/venues.md`, "Her decisions,
 per venue". **Read it before touching a venue's recipe, rows or counts** — her counts are always what should reach the app.
 
-**All 28 have a recipe**, blocked ones included; blocks come and go (`docs/scraper.md` §14).
+**All 29 have a recipe**, blocked ones included; blocks come and go (`docs/scraper.md` §14).
 
 **The original venues were reviewed by her against the live site and re-swept** — `docs/scraper-verification-2026-09-12.md`.
 Read it before touching a venue listed there. The nine venues added since were checked against her counts at intake.
@@ -157,23 +159,15 @@ Read it before touching a venue listed there. The nine venues added since were c
 **The last import is 19 Nov** (`stitch_20261119_1053`): the container run alone, QC'd with her, stitched and compressed
 as swept; she has imported it. No home sweep this month (her choice). Its faults and fixes: `docs/sweep_records/`.
 
+**The restructure is finished, live at 60** — the app in feature parts: layout, rules and checks `docs/restructure.md`;
+her venue review page, republished only when a publish changes it: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
+
 No row carries a credit line, star rating, ticket price, funder list, opening hours, breadcrumb or cookie notice. Empty
 summaries: four Rijksmuseum rows whose pages return 404, plus occasional page timeouts — which say so on the row.
 
 ### 2.2 Open work
 
 Everything not listed here is finished. Do not reopen a closed item without a new fact.
-
-#### 2.2.1 The restructure — finished, live in her app at 60
-
-The app is feature parts under `app/` that a session can read whole; the main screen is the order of its pieces
-(`docs/restructure.md`: how it is laid out, the rules any later change to the screen follows, the checks). Her test
-rounds passed. **Her app runs 60** (59.2's work: the rebuilt screen, the Theme chip's count, the venue scrubber for
-the Occ groups, "Still in the museum shop.", the fixes after item 4, the Uffizi's shop removed, the words list — every
-sentence she sees, written once — and the housekeeping). **The checks are proven** — each by planted faults,
-and run on the current code — and locked in code: no test is used until proven at its version (`docs/testing.md`, "Proven
-checks"; a session's plan, not her decision). Her 59.2 test round passed; 60 is published and the leftover venue record cleared — nothing left. Her venue review page,
-permanent, refreshed and filed at each publish: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
 
 #### 2.2.2 Fixes not yet checked in the cases they were written for
 
@@ -186,7 +180,7 @@ not yet seen in a run.
 Waiting for the next Menil and Cincinnati sweeps (the 27 Nov fixes, `docs/sweep_records/2026-11-27_home_cincinnati_3_close.md`):
 no funders, news-release teasers or curator credits at Menil; no "Curated by" or sponsor line at Cincinnati; Cincinnati's
 Special Features page read and no special feature in the rows.
-**Built, not published — a quarantined show its venue moves stays out, that show only** (venue, name and overlapping
+**Live at 60.1 — a quarantined show its venue moves stays out, that show only** (venue, name and overlapping
 dates; its new address quarantined too; `docs/app.md` §4). Her existing entries need their dates, looked up from past
 sweep files by address (76 of 100 found) — a write to her store, awaiting her yes.
 
@@ -212,7 +206,8 @@ noting issues as she uses it, for a later debugging session.
   section", then "Publisher" (right). Cause unproven (a different candidate page, the page empty — `pageIsShell`, or the read judging a
   page differently); read its lookup-log record (gone once 50 newer lookups have run).
 - **OPEN — 40.10's fixes, unchecked in the app.** Read the lookup log for her lookups since: *Hammershøi* (Jacquemart-André) finds *Hammershøi : le
-  maître de la peinture danoise*, ISBN 978-9462302495; *Watteau* no longer reads the shop as blocked; *Canaletto - Guardi*'s English
+  maître de la peinture danoise*, ISBN 978-9462302495, and, since 41.1's edition read sees every result, the English edition
+  from the library record 978-0847899289 (WL-060); *Watteau* no longer reads the shop as blocked; *Canaletto - Guardi*'s English
   line names the publisher's page; a MoMA lookup still reads its shop as blocked under the whole-page test.
 - **OPEN — 42.6–42.9 fixes (Hubert Robert at NGA and the Louvre, Vasari) — read the lookup log for her re-runs:** a catalogue found with no title or
   ISBN goes on to the facts round, a reply holding two answers takes Claude's last, and the English-edition and versions rebuild
@@ -220,19 +215,18 @@ noting issues as she uses it, for a later debugging session.
 
 #### 2.2.5 Queued next
 
-- **The ledger's size (1,003 exhibitions; 2,000 possible).** The faster list (49) and the quicker
-  "Confirm save?" (49.1) are live; her use confirms. **OPEN:** a slight stickiness left after "Save now"
-  — she watches it; if it persists, run Save's two store reads at once (her decision). Whether to clear old Cloud Saves — `docs/scalability.md`; agree with her before building.
+- **The ledger's size** (1,003 exhibitions; 2,000 possible; `docs/scalability.md`). **OPEN:** a slight stickiness left
+  after "Save now" — she watches it; if it persists, run Save's two store reads at once (her decision). Whether to clear
+  old Cloud Saves: agree with her before building.
 
-- **Catalogue-search rebuild: published on the test page (41.1).** Open: her live check of Hammershøi — the edition read now
-  sees every result, so the library record (978-0847899289) that came tenth should give the English edition (WL-060).
 - **Then:** the comment tidy for the rest of `scraper/`, and tests for two scraper decisions — MoMA's visitor notices
   dropped; the Wallace keeps displays and trails.
 
-#### 2.2.7 "Probably not for you" — published at 46; her next monthly import checks it
+#### 2.2.7 Potential quarantines — published at 46; her next monthly import checks it
 
-New shows in a topic she always quarantines are labelled by compression and set aside, pre-set to Never add
-(`docs/compression.md`, "Probably not for you").
+The import screen surfaces new shows she would likely quarantine, in their own pile, pre-set to Never add. The step
+behind it: compression gives a new show in a topic she always quarantines a topic label (`docs/compression.md`,
+"Potential quarantines").
 - **OPEN — her next monthly import:** are too many wanted shows pre-set to Never add (contemporary the likeliest), and does
   any always-quarantined show slip through? Narrow a group only if she says.
 
@@ -273,12 +267,15 @@ Cini, Prado, Correr): `docs/app.md`, `docs/add_by_link.md`.
 - **OPEN — the year floor (1990) still holds for Links and Pages** (her ask was to remove year blockers; Paste is done, 56):
   the floor stops a lifespan ("Caravaggio (1571–1610)") being read as a show's run, so lifting it for the page reader needs
   the live proof-page check, old reader beside new, first (`docs/add_by_link.md`, "Pasted pages"; `anyYear` in `dates.js`).
-- **OPEN — a link venue is looked up exactly as the 28 are (shelf AND whole-shop search).** Detroit files a show's book in the
+- **OPEN — a link venue is looked up exactly as the 29 are (shelf AND whole-shop search).** Detroit files a show's book in the
   show's own shop section. Read the lookup log for her lookups since: O'Keeffe found at Detroit? The RA's search (`catalogsearch/result/?q=`) is
   stored at its next lookup; Mauritshuis and Yale stay shelf-only.
 
 #### 2.2.18 Queued — her asks
 
+- **Live at 61, her next import confirms — assumed dates** (her decision): a month or season with no day gets an assumed
+  day that the app runs on, the card showing the venue's words and the day (`docs/app.md`, "Assumed dates"). Her
+  existing cards are not updated; they fill at their next import.
 - **Live at 54.2, her use confirms:** German dates (DS-011), Galerie de la Présidence's " : Exhibition" dropped (AP-015).
 - **OPEN, known fault — the green "Import complete" bar mixes units, on every way in** (CSV, Links, Pages, Paste). "Added" and "left undecided" count shows;
   "filled in" and "updated" count fields (`applyRefresh`), so one card filling start and end dates reads "2 filled in".
@@ -287,6 +284,18 @@ Cini, Prado, Correr): `docs/app.md`, `docs/add_by_link.md`.
   would consider: count each show once per heading, so a mixed card shows under both ("1 filled in, 1 updated") —
   unless a cleverer answer turns up.
 
+#### 2.2.19 The tests — keep a proven core, retire the rest (her decision, not yet built)
+
+Keep the essential tests (page opens, saving, import) and the proven ones, prove each kept one, retire the rest; the
+date reader's tests kept and proven; nothing rewritten; the lock goes; light rules for new tests; the session checks
+for real before saying "done". The nine items: `docs/test_restructure.md`. Read it before any test work. The tests she
+let past the lock unproven (her decision) are listed there, "Re-recorded unproven".
+
+#### 2.2.20 Library (purchase tracking) — live at 62.10
+
+Her design, as built, and what is left: `docs/library.md` — read it before any Library work. **Pending:** the covers
+still held as text become picture files at her first Library opening on 62.2 or later (`docs/library.md`, "As built").
+
 #### 2.2.6 Tests that failed — recorded, not investigated
 
 A session records each failing suite here and does not investigate it (`docs/testing.md`).
@@ -294,6 +303,14 @@ A session records each failing suite here and does not investigate it (`docs/tes
 **OPEN, watching — `cloud_app.js` and `cloud_two_copies.js` failed when the test machine was crowded**: checks waiting 8
 seconds for an automatic save (CA-002, CA-005d, CA-006, TC-001) gave up. The cloud suites now run alone (her decision; the 8
 seconds kept). If one still fails when run alone, record it here — that is a real fault, not crowding.
+
+**OPEN — two locked tests check the Closing Window's old form, so fail since her asks at 61.1–61.2:** `recheck_shop.js`
+BN-002 types out the old chip words; `catalogue_lookup.js` C-157 expects a show closed under 3 months to be outside the
+window. Updating either needs a proof or her yes to re-record it unproven (as for Budapest).
+
+**OPEN — `cloud_app.js` CA-002b and CA-006d fail since the Library (62):** her test ledger has an Acquired card, so Load
+seeds a book and the cloud copy then differs from a file saved before 62 — the expected effect of seeding
+(`docs/library.md`, "As built"), not a fault seen. Updating the checks needs a proof or her yes to re-record unproven.
 
 **OPEN — the live shop checks miss at four venues** (`shop_check.js`: Berlin, the Albertina, the Belvedere;
 `gallery_shop_check.js`: White Cube), the same under the code before the price rule (the same live replies read by
@@ -357,7 +374,7 @@ behind such a link. Read the one for the work in hand.
 
 | File | What is in it | Read it when |
 |---|---|---|
-| `docs/library.md` | Purchase tracking — on her roadmap (§6) | Any purchase-tracking work |
+| `docs/library.md`, `docs/library_mockup/`, `docs/library_jump_mockup/` | The Library (purchase tracking): her design, the two mockups and their source, what is still open (§2.2.20) | Any Library work |
 | `docs/themes.md` | Themes — art books by theme: her brief and decisions, and the Theme Shelf prototype as built | Any Themes work |
 | `docs/periods.md` | The Period sort: her design, the period list and its order, the theme labels, every rule Claude follows | Any Period work |
 
@@ -369,6 +386,7 @@ behind such a link. Read the one for the work in hand.
 | `docs/branches.md` | The branch table and holding a push for another session | Creating, merging or pushing a branch |
 | `docs/publishing.md` | Version numbering, building the app and the publish steps | Publishing the app |
 | `docs/testing.md` | Which test group to run, where a failure is recorded, the live proof pages, test anchors, JSX validation | Running or writing tests, or re-checking live proof pages |
+| `docs/test_restructure.md` | Her plan for the tests: what is kept and proven, what retires, the lock's removal, the rules for new tests | Any test work |
 | `docs/restructure.md`, `docs/restructure/placement.json`, `docs/restructure/duplicates.md` | The app in feature parts: how it is laid out, the rules of a cut, the checks, her test page, what is left; where every piece goes; the audit of facts kept twice | Any change to the main screen or to where a piece lives |
 
 **Reviews**
@@ -435,7 +453,8 @@ Each line came from a real failure. Details are in git history and `docs/`.
   before calling it fixed (the lookup kept its own "books need prices" check).
 - **A search is proved only by a page for that book alone** — a page that ignores the words (a home page, a fixed listing) shows the book too (Berlin, CEDON). Run a venue's whole chain live, not one step: Berlin's cut-short titles showed only then.
 - **A page that extends Art Watch copies its controls one for one** — placement, wording, layout, pop-ups — not just its
-  colours; render both side by side before showing her (Theme Shelf drew its own look twice).
+  colours, never drawn afresh; render both side by side before showing her (Theme Shelf drew its own look twice). **Check
+  how a screen reads before it goes to her** — separators, repeats, spacing, alignment — not only that it works.
 - **Never say "it works" before the check that proves it has run** (Wallraf's title fix, said to work before Claude was asked on it). Never guess what she would or would not add: the test pages stand for faults any museum can show.
 - **No test run is left unwatched — hard-wired, her decision** (`scraper/test_watch.js`, the Bash hook
   `.claude/hooks/test-guard.js`): tests only through `scraper/run_tests.js` (`--only <name>` for one suite, `--prove
@@ -460,6 +479,12 @@ Each line came from a real failure. Details are in git history and `docs/`.
 - **A venue fact goes into its register entry, not only into the notes** — the Uffizi's "sells no books" sat in a doc for
   weeks while its entry kept the shop, so every lookup searched a shop of souvenirs. **Name things by looking them up** — a
   venue known only by its code was written around ("the second of your Italian venues"), not named.
+- **A new piece of work gets its own new test page — never publish over an old one, or change its store, without her yes**
+  (a session put an import change on the restructure test page, title and all; it had to be put back). **A test page has
+  no read-only lock (her decision)** — no real ledger is at stake, and the lock shut her out of her own test; every
+  `--test-page` build drops it (`build/build_app.js`); only her app keeps it.
+- **A drawing she sends is read where its line ends, never guessed or traded for tidiness** — her arrow to a card's
+  corner was twice put somewhere else (Library Edit button).
 - **Capability on one machine is not on both** (pacing was laptop-only), and "the shared path is built" is not "every venue is ready" — say it per venue.
 
 ### 4.2 Rejected — do not re-propose
@@ -516,14 +541,14 @@ bot-blocked, so Pages and Paste only) is a fact about that venue, never a limit 
 > ### https://claude.ai/artifact/E2WjpRgr4W5eSzYtxyfrt5
 >
 > **Republish to THAT url** or a new page is created and hers stops updating;
-> from a session that did not publish it, pass it as `url`. It carries **four
+> from a session that did not publish it, pass it as `url`. It carries **five
 > capabilities**, each load-bearing: `downloads` (Export), `mcp` (her **Parallel
 > Search Key** connector, by name), `sample` (Claude reading what the connector found), `db`
-> (the sweep log, quarantine and lookup log — they survive a Reset). A publish
-> restating `capabilities` must restate all four; omitting it carries them
+> (the sweep log, quarantine and lookup log — they survive a Reset), `assets` (the Library's
+> cover pictures, as files). A publish restating `capabilities` must restate all five; omitting it carries them
 > forward. **Renaming the connector means restating them.**
 
-**Live: 60 in her app (§2.2.1)** (the app is named **Art Watch** on screen since 57; the header's big line is unchanged), with the cloud ledger (merged at 46). What each recent version changed is in
+**Live: 62.10 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
 `docs/publishing.md`, "What is live now".
 
 #### The mental model, load-bearing
@@ -551,7 +576,7 @@ Reasoning and the two rejected arguments: `docs/app.md` §4–5.
 #### Ledger row shape
 
 ```
-id, museumId, title, startDate, endDate, summary, exUrl, interested, watching,
+id, museumId, title, startDate, endDate, startShown, endShown, summary, exUrl, interested, watching,
 acquiring, buyNext, buyRank, looked, hasCatalogue, catalogueTitle, isbn13, publisher,
 publisherUrl, publisherResult, shopUrl, shopState, shopChange, englishCheck, originalEdition, otherVenueBook, alsoVersion, digitalUrl, addedAt, editedAt,
 period, periodYear, periodResponse, periodArtist, periodKeep, themes, labelledAt, relabelledAt
@@ -641,7 +666,5 @@ Ideas not yet built — none is open work, and none is proposed unless she raise
   `docs/search_engines.md`: more results on her keyed connector, another engine (Exa, Tavily, Brave, Firecrawl…), Google's
   Gemini with search grounding. Nothing built until she says.
 - **Google Drive backup by button** — on the table, never automatic; through a Google Drive connector (`docs/app.md`).
-- **Roadmap — purchase tracking** (her ask; `docs/library.md`). Not the Theme Shelf. Open, hers: a Library tab, the card
-  flipping to show its purchases on the back with an all-purchases view, or both.
 - **Roadmap — Search selected words gets a Back** (her ask): after the results show, Back returns her to the screen and spot
   she searched from, as she left it (`docs/app.md`, "Search selected words").
