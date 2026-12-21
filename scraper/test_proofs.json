@@ -21,7 +21,7 @@
   "scraper/answer_check.test.js": "42fbd433535402b0",
   "scraper/compress.test.js": "41e3b02b0cd7188d",
   "scraper/date.test.js": "7a3912e37227469e",
-  "scraper/fixtures/add_by_link.js": "7815ab2a7e4112dc",
+  "scraper/fixtures/add_by_link.js": "598d84258948d229",
   "scraper/fixtures/add_by_page.js": "178436ebb1fe66d5",
   "scraper/fixtures/add_by_paste.js": "f1612075b7819978",
   "scraper/fixtures/app_decisions.js": "3035d526de409427",

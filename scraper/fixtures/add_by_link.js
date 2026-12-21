@@ -974,9 +974,9 @@ function runtime() {
     const gRank = fn('galleryListRank'), gOwn = w => /gagosian|perrotin/.test(w.replace(/[^a-z]/g, ''));
     const gr = w => gRank(w, gOwn);
     ok(gr('Catalogues') === 1 && gr('Exhibition-Related Books') === 1 && gr('Publications') === 2 && gr('All Publications') === 2 && gr('Gagosian Books') === 2 && gr('Perrotin Editions - Books') === 2
-      && gr('Contemporary Art Books') === 3 && gr('Books & Magazines') === 3 && gr('All') === 4
+      && gr('Contemporary Art Books') === 3 && gr('Books & Magazines') === 3 && gr('ALL') === 4
       && gr('Selected Publications') === 0 && gr('New Releases') === 0 && gr('Perrotin Editions') === 0 && gr('Books Zero Rated UK') === 0 && gr('All Items') === 0 && gr('Rare Books') === 0,
-      'AL-076:  her rule — the narrowest section that holds the catalogues: catalogues, then the gallery\'s own publications, then books, then everything; never part of the list, editions, a tax copy or a list of everything', JSON.stringify(['Catalogues', 'Gagosian Books', 'Books & Magazines', 'All'].map(gr)));
+      'AL-076:  her rule — the narrowest section that holds the catalogues: catalogues, then the gallery\'s own publications, then books, then everything; never part of the list, editions, a tax copy or a list of everything', JSON.stringify(['Catalogues', 'Gagosian Books', 'Books & Magazines', 'ALL'].map(gr)));
     const isp = fn('ownShopifyStore');
     ok(isp('https://acquavellagalleries.myshopify.com/', 'www.acquavellagalleries.com') && !isp('https://marian-goodman-shop.myshopify.com/', 'www.acquavellagalleries.com'),
       'AL-076a:  a Shopify shop under the venue\'s own store name is its shop (Acquavella); another store is not');

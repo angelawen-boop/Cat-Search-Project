@@ -1,6 +1,6 @@
 # Library — purchase tracking
 
-**Live in her app at 62.9, built from the mockup she approved.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
+**Live in her app at 62.9, built from the mockup she approved; returned books at 63.** Mockup: **https://claude.ai/artifact/Uq8btNS2dfc4k7kvstUW94**
 (source `docs/library_mockup/`: `index.html`, `data.json` — her 15 Acquired cards and five Wanted ones, read from her cloud
 ledger — and `covers/`); the arrow's mockup is `docs/library_jump_mockup/` (below). Earlier Library designs were dropped
 (her decision): start from this doc, not git history.
@@ -125,6 +125,38 @@ how much, with covers small so she can see at a glance what they are. Nothing gl
   unbought one, to watch the price.
 - **The shelf's theme chips** are only the themes her books have, plus Ex-themes always (her ask); a chip that is on
   stays until she turns it off (`shelfThemes`).
+
+## Returned books (her design, live at 63)
+
+A book she sends back stays as a record: price, seller, notes (why it went back), tied to its exhibition. Mockup:
+https://claude.ai/artifact/HrP8ju3Vwee4HLN4aFtwS7 (built from the app's own shelf code and her books).
+
+- **Marking:** a tick at the right of the book card's Bought section, on its first line, "Returned" in Add another
+  book's type in grey (her decision: an exception, so a tick, not a drop-down in the form). No question asked;
+  unticking undoes it. Stored as `returned: true` on the book; every earlier book reads as owned. The Bought section
+  always shows, holding the tick alone when it has nothing else.
+- **The stamp:** the Owned stamp's shape and type, saying Returned, in rose (`returned`, `returnedBg` in the palettes;
+  her pick of three, as Owned's purple would read as owned), 15% see-through (`RETURNED_STAMP_SEE`). Grid: on the
+  cover's top-right corner. List: the line's top-right corner, the title wrapping beside it. Book card: the line under
+  the title, its right edge on Edit's.
+- **Fainter:** a returned book's cover and words at a dismissed card's 0.55 in Grid and List (`RETURNED_FAINT`); the
+  stamp is not faded. The book card shows as an owned book's, never fainter (her decision: it looked blurred).
+- **The shelf's button:** Owned (to start) → All → Returned → Owned, one tap each (`SHELF_SHOWS`, `bookShows`), at the
+  toolbar's right with Light/Dark beside it, Load and Save at the left; as wide as its longest word. Kept as she left
+  it when she turns the page. The theme chips are those of the books showing.
+- **The exhibition card follows its books** (`acquiringAfter`, her decision): any book she owns keeps it Acquired; an
+  Acquired card left with only returned books becomes No (ticking, or deleting its last owned book); with no books at
+  all, Wanted, as before; a card not Acquired changes only when an owned book comes onto it (saving a new book, or
+  unticking). Her softcover-then-hardcover case: tick the softcover, the card goes to No, she taps Yes, then Acquired
+  when the hardcover comes (a fresh form, with the editions); entering the hardcover first leaves the card Acquired.
+- **The arrows:** a card has the arrow to its books whenever it has any on the shelf, returned ones included, so No
+  with an arrow means bought and sent back. It lands on the books the button shows (one: Bought; two or more:
+  Period, all outlined); when it shows none of them, the button turns to All.
+- **"Not acquired after all?"** (a mistaken Acquired, a book lost in the post) counts and hides only the books she
+  owns; a returned book is never hidden (`markBooksHidden`). Returning is never done from the exhibition card.
+- Code: `bookShows`, `SHELF_SHOWS`, `acquiringAfter`, `markBookReturned` (`app/ledger/library.jsx`); `toggleReturned`,
+  `nextShow`, `goToBook` (`use_library.jsx`); `ReturnedStamp`, `GridCover` and the tick (`app/screens/library.jsx`);
+  the button in `Toolbar`.
 
 ## Not yet discussed
 
