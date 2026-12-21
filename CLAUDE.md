@@ -291,9 +291,11 @@ date reader's tests kept and proven; nothing rewritten; the lock goes; light rul
 for real before saying "done". The nine items: `docs/test_restructure.md`. Read it before any test work. The tests she
 let past the lock unproven (her decision) are listed there, "Re-recorded unproven".
 
-#### 2.2.20 Library (purchase tracking) — live at 62.10
+#### 2.2.20 Library (purchase tracking) — live at 62.10; returned books at 63
 
-Her design, as built, and what is left: `docs/library.md` — read it before any Library work. **Pending:** the covers
+Her design, as built, and what is left: `docs/library.md` — read it before any Library work. Returned books (a tick on
+the book's card, the rose stamp, the Owned / All / Returned button, the card following its books): live at 63, her use
+confirms. **Pending:** the covers
 still held as text become picture files at her first Library opening on 62.2 or later (`docs/library.md`, "As built").
 
 #### 2.2.6 Tests that failed — recorded, not investigated
@@ -548,7 +550,7 @@ bot-blocked, so Pages and Paste only) is a fact about that venue, never a limit 
 > cover pictures, as files). A publish restating `capabilities` must restate all five; omitting it carries them
 > forward. **Renaming the connector means restating them.**
 
-**Live: 62.10 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
+**Live: 63 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
 `docs/publishing.md`, "What is live now".
 
 #### The mental model, load-bearing

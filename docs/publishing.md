@@ -29,7 +29,12 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 62.10 in her app** — the Library's Period sort is the front's own (`periodCompare`), so both views put the
+**Live: 63 in her app** — returned books (`docs/library.md`, "Returned books"): a Returned tick on a book's card; a
+returned book stays on the shelf, faint in Grid and List, with a rose stamp; the shelf's Owned / All / Returned button;
+the exhibition card follows its books (only returned books turn an Acquired card to No) and keeps its arrow to them.
+Also at 63, the build re-took the summary examples from the scraper, which had drifted (AL-094b).
+
+**62.10** — the Library's Period sort is the front's own (`periodCompare`), so both views put the
 same shows in the same order, by the art's year inside a period (her decision: one order).
 
 **62.9** — the card's closing bar: notches at 3, 6 and 12 months, each word under its own notch, the
