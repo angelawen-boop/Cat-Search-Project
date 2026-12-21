@@ -3,7 +3,7 @@
 
 // The toolbar: Load, Save, the theme switch and Import (Import on the front only: her design). The title is
 // TitleRow (screens/library.jsx), which stays still while the page under it turns.
-function Toolbar({ui,theme,side,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
+function Toolbar({ui,theme,side,show,nextShow,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
   const{sBtn,pBtn}=ui;
   return(<>
         <div style={{marginTop:14,display:"flex",flexWrap:"wrap",gap:5,alignItems:"center"}}>
@@ -17,6 +17,10 @@ function Toolbar({ui,theme,side,hasLedger,fileRef,refreshFileRef,requestImport,h
           <button onClick={toggleTheme} title={theme==="dark"?W.switchToLight:W.switchToDark}
             style={{...sBtn,marginLeft:"auto",padding:"5px 9px"}}>{theme==="dark"?W.lightButton:W.darkButton}</button>
           {side!=="back"&&<button onClick={openImportChoice} style={sBtn}>{W.importButton}</button>}
+          {/* The shelf's Owned / All / Returned button (her design), where Light/Dark was: each tap the next. As wide
+              as its longest word, so it keeps its size. */}
+          {side==="back"&&<button onClick={nextShow} style={{...sBtn,display:"grid"}}>
+            {SHELF_SHOWS.map(k=><span key={k} style={{gridArea:"1/1",visibility:k===show?"visible":"hidden"}}>{shelfShowWord(k)}</span>)}</button>}
           <input ref={refreshFileRef} type="file" accept=".csv,text/csv" onChange={handleRefreshFile} style={{display:"none"}}/>
         </div>
   </>);

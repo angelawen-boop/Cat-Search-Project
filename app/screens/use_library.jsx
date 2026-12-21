@@ -10,16 +10,18 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const[sort,setSort]=useState("bought");
   const[rev,setRev]=useState(false);
   const[themeF,setThemeF]=useState(()=>new Set());
+  // The Owned / All / Returned button (her design): Owned to start; kept as she left it while she turns the page.
+  const[show,setShow]=useState("owned");
   const[covers,setCovers]=useState({});
   const coversAsked=useRef(false);
   // The open book: {mode:"card",id} or {mode:"edit",id (null for a new book),back (the card to return to),F}.
   const[M,setM]=useState(null);
   const rowsById=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const byArtist=useMemo(()=>artistPeriods(rows),[rows]);
-  const shelf=useMemo(()=>shelfBooks(books,rowsById,{sort,rev,themes:themeF,byArtist}),[books,rowsById,sort,rev,themeF,byArtist]);
-  // The shelf's theme chips: the themes her books have, Ex-themes always, and any chip that is on (her ask).
-  const shelfThemes=useMemo(()=>{ const all=shelfBooks(books,rowsById,{sort,rev,byArtist});
-    return new Set(THEME_CHIPS.map(([k])=>k).filter(k=>k==="exthemes"||themeF.has(k)||all.some(x=>themeMatch(x.r,new Set([k]))))); },[books,rowsById,themeF,byArtist]);
+  const shelf=useMemo(()=>shelfBooks(books,rowsById,{sort,rev,themes:themeF,byArtist,show}),[books,rowsById,sort,rev,themeF,byArtist,show]);
+  // The shelf's theme chips: the themes of the books showing, Ex-themes always, and any chip that is on (her ask).
+  const shelfThemes=useMemo(()=>{ const all=shelfBooks(books,rowsById,{sort,rev,byArtist,show});
+    return new Set(THEME_CHIPS.map(([k])=>k).filter(k=>k==="exthemes"||themeF.has(k)||all.some(x=>themeMatch(x.r,new Set([k]))))); },[books,rowsById,themeF,byArtist,show]);
   // Covers are read from the store once, when the Library is first opened; any still held as text are then moved
   // into picture files (coversMove), never by a read-only copy.
   useEffect(()=>{ if(side!=="back"||coversAsked.current)return; coversAsked.current=true;
@@ -69,11 +71,14 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     },250);
   }
 
-  // An exhibition card's arrow (her design): the shelf in Grid; a theme chip hiding the book turned off. One book:
-  // by Bought, newest first, landing on it. Two or more: by Period, where one show's books sit together, landing on
-  // them all (her decision).
+  // An exhibition card's arrow (her design): the shelf in Grid; a theme chip hiding the book turned off. It lands on
+  // the show's books the Owned / All / Returned button shows; when it shows none of them, the button turns to All.
+  // One book: by Bought, newest first, landing on it. Two or more: by Period, where one show's books sit together,
+  // landing on them all (her decision).
   function goToBook(rowId,ink){
-    const mine=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!mine.length||side!=="front")return;
+    const all=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!all.length||side!=="front")return;
+    let mine=all.filter(x=>bookShows(x,show));
+    if(!mine.length){ setShow("all"); mine=all; }
     const r=rowsById.get(rowId);
     setView("grid"); setSort(mine.length>1?"period":"bought"); setRev(false);
     if(themeF.size&&r&&!themeMatch(r,themeF))setThemeF(new Set());
@@ -84,6 +89,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const pickView=v=>{ setView(v); setSort(v==="grid"?"bought":"period"); setRev(false); };
   const pickSort=k=>{ if(sort===k)setRev(x=>!x); else{ setSort(k); setRev(false); } };
   const toggleTheme=k=>setThemeF(s=>{ const n=new Set(s); n.has(k)?n.delete(k):n.add(k); return n; });
+  const nextShow=()=>setShow(s=>SHELF_SHOWS[(SHELF_SHOWS.indexOf(s)+1)%SHELF_SHOWS.length]);
 
   const openBook=id=>setM({mode:"card",id});
   const closeBook=()=>setM(null);
@@ -130,25 +136,34 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     const b={...(old||{}),id:M.id||newBookId(),rowId:F.rowId,extra:F.extra,pick:F.pick,title:F.title.trim(),isbn:isbn.isbn,publisher:F.publisher.trim(),
       lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,notes:F.notes.trim(),
       ...(old?{editedAt:now}:{addedAt:now})};
-    const row=rowsById.get(F.rowId);
-    commitBooks(markBookSave(books,b),row&&row.acquiring!=="acquired"?markAcquiring(rows,F.rowId,"acquired"):null);
+    const row=rowsById.get(F.rowId), next=markBookSave(books,b), card=row&&acquiringAfter(next,F.rowId,row.acquiring);
+    commitBooks(next,card?markAcquiring(rows,F.rowId,card):null);
     if(F.cover){ setCovers(c=>({...c,[b.id]:F.cover.url}));
       coverWrite(b.id,F.cover.blob).then(src=>setCovers(c=>({...c,[b.id]:src}))).catch(e=>showError(say(W.coverNotKept,{why:String((e&&(e.message||e.code))||e)}))); }
     setM({mode:"card",id:b.id});
   }
   const cancelEdit=()=>setM(m=>m&&(m.id||m.back)?{mode:"card",id:m.id||m.back}:null);
-  // Delete asks first (her wording), then the book is gone for good; the last book of a card going leaves it Wanted.
+  // Delete asks first (her wording), then the book is gone for good; the card follows what is left (acquiringAfter).
   const deleteBook=()=>{ const id=M.id, b=books.find(x=>x.id===id); if(!b)return;
     ask({title:W.deleteBookQuestion,yes:W.confirm,small:true,act:()=>{
       if(roStop())return;
-      const next=markBookDelete(books,id);
-      commitBooks(next,next.some(x=>x.rowId===b.rowId)?null:markAcquiring(rows,b.rowId,"yes"));
+      const next=markBookDelete(books,id), row=rowsById.get(b.rowId), card=row&&acquiringAfter(next,b.rowId,row.acquiring);
+      commitBooks(next,card?markAcquiring(rows,b.rowId,card):null);
       coverDelete(id); setCovers(c=>{ const n={...c}; delete n[id]; return n; });
       setM(null); }}); };
 
+  // Returned, ticked on a book's card (her design): the book stays, faint and stamped, and the card follows
+  // (acquiringAfter): its last owned book returned, an Acquired card becomes No; unticked, Acquired again. No question.
+  function toggleReturned(id){
+    if(roStop())return;
+    const b=books.find(x=>x.id===id); if(!b)return;
+    const next=markBookReturned(books,id,!b.returned), row=rowsById.get(b.rowId), card=row&&acquiringAfter(next,b.rowId,row.acquiring);
+    commitBooks(next,card?markAcquiring(rows,b.rowId,card):null);
+  }
+
   // ACQUIRED ON AN EXHIBITION CARD (her design). Tapping Acquired opens the form, or brings back the books hidden
-  // when the card stopped being owned. Leaving Acquired while the card has books on the shelf asks first, then hides
-  // them; anything else is the plain mark.
+  // when the card stopped being owned. Leaving Acquired while the card has books she owns on the shelf asks first,
+  // then hides them (returned books stay); anything else is the plain mark.
   function acquiredTap(id,v){
     if(roStop())return;
     const r=rowsById.get(id); if(!r)return;
@@ -157,7 +172,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
       if(mine.some(x=>x.hidden)){ commitBooks(markBooksHidden(books,id,false),markAcquiring(rows,id,v)); return; }
       startEdit(null,{rowId:id}); return;
     }
-    const shown=mine.filter(x=>!x.hidden);
+    const shown=mine.filter(x=>!x.hidden&&!x.returned);
     if(r.acquiring==="acquired"&&shown.length){
       ask({title:W.notAcquiredQuestion,text:shown.length>1?W.booksHiddenMany:W.booksHiddenOne,yes:W.confirm,
         act:()=>commitBooks(markBooksHidden(books,id,true),markAcquiring(rows,id,v))});
@@ -165,8 +180,8 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     }
     commitBooks(books,markAcquiring(rows,id,v));
   }
-  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,shelfThemes,rowsById,M,books,
-    pickView,pickSort,toggleTheme,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
+  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,show,covers,shelf,shelfThemes,rowsById,M,books,
+    pickView,pickSort,toggleTheme,nextShow,toggleReturned,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
     saveBook,cancelEdit,deleteBook,acquiredTap,goToBook};
 }
 //@piece TURN_IN,TURN_OUT

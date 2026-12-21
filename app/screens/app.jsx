@@ -172,7 +172,7 @@ export default function App(){
       <div style={{maxWidth:760,margin:"0 auto"}}><TitleRow ui={ui} side={lib.side} turn={()=>lib.turn()}/></div>
       <div ref={lib.stageRef}><div ref={lib.sideRef}>
       {lib.side==="back"?<div style={{maxWidth:760,margin:"0 auto"}}>
-        <Toolbar ui={ui} theme={theme} side="back" hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
+        <Toolbar ui={ui} theme={theme} side="back" show={lib.show} nextShow={lib.nextShow} hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
         <SavePanel ui={ui} showSave={showSave} hasLedger={hasLedger} saveLabel={saveLabel} saveCloud={saveCloud} saveBusy={saveBusy} typeSaveLabel={typeSaveLabel} chooseSaveCloud={chooseSaveCloud} handleSave={handleSave} closeSavePanel={closeSavePanel}/>
         <Banners ui={ui} hasLedger={hasLedger} refreshDone={null} unconfirmedSave={unconfirmedSave} showUnsavedBanner={false} storeUnread={storeUnread} quarWhy={null} busy={busy} prog={prog} importMode={importMode} labelSaid={null} readOnly={readOnly} error={error}/>
         <LibraryShelf ui={ui} lib={lib}/>

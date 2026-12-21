@@ -3,9 +3,9 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "62.10";
+const APP_VERSION = "63";
 // Not words: the date of this version.
-const APP_VERSION_DATE = "8 Dec 2026";
+const APP_VERSION_DATE = "21 Dec 2026";
 
 // ===== THE VENUE REGISTER — the join writes venues/register.js in below, every venue's facts in her venue order; never edit it here. Edit venues/register.js, then run `node build/app_join.js`. =====
 const VENUE_REGISTER=(()=>{
@@ -1688,6 +1688,8 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   bookClose:"Close",
   bookEdit:"Edit",
   addAnotherBook:"Add another book",
+  bookReturned:"Returned",
+  shelfAll:"All",
   bookShipped:"{total} total",
   goToExhibition:"Go to exhibition",
   goToBook:"Go to book",
@@ -9654,7 +9656,7 @@ const PALETTES={
          drawer:"#DDD8D0",body:"#3D3730",dim:"#ECEAE6",panel:"#ECE8E1",
          warnBg:"#F7E4C4",warnEdge:"#B5791A",warnInk:"#6B4A1E",
          okBg:"#D8EAE4",okEdge:"#2D6B5A",okInk:"#1F4C40",
-         holdBg:"#E8E2D6",ownedBg:"#EDE5F5",
+         holdBg:"#E8E2D6",ownedBg:"#EDE5F5",returned:"#9B3B62",returnedBg:"#F2DCE5",
          rejectInk:"#8A6D3B",neverInk:"#7A4A4A",star:"#B8860B",buyNext:"#C0281E",onAction:"#fff",
          scrim:"rgba(20,18,16,0.45)"},
   dark: {bg:"#1A1815",card:"#232019",ink:"#EDE8E0",soft:"#A8A29A",rule:"#3A352E",
@@ -9662,7 +9664,7 @@ const PALETTES={
          drawer:"#2A2620",body:"#D6D0C6",dim:"#201D18",panel:"#262219",
          warnBg:"#3A2E14",warnEdge:"#C79A3E",warnInk:"#F0D9A4",
          okBg:"#16302A",okEdge:"#4E9B80",okInk:"#A6DCC6",
-         holdBg:"#32291C",ownedBg:"#2B2136",
+         holdBg:"#32291C",ownedBg:"#2B2136",returned:"#EE9CBE",returnedBg:"#3B1F2C",
          rejectInk:"#D6B87A",neverInk:"#E0A3A3",star:"#E0B45C",buyNext:"#F0705F",onAction:"#12100E",
          scrim:"rgba(0,0,0,0.6)"},
 };
@@ -9826,14 +9828,15 @@ const LedgerCard=React.memo(function LedgerCard({r,mu,onShelf,goShelf,isOpen,isB
           <button onClick={()=>act("setAcq",r.id,"yes")} style={chip(r.acquiring==="yes")}>{W.yes}</button>
           <button onClick={()=>act("setAcq",r.id,"no")} style={chip(r.acquiring==="no")}>{W.no}</button>
           <button onClick={()=>act("setAcq",r.id,"acquired")} style={chip(r.acquiring==="acquired")}>{W.acquired}</button>
-          {/* An owned card's arrow to its book on the shelf (her design), at the row's right; Catalogue keeps its place. */}
-          {isAcq&&onShelf&&<button onClick={()=>goShelf(r.id)} aria-label={W.goToBook} title={W.goToBook} style={{marginLeft:"auto",flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"4px 2px",color:C.action}}><GoIcon/></button>}
+          {/* The arrow to the card's books on the shelf (her design), returned ones included, at the row's right;
+              Catalogue keeps its place. */}
+          {onShelf&&<button onClick={()=>goShelf(r.id)} aria-label={W.goToBook} title={W.goToBook} style={{marginLeft:"auto",flex:"none",display:"flex",background:"none",border:"none",cursor:"pointer",padding:"4px 2px",color:C.action}}><GoIcon/></button>}
           {(()=>{ const btn=<button onClick={()=>act("toggleOpen",r.id)} style={{marginLeft:"auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>
             {isOpen?W.hide:(r.looked&&r.hasCatalogue==="yes")?W.catalogueFound+(r.digitalUrl?W.plusDigital:""):(r.looked&&r.hasCatalogue==="no")?(r.digitalUrl?W.catalogueNoneDigitalOnly:W.catalogueNone):W.catalogue}
           </button>;
             // Beside the arrow, Catalogue sits in a box that takes the rest of its line, so it stays at the right
             // whether it shares the arrow's line or drops below it.
-            return isAcq&&onShelf?<div style={{flex:"1 0 auto",display:"flex"}}>{btn}</div>:btn; })()}
+            return onShelf?<div style={{flex:"1 0 auto",display:"flex"}}>{btn}</div>:btn; })()}
         </div>
       </div>
       {isOpen&&(
@@ -10240,7 +10243,7 @@ async function relabelJob(r,latest){
 const keptPeriodSaid=(id,r)=>({id,failed:false,text:say(W.relabelledKept,{period:periodText(r)})});
 // The toolbar: Load, Save, the theme switch and Import (Import on the front only: her design). The title is
 // TitleRow (screens/library.jsx), which stays still while the page under it turns.
-function Toolbar({ui,theme,side,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
+function Toolbar({ui,theme,side,show,nextShow,hasLedger,fileRef,refreshFileRef,requestImport,handleImport,handleRefreshFile,toggleTheme,toggleSavePanel,openImportChoice}){
   const{sBtn,pBtn}=ui;
   return(<>
         <div style={{marginTop:14,display:"flex",flexWrap:"wrap",gap:5,alignItems:"center"}}>
@@ -10254,6 +10257,10 @@ function Toolbar({ui,theme,side,hasLedger,fileRef,refreshFileRef,requestImport,h
           <button onClick={toggleTheme} title={theme==="dark"?W.switchToLight:W.switchToDark}
             style={{...sBtn,marginLeft:"auto",padding:"5px 9px"}}>{theme==="dark"?W.lightButton:W.darkButton}</button>
           {side!=="back"&&<button onClick={openImportChoice} style={sBtn}>{W.importButton}</button>}
+          {/* The shelf's Owned / All / Returned button (her design), where Light/Dark was: each tap the next. As wide
+              as its longest word, so it keeps its size. */}
+          {side==="back"&&<button onClick={nextShow} style={{...sBtn,display:"grid"}}>
+            {SHELF_SHOWS.map(k=><span key={k} style={{gridArea:"1/1",visibility:k===show?"visible":"hidden"}}>{shelfShowWord(k)}</span>)}</button>}
           <input ref={refreshFileRef} type="file" accept=".csv,text/csv" onChange={handleRefreshFile} style={{display:"none"}}/>
         </div>
   </>);
@@ -12334,7 +12341,7 @@ export default function App(){
       <div style={{maxWidth:760,margin:"0 auto"}}><TitleRow ui={ui} side={lib.side} turn={()=>lib.turn()}/></div>
       <div ref={lib.stageRef}><div ref={lib.sideRef}>
       {lib.side==="back"?<div style={{maxWidth:760,margin:"0 auto"}}>
-        <Toolbar ui={ui} theme={theme} side="back" hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
+        <Toolbar ui={ui} theme={theme} side="back" show={lib.show} nextShow={lib.nextShow} hasLedger={hasLedger} fileRef={fileRef} refreshFileRef={refreshFileRef} requestImport={requestImport} handleImport={handleImport} handleRefreshFile={handleRefreshFile} toggleTheme={toggleTheme} toggleSavePanel={toggleSavePanel} openImportChoice={openImportChoice}/>
         <SavePanel ui={ui} showSave={showSave} hasLedger={hasLedger} saveLabel={saveLabel} saveCloud={saveCloud} saveBusy={saveBusy} typeSaveLabel={typeSaveLabel} chooseSaveCloud={chooseSaveCloud} handleSave={handleSave} closeSavePanel={closeSavePanel}/>
         <Banners ui={ui} hasLedger={hasLedger} refreshDone={null} unconfirmedSave={unconfirmedSave} showUnsavedBanner={false} storeUnread={storeUnread} quarWhy={null} busy={busy} prog={prog} importMode={importMode} labelSaid={null} readOnly={readOnly} error={error}/>
         <LibraryShelf ui={ui} lib={lib}/>
@@ -12478,11 +12485,12 @@ function bookSellers(books,current){
   const all=[...BOOK_SELLERS,...past];
   return current&&!all.includes(current)?[...all,current]:all;
 }
-// The shelf: every book not hidden whose card is in the ledger, filtered by theme chips, in her sort.
+// The shelf: every book not hidden whose card is in the ledger, those the Owned / All / Returned button shows (`show`),
+// filtered by theme chips, in her sort.
 // Bought: newest first; Price: cheapest first, by the total; Period: the front's Period sort (`periodCompare`), one copy.
 // `rev` reverses. A missing date or price goes last either way.
-function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
-  let b=(books||[]).filter(x=>!x.hidden&&rowsById.has(x.rowId)).map(x=>({b:x,r:rowsById.get(x.rowId)}));
+function shelfBooks(books,rowsById,{sort,rev,themes,byArtist,show}){
+  let b=(books||[]).filter(x=>!x.hidden&&rowsById.has(x.rowId)&&bookShows(x,show)).map(x=>({b:x,r:rowsById.get(x.rowId)}));
   if(themes&&themes.size)b=b.filter(x=>themeMatch(x.r,themes));
   const byTitle=(x,y)=>String(x.b.title).localeCompare(String(y.b.title));
   const dir=rev?-1:1;
@@ -12493,6 +12501,21 @@ function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
   else b.sort((x,y)=>(!x.b.date)-(!y.b.date)||dir*String(y.b.date||"").localeCompare(String(x.b.date||""))||byTitle(x,y));
   return b;
 }
+// A book returned (`returned`, ticked on its card) is kept as a record (her decision; docs/library.md). The shelf's
+// button: Owned shows the books she has, All those and the returned ones, Returned only those.
+const bookShows=(b,show)=>show==="all"||(show==="returned")===!!b.returned;
+// Not words: the button's three settings, in the order a tap moves through them.
+const SHELF_SHOWS=["owned","all","returned"];
+// What a card becomes once its books change (her decision): any book she owns keeps it Acquired; an Acquired card
+// left with only returned books becomes No, with none at all Wanted. A card not Acquired changes only when a book
+// she owns comes onto it. null: unchanged.
+function acquiringAfter(books,rowId,now){
+  const mine=(books||[]).filter(x=>x.rowId===rowId&&!x.hidden);
+  if(mine.some(x=>!x.returned))return now==="acquired"?null:"acquired";
+  if(now!=="acquired")return null;
+  return mine.length?"no":"yes";
+}
+const markBookReturned=(books,id,on)=>(books||[]).map(x=>x.id!==id?x:on?{...x,returned:true}:(({returned,...rest})=>rest)(x));
 // A book saved from the form: added, or put in place of the one with its id.
 function markBookSave(books,book){
   const i=(books||[]).findIndex(x=>x.id===book.id);
@@ -12500,8 +12523,8 @@ function markBookSave(books,book){
 }
 const markBookDelete=(books,id)=>(books||[]).filter(x=>x.id!==id);
 // A card no longer owned: its books are hidden, kept with every detail (her decision); owned again, they
-// come back.
-const markBooksHidden=(books,rowId,hide)=>(books||[]).map(x=>x.rowId!==rowId?x:hide?{...x,hidden:true}:(({hidden,...rest})=>rest)(x));
+// come back. A returned book is never hidden: it stays on the shelf as a record.
+const markBooksHidden=(books,rowId,hide)=>(books||[]).map(x=>x.rowId!==rowId?x:hide?(x.returned?x:{...x,hidden:true}):(({hidden,...rest})=>rest)(x));
 // Covers are picture files in the page's own file storage; the store keeps one record per book, {asset: the file's
 // id}, never the picture itself. Never in her ledger or its files (her decision).
 const COVERS_COLL="covers";
@@ -12586,6 +12609,21 @@ function BookCover({C,img,title,small}){
   if(img)return <img src={img} alt="" style={{maxWidth:"100%",maxHeight:"100%",display:"block",boxShadow:"0 1px 3px rgba(0,0,0,.35)"}}/>;
   return <div style={{width:"100%",height:"100%",background:C.card,border:"1px solid "+C.rule,display:"flex",alignItems:"center",justifyContent:"center",padding:small?3:8,fontFamily:"'Fraunces',Georgia,serif",fontSize:small?7:11,lineHeight:1.25,color:C.soft,textAlign:"center",overflow:"hidden"}}>{title}</div>;
 }
+// A returned book's stamp (her design): the Owned stamp's shape and type, in rose, a little see-through.
+const ReturnedStamp=({C,style})=><span style={{fontSize:9,fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase",color:C.returned,background:C.returnedBg,padding:"2px 7px",borderRadius:3,whiteSpace:"nowrap",lineHeight:"normal",display:"inline-block",opacity:RETURNED_STAMP_SEE,...style}}>{W.bookReturned}</span>;
+// Not words: the stamp is 15% see-through (her pick); a returned book on the shelf is as faint as a dismissed card.
+const RETURNED_STAMP_SEE=0.85, RETURNED_FAINT=0.55;
+const shelfShowWord=k=>k==="owned"?W.chipOwned:k==="all"?W.shelfAll:W.bookReturned;
+// A grid cover: a returned book's cover faint, its stamp on the picture's top-right corner. The picture keeps the
+// size BookCover gives it (no larger than its space), the stamp laid over it.
+function GridCover({C,img,title,returned}){
+  if(!returned)return <BookCover C={C} img={img} title={title}/>;
+  if(!img)return <div style={{position:"relative",display:"flex",width:"100%",height:"100%"}}><div style={{display:"flex",width:"100%",height:"100%",opacity:RETURNED_FAINT}}><BookCover C={C} img={img} title={title}/></div><ReturnedStamp C={C} style={{position:"absolute",top:4,right:4}}/></div>;
+  return(<div style={{display:"grid"}}>
+    <img src={img} alt="" style={{gridArea:"1/1",maxWidth:"100cqw",maxHeight:"100cqh",display:"block",boxShadow:"0 1px 3px rgba(0,0,0,.35)",opacity:RETURNED_FAINT}}/>
+    <ReturnedStamp C={C} style={{gridArea:"1/1",justifySelf:"end",alignSelf:"start",margin:"4px 4px 0 0"}}/>
+  </div>);
+}
 // The short purchase line in the list: date bought · price · where from.
 const boughtLine=(C,b)=>dotted(C,[bookDate(b.date),bookDollars(bookTotal(b)),b.from]);
 // The back of the page: View, Sort and Theme, then the grid or the list. Period sort shows the period dividers.
@@ -12612,18 +12650,21 @@ function LibraryShelf({ui,lib}){
     :view==="grid"?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(98px,1fr))",gap:"18px 14px"}}>
       {shelf.map((x,i)=><React.Fragment key={x.b.id}>{div(x,i)}
         <button data-book-id={x.b.id} onClick={()=>lib.openBook(x.b.id)} style={{background:"none",border:"none",padding:0,cursor:"pointer",color:C.ink,textAlign:"left",display:"flex",flexDirection:"column",gap:6}}>
-          <div style={{aspectRatio:"5/7",display:"flex",alignItems:"center",justifyContent:"center",width:"100%"}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title}/></div>
-          <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:12,lineHeight:1.25,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{x.b.title}</div>
+          <div style={{aspectRatio:"5/7",display:"flex",alignItems:"center",justifyContent:"center",width:"100%",containerType:"size"}}><GridCover C={C} img={covers[x.b.id]} title={x.b.title} returned={!!x.b.returned}/></div>
+          <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:12,lineHeight:1.25,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",opacity:x.b.returned?RETURNED_FAINT:1}}>{x.b.title}</div>
         </button></React.Fragment>)}</div>
     :<div style={{display:"grid",gridTemplateColumns:"1fr",gap:10}}>
       {shelf.map((x,i)=><React.Fragment key={x.b.id}>{div(x,i)}
         <button onClick={()=>lib.openBook(x.b.id)} style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,display:"flex",gap:12,padding:"10px 12px",alignItems:"center",cursor:"pointer",textAlign:"left",width:"100%",color:C.ink}}>
-          <div style={{width:44,flex:"none",aspectRatio:"5/7",display:"flex",alignItems:"center"}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title} small/></div>
+          {(()=>{ const f=x.b.returned?{opacity:RETURNED_FAINT}:{}, title=<div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,lineHeight:1.25,fontWeight:500,...(x.b.returned?{flex:1,minWidth:0}:{}),...f}}>{x.b.title}</div>;
+            // A returned book: faint, its stamp in the line's top-right corner, the title wrapping beside it.
+            return <>
+          <div style={{width:44,flex:"none",aspectRatio:"5/7",display:"flex",alignItems:"center",...f}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title} small/></div>
           <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:3}}>
-            <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,lineHeight:1.25,fontWeight:500}}>{x.b.title}</div>
-            <div style={{fontSize:11,color:C.soft,lineHeight:1.4}}>{(MU[x.r.museumId]||{}).card||""}</div>
-            <div style={{fontSize:11,color:C.body}}>{boughtLine(C,x.b)}</div>
-          </div>
+            {x.b.returned?<div style={{display:"flex",gap:8,alignItems:"flex-start"}}>{title}<ReturnedStamp C={C} style={{flex:"none",marginTop:2}}/></div>:title}
+            <div style={{fontSize:11,color:C.soft,lineHeight:1.4,...f}}>{(MU[x.r.museumId]||{}).card||""}</div>
+            <div style={{fontSize:11,color:C.body,...f}}>{boughtLine(C,x.b)}</div>
+          </div></>; })()}
         </button></React.Fragment>)}</div>}
   </>);
 }
@@ -12670,7 +12711,11 @@ function BookBox({ui,lib,goToExhibition}){
       <div style={{display:"flex",gap:20,alignItems:"flex-start",marginBottom:12}}>
         <div style={covBox}><BookCover C={C} img={lib.covers[b.id]} title={b.title}/></div>
         <div style={{flex:1,alignSelf:"stretch",display:"flex",flexDirection:"column",justifyContent:"space-between",gap:12}}>
-          <h2 style={titleSt}>{b.title}</h2>
+          {/* A returned book's stamp on the line under the title, its right edge on Edit's (her design). */}
+          <div style={{display:"flex",flexDirection:"column"}}>
+            <h2 style={titleSt}>{b.title}</h2>
+            {b.returned&&<ReturnedStamp C={C} style={{alignSelf:"flex-end",marginTop:2}}/>}
+          </div>
           <button onClick={lib.editBook} style={{...pBtn,alignSelf:"flex-end"}}>{W.bookEdit}</button>
         </div>
       </div>
@@ -12689,7 +12734,18 @@ function BookBox({ui,lib,goToExhibition}){
         <button onClick={lib.addAnother} style={{display:"block",margin:"6px 0 0 auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>{W.addAnotherBook}</button>
       </div></div>
       {bk.length>0&&<div style={sec}><span style={lab}>{W.bookBook}</span><div style={sv}>{bk.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
-      {bought.length>0&&<div style={sec}><span style={lab}>{W.sortBought}</span><div style={sv}>{bought.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
+      {/* Bought, always: the Returned tick at the right of its first line, in Add another book's type, grey (her
+          design). The word comes first in the line, so the line sits on its baseline; the box is drawn left of it. */}
+      <div style={sec}><span style={lab}>{W.sortBought}</span><div style={sv}>
+        <div style={{display:"flex",gap:12,alignItems:"baseline"}}>
+          <div style={{flex:1,minWidth:0}}>{bought[0]||null}</div>
+          <button role="checkbox" aria-checked={!!b.returned} onClick={()=>lib.toggleReturned(b.id)} style={{flex:"none",display:"flex",flexDirection:"row-reverse",alignItems:"baseline",gap:5,background:"none",border:"none",color:C.soft,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0",fontFamily:"inherit"}}>
+            <span>{W.bookReturned}</span>
+            <span style={{alignSelf:"center",width:10,height:10,border:"1px solid "+C.soft,borderRadius:2,display:"grid",placeItems:"center",boxSizing:"border-box"}}>{b.returned?<svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke={C.soft} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block"}}><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>:null}</span>
+          </button>
+        </div>
+        {bought.slice(1).map((x,i)=><div key={i}>{x}</div>)}
+      </div></div>
       {b.notes&&<div style={sec}><span style={lab}>{W.bookNotes}</span><div style={{...sv,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{b.notes}</div></div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}><button onClick={lib.closeBook} style={sBtn}>{W.bookClose}</button></div>
     </>;
@@ -12761,16 +12817,18 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const[sort,setSort]=useState("bought");
   const[rev,setRev]=useState(false);
   const[themeF,setThemeF]=useState(()=>new Set());
+  // The Owned / All / Returned button (her design): Owned to start; kept as she left it while she turns the page.
+  const[show,setShow]=useState("owned");
   const[covers,setCovers]=useState({});
   const coversAsked=useRef(false);
   // The open book: {mode:"card",id} or {mode:"edit",id (null for a new book),back (the card to return to),F}.
   const[M,setM]=useState(null);
   const rowsById=useMemo(()=>new Map(rows.map(r=>[r.id,r])),[rows]);
   const byArtist=useMemo(()=>artistPeriods(rows),[rows]);
-  const shelf=useMemo(()=>shelfBooks(books,rowsById,{sort,rev,themes:themeF,byArtist}),[books,rowsById,sort,rev,themeF,byArtist]);
-  // The shelf's theme chips: the themes her books have, Ex-themes always, and any chip that is on (her ask).
-  const shelfThemes=useMemo(()=>{ const all=shelfBooks(books,rowsById,{sort,rev,byArtist});
-    return new Set(THEME_CHIPS.map(([k])=>k).filter(k=>k==="exthemes"||themeF.has(k)||all.some(x=>themeMatch(x.r,new Set([k]))))); },[books,rowsById,themeF,byArtist]);
+  const shelf=useMemo(()=>shelfBooks(books,rowsById,{sort,rev,themes:themeF,byArtist,show}),[books,rowsById,sort,rev,themeF,byArtist,show]);
+  // The shelf's theme chips: the themes of the books showing, Ex-themes always, and any chip that is on (her ask).
+  const shelfThemes=useMemo(()=>{ const all=shelfBooks(books,rowsById,{sort,rev,byArtist,show});
+    return new Set(THEME_CHIPS.map(([k])=>k).filter(k=>k==="exthemes"||themeF.has(k)||all.some(x=>themeMatch(x.r,new Set([k]))))); },[books,rowsById,themeF,byArtist,show]);
   // Covers are read from the store once, when the Library is first opened; any still held as text are then moved
   // into picture files (coversMove), never by a read-only copy.
   useEffect(()=>{ if(side!=="back"||coversAsked.current)return; coversAsked.current=true;
@@ -12820,11 +12878,14 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     },250);
   }
 
-  // An exhibition card's arrow (her design): the shelf in Grid; a theme chip hiding the book turned off. One book:
-  // by Bought, newest first, landing on it. Two or more: by Period, where one show's books sit together, landing on
-  // them all (her decision).
+  // An exhibition card's arrow (her design): the shelf in Grid; a theme chip hiding the book turned off. It lands on
+  // the show's books the Owned / All / Returned button shows; when it shows none of them, the button turns to All.
+  // One book: by Bought, newest first, landing on it. Two or more: by Period, where one show's books sit together,
+  // landing on them all (her decision).
   function goToBook(rowId,ink){
-    const mine=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!mine.length||side!=="front")return;
+    const all=books.filter(x=>x.rowId===rowId&&!x.hidden); if(!all.length||side!=="front")return;
+    let mine=all.filter(x=>bookShows(x,show));
+    if(!mine.length){ setShow("all"); mine=all; }
     const r=rowsById.get(rowId);
     setView("grid"); setSort(mine.length>1?"period":"bought"); setRev(false);
     if(themeF.size&&r&&!themeMatch(r,themeF))setThemeF(new Set());
@@ -12835,6 +12896,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
   const pickView=v=>{ setView(v); setSort(v==="grid"?"bought":"period"); setRev(false); };
   const pickSort=k=>{ if(sort===k)setRev(x=>!x); else{ setSort(k); setRev(false); } };
   const toggleTheme=k=>setThemeF(s=>{ const n=new Set(s); n.has(k)?n.delete(k):n.add(k); return n; });
+  const nextShow=()=>setShow(s=>SHELF_SHOWS[(SHELF_SHOWS.indexOf(s)+1)%SHELF_SHOWS.length]);
 
   const openBook=id=>setM({mode:"card",id});
   const closeBook=()=>setM(null);
@@ -12881,25 +12943,34 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     const b={...(old||{}),id:M.id||newBookId(),rowId:F.rowId,extra:F.extra,pick:F.pick,title:F.title.trim(),isbn:isbn.isbn,publisher:F.publisher.trim(),
       lang:F.lang.trim(),binding:F.binding,date:F.date,from:F.from.trim(),price:F.price,gst:F.gst,postage:F.postage,cond:F.cond,notes:F.notes.trim(),
       ...(old?{editedAt:now}:{addedAt:now})};
-    const row=rowsById.get(F.rowId);
-    commitBooks(markBookSave(books,b),row&&row.acquiring!=="acquired"?markAcquiring(rows,F.rowId,"acquired"):null);
+    const row=rowsById.get(F.rowId), next=markBookSave(books,b), card=row&&acquiringAfter(next,F.rowId,row.acquiring);
+    commitBooks(next,card?markAcquiring(rows,F.rowId,card):null);
     if(F.cover){ setCovers(c=>({...c,[b.id]:F.cover.url}));
       coverWrite(b.id,F.cover.blob).then(src=>setCovers(c=>({...c,[b.id]:src}))).catch(e=>showError(say(W.coverNotKept,{why:String((e&&(e.message||e.code))||e)}))); }
     setM({mode:"card",id:b.id});
   }
   const cancelEdit=()=>setM(m=>m&&(m.id||m.back)?{mode:"card",id:m.id||m.back}:null);
-  // Delete asks first (her wording), then the book is gone for good; the last book of a card going leaves it Wanted.
+  // Delete asks first (her wording), then the book is gone for good; the card follows what is left (acquiringAfter).
   const deleteBook=()=>{ const id=M.id, b=books.find(x=>x.id===id); if(!b)return;
     ask({title:W.deleteBookQuestion,yes:W.confirm,small:true,act:()=>{
       if(roStop())return;
-      const next=markBookDelete(books,id);
-      commitBooks(next,next.some(x=>x.rowId===b.rowId)?null:markAcquiring(rows,b.rowId,"yes"));
+      const next=markBookDelete(books,id), row=rowsById.get(b.rowId), card=row&&acquiringAfter(next,b.rowId,row.acquiring);
+      commitBooks(next,card?markAcquiring(rows,b.rowId,card):null);
       coverDelete(id); setCovers(c=>{ const n={...c}; delete n[id]; return n; });
       setM(null); }}); };
 
+  // Returned, ticked on a book's card (her design): the book stays, faint and stamped, and the card follows
+  // (acquiringAfter): its last owned book returned, an Acquired card becomes No; unticked, Acquired again. No question.
+  function toggleReturned(id){
+    if(roStop())return;
+    const b=books.find(x=>x.id===id); if(!b)return;
+    const next=markBookReturned(books,id,!b.returned), row=rowsById.get(b.rowId), card=row&&acquiringAfter(next,b.rowId,row.acquiring);
+    commitBooks(next,card?markAcquiring(rows,b.rowId,card):null);
+  }
+
   // ACQUIRED ON AN EXHIBITION CARD (her design). Tapping Acquired opens the form, or brings back the books hidden
-  // when the card stopped being owned. Leaving Acquired while the card has books on the shelf asks first, then hides
-  // them; anything else is the plain mark.
+  // when the card stopped being owned. Leaving Acquired while the card has books she owns on the shelf asks first,
+  // then hides them (returned books stay); anything else is the plain mark.
   function acquiredTap(id,v){
     if(roStop())return;
     const r=rowsById.get(id); if(!r)return;
@@ -12908,7 +12979,7 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
       if(mine.some(x=>x.hidden)){ commitBooks(markBooksHidden(books,id,false),markAcquiring(rows,id,v)); return; }
       startEdit(null,{rowId:id}); return;
     }
-    const shown=mine.filter(x=>!x.hidden);
+    const shown=mine.filter(x=>!x.hidden&&!x.returned);
     if(r.acquiring==="acquired"&&shown.length){
       ask({title:W.notAcquiredQuestion,text:shown.length>1?W.booksHiddenMany:W.booksHiddenOne,yes:W.confirm,
         act:()=>commitBooks(markBooksHidden(books,id,true),markAcquiring(rows,id,v))});
@@ -12916,8 +12987,8 @@ function useLibrary({rows,books,commitBooks,readOnly,readOnlyStop:roStop,ask,sho
     }
     commitBooks(books,markAcquiring(rows,id,v));
   }
-  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,covers,shelf,shelfThemes,rowsById,M,books,
-    pickView,pickSort,toggleTheme,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
+  return{side,turn,stageRef,sideRef,view,sort,rev,themeF,show,covers,shelf,shelfThemes,rowsById,M,books,
+    pickView,pickSort,toggleTheme,nextShow,toggleReturned,openBook,closeBook,editBook,addAnother,typeField,toggleDrop,closeDrop,pickDrop,pickEdition,chooseCover,
     saveBook,cancelEdit,deleteBook,acquiredTap,goToBook};
 }
 // Not words: the turn's CSS timings.

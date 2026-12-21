@@ -128,11 +128,12 @@ function bookSellers(books,current){
 }
 //@piece shelfBooks
 
-// The shelf: every book not hidden whose card is in the ledger, filtered by theme chips, in her sort.
+// The shelf: every book not hidden whose card is in the ledger, those the Owned / All / Returned button shows (`show`),
+// filtered by theme chips, in her sort.
 // Bought: newest first; Price: cheapest first, by the total; Period: the front's Period sort (`periodCompare`), one copy.
 // `rev` reverses. A missing date or price goes last either way.
-function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
-  let b=(books||[]).filter(x=>!x.hidden&&rowsById.has(x.rowId)).map(x=>({b:x,r:rowsById.get(x.rowId)}));
+function shelfBooks(books,rowsById,{sort,rev,themes,byArtist,show}){
+  let b=(books||[]).filter(x=>!x.hidden&&rowsById.has(x.rowId)&&bookShows(x,show)).map(x=>({b:x,r:rowsById.get(x.rowId)}));
   if(themes&&themes.size)b=b.filter(x=>themeMatch(x.r,themes));
   const byTitle=(x,y)=>String(x.b.title).localeCompare(String(y.b.title));
   const dir=rev?-1:1;
@@ -143,6 +144,29 @@ function shelfBooks(books,rowsById,{sort,rev,themes,byArtist}){
   else b.sort((x,y)=>(!x.b.date)-(!y.b.date)||dir*String(y.b.date||"").localeCompare(String(x.b.date||""))||byTitle(x,y));
   return b;
 }
+//@piece bookShows
+
+// A book returned (`returned`, ticked on its card) is kept as a record (her decision; docs/library.md). The shelf's
+// button: Owned shows the books she has, All those and the returned ones, Returned only those.
+const bookShows=(b,show)=>show==="all"||(show==="returned")===!!b.returned;
+//@piece SHELF_SHOWS
+
+// Not words: the button's three settings, in the order a tap moves through them.
+const SHELF_SHOWS=["owned","all","returned"];
+//@piece acquiringAfter
+
+// What a card becomes once its books change (her decision): any book she owns keeps it Acquired; an Acquired card
+// left with only returned books becomes No, with none at all Wanted. A card not Acquired changes only when a book
+// she owns comes onto it. null: unchanged.
+function acquiringAfter(books,rowId,now){
+  const mine=(books||[]).filter(x=>x.rowId===rowId&&!x.hidden);
+  if(mine.some(x=>!x.returned))return now==="acquired"?null:"acquired";
+  if(now!=="acquired")return null;
+  return mine.length?"no":"yes";
+}
+//@piece markBookReturned
+
+const markBookReturned=(books,id,on)=>(books||[]).map(x=>x.id!==id?x:on?{...x,returned:true}:(({returned,...rest})=>rest)(x));
 //@piece markBookSave
 
 // A book saved from the form: added, or put in place of the one with its id.
@@ -156,8 +180,8 @@ const markBookDelete=(books,id)=>(books||[]).filter(x=>x.id!==id);
 //@piece markBooksHidden
 
 // A card no longer owned: its books are hidden, kept with every detail (her decision); owned again, they
-// come back.
-const markBooksHidden=(books,rowId,hide)=>(books||[]).map(x=>x.rowId!==rowId?x:hide?{...x,hidden:true}:(({hidden,...rest})=>rest)(x));
+// come back. A returned book is never hidden: it stays on the shelf as a record.
+const markBooksHidden=(books,rowId,hide)=>(books||[]).map(x=>x.rowId!==rowId?x:hide?(x.returned?x:{...x,hidden:true}):(({hidden,...rest})=>rest)(x));
 //@piece COVERS_COLL
 
 // Covers are picture files in the page's own file storage; the store keeps one record per book, {asset: the file's

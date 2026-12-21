@@ -11,7 +11,7 @@ const PALETTES={
          drawer:"#DDD8D0",body:"#3D3730",dim:"#ECEAE6",panel:"#ECE8E1",
          warnBg:"#F7E4C4",warnEdge:"#B5791A",warnInk:"#6B4A1E",
          okBg:"#D8EAE4",okEdge:"#2D6B5A",okInk:"#1F4C40",
-         holdBg:"#E8E2D6",ownedBg:"#EDE5F5",
+         holdBg:"#E8E2D6",ownedBg:"#EDE5F5",returned:"#9B3B62",returnedBg:"#F2DCE5",
          rejectInk:"#8A6D3B",neverInk:"#7A4A4A",star:"#B8860B",buyNext:"#C0281E",onAction:"#fff",
          scrim:"rgba(20,18,16,0.45)"},
   dark: {bg:"#1A1815",card:"#232019",ink:"#EDE8E0",soft:"#A8A29A",rule:"#3A352E",
@@ -19,7 +19,7 @@ const PALETTES={
          drawer:"#2A2620",body:"#D6D0C6",dim:"#201D18",panel:"#262219",
          warnBg:"#3A2E14",warnEdge:"#C79A3E",warnInk:"#F0D9A4",
          okBg:"#16302A",okEdge:"#4E9B80",okInk:"#A6DCC6",
-         holdBg:"#32291C",ownedBg:"#2B2136",
+         holdBg:"#32291C",ownedBg:"#2B2136",returned:"#EE9CBE",returnedBg:"#3B1F2C",
          rejectInk:"#D6B87A",neverInk:"#E0A3A3",star:"#E0B45C",buyNext:"#F0705F",onAction:"#12100E",
          scrim:"rgba(0,0,0,0.6)"},
 };

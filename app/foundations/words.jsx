@@ -682,6 +682,8 @@ const W={  // ── the header: title, toolbar, Save panel, status lines, banne
   bookClose:"Close",
   bookEdit:"Edit",
   addAnotherBook:"Add another book",
+  bookReturned:"Returned",
+  shelfAll:"All",
   bookShipped:"{total} total",
   goToExhibition:"Go to exhibition",
   goToBook:"Go to book",

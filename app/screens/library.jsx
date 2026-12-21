@@ -50,6 +50,29 @@ function BookCover({C,img,title,small}){
   if(img)return <img src={img} alt="" style={{maxWidth:"100%",maxHeight:"100%",display:"block",boxShadow:"0 1px 3px rgba(0,0,0,.35)"}}/>;
   return <div style={{width:"100%",height:"100%",background:C.card,border:"1px solid "+C.rule,display:"flex",alignItems:"center",justifyContent:"center",padding:small?3:8,fontFamily:"'Fraunces',Georgia,serif",fontSize:small?7:11,lineHeight:1.25,color:C.soft,textAlign:"center",overflow:"hidden"}}>{title}</div>;
 }
+//@piece ReturnedStamp
+
+// A returned book's stamp (her design): the Owned stamp's shape and type, in rose, a little see-through.
+const ReturnedStamp=({C,style})=><span style={{fontSize:9,fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase",color:C.returned,background:C.returnedBg,padding:"2px 7px",borderRadius:3,whiteSpace:"nowrap",lineHeight:"normal",display:"inline-block",opacity:RETURNED_STAMP_SEE,...style}}>{W.bookReturned}</span>;
+//@piece RETURNED_STAMP_SEE
+
+// Not words: the stamp is 15% see-through (her pick); a returned book on the shelf is as faint as a dismissed card.
+const RETURNED_STAMP_SEE=0.85, RETURNED_FAINT=0.55;
+//@piece shelfShowWord
+
+const shelfShowWord=k=>k==="owned"?W.chipOwned:k==="all"?W.shelfAll:W.bookReturned;
+//@piece GridCover
+
+// A grid cover: a returned book's cover faint, its stamp on the picture's top-right corner. The picture keeps the
+// size BookCover gives it (no larger than its space), the stamp laid over it.
+function GridCover({C,img,title,returned}){
+  if(!returned)return <BookCover C={C} img={img} title={title}/>;
+  if(!img)return <div style={{position:"relative",display:"flex",width:"100%",height:"100%"}}><div style={{display:"flex",width:"100%",height:"100%",opacity:RETURNED_FAINT}}><BookCover C={C} img={img} title={title}/></div><ReturnedStamp C={C} style={{position:"absolute",top:4,right:4}}/></div>;
+  return(<div style={{display:"grid"}}>
+    <img src={img} alt="" style={{gridArea:"1/1",maxWidth:"100cqw",maxHeight:"100cqh",display:"block",boxShadow:"0 1px 3px rgba(0,0,0,.35)",opacity:RETURNED_FAINT}}/>
+    <ReturnedStamp C={C} style={{gridArea:"1/1",justifySelf:"end",alignSelf:"start",margin:"4px 4px 0 0"}}/>
+  </div>);
+}
 //@piece boughtLine
 
 // The short purchase line in the list: date bought · price · where from.
@@ -80,18 +103,21 @@ function LibraryShelf({ui,lib}){
     :view==="grid"?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(98px,1fr))",gap:"18px 14px"}}>
       {shelf.map((x,i)=><React.Fragment key={x.b.id}>{div(x,i)}
         <button data-book-id={x.b.id} onClick={()=>lib.openBook(x.b.id)} style={{background:"none",border:"none",padding:0,cursor:"pointer",color:C.ink,textAlign:"left",display:"flex",flexDirection:"column",gap:6}}>
-          <div style={{aspectRatio:"5/7",display:"flex",alignItems:"center",justifyContent:"center",width:"100%"}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title}/></div>
-          <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:12,lineHeight:1.25,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{x.b.title}</div>
+          <div style={{aspectRatio:"5/7",display:"flex",alignItems:"center",justifyContent:"center",width:"100%",containerType:"size"}}><GridCover C={C} img={covers[x.b.id]} title={x.b.title} returned={!!x.b.returned}/></div>
+          <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:12,lineHeight:1.25,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden",opacity:x.b.returned?RETURNED_FAINT:1}}>{x.b.title}</div>
         </button></React.Fragment>)}</div>
     :<div style={{display:"grid",gridTemplateColumns:"1fr",gap:10}}>
       {shelf.map((x,i)=><React.Fragment key={x.b.id}>{div(x,i)}
         <button onClick={()=>lib.openBook(x.b.id)} style={{background:C.card,border:"1px solid "+C.rule,borderRadius:5,display:"flex",gap:12,padding:"10px 12px",alignItems:"center",cursor:"pointer",textAlign:"left",width:"100%",color:C.ink}}>
-          <div style={{width:44,flex:"none",aspectRatio:"5/7",display:"flex",alignItems:"center"}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title} small/></div>
+          {(()=>{ const f=x.b.returned?{opacity:RETURNED_FAINT}:{}, title=<div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,lineHeight:1.25,fontWeight:500,...(x.b.returned?{flex:1,minWidth:0}:{}),...f}}>{x.b.title}</div>;
+            // A returned book: faint, its stamp in the line's top-right corner, the title wrapping beside it.
+            return <>
+          <div style={{width:44,flex:"none",aspectRatio:"5/7",display:"flex",alignItems:"center",...f}}><BookCover C={C} img={covers[x.b.id]} title={x.b.title} small/></div>
           <div style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",gap:3}}>
-            <div style={{fontFamily:"'Fraunces',Georgia,serif",fontSize:15,lineHeight:1.25,fontWeight:500}}>{x.b.title}</div>
-            <div style={{fontSize:11,color:C.soft,lineHeight:1.4}}>{(MU[x.r.museumId]||{}).card||""}</div>
-            <div style={{fontSize:11,color:C.body}}>{boughtLine(C,x.b)}</div>
-          </div>
+            {x.b.returned?<div style={{display:"flex",gap:8,alignItems:"flex-start"}}>{title}<ReturnedStamp C={C} style={{flex:"none",marginTop:2}}/></div>:title}
+            <div style={{fontSize:11,color:C.soft,lineHeight:1.4,...f}}>{(MU[x.r.museumId]||{}).card||""}</div>
+            <div style={{fontSize:11,color:C.body,...f}}>{boughtLine(C,x.b)}</div>
+          </div></>; })()}
         </button></React.Fragment>)}</div>}
   </>);
 }
@@ -142,7 +168,11 @@ function BookBox({ui,lib,goToExhibition}){
       <div style={{display:"flex",gap:20,alignItems:"flex-start",marginBottom:12}}>
         <div style={covBox}><BookCover C={C} img={lib.covers[b.id]} title={b.title}/></div>
         <div style={{flex:1,alignSelf:"stretch",display:"flex",flexDirection:"column",justifyContent:"space-between",gap:12}}>
-          <h2 style={titleSt}>{b.title}</h2>
+          {/* A returned book's stamp on the line under the title, its right edge on Edit's (her design). */}
+          <div style={{display:"flex",flexDirection:"column"}}>
+            <h2 style={titleSt}>{b.title}</h2>
+            {b.returned&&<ReturnedStamp C={C} style={{alignSelf:"flex-end",marginTop:2}}/>}
+          </div>
           <button onClick={lib.editBook} style={{...pBtn,alignSelf:"flex-end"}}>{W.bookEdit}</button>
         </div>
       </div>
@@ -161,7 +191,18 @@ function BookBox({ui,lib,goToExhibition}){
         <button onClick={lib.addAnother} style={{display:"block",margin:"6px 0 0 auto",background:"none",border:"none",color:C.action,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0"}}>{W.addAnotherBook}</button>
       </div></div>
       {bk.length>0&&<div style={sec}><span style={lab}>{W.bookBook}</span><div style={sv}>{bk.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
-      {bought.length>0&&<div style={sec}><span style={lab}>{W.sortBought}</span><div style={sv}>{bought.map((x,i)=><div key={i}>{x}</div>)}</div></div>}
+      {/* Bought, always: the Returned tick at the right of its first line, in Add another book's type, grey (her
+          design). The word comes first in the line, so the line sits on its baseline; the box is drawn left of it. */}
+      <div style={sec}><span style={lab}>{W.sortBought}</span><div style={sv}>
+        <div style={{display:"flex",gap:12,alignItems:"baseline"}}>
+          <div style={{flex:1,minWidth:0}}>{bought[0]||null}</div>
+          <button role="checkbox" aria-checked={!!b.returned} onClick={()=>lib.toggleReturned(b.id)} style={{flex:"none",display:"flex",flexDirection:"row-reverse",alignItems:"baseline",gap:5,background:"none",border:"none",color:C.soft,fontSize:11,fontWeight:600,cursor:"pointer",padding:"3px 0",fontFamily:"inherit"}}>
+            <span>{W.bookReturned}</span>
+            <span style={{alignSelf:"center",width:10,height:10,border:"1px solid "+C.soft,borderRadius:2,display:"grid",placeItems:"center",boxSizing:"border-box"}}>{b.returned?<svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke={C.soft} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{display:"block"}}><path d="M2.5 6.3l2.4 2.4 4.6-5"/></svg>:null}</span>
+          </button>
+        </div>
+        {bought.slice(1).map((x,i)=><div key={i}>{x}</div>)}
+      </div></div>
       {b.notes&&<div style={sec}><span style={lab}>{W.bookNotes}</span><div style={{...sv,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{b.notes}</div></div>}
       <div style={{display:"flex",gap:8,justifyContent:"flex-end",alignItems:"center",marginTop:16}}><button onClick={lib.closeBook} style={sBtn}>{W.bookClose}</button></div>
     </>;
