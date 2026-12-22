@@ -1,0 +1,104 @@
+[2026-12-22T06:01:18.756Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-12-22T06:01:18.760Z] Cat Watch Sweep Prototype — starting
+[2026-12-22T06:01:18.760Z] Lookback floor: 2024-07-01
+[2026-12-22T06:01:18.761Z] Routine sweep: brit read shows on, upcoming or closed since 2026-06-22 (--full for everything back to the floor).
+[2026-12-22T06:01:18.762Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332 (continuing)
+[2026-12-22T06:01:18.762Z] Machine: home (no proxy, so this is not the container)
+[2026-12-22T06:01:18.762Z] Venues this run: brit
+[2026-12-22T06:01:18.763Z] Already complete in this run: met, menil, orsay, mad, artic, moma
+[2026-12-22T06:01:18.763Z] 
+[2026-12-22T06:01:18.764Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:01:18.764Z]   PACING — her machine
+[2026-12-22T06:01:18.765Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:01:18.765Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-12-22T06:01:18.766Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-12-22T06:01:18.766Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-12-22T06:01:18.766Z]   In the Chrome you opened and left open, in a tab of its own (mode B): brit
+[2026-12-22T06:01:18.782Z]   brit: behind Cloudflare, which refused us at orsay (BLOCKED_CHALLENGE) on Tue, 22 Dec, 12:00 pm Sydney. Quiet period until Wed, 23 Dec, 12:00 pm Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T06:01:18.783Z]   Venues this run: brit
+[2026-12-22T06:01:18.783Z] Proxy: (none — direct egress assumed)
+[2026-12-22T06:01:18.784Z]   Expected on an ordinary machine; Chromium will connect directly.
+[2026-12-22T06:01:18.784Z]   In a Claude Code container this means every venue will fail to load.
+[2026-12-22T06:01:18.785Z] Chromium: /home/awen/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+[2026-12-22T06:01:19.569Z] Running 0 venue(s) headless, 0 at a time (one page at a time within each venue)
+[2026-12-22T06:01:19.570Z] Running 1 venue(s) in a visible Chrome, one after another: brit
+[2026-12-22T06:01:19.863Z] [brit] 
+[2026-12-22T06:01:19.864Z] [brit] ────────────────────────────────────────────────────────────
+[2026-12-22T06:01:19.864Z] [brit]   BRIT — The British Museum, London
+[2026-12-22T06:01:19.864Z] [brit] ────────────────────────────────────────────────────────────
+[2026-12-22T06:01:19.866Z] [brit]   Fetching current/upcoming: https://www.britishmuseum.org/exhibitions-events?whats_on_event_type=Exhibition&whats_on_event_type=Experience&whats_on_when=2026-12-22TO2027-12-31
+[2026-12-22T06:01:19.889Z] [brit]   robots.txt (www.britishmuseum.org, kept copy of 2026-12-17): asks 20s between requests, 24 path(s) off-limits — pages at least 20s apart
+[2026-12-22T06:01:19.894Z] [brit]   paced: request 1 via Cloudflare
+[2026-12-22T06:01:24.051Z] [brit]   current/upcoming: 6 links seen -> 0 navigation, 3 already-seen URL -> 3 collected (0 of them with no readable title)
+[2026-12-22T06:01:24.061Z] [brit]   Fetching past: https://www.britishmuseum.org/exhibitions-events/past-exhibitions
+[2026-12-22T06:01:53.938Z] [brit]   paced: request 2 via Cloudflare, after 12s
+[2026-12-22T06:02:05.249Z] [brit]   past: 109 links seen -> 0 navigation, 4 already-seen URL, 71 under a year heading too early for the lookback -> 34 collected (0 of them with no readable title)
+[2026-12-22T06:02:05.272Z] [brit]   lookback (listing): kept 35, dropped 2 closed before 2024-07-01, 9 with no closing date, 0 with no opening date
+[2026-12-22T06:02:05.442Z] [brit]   routine sweep: 18 show(s) closed before 2026-06-22 not swept (--full reads them)
+[2026-12-22T06:02:05.444Z] [brit]   reading 17 individual page(s)…
+[2026-12-22T06:02:05.444Z] [brit]     page 1 of 17
+[2026-12-22T06:02:23.858Z] [brit]   paced: request 3 via Cloudflare, after 6s
+[2026-12-22T06:02:51.053Z] [brit]   paced: request 4 via Cloudflare, after 6s
+[2026-12-22T06:03:28.916Z] [brit]   paced: request 5 via Cloudflare, after 17s
+[2026-12-22T06:04:05.736Z] [brit]   paced: request 6 via Cloudflare, after 15s
+[2026-12-22T06:04:38.342Z] [brit]   paced: request 7 via Cloudflare, after 10s
+[2026-12-22T06:05:17.864Z] [brit]   paced: request 8 via Cloudflare, after 17s
+[2026-12-22T06:05:47.447Z] [brit]   paced: request 9 via Cloudflare, after 8s
+[2026-12-22T06:06:19.471Z] [brit]   paced: request 10 via Cloudflare, after 10s
+[2026-12-22T06:06:43.917Z] [brit]   paced: request 11 via Cloudflare, after 3s
+[2026-12-22T06:06:45.857Z] [brit]     page 10 of 17
+[2026-12-22T06:07:08.311Z] [brit]   paced: request 12 via Cloudflare, after 3s
+[2026-12-22T06:07:36.162Z] [brit]   paced: request 13 via Cloudflare, after 6s
+[2026-12-22T06:08:13.663Z] [brit]   paced: request 14 via Cloudflare, after 15s
+[2026-12-22T06:08:44.640Z] [brit]   paced: request 15 via Cloudflare, after 9s
+[2026-12-22T06:09:17.385Z] [brit]   paced: request 16 via Cloudflare, after 10s
+[2026-12-22T06:09:54.631Z] [brit]   paced: request 17 via Cloudflare, after 15s
+[2026-12-22T06:10:19.684Z] [brit]   paced: request 18 via Cloudflare, after 2s
+[2026-12-22T06:10:56.982Z] [brit]   paced: request 19 via Cloudflare, after 14s
+[2026-12-22T06:10:59.669Z] [brit]   Individual pages: 17 got text, 0 no curatorial text, 0 failed
+[2026-12-22T06:10:59.670Z] [brit]   17 page(s) kept on disk as read (pages_kept/brit)
+[2026-12-22T06:10:59.673Z] [brit]   lookback (final): kept 16, dropped 1 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-22T06:10:59.686Z] [brit]   → 16 exhibitions, 16 with curatorial text → brit.csv
+[2026-12-22T06:11:04.905Z] 
+[2026-12-22T06:11:04.905Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:11:04.905Z]   QC — faulty rows and exceptions
+[2026-12-22T06:11:04.905Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:11:04.905Z]   No faulty rows: every row has a title and a known venue code.
+[2026-12-22T06:11:04.905Z]   2 exception(s) against the last run that had each venue:
+[2026-12-22T06:11:04.905Z]     orsay: returned NO exhibitions — 58 in run_2026-09-30_140401. Marker rows only now.
+[2026-12-22T06:11:04.905Z]     mad: 1 of 8 rows have no description.
+[2026-12-22T06:11:04.905Z] 
+[2026-12-22T06:11:04.905Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:11:04.905Z]   SWEEP COMPLETE — SUMMARY
+[2026-12-22T06:11:04.905Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:11:04.905Z]   BRIT: 16 exhibitions | 16 with text
+[2026-12-22T06:11:04.905Z] 
+[2026-12-22T06:11:04.905Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:11:04.905Z]   PACING — where each gatekeeper got to
+[2026-12-22T06:11:04.905Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:11:04.905Z]   Cloudflare: brit — 19 clean page(s)
+[2026-12-22T06:11:04.905Z] 
+[2026-12-22T06:11:04.905Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:11:04.905Z]   COVERAGE — every link accounted for
+[2026-12-22T06:11:04.905Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:11:04.905Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-12-22T06:11:04.905Z]   -----------------------------------------------------------------------------------------------
+[2026-12-22T06:11:04.905Z]   brit       current/upcoming                 6     0       0     3        0        0          3
+[2026-12-22T06:11:04.906Z]   brit       past                           109     0       0     4        0        0         34
+[2026-12-22T06:11:04.906Z] 
+[2026-12-22T06:11:04.906Z]   seen      = links matching the venue's selector on that page
+[2026-12-22T06:11:04.906Z]   nav       = site navigation and filter links, not exhibitions
+[2026-12-22T06:11:04.906Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-12-22T06:11:04.906Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-12-22T06:11:04.906Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-12-22T06:11:04.906Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-12-22T06:11:04.906Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-12-22T06:11:04.906Z] 
+[2026-12-22T06:11:04.906Z] Network bridge: 0 requests served, 0 handed back from files already fetched (not asked again), 0 skipped (image/media/font), 0 failed
+[2026-12-22T06:11:04.906Z] 
+[2026-12-22T06:11:04.906Z] Run directory:   /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332
+[2026-12-22T06:11:04.907Z] Cumulative CSV:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/sweep.csv  (118 rows — met:41, menil:13, orsay:2, mad:8, artic:20, moma:18, brit:16)
+[2026-12-22T06:11:04.907Z] Log written to:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/log_2026-12-22_170118.txt
+[2026-12-22T06:11:04.907Z] Not yet in this run: ng, rijks, acq, lgd, borghese, frick, morgan, va, louvre, capo, uffizi, brera, mam, ashmolean, jacquemart, khm, mfab, dellav, tate-modern, tate-britain, wallace, cincinnati
+[2026-12-22T06:11:04.907Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-12-22T06:11:04.907Z] No de-duplication is applied — see passThrough.
