@@ -44,7 +44,7 @@ Until the lock goes, she has had it bypassed for: the two venue-order tests (add
 60.3 (AD-009 reads the renamed heading); `add_by_link.js`, `add_by_page.js` and `add_by_paste.js` at 60.4 (short
 labelling waits, as the period tests have); `add_by_link.js` again at 63 (a gallery section's sample word "All" became
 "ALL", as the shelf's button now shows "All"); `title_case_pages.js` (the Louvre's names now carry
-their subtitles).
+their subtitles; then its past list's new address).
 
 **When it is built:** the runner's list, `docs/testing.md` (the lock, the groups, the 8-second note), §4.1's lock lesson,
 and §2.2.6's failing suites are brought in line with it.

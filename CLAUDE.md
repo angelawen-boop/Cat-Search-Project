@@ -311,9 +311,6 @@ seconds kept). If one still fails when run alone, record it here — that is a r
 BN-002 types out the old chip words; `catalogue_lookup.js` C-157 expects a show closed under 3 months to be outside the
 window. Updating either needs a proof or her yes to re-record it unproven (as for Budapest).
 
-**OPEN — `title_case_pages.js` TC-louvre fails since the Louvre's past list moved:** it serves its saved page at the old
-address, which the recipe no longer asks for. One address to change; needs a proof or her yes to re-record unproven.
-
 **OPEN — `cloud_app.js` CA-002b and CA-006d fail since the Library (62):** her test ledger has an Acquired card, so Load
 seeds a book and the cloud copy then differs from a file saved before 62 — the expected effect of seeding
 (`docs/library.md`, "As built"), not a fault seen. Updating the checks needs a proof or her yes to re-record unproven.

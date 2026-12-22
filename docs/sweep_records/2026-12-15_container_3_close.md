@@ -20,8 +20,8 @@
 
 - **Louvre:** *Affinities* is back (still missing is a fault); *Hosts at the Louvre*, *Martin Schongauer* and *A Passion
   for China* have their text; did the second try run, and did it bring its pages back?
-- **Louvre, awaiting her word:** a rehearsal on 22 December read the live site by mistake: 20 shows, all with text, no
-  refusals; not in this run. Neither *Affinities* nor *Hosts at the Louvre* (closed 14 December) is on the site's lists.
+- ***Hosts at the Louvre*** closed on 14 December and is on neither of the museum's lists: back next month, like *Affinities*?
+- A rehearsal on 22 December read the live Louvre by mistake: not used, her decision; the copy is deleted.
 - **MAM:** is the new site live? **Accademia:** does it answer?
 - The seven rows dropped above stay out.
 - Stitch with the December home run, on her word.

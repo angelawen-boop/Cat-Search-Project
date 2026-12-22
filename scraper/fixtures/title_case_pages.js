@@ -48,7 +48,7 @@ const CASES = [
   },
   {
     venue: 'louvre',
-    url: 'https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions?date=2025',
+    url: 'https://www.louvre.fr/en/what-s-on/past-exhibitions?date=2025',
     file: 'louvre_past_2025.mhtml',
     named: [
       ['/exhibitions/the-met-at-the-louvre', 'The Met at the Louvre: Near Eastern Antiquities in Dialogue'],
