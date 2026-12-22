@@ -21,6 +21,7 @@ node scraper/qc.js <run|stitch>              faulty rows + exceptions; exit 1 on
 node scraper/sweep_diff.js <run>             each venue vs its last run, by address, causes from the log (qc.js prints it for a run)
 node scraper/sweep_log.js [--json]           rebuild the app's freshness dates
 node scraper/venue_status.js                 what each venue currently yields
+node scraper/quarantine.js FILE              her quarantine copied for the sweep ("Quarantined shows")
 node scraper/robots.js [--report]            each site's robots.txt: its wait and off-limits paths
 node scraper/compress.js <run> --to-read      the texts a model will read: the junk check's list, asks nothing
 node scraper/reread_kept.js <run> <venue> [--write]   a recipe fix applied to the pages that run kept, no network
@@ -209,6 +210,19 @@ reads all. The run's `window.json` records each routine venue's window; QC, `swe
 `venue_status.js` count a venue's older shows from earlier runs, so 200 + 3 new reads 203.
 `routine_window.js`; RW-001 to RW-010. Proven live on MAD: 8 pages of 22, count held at 22.
 The container always reads in full (her decision; why: `docs/import_csv.md`). Pace stays at 30s.
+
+### Quarantined shows — not swept again (her decision)
+
+**A show at an address in her quarantine is not opened and not written**, on either machine, `--full` included. The
+listing is still read; each one left out is named in the log, and QC gives that as its cause (never a missing show).
+Matched on venue + address only (`scraper/quarantine.js`): a show at a new address is swept, and the app settles it
+(`docs/app.md` §4). `quarantine_skip.js`, QS-01 to 10.
+
+**The sweep reads a copy, `scraper/output/quarantine.json`**, because the list lives in her app's store. Before a sweep,
+a session reads the store's `quarantine/rows` (read only), saves the reply to a file and runs
+`node scraper/quarantine.js FILE`. The monthly routine does it first; her laptop gets it with `git pull`. An old copy
+costs only a few pages: newer quarantines are swept and stopped at import. A show she takes out of quarantine is swept
+again from the next copy.
 
 ## The monthly routine
 

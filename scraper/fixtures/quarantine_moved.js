@@ -4,7 +4,7 @@
  * Cincinnati moved Yayoi Kusama from its current page into its archive; she had quarantined it at the old
  * address. The same test that offers a Change card for a ledger card — same venue, same name, dates
  * overlapping — finds the quarantined show; its new address is quarantined too. A later show reusing the name
- * comes in. The app's own intake (lifted from Cat_Watch.jsx by the harness).
+ * comes in. Where dates cannot tell the two apart, the show is a potential quarantine, pre-set to Never add. The app's own intake (lifted from Cat_Watch.jsx by the harness).
  *
  *   node scraper/fixtures/quarantine_moved.js     (proof: build/proofs/quarantine_moved.proof.js)
  */
@@ -42,7 +42,15 @@ H.setRows([]);
 }
 {
   const r = read(row('cincinnati', KUSAMA, '2026-07-17', '2026-10-18', NEW), [entry({})]);
-  check('QM-04: a quarantined show with no dates is never matched on its name alone', r.props.length === 1 && r.tally.blocked === 0, JSON.stringify(r.tally));
+  check('QM-04: a quarantined show with no dates is never dropped on its name alone', r.props.length === 1 && r.tally.blocked === 0, JSON.stringify(r.tally));
+  const never = p => H.isPotentialQuarantine(p) && (H.potentialQuarantinePresets([p])[0] || {}).mode === 'never';
+  check('QM-08: it is a potential quarantine instead, pre-set to Never add', never(r.props[0]), JSON.stringify(r.props[0]));
+  const undated = read(row('cincinnati', KUSAMA, '2026-07-17', '', NEW), [DATED]).props[0];
+  check('QM-09: so is a row whose own dates are missing', never(undated), JSON.stringify(undated));
+  const later = read(row('cincinnati', KUSAMA, '2028-03-01', '2028-06-30', NEW), [DATED]).props[0];
+  check('QM-10: a later show reusing the name, both dated, is an ordinary new show', later && !H.isPotentialQuarantine(later), JSON.stringify(later));
+  const other = [read(row('cincinnati', 'Yayoi Kusama', '2026-07-17', '2026-10-18', NEW), [entry({})]), read(row('menil', KUSAMA, '2026-07-17', '2026-10-18', 'https://www.menil.org/k'), [entry({})])];
+  check('QM-11: another name, or another venue, is an ordinary new show', other.every(x => x.props.length === 1 && !H.isPotentialQuarantine(x.props[0])));
 }
 {
   const r = read(row('menil', KUSAMA, '2026-07-17', '2026-10-18', 'https://www.menil.org/exhibition/kusama'), [DATED]);

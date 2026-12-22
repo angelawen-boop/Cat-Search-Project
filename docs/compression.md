@@ -120,7 +120,8 @@ The import screen surfaces potential quarantines. The step behind it: compressio
 always quarantines a topic label (Prompt D, `TOPICS` in `scraper/compress.js`).
 Asian art wins over any other label; the Met's rotations are never labelled (her decisions). Code writes
 "Topic: …" into the notes. On import those cards go in "Potential quarantines · N", after Odd cases, pre-set to
-Never add; Add keeps one. `scraper/topic_eval.js` re-scores the labeller on her decisions. Tests TP-, TP-A,
+Never add; Add keeps one. A new show with a quarantined show's name, where dates cannot settle it, joins them
+(`docs/app.md` §4). `scraper/topic_eval.js` re-scores the labeller on her decisions. Tests TP-, TP-A,
 AD-009–010. Her next monthly import is the check (CLAUDE.md §2.2.7).
 
 ## Enforcement

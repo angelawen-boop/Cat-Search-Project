@@ -22,6 +22,7 @@ const path = require('path');
 const C = require('./compress.js');
 const { pagesFromNote } = require('./listing_note.js');
 const W = require('./routine_window.js');
+const { LOG_LINE: QUARANTINE_LINE } = require('./quarantine.js');
 
 const OUTPUT_DIR = path.join(__dirname, 'output');
 const RAW_CSV = 'sweep.csv';
@@ -81,7 +82,8 @@ function readLogs(dirAbs) {
   const excluded = new Map();           // venue -> [{ title, reason }]
   const linksSeen = new Map();          // venue -> Map(ctx -> count, or the failure)
   const short = new Map();              // venue -> Map(ctx -> the page's own total against what was reached)
-  if (!fs.existsSync(dirAbs)) return { excluded, linksSeen, short };
+  const quarantined = new Map();         // venue -> Set of addresses she quarantined, not opened
+  if (!fs.existsSync(dirAbs)) return { excluded, linksSeen, short, quarantined };
   const put = (v, ctx, val) => { if (!linksSeen.has(v)) linksSeen.set(v, new Map()); linksSeen.get(v).set(ctx, val); };
   for (const f of fs.readdirSync(dirAbs).filter(f => /^log_.*\.txt$/.test(f)).sort()) {
     for (const line of fs.readFileSync(path.join(dirAbs, f), 'utf8').split('\n')) {
@@ -91,6 +93,8 @@ function readLogs(dirAbs) {
         excluded.get(m[1]).push({ reason: m[2].trim(), title: m[3].trim() });
         continue;
       }
+      m = line.match(QUARANTINE_LINE);
+      if (m) { if (!quarantined.has(m[1])) quarantined.set(m[1], new Set()); quarantined.get(m[1]).add(m[2]); continue; }
       m = line.match(/\] \[([a-z0-9-]+)\]\s+(.+?): (\d+) links seen/);
       if (m) { put(m[1], m[2].trim(), Number(m[3])); continue; }
       m = line.match(/\] \[([a-z0-9-]+)\]\s+LIST SHORT (.+?): (.+)$/);
@@ -99,7 +103,7 @@ function readLogs(dirAbs) {
       if (m) put(m[1], m[2].trim(), `none — the page FAILED (${m[3]})`);
     }
   }
-  return { excluded, linksSeen, short };
+  return { excluded, linksSeen, short, quarantined };
 }
 
 /** The reason a row's own page was not read, quoted from its note — or ''. */
@@ -156,6 +160,8 @@ function diffVenue(venue, nowRows, prev, log, runDate = '', windowFrom = null) {
   const newOnes = now.filter(r => !byUrlPrev.has(s(r.url)));
   const pairedNew = new Set();
   const excl = log.excluded.get(venue) || [];
+  // By address, never by name: "Members Hours: X" quarantined says nothing about X.
+  const setAside = l => (l && l.quarantined && l.quarantined.get(venue)) || new Set();
   const venueReadsPast = readsPast(now) || readsPast(before);
   runDate = runDate || s((now[0] || markers[0] || {}).swept_at).slice(0, 10);
 
@@ -183,7 +189,8 @@ function diffVenue(venue, nowRows, prev, log, runDate = '', windowFrom = null) {
     // The show is still in at an address it already had: one of its two addresses left (Brera 15 Oct).
     const twin = now.find(r => byUrlPrev.has(s(r.url)) && squash(r.title) === squash(p.title));
     let cause, proven = true;
-    if (ex) cause = `excluded this run — "${ex.reason}" (log)`;
+    if (setAside(log).has(s(p.url))) cause = 'excluded this run — in your quarantine, not opened (log)';
+    else if (ex) cause = `excluded this run — "${ex.reason}" (log)`;
     else if (mv) { pairedNew.add(mv); out.moved.push({ title: mv.title, from: p.url, to: mv.url, prevTitle: p.title,
       card: linkCardFor(p, mv) }); continue; }
     else if (twin) { out.addressLeft.push({ title: p.title, url: p.url, stays: twin.url }); continue; }
@@ -199,7 +206,8 @@ function diffVenue(venue, nowRows, prev, log, runDate = '', windowFrom = null) {
     const was = prevExcl.find(e => sameName(e.title, r.title));
     if (was) { out.ruleStopped.push({ title: r.title, url: r.url, reason: was.reason }); continue; }
     const opened = s(r.start_date);
-    const note = opened && prev.run && opened >= runDateOf(prev.run) ? 'opened or announced since the last run'
+    const note = setAside(prev.log).has(s(r.url)) ? 'out of your quarantine since the last run'
+      : opened && prev.run && opened >= runDateOf(prev.run) ? 'opened or announced since the last run'
       : 'not in the last run though it is not new — check why it was missed then or found now';
     out.added.push({ title: r.title, url: r.url, start: r.start_date, end: r.end_date, note });
   }

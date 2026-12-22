@@ -290,6 +290,7 @@
   "csvParse",
   "ignoreKeyFor",
   "movedFromQuarantine",
+  "quarantinedNamesake",
   "normalizeTitle",
   "dateMs",
   "dateRangesOverlap",

@@ -180,8 +180,8 @@ swept (her decision). The 15 Oct and 27 Nov home fixes held on December's
 sweep; unseen so far: the Met's Scholastic series staying out, and Brera's bold words mid-sentence. To check on the next
 sweeps: December's fixes, listed in the two runs' plan and close.
 **Live at 60.1 — a quarantined show its venue moves stays out, that show only** (venue, name and overlapping
-dates; its new address quarantined too; `docs/app.md` §4). Her existing entries need their dates, looked up from past
-sweep files by address (76 of 100 found) — a write to her store, awaiting her yes.
+dates; its new address quarantined too; `docs/app.md` §4). To see on January's sweeps: quarantined shows not swept
+(`docs/sweep_operation.md`, "Quarantined shows").
 
 #### 2.2.3 Catalogue lookup generally
 
@@ -549,7 +549,7 @@ bot-blocked, so Pages and Paste only) is a fact about that venue, never a limit 
 > cover pictures, as files). A publish restating `capabilities` must restate all five; omitting it carries them
 > forward. **Renaming the connector means restating them.**
 
-**Live: 63 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
+**Live: 63.1 in her app**, named **Art Watch** on screen (`docs/app.md`), with the cloud ledger; what each version changed:
 `docs/publishing.md`, "What is live now".
 
 #### The mental model, load-bearing

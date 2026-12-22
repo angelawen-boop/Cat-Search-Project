@@ -554,8 +554,12 @@ the third option.
   Cincinnati's archive): a row at a new address that matches a quarantined entry by venue, name and
   overlapping dates — the test that offers a Change card for a ledger card — stays out, and its new
   address is quarantined too (`movedFromQuarantine`; `quarantine_moved.js`). Entries carry the show's
-  dates for this; an entry with no dates is never matched on its name alone, so a later show reusing
+  dates for this; an entry with no dates is never dropped on its name alone, so a later show reusing
   the name comes in.
+- **Same venue and name, but either side lacks its dates** (her yes): nothing says whether it is that show moved or
+  a later one, so its card goes in Potential quarantines, pre-set to Never add (`quarantinedNamesake`; QM-08 to 11).
+  Entries made before dates were kept had theirs filled from past sweep files; 24 had none to fill.
+- **A sweep does not open or write a quarantined address** (her decision): `docs/sweep_operation.md`, "Quarantined shows".
 - **Lives in the page's store AND her export** (her decision). Her case:
   quarantine two rows, Reset, feed the same file — with one home in the ledger,
   the junk is back. But it can't live only in the store like the sweep log,

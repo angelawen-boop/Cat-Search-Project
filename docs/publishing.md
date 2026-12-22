@@ -29,7 +29,11 @@ page) — then once more as resent unchanged; the next goes through. Later ones 
 
 ## What is live now
 
-**Live: 63 in her app** — returned books (`docs/library.md`, "Returned books"): a Returned tick on a book's card; a
+**Live: 63.1 in her app** — a new show with a quarantined show's name, where dates cannot settle whether it is that show,
+goes in Potential quarantines, pre-set to Never add (`docs/app.md` §4).
+Also at 63.1: December's date-reader fixes reach Links, Pages and Paste.
+
+**63** — returned books (`docs/library.md`, "Returned books"): a Returned tick on a book's card; a
 returned book stays on the shelf, faint in Grid and List, with a rose stamp; the shelf's Owned / All / Returned button;
 the exhibition card follows its books (only returned books turn an Acquired card to No) and keeps its arrow to them.
 Also at 63, the build re-took the summary examples from the scraper, which had drifted (AL-094b).

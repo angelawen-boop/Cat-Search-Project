@@ -33,6 +33,7 @@ const path = require('path');
 const os = require('os');
 const { seenOn, listingNote, isMarkerTitle } = require('./listing_note.js');
 const { windowFrom, outsideWindow, recordWindow } = require('./routine_window.js');
+const Quarantine = require('./quarantine.js');
 const { CSV_HEADER, MARKER_SENTINEL, sweepCell, csvText } = require('./pro_forma.js');
 const { normalizeUrlKey: normalizeUrl, foldLetters } = require('./keys.js');
 // In a Claude session everything that loads this file is offline without her yes (live_gate.js).
@@ -361,6 +362,13 @@ function routineFrom(code, { asSweep = require.main === module, full = FULL, tod
   if (!ROUTINE_FROM.has(code)) ROUTINE_FROM.set(code, windowFrom(today));
   return ROUTINE_FROM.get(code);
 }
+
+/**
+ * Her quarantined shows: named on a listing, never opened, never written (quarantine.js; her decision).
+ * Sweeps only, every machine, --full included. A fixture hands in its own list.
+ */
+let QUARANTINED = require.main === module ? Quarantine.readCopy() : { savedAt: '', keys: new Set() };
+const useQuarantineForFixtures = keys => { QUARANTINED = { savedAt: '', keys: new Set(keys) }; };
 
 /** Drop rows closed before the routine window, before their pages are opened. Marker rows stay. */
 function applyRoutineWindow(rows, from) {
@@ -4892,7 +4900,9 @@ async function scrapeVenueRows(page, code, { listingOnly = false, again = null }
 
   // Cut before opening detail pages where the listing gave us enough to judge.
   // `toFetch` is every row that goes on from here — and what is WRITTEN.
-  const toFetch = applyRoutineWindow(v.lookbackAfterDetail ? rows : applyLookback(rows, code, 'listing'), routineFrom(code));
+  const toFetch = Quarantine.withoutQuarantined(
+    applyRoutineWindow(v.lookbackAfterDetail ? rows : applyLookback(rows, code, 'listing'), routineFrom(code)),
+    code, QUARANTINED.keys, log);
   // A ROW WHOSE BLURB CAME OFF THE LISTING NEEDS NO PAGE OPENED — but it is
   // still a row. Only rows from a page whose recipe named a `listingRow` carry
   // a summary here, so only those skip the fetch; they stay in `toFetch`.
@@ -6022,6 +6032,8 @@ async function main() {
     if (routine.length) log(`Routine sweep: ${routine.join(', ')} read shows on, upcoming or closed since ${routineFrom(routine[0])} (--full for everything back to the floor).`);
     else if (FULL) log('Full sweep (--full): every venue back to the lookback floor.');
   }
+  log(QUARANTINED.keys.size ? `Quarantine: ${QUARANTINED.keys.size} shows not opened (her list as copied ${QUARANTINED.savedAt.slice(0, 10)}).`
+    : 'Quarantine: no copy of her list — nothing left out for it.');
   log(`Run directory: ${RUN_DIR}${CONTINUE ? ' (continuing)' : ''}`);
   // SAY WHICH MACHINE THIS IS BEFORE ANYTHING IS FETCHED. The guess is made from
   // the proxy, which exists in the container and not on her laptop — good, but a
@@ -6556,7 +6568,7 @@ module.exports = {
   useFixtureWaits,
   holdForRetry, retryHeld, HELD,
   // Cincinnati's special features — sweep_nov27_pages.js.
-  notShowKey, readNotShows, rememberNotShows, useNotShowsDirForFixtures,
+  notShowKey, readNotShows, rememberNotShows, useNotShowsDirForFixtures, useQuarantineForFixtures,
   // HEADED: pure, or a path — pacing.test.js H-001 to H-003; mode B, H-005 to H-007.
   splitHeaded, headedBatches, tabStates, readyBatch, headedProfileSeeded, HEADED_PROFILE_DIR, resolveChrome, HEADED_DEBUG_PORT, attachHeadedContext,
   machineOf, namedVenues,

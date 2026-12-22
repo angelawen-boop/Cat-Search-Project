@@ -20,13 +20,14 @@ function isUndecidedCard(p,dec){
 // a topic label when it is in a topic she always quarantines, writing one
 // sentence into the row's notes ("Topic: Asian art."; TOPICS in scraper/compress.js, the
 // sentence and its reading in scraper/pro_forma.js).
-// Such a new show, with nothing odd about it, goes in its own section, pre-set to
+// A new show with a quarantined show's name, where dates cannot tell them apart, joins them
+// (quarantinedNamesake). Such a new show, with nothing odd about it, goes in its own section, pre-set to
 // Never add; she clicks Add to keep one. Odd cases stay odd: they need her eye.
 const topicOf=PRO_FORMA.topicOf;
 //@piece isPotentialQuarantine
 
 function isPotentialQuarantine(p){
-  return !!(p&&p.type==="add"&&p.topic&&!p.merged&&!p.choices&&p.cand&&p.cand.exUrl);
+  return !!(p&&p.type==="add"&&(p.topic||p.namesake)&&!p.merged&&!p.choices&&p.cand&&p.cand.exUrl);
 }
 //@piece potentialQuarantinePresets
 

@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from "react"
 // The footer prints APP_VERSION and its date, so she can tell one build from the next.
 // Numbering, her decision: a whole number for a substantial change, a decimal for a
 // small one, one number per publish. Bump it with the change it describes.
-const APP_VERSION = "63";
+const APP_VERSION = "63.1";
 // Not words: the date of this version.
 const APP_VERSION_DATE = "21 Dec 2026";
 
@@ -5335,6 +5335,10 @@ const ignoreKeyFor=(venueId,url,title)=>
 // carry dates, so a later show reusing the name is never caught (docs/app.md §4).
 const movedFromQuarantine=(quarantined,vc,title,sd,ed)=>
   !sd||!ed?null:(quarantined||[]).find(q=>q.venueId===vc&&q.startDate&&q.endDate&&normalizeTitle(q.title)===normalizeTitle(title)&&dateRangesOverlap({startDate:sd,endDate:ed},q))||null;
+// The same venue and name as a quarantined show, but one of the two lacks its dates, so nothing says whether it
+// is that show moved or a later one reusing the name: she is shown it, pre-set to Never add (docs/app.md §4).
+const quarantinedNamesake=(quarantined,p)=>
+  (quarantined||[]).some(q=>q.venueId===p.venueCode&&normalizeTitle(q.title)===normalizeTitle(p.title)&&!(p.startDate&&p.endDate&&q.startDate&&q.endDate));
 // Conservative duplicate matching for incoming refresh results.
 // Not words: a key for matching titles, never shown.
 const normalizeTitle = v => foldText(v)
@@ -5526,7 +5530,7 @@ function analyzeProForma(text,rows,ignoredKeys,opts){
       picked:p[f],
     })):null;
 
-    if(!match){ props.push({type:"add",venueId:vc,venueShort:MU[vc].card,title,cand,notes,line:p.line,choices,merged:!!p.mergedFrom,topic:p.topic||null}); continue; }
+    if(!match){ props.push({type:"add",venueId:vc,venueShort:MU[vc].card,title,cand,notes,line:p.line,choices,merged:!!p.mergedFrom,topic:p.topic||null,namesake:quarantinedNamesake(opts&&opts.quarantined,p)}); continue; }
     const upd=[];
     const consider=(field,label,oldV,newV)=>{ const o=(oldV==null?"":String(oldV)), n=(newV==null?"":String(newV)); if(!n)return; if(!o)upd.push({field,label,oldVal:"",newVal:n,kind:"fill"}); else if(o!==n)upd.push({field,label,oldVal:o,newVal:n,kind:"change"}); };
     // A changed title is a Change card, capitals-only included (her decision): a title
@@ -5587,11 +5591,12 @@ function isUndecidedCard(p,dec){
 // a topic label when it is in a topic she always quarantines, writing one
 // sentence into the row's notes ("Topic: Asian art."; TOPICS in scraper/compress.js, the
 // sentence and its reading in scraper/pro_forma.js).
-// Such a new show, with nothing odd about it, goes in its own section, pre-set to
+// A new show with a quarantined show's name, where dates cannot tell them apart, joins them
+// (quarantinedNamesake). Such a new show, with nothing odd about it, goes in its own section, pre-set to
 // Never add; she clicks Add to keep one. Odd cases stay odd: they need her eye.
 const topicOf=PRO_FORMA.topicOf;
 function isPotentialQuarantine(p){
-  return !!(p&&p.type==="add"&&p.topic&&!p.merged&&!p.choices&&p.cand&&p.cand.exUrl);
+  return !!(p&&p.type==="add"&&(p.topic||p.namesake)&&!p.merged&&!p.choices&&p.cand&&p.cand.exUrl);
 }
 function potentialQuarantinePresets(props){
   const d={};

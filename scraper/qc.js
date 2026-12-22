@@ -116,10 +116,12 @@ function previousShapeFor(dir, venue) {
   for (let i = before.length - 1; i >= 0; i--) {
     const shape = venueShape(C.readProForma(path.join(OUTPUT_DIR, before[i].rel, RAW_CSV))).get(venue);
     if (!shape || !shape.rows) continue;
-    // Counted as KNOWN rows: older shows a routine run did not sweep still count (routine_window.js).
-    const known = W.knownRows(venue, before.slice(0, i + 1).map(r => ({ abs: path.join(OUTPUT_DIR, r.rel) })),
-      abs => C.readProForma(path.join(abs, RAW_CSV)));
-    return { dir: before[i].name, shape: known ? { ...shape, ...venueShape(known).get(venue) } : shape, known };
+    // Counted as KNOWN rows: older shows a routine run did not sweep still count (routine_window.js); shows this
+    // run left out as quarantined do not (quarantine.js).
+    const out = require('./sweep_diff.js').readLogs(path.join(OUTPUT_DIR, dir)).quarantined.get(venue) || new Set();
+    const known = (W.knownRows(venue, before.slice(0, i + 1).map(r => ({ abs: path.join(OUTPUT_DIR, r.rel) })),
+      abs => C.readProForma(path.join(abs, RAW_CSV))) || []).filter(r => !out.has(String(r.url || '').trim()));
+    return { dir: before[i].name, shape: venueShape(known).get(venue) || { ...shape, real: 0, summaries: 0 }, known };
   }
   return null;
 }

@@ -29,4 +29,8 @@ P.fault('QP-04', 'an undated entry matched on its name', [[CSV, once(`q.venueId=
 P.fault('QP-05', 'the venue not compared', [[CSV, once(`q.venueId===vc&&q.startDate`, `q.startDate`)]], check, own('QM-05'));
 P.fault('QP-06', 'the dates lost to a copy without them', [[Q, once(`const keep=(w,o)=>({...w,...quarantineDates(w.startDate?w:o||{})});`, `const keep=(w,o)=>({...w});`)]], check, own('QM-06'));
 P.fault('QP-07', 'the list she sees drops the dates', [[Q, once(`.map(([key,v])=>({key,venueId:v.venueId,title:v.title,...quarantineDates(v),at:v.at}))`, `.map(([key,v])=>({key,venueId:v.venueId,title:v.title,at:v.at}))`)]], check, own('QM-07'));
+P.fault('QP-08', 'a namesake not set aside', [['app/import/review.jsx', once(`(p.topic||p.namesake)`, `p.topic`)]], check, own('QM-08'));
+P.fault('QP-09', 'only the quarantined side checked for dates', [[CSV, once(`!(p.startDate&&p.endDate&&q.startDate&&q.endDate)`, `!(q.startDate&&q.endDate)`)]], check, own('QM-09'));
+P.fault('QP-10', 'a dated later show set aside too', [[CSV, once(`&&!(p.startDate&&p.endDate&&q.startDate&&q.endDate)`, ``)]], check, own('QM-10'));
+P.fault('QP-11', 'the namesake\'s venue not compared', [[CSV, once(`q.venueId===p.venueCode&&`, ``)]], check, own('QM-11'));
 P.done();

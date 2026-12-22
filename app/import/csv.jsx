@@ -27,6 +27,12 @@ const ignoreKeyFor=(venueId,url,title)=>
 // carry dates, so a later show reusing the name is never caught (docs/app.md §4).
 const movedFromQuarantine=(quarantined,vc,title,sd,ed)=>
   !sd||!ed?null:(quarantined||[]).find(q=>q.venueId===vc&&q.startDate&&q.endDate&&normalizeTitle(q.title)===normalizeTitle(title)&&dateRangesOverlap({startDate:sd,endDate:ed},q))||null;
+//@piece quarantinedNamesake
+
+// The same venue and name as a quarantined show, but one of the two lacks its dates, so nothing says whether it
+// is that show moved or a later one reusing the name: she is shown it, pre-set to Never add (docs/app.md §4).
+const quarantinedNamesake=(quarantined,p)=>
+  (quarantined||[]).some(q=>q.venueId===p.venueCode&&normalizeTitle(q.title)===normalizeTitle(p.title)&&!(p.startDate&&p.endDate&&q.startDate&&q.endDate));
 //@piece dateMs
 
 const dateMs = d => {
@@ -232,7 +238,7 @@ function analyzeProForma(text,rows,ignoredKeys,opts){
       picked:p[f],
     })):null;
 
-    if(!match){ props.push({type:"add",venueId:vc,venueShort:MU[vc].card,title,cand,notes,line:p.line,choices,merged:!!p.mergedFrom,topic:p.topic||null}); continue; }
+    if(!match){ props.push({type:"add",venueId:vc,venueShort:MU[vc].card,title,cand,notes,line:p.line,choices,merged:!!p.mergedFrom,topic:p.topic||null,namesake:quarantinedNamesake(opts&&opts.quarantined,p)}); continue; }
     const upd=[];
     const consider=(field,label,oldV,newV)=>{ const o=(oldV==null?"":String(oldV)), n=(newV==null?"":String(newV)); if(!n)return; if(!o)upd.push({field,label,oldVal:"",newVal:n,kind:"fill"}); else if(o!==n)upd.push({field,label,oldVal:o,newVal:n,kind:"change"}); };
     // A changed title is a Change card, capitals-only included (her decision): a title
