@@ -42,7 +42,7 @@ const CASES = [
     venue: 'louvre',
     // Primeval Waters is on the 2025 archive only as the menu's promo card.
     pages: {
-      'https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions?date=2025': 'title_case_pages/louvre_past_2025.mhtml',
+      'https://www.louvre.fr/en/what-s-on/past-exhibitions?date=2025': 'title_case_pages/louvre_past_2025.mhtml',
     },
     absent: ['/primeval-waters'],
   },

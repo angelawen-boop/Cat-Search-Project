@@ -177,13 +177,23 @@ function impossibleListings(rows) {
   return out;
 }
 
+/**
+ * A show that opens after it closes: one of its dates is wrong, and the row cannot say which. The
+ * session finds out on the live page (sweep-qc skill); nothing is changed or blocked here (her decision).
+ */
+function backwardsDates(rows) {
+  return rows.map((r, i) => ({ line: i + 2, venue: String(r.venue_code || '').trim(), title: r.title,
+    start: String(r.start_date || '').trim(), end: String(r.end_date || '').trim(), url: r.url }))
+    .filter(x => x.start && x.end && x.start > x.end);
+}
+
 /** Read a run or stitch directory and report on it. */
 function inspect(dir) {
   const file = path.join(OUTPUT_DIR, dir, RAW_CSV);
   if (!fs.existsSync(file)) return { error: `No ${RAW_CSV} in ${dir}.` };
   const rows = C.readProForma(file);
   return { dir, rows: rows.length, fatal: fatalRows(rows), exceptions: exceptions(dir, rows),
-           listings: impossibleListings(rows) };
+           listings: impossibleListings(rows), backwards: backwardsDates(rows) };
 }
 
 /** Printed by --apply when it refuses, and by the CLI. */
@@ -208,9 +218,14 @@ function report(res) {
     say(`\nLISTED BEFORE IT OPENED — ${L.length}. A menu or promo link was read as the listing; the venue needs \`within\`.`);
     for (const x of L) say(`  line ${x.line}  ${x.venue.padEnd(14)} "${x.title}" opened ${x.opened}, listed on: ${x.pages.join(', ')}`);
   } else say('\nNo row is listed on an archive page from before it opened.');
+  const B = res.backwards || [];
+  if (B.length) {
+    say(`\nOPENS AFTER IT CLOSES — ${B.length}. A FAULT, always: one date is wrong. Find which on the live page; never guess from the pair.`);
+    for (const x of B) say(`  line ${x.line}  ${x.venue.padEnd(14)} "${x.title}" ${x.start} → ${x.end}\n           ${x.url}`);
+  } else say('\nNo show opens after it closes.');
 }
 
-module.exports = { inspect, report, fatalRows, exceptions, impossibleListings, venueShape, isMarker, KNOWN_VENUES };
+module.exports = { inspect, report, fatalRows, exceptions, impossibleListings, backwardsDates, venueShape, isMarker, KNOWN_VENUES };
 
 if (require.main === module) {
   const dir = process.argv[2];

@@ -249,7 +249,8 @@ carrying the reason. `classifyLoadError()` + `failureProse()`:
 
 - **A transient failure is retried once, after 2s; a refusal never is**
   (`safeGoto`: `TIMEOUT`, `CONNECTION_*`, `EMPTY_RESPONSE`, `NO_RESPONSE`,
-  `LOAD_ERROR`). Asking again after a 403 is hammering.
+  `LOAD_ERROR`). Asking again after a 403 is hammering. One exception, the Louvre, once, at the end of the run
+  (`retryAtEnd`; `docs/sweep_operation.md`).
 - **Status ≥ 400 is a failure**, though a 404 serves a readable page. The dead
   link stays in the URL column, with a note and an empty summary.
 - **A dying browser is not a page failure.** A run stopped mid-venue once wrote

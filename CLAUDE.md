@@ -160,8 +160,8 @@ as swept; she has imported it. Its faults and fixes: `docs/sweep_records/`.
 
 **December's sweeps — QC'd with her, not yet stitched or imported.** Home: `run_2026-12-22_112332`, eight venues, plus
 the Morgan from `run_2026-12-17_160125` (leave out that run's Art Institute file, a refusal record, and its Arts
-Décoratifs file); every fault settled. Container: `run_2026-12-15_015339`; Tate done, faults 4 to 6 in hand in their
-own session. Where each stands: `docs/sweep_records/`, the two runs' plan and close. Stitch only when both are settled.
+Décoratifs file). Container: `run_2026-12-15_015339`. Every fault of both is settled (`docs/sweep_records/`, their plan
+and close); stitching waits for her word.
 
 **The restructure is finished, live at 60** — the app in feature parts: layout, rules and checks `docs/restructure.md`;
 her venue review page, republished only when a publish changes it: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
@@ -310,6 +310,9 @@ seconds kept). If one still fails when run alone, record it here — that is a r
 **OPEN — two locked tests check the Closing Window's old form, so fail since her asks at 61.1–61.2:** `recheck_shop.js`
 BN-002 types out the old chip words; `catalogue_lookup.js` C-157 expects a show closed under 3 months to be outside the
 window. Updating either needs a proof or her yes to re-record it unproven (as for Budapest).
+
+**OPEN — `title_case_pages.js` TC-louvre fails since the Louvre's past list moved:** it serves its saved page at the old
+address, which the recipe no longer asks for. One address to change; needs a proof or her yes to re-record unproven.
 
 **OPEN — `cloud_app.js` CA-002b and CA-006d fail since the Library (62):** her test ledger has an Acquired card, so Load
 seeds a book and the cloud copy then differs from a file saved before 62 — the expected effect of seeding

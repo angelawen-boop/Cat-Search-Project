@@ -42,6 +42,10 @@ item — a site put aside, a tentative conclusion, a fix written for this run.
    **`RULE STOPPED` is always a fault**: a row her decision excluded last run is
    back. Check the venue's other NEW rows for the same kind (a newly opened
    display has no earlier exclusion to match).
+   **`OPENS AFTER IT CLOSES` is always a fault** (her decision): one of the two dates is wrong and the pair cannot
+   say which. With her in the session, open the show's live page and trace where each date came from; unattended,
+   name the page. Report which is wrong, why, and the correction; change nothing before her yes. If it cannot be
+   settled, say so.
 2. **Your job is what the code could not settle:**
    - **Every `UNEXPLAINED` row** and every `EMPTY PAGE` needing a look. For
      each: open the log section for that venue (`grep '\[<venue>\]'` the

@@ -157,6 +157,11 @@ a venue's budget. Fixtures and probes never read it.
   (`robotsAllow`, that one address; RB-021/022).
 - **No default wait on top of robots.txt in the container** — her decision,
   no problem seen in container sweeps.
+- **The Louvre's failed pages are asked for once more, when every other venue is done** (her decision; `retryAtEnd`,
+  the container only): list pages first, then the shows they bring and the show pages that failed. No wait added:
+  it has rested while the others finished. A dead link is not asked again, nor any page already read. Its file is
+  written before the retry, so a run cut short leaves the refusals marked; `--continue` does not retry them.
+  `holdForRetry`, `retryHeld`; N27-19 to 24.
 
 ### The network bridge — what it reuses and logs
 

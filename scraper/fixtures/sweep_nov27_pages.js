@@ -1,6 +1,6 @@
 /**
  * THE 27 NOV HOME RUN'S FAULTS (MENIL, CINCINNATI), ON PAGES THAT RUN KEPT AND HER SAVED SPECIAL FEATURES PAGE;
- * AND THE DEC CONTAINER RUN'S RIJKSMUSEUM ROWS THAT ARE NOT SHOWS.
+ * AND THE DEC CONTAINER RUN'S FAULTS (RIJKSMUSEUM, UFFIZI, CAPODIMONTE, LOUVRE, QC'S BACKWARDS DATES).
  *
  * Each venue's REAL recipe goes to the REAL listing reader or getCuratorialText; no network.
  *
@@ -11,6 +11,10 @@
  *     kept, and a kept name is dropped from any listing; a show the museum lists as an exhibition stays.
  *   Rijksmuseum — the six-monthly displays and Operation Night Watch are never rows, its exhibitions stay
  *     (her decision; docs/rijks_pages/now_on_view_dec.html).
+ *   Uffizi, Capodimonte — four rows that are not shows, by name (her decision).
+ *   Louvre — its past shows at their new address; the pages it turned away asked for once more at the end of
+ *     the run, the rest never (docs/listing_pages/louvre_past_2026-12.html).
+ *   QC — a show that opens after it closes is always named.
  *
  *   node scraper/fixtures/sweep_nov27_pages.js     (proof: build/proofs/sweep_nov27_pages.proof.js)
  */
@@ -118,6 +122,62 @@ const SAVED = {
       check('N27-15: Rijksmuseum — the print cabinets\' Dutch name is dropped too', re.test('In de prentenkabinetten van het Rijksmuseum'));
       const real = ['Carel Visser in the Rijksmuseum Gardens', 'Isamu Noguchi: In the Rijksmuseum gardens', 'Women on Paper', 'The best Italian drawings', 'At Home in the 17th Century'];
       check('N27-16: Rijksmuseum — shows with like names stay', !real.some(t => re.test(t)), real.filter(t => re.test(t)).join(' | '));
+    }
+
+    // Names as this run read them; what else the two museums listed stays.
+    const names = (id, venue, what, out, keep) => {
+      const re = S.VENUES[venue].excludeTitle, wrong = [...out.filter(t => !re.test(t)), ...keep.filter(t => re.test(t))];
+      check(`${id}: ${what}`, !wrong.length, wrong.join(' | '));
+    };
+    names('N27-17', 'uffizi', 'Uffizi — the fashion museum\'s arrangement and the king\'s furniture are dropped, its shows stay',
+      ['At Palazzo Pitti the 20th century showcased in 40 dreamlike dresses: the new arrangement at the museum of Costume and Fashion', 'At the Pitti Palace, the “very best” of the king’s furniture'],
+      ['Sarmi’s Genius. A new exhibition at the Museum of Costume and Fashion', 'The Witch by Salvator Rosa displayed in Pitti Palace', 'Florence and Europe. Arts of the Eighteenth Century at the Uffizi', '1925-1955 Fashion in the Spotlight. The origins of Made in Italy']);
+    names('N27-18', 'capo', 'Capodimonte — the Jodice memorial room and Tosatti\'s installation are dropped, its shows stay',
+      ['Capodimonte ricorda Mimmo Jodice', 'Gian Maria Tosatti. Damasa'],
+      ['Andrea Fogli. Atlas Partenope', 'Capodimonte doppio Caravaggio. L’Ecce Homo e La Flagellazione di Cristo', 'Oltre Caravaggio. Un nuovo racconto della pittura a Napoli']);
+
+    {
+      // The Louvre turns away its past list and one show page the first time, and nothing the second time.
+      const LV = 'https://www.louvre.fr/en/', SHOW = LV + 'what-s-on/exhibitions/', PAST = LV + 'what-s-on/past-exhibitions';
+      // "See more" is taken out: a saved page can load no more, and each press waits 12 seconds for it.
+      const saved = f => fs.readFileSync(path.join(DOCS, 'listing_pages', f), 'utf8').replace(/LoadMoreList_button/g, 'more');
+      const body = { list: saved('louvre_current_2026-11.html'), past: saved('louvre_past_2026-12.html'), show: saved('louvre_sculpting_colour.html') };
+      const asked = [];
+      let refusing = true;
+      await page.route(u => u.hostname === 'www.louvre.fr', r => {
+        const url = r.request().url();
+        if (r.request().resourceType() !== 'document') return r.abort().catch(() => {});
+        asked.push(url);
+        const no = refusing && (url === PAST || url === SHOW + 'hosts-at-the-louvre');
+        const html = url.startsWith(PAST) ? (url === PAST ? body.past : '<body><p>' + 'No exhibition this year. '.repeat(20) + '</p></body>')
+          : url.startsWith(SHOW) ? body.show : body.list;
+        return r.fulfill({ status: no ? 429 : 200, contentType: 'text/html; charset=utf-8', body: no ? 'Too many requests' : html }).catch(() => {});
+      });
+      const quiet = async fn => { const log = console.log; console.log = () => {}; try { return await fn(); } finally { console.log = log; } };
+      const first = await quiet(() => S.scrapeVenue(page, 'louvre'));
+      const hosts = rows => rows.find(r => r.url.endsWith('/hosts-at-the-louvre')) || {};
+      S.holdForRetry('louvre', first, '2026-12-14T15:00:00Z');
+      check('N27-19: Louvre — the pages turned away are held for the end of the run',
+        S.HELD.has('louvre') && S.HELD.get('louvre').pages.length === 1 && !hosts(first).summary && /refused us \(HTTP 429\)/.test(hosts(first).notes), JSON.stringify(hosts(first).notes));
+      const before = asked.length;
+      refusing = false;
+      const again = S.HELD.has('louvre') ? await quiet(() => S.retryHeld(page, 'louvre')) : first;
+      const urls = again.map(r => r.url), asked2 = asked.slice(before);
+      check('N27-20: Louvre — a show page turned away is read the second time, its refusal note gone',
+        hosts(again).summary && !/could not be read/.test(hosts(again).notes), JSON.stringify(hosts(again)).slice(0, 300));
+      check('N27-21: Louvre — the past list turned away is read at its new address, its shows opened, its marker row gone',
+        ['michelangelo-rodin', 'the-carracci-drawings', 'jacques-louis-david'].every(s => again.some(r => r.url === SHOW + s && r.summary)) && !again.some(r => r.title === '[past page]'), urls.join(' '));
+      check('N27-22: Louvre — nothing already read is asked for twice, and no show comes twice',
+        asked2.length > 0 && !asked2.includes(SHOW + 'zurbaran') && !asked2.some(u => u.includes('/exhibitions-and-events/')) && new Set(urls).size === urls.length, asked2.join(' '));
+      check('N27-23: a page the site says does not exist is not held', (() => {
+        S.holdForRetry('louvre', [{ title: 'Gone', url: SHOW + 'gone', notes: '', detailFailed: true, _askAgain: false }], ''); const h = S.HELD.has('louvre'); S.HELD.clear(); return !h; })());
+      S.holdForRetry('khm', [{ title: 'X', url: 'https://www.khm.at/en/exhibitions/x', notes: '', detailFailed: true, _askAgain: true }], '');
+      check('N27-24: only a venue marked for it is asked again', !S.HELD.size);
+    }
+    {
+      const row = (title, start_date, end_date) => ({ venue_code: 'khm', title, start_date, end_date, url: 'https://www.khm.at/' + title, notes: '' });
+      const got = require('../qc.js').backwardsDates([row('fine', '2026-10-20', '2027-03-29'), row('backwards', '2027-10-20', '2027-03-14'), row('one day', '2026-10-20', '2026-10-20'), row('no opening', '', '2027-03-14'), row('no closing', '2026-10-20', '')]);
+      check('N27-25: QC — a show that opens after it closes is named, and no other', got.length === 1 && got[0].title === 'backwards' && got[0].line === 3, JSON.stringify(got));
     }
   } finally {
     await browser.close();

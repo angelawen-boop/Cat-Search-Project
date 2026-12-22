@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * sweep_nov27_pages.proof.js — the 27 Nov home run's fixes and the Rijksmuseum's rows that are not shows (scraper/fixtures/sweep_nov27_pages.js) proven by
+ * sweep_nov27_pages.proof.js — the 27 Nov home run's fixes and the December container run's (scraper/fixtures/sweep_nov27_pages.js) proven by
  * planted faults: each recipe rule or step undone in a copy of the scraper, each caught by its own check; the
  * clean copy passes.
  * Run through the watched runner: node scraper/run_tests.js --prove sweep_nov27_pages
@@ -34,4 +34,13 @@ P.fault('NQ-11', 'Operation Night Watch kept', [[SP, once('|^Operation Night Wat
 P.fault('NQ-12', 'every Rijksmuseum row dropped', [[SP, once('/^20th-century galleries$|', '/^|')]], check, own('N27-14'));
 P.fault('NQ-13', "the print cabinets' Dutch name kept", [[SP, once('^In de prentenkabinetten van het Rijksmuseum$|', '')]], check, own('N27-15'));
 P.fault('NQ-14', 'the garden shows dropped with the print cabinets', [[SP, once('^In the Rijksmuseum print cabinets$|', 'In the Rijksmuseum|')]], check, own('N27-16'));
+P.fault('NQ-15', "the Uffizi's rule gone", [[SP, once('\\bnew arrangement at the museum of Costume and Fashion\\b|', '')]], check, own('N27-17'));
+P.fault('NQ-16', "Capodimonte's rule gone", [[SP, once('^Capodimonte ricorda Mimmo Jodice$|', '')]], check, own('N27-18'));
+P.fault('NQ-17', 'the Louvre not marked for a second try', [[SP, once('    retryAtEnd: true,\n', '')]], check, own('N27-19'));
+P.fault('NQ-18', 'a show page turned away not asked again', [[SP, once('const failedShows = rows => rows.filter(', 'const failedShows = rows => [].filter(')]], check, own('N27-20'));
+P.fault('NQ-19', "the Louvre's past list read at its old address", [[SP, was => was.replace(/'\/en\/what-s-on\/past-exhibitions'/g, "'/en/exhibitions-and-events/past-exhibitions'")]], check, own('N27-21'));
+P.fault('NQ-20', 'every page asked for again', [[SP, once(' && !(again && again.read.has(r))', '')]], check, own('N27-22'));
+P.fault('NQ-21', 'a dead link asked for again', [[SP, once('r.detailFailed && r._askAgain)', 'r.detailFailed)')]], check, own('N27-23'));
+P.fault('NQ-22', 'every venue asked again', [[SP, once('  if (!VENUES[code].retryAtEnd) return;\n', '')]], check, own('N27-24'));
+P.fault('NQ-23', 'QC blind to backwards dates', [['scraper/qc.js', once('x.start > x.end', 'false')]], check, own('N27-25'));
 P.done();

@@ -3901,9 +3901,12 @@ const VENUES = {
     // control to operate — so the archive is simply more pages.
     pages: [
       { path: '/en/exhibitions-and-events/exhibitions',      ctx: 'current/upcoming' },
-      { path: '/en/exhibitions-and-events/past-exhibitions', ctx: 'past' },
-      { path: '/en/exhibitions-and-events/past-exhibitions', ctx: 'past', param: 'date', yearArchive: true },
+      { path: '/en/what-s-on/past-exhibitions', ctx: 'past' },
+      { path: '/en/what-s-on/past-exhibitions', ctx: 'past', param: 'date', yearArchive: true },
     ],
+    // It turns away a few pages of some runs and answers the rest: those are asked for once
+    // more when the whole container run is done (her decision; docs/sweep_operation.md).
+    retryAtEnd: true,
     // Narrow: the wider selector matched the section's own tabs. Its shows moved
     // to /what-s-on/exhibitions/ (docs/listing_pages/louvre_current_2026-11.html);
     // older pages may still link the first address.
@@ -3931,6 +3934,8 @@ const VENUES = {
     // SINGULAR /mostra/ for an exhibition; the listing is /mostre/.
     selector: 'a[href*="/mostra/"]',
     isNav: href => /\/mostre\/?$/.test(href) || /\/mostra\/?$/.test(href),
+    // A memorial room and a permanent installation are not shows (her decision; docs/venues.md).
+    excludeTitle: /^Capodimonte ricorda Mimmo Jodice$|^Gian Maria Tosatti\. Damasa$/i,
     // Cards end with the run in brackets ("(11 maggio-12 giugno 2025)"), stripped from
     // the title.
     title: { heading: true, stripTrailing: /\s*\([^()]*\d[^()]*\)\s*$/ },
@@ -3962,6 +3967,9 @@ const VENUES = {
     // a "From … to …" range or none. The lookbehind keeps ranges; undated rows are kept
     // (her decision, docs/venues.md).
     excludeLabelled: /(?<!to\s?)\b\d{1,2}\/\d{1,2}\/\d{4}\s*$/,
+    // The fashion museum's yearly rearrangement and the palace's own furniture are not shows
+    // (her decision; docs/venues.md).
+    excludeTitle: /\bnew arrangement at the museum of Costume and Fashion\b|^At the Pitti Palace, the .?very best.? of the king.s furniture$/i,
     // Ticket prices inside the text (docs/uffizi_pages/).
     dropSentence: /[^.!?]*\b\d+[- ]euros?\b|[^.!?]*\btickets? online\b/,
   },
@@ -4568,7 +4576,34 @@ async function scrapeVenue(page, code, opts = {}) {
   return rows;
 }
 
-async function scrapeVenueRows(page, code, { listingOnly = false } = {}) {
+// ── Asked for once more at the end of the run (`retryAtEnd`; docs/sweep_operation.md) ──
+// venue -> { rows, pages }: its rows before their closing notes, and the listing pages that failed.
+const HELD = new Map();
+const worthAskingAgain = reason => reason !== 'ROBOTS_OFF_LIMITS' && !/^HTTP_4/.test(reason);
+const failedShows = rows => rows.filter(r => r.detailFailed && r._askAgain);
+
+/** Keeps what a finished venue would need to be asked again, if anything of it failed. */
+function holdForRetry(code, rows, at) {
+  if (!VENUES[code].retryAtEnd) return;
+  const pages = rows.filter(r => r._failedPage).map(r => r._failedPage);
+  if (!pages.length && !failedShows(rows).length) return;
+  HELD.set(code, { pages, rows: rows.map(r => ({ ...r, _pages: [...(r._pages || [])], swept_at: at })) });
+}
+
+/** The failed pages of one held venue, asked for once more: its whole list of rows, the good ones untouched. */
+async function retryHeld(page, code) {
+  const held = HELD.get(code);
+  HELD.delete(code);
+  const shows = failedShows(held.rows);
+  log(`  asking once more for ${held.pages.length} listing page(s) and ${shows.length} show page(s)`);
+  for (const r of shows) {
+    r.notes = squash(String(r.notes || '').replace(r._failNote, ''));
+    r.detailFailed = r._askAgain = false; r._failNote = r.swept_at = '';
+  }
+  return scrapeVenue(page, code, { again: { pages: held.pages, rows: held.rows.filter(r => !r._failedPage), read: new Set(held.rows.filter(r => !shows.includes(r))) } });
+}
+
+async function scrapeVenueRows(page, code, { listingOnly = false, again = null } = {}) {
   const v = VENUES[code];
   if (!v) { log(`  no recipe for venue "${code}"`); return []; }
 
@@ -4579,7 +4614,14 @@ async function scrapeVenueRows(page, code, { listingOnly = false } = {}) {
   // advance. See followPagination() at the bottom of this loop.
   // The page of names kept apart, if the venue has one, goes first (`notShows`).
   const nsPage = notShowsPage(code);
-  const queue = [...(nsPage ? [{ path: nsPage.path, ctx: nsPage.ctx, notShows: nsPage.label }] : []), ...listingPages(v)];
+  const queue = again ? [...again.pages]
+    : [...(nsPage ? [{ path: nsPage.path, ctx: nsPage.ctx, notShows: nsPage.label }] : []), ...listingPages(v)];
+  if (again) for (const r of again.rows) {
+    rows.push(r);
+    if (isMarkerTitle(r.title)) continue;
+    seenUrls.add(normalizeUrl(r.url));
+    urlToRow.set(normalizeUrl(r.url), r);
+  }
   let notShows = null;
   for (let qi = 0; qi < queue.length; qi++) {
     const pg = queue[qi];
@@ -4628,6 +4670,7 @@ async function scrapeVenueRows(page, code, { listingOnly = false } = {}) {
         venue_code: code, title: `[${pg.ctx} page]`, start_date: '', end_date: '',
         summary: '', url,
         notes: `The venue's "${pg.ctx}" listing page could not be read: ${failureProse(r.reason)}. ${MARKER_SENTINEL}`,
+        _failedPage: worthAskingAgain(r.reason) ? pg : null,
       });
       continue;
     }
@@ -4849,7 +4892,7 @@ async function scrapeVenueRows(page, code, { listingOnly = false } = {}) {
   // 30 Sep, the Morgan's first live run: this filter used to sit on `toFetch`
   // itself, so the rows it spared a page load were also left out of the CSV —
   // 39 kept after the lookback, 8 written. MP-009 runs the whole path.
-  await fetchIndividualPages(page, toFetch.filter(r => !r._fromListing), code);
+  await fetchIndividualPages(page, toFetch.filter(r => !r._fromListing && !(again && again.read.has(r))), code);
 
   // ROWS THE VENUE'S OWN PAGE LABELLED AS SOMETHING OTHER THAN AN EXHIBITION.
   // Marked during the detail fetch, dropped here, and each one named — an
@@ -5331,9 +5374,11 @@ async function fetchIndividualPagesEach(page, rows, venueCode) {
       if (!r.ok) {
         // Say which kind of failure: a dead link is the venue's own broken
         // page, not a network problem, and she can see that from the note.
-        row.notes = addNote(row.notes, /^HTTP_4/.test(r.reason)
+        row._failNote = /^HTTP_4/.test(r.reason)
           ? `The venue's own link to this exhibition is broken (${r.reason.replace('HTTP_', 'HTTP ')}).`
-          : `This exhibition's own page could not be read: ${failureProse(r.reason)}.`);
+          : `This exhibition's own page could not be read: ${failureProse(r.reason)}.`;
+        row.notes = addNote(row.notes, row._failNote);
+        row._askAgain = worthAskingAgain(r.reason);
         // A PAGE WE COULD NOT READ IS NOT EVIDENCE ABOUT THE EXHIBITION.
         // Marked because excludeUndated would otherwise read this row's empty
         // date columns as the venue having published no run, and file a show
@@ -6112,10 +6157,12 @@ async function main() {
   // its own network bridge and its own page. Sharing one page across concurrent
   // venues is impossible — a page is a single sheet of glass, and two venues
   // navigating it would each destroy the other's work.
-  async function runOneVenue(code, page) {
+  async function runOneVenue(code, page, read = scrapeVenue) {
     // Final lookback pass — applies to every venue without exception, after
     // individual pages have had a chance to fill in missing dates.
-    const rows = applyLookback(await scrapeVenue(page, code), code, 'final');
+    const found = await read(page, code);
+    if (!PACED && read === scrapeVenue) holdForRetry(code, found, sweptAtNow());
+    const rows = applyLookback(found, code, 'final');
 
     // HER MACHINE: A REFUSED VENUE IS NOT FINISHED, on its first page or
     // part-way. It is not written, so --continue redoes it.
@@ -6303,6 +6350,29 @@ async function main() {
     await Promise.all(Array.from({ length: workerCount }, (_, n) => worker(n)));
   }
 
+  // Every other venue is done: the pages a `retryAtEnd` venue failed are asked for once more.
+  // Its file is already written, so a retry that goes wrong leaves it as it was.
+  for (const code of [...HELD.keys()]) {
+    if (STOPPING) break;
+    logSection(`ONCE MORE — the ${code} pages that failed`);
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const stats = PROXY_URL ? await installNetworkBridge(context) : null;
+    let timer;
+    try {
+      const page = await context.newPage();
+      await VENUE_CONTEXT.run(code, () => Promise.race([
+        runOneVenue(code, page, retryHeld),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('it took too long')), VENUE_BUDGET_MS); }),
+      ]));
+    } catch (e) {
+      log(`  ${code}: the second try stopped (${e.message.slice(0, 120)}) — its file stands as first written.`);
+    } finally {
+      clearTimeout(timer);
+      if (stats) for (const k of Object.keys(netTotals)) netTotals[k] += stats[k] || 0;
+      await context.close().catch(() => {});
+    }
+  }
+
   const netStats = netTotals;
   if (browser) await browser.close().catch(() => {});
 
@@ -6327,6 +6397,7 @@ async function main() {
         log(`  ${q.exceptions.length} exception(s) against the last run that had each venue:`);
         for (const e of q.exceptions) log(`    ${e.venue}: ${e.what}`);
       } else log('  No exceptions: every venue looks like the last run that had it.');
+      for (const b of q.backwards) log(`  OPENS AFTER IT CLOSES (a fault): ${b.venue} "${b.title}" ${b.start} → ${b.end}`);
     }
   } catch (e) {
     log('  QC could not run: ' + (e && e.message ? e.message : String(e)));
@@ -6472,6 +6543,7 @@ module.exports = {
   gatekeeperFrom, objectionFrom, knownGatekeepers, makePacer, pacedWithheld, usePacerForFixtures, usePageKeepForFixtures, pageKeepFor, UNWIRED, SHORT_LISTS,
   // Every fixture that drives a browser — see PAUSES THAT ONLY A LIVE PAGE CAN USE.
   useFixtureWaits,
+  holdForRetry, retryHeld, HELD,
   // Cincinnati's special features — sweep_nov27_pages.js.
   notShowKey, readNotShows, rememberNotShows, useNotShowsDirForFixtures,
   // HEADED: pure, or a path — pacing.test.js H-001 to H-003; mode B, H-005 to H-007.
