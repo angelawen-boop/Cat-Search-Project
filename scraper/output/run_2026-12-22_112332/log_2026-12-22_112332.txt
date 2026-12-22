@@ -1,0 +1,365 @@
+[2026-12-22T00:23:32.160Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-12-22T00:23:32.162Z] Cat Watch Sweep Prototype — starting
+[2026-12-22T00:23:32.162Z] Lookback floor: 2024-07-01
+[2026-12-22T00:23:32.165Z] Routine sweep: met, morgan, menil, orsay, mad, artic, moma, brit, cincinnati read shows on, upcoming or closed since 2026-06-22 (--full for everything back to the floor).
+[2026-12-22T00:23:32.165Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332
+[2026-12-22T00:23:32.165Z] Machine: home (no proxy, so this is not the container)
+[2026-12-22T00:23:32.166Z] Sweeping this machine's 9 venues. The other machine has: ng, rijks, acq, lgd, borghese, frick, va, louvre, capo, uffizi, brera, mam, jacquemart, khm, mfab, dellav, tate-modern, tate-britain, wallace. Not swept (added by link): ashmolean.
+[2026-12-22T00:23:32.166Z] Venues this run: met, morgan, menil, orsay, mad, artic, moma, brit, cincinnati
+[2026-12-22T00:23:32.167Z] 
+[2026-12-22T00:23:32.167Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:23:32.167Z]   PACING — her machine
+[2026-12-22T00:23:32.168Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:23:32.168Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-12-22T00:23:32.168Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-12-22T00:23:32.169Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-12-22T00:23:32.170Z]   In the Chrome you opened and left open, in a tab of its own (mode B): morgan, menil, orsay, artic, moma, brit, cincinnati
+[2026-12-22T00:23:32.199Z]   met: behind Vercel, from an earlier run.
+[2026-12-22T00:23:32.200Z]   morgan: behind Cloudflare, from an earlier run.
+[2026-12-22T00:23:32.200Z]   menil: behind Cloudflare, from an earlier run.
+[2026-12-22T00:23:32.200Z]   orsay: behind Cloudflare, from an earlier run.
+[2026-12-22T00:23:32.200Z]   mad: behind site:madparis.fr, from an earlier run.
+[2026-12-22T00:23:32.200Z]   artic: behind Cloudflare, from an earlier run.
+[2026-12-22T00:23:32.200Z]   moma: behind Cloudflare, from an earlier run.
+[2026-12-22T00:23:32.200Z]   brit: behind Cloudflare, from an earlier run.
+[2026-12-22T00:23:32.200Z]   cincinnati: behind Cloudflare, from an earlier run.
+[2026-12-22T00:23:32.201Z]   Venues this run: met, morgan, menil, orsay, mad, artic, moma, brit, cincinnati
+[2026-12-22T00:23:32.201Z] Proxy: (none — direct egress assumed)
+[2026-12-22T00:23:32.201Z]   Expected on an ordinary machine; Chromium will connect directly.
+[2026-12-22T00:23:32.201Z]   In a Claude Code container this means every venue will fail to load.
+[2026-12-22T00:23:32.202Z] Chromium: /home/awen/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+[2026-12-22T00:23:33.383Z] Running 2 venue(s) headless, 2 at a time (one page at a time within each venue)
+[2026-12-22T00:23:33.386Z] Running 7 venue(s) in a visible Chrome, one after another: morgan, menil, orsay, artic, moma, brit, cincinnati
+[2026-12-22T00:23:33.437Z] No proxy set — Chromium is making its own requests (network bridge off)
+[2026-12-22T00:23:37.705Z] [met] 
+[2026-12-22T00:23:37.810Z] [met] ────────────────────────────────────────────────────────────
+[2026-12-22T00:23:37.810Z] [met]   MET — The Metropolitan Museum of Art, New York
+[2026-12-22T00:23:37.810Z] [met] ────────────────────────────────────────────────────────────
+[2026-12-22T00:23:37.811Z] [met]   Fetching current/upcoming: https://www.metmuseum.org/exhibitions
+[2026-12-22T00:23:37.959Z] [met]   robots.txt (www.metmuseum.org, kept copy of 2026-12-17): unreadable (HTTP 429) — asks nothing we can see
+[2026-12-22T00:23:37.969Z] [met]   paced: request 1 via Vercel
+[2026-12-22T00:23:38.224Z] [mad] 
+[2026-12-22T00:23:38.224Z] [mad] ────────────────────────────────────────────────────────────
+[2026-12-22T00:23:38.224Z] [mad]   MAD — Musée des Arts Décoratifs, Paris
+[2026-12-22T00:23:38.224Z] [mad] ────────────────────────────────────────────────────────────
+[2026-12-22T00:23:38.224Z] [mad]   Fetching current: https://madparis.fr/?page=expo-actu-en
+[2026-12-22T00:23:38.253Z] [mad]   robots.txt (madparis.fr, kept copy of 2026-12-17): asks 1s between requests, 6 path(s) off-limits — pages at least 1s apart
+[2026-12-22T00:23:38.255Z] [mad]   paced: request 1 via site:madparis.fr
+[2026-12-22T00:23:38.607Z] [morgan] 
+[2026-12-22T00:23:38.607Z] [morgan] ────────────────────────────────────────────────────────────
+[2026-12-22T00:23:38.608Z] [morgan]   MORGAN — Morgan Library & Museum, New York
+[2026-12-22T00:23:38.608Z] [morgan] ────────────────────────────────────────────────────────────
+[2026-12-22T00:23:38.608Z] [morgan]   Fetching current: https://www.themorgan.org/exhibitions/current
+[2026-12-22T00:23:38.635Z] [morgan]   robots.txt (www.themorgan.org, kept copy of 2026-12-17): states no delay, 0 path(s) off-limits
+[2026-12-22T00:23:38.636Z] [morgan]   paced: request 1 via Cloudflare
+[2026-12-22T00:23:43.220Z] [mad]   current: 4 links seen -> 0 navigation, 0 already-seen URL -> 4 collected (0 of them with no readable title)
+[2026-12-22T00:23:43.234Z] [mad]   Fetching upcoming: https://madparis.fr/?page=expo-avenir-en
+[2026-12-22T00:23:43.566Z] [morgan]     ongoing (permanent), excluded: J. Pierpont Morgan's Library
+[2026-12-22T00:23:43.567Z] [morgan]   current: 5 links seen -> 0 navigation, 0 already-seen URL, 1 ongoing/permanent -> 4 collected (0 of them with no readable title)
+[2026-12-22T00:23:43.577Z] [morgan]   Fetching upcoming: https://www.themorgan.org/exhibitions/upcoming
+[2026-12-22T00:23:44.162Z] [met]     ongoing (permanent), excluded: The Face Of Life Modern Portraits At The Met
+[2026-12-22T00:23:46.805Z] [met]     ongoing (permanent), excluded: Decorative Arts In China 1000 To The Present
+[2026-12-22T00:23:46.873Z] [met]     ongoing (permanent), excluded: A Lasting Legacy Chinese Jades From New York Collections
+[2026-12-22T00:23:46.946Z] [met]     ongoing (permanent), excluded: Wedding Attire Three Cultures One Celebration
+[2026-12-22T00:23:47.008Z] [met]     ongoing (permanent), excluded: Arts Of Oceania
+[2026-12-22T00:23:47.070Z] [met]     ongoing (permanent), excluded: Arts Of The Ancient Americas
+[2026-12-22T00:23:47.138Z] [met]     ongoing (permanent), excluded: Arts Of Africa
+[2026-12-22T00:23:47.209Z] [met]     ongoing (permanent), excluded: Defensive Display Shields From The Met Collection
+[2026-12-22T00:23:47.294Z] [met]     ongoing (permanent), excluded: The American Wing At 100
+[2026-12-22T00:23:47.362Z] [met]     ongoing (permanent), excluded: The Calculated Curve Eighteenth Century American Furniture
+[2026-12-22T00:23:47.421Z] [met]     ongoing (permanent), excluded: Cycladic Art
+[2026-12-22T00:23:47.488Z] [met]     ongoing (permanent), excluded: Look Again European Paintings 1300 1800
+[2026-12-22T00:23:47.563Z] [met]     ongoing (permanent), excluded: Layered Narratives The Northern Renaissance Gallery
+[2026-12-22T00:23:47.642Z] [met]     ongoing (permanent), excluded: Art Of Native America Diker Collection
+[2026-12-22T00:23:47.708Z] [met]     ongoing (permanent), excluded: Renaissance Masterpieces
+[2026-12-22T00:23:47.775Z] [met]     ongoing (permanent), excluded: Michael Lin Pentachrome
+[2026-12-22T00:23:47.840Z] [met]     ongoing (permanent), excluded: Afrofuturist Period Room
+[2026-12-22T00:23:47.931Z] [met]     ongoing (permanent), excluded: British Galleries
+[2026-12-22T00:23:48.024Z] [met]     ongoing (permanent), excluded: Faberge
+[2026-12-22T00:23:48.529Z] [met]     ongoing (permanent), excluded: The American Guitar A Twentieth Century Icon
+[2026-12-22T00:23:49.090Z] [met]   current/upcoming: 120 links seen -> 2 navigation, 63 already-seen URL, 20 ongoing/permanent -> 35 collected (0 of them with no readable title)
+[2026-12-22T00:23:49.098Z] [met]   Fetching past: https://www.metmuseum.org/exhibitions/past
+[2026-12-22T00:24:04.307Z] [mad]   paced: request 2 via site:madparis.fr, after 21s
+[2026-12-22T00:24:05.546Z] [met]   paced: request 2 via Vercel, after 16s
+[2026-12-22T00:24:06.835Z] [mad]   upcoming: 1 links seen -> 0 navigation, 0 already-seen URL -> 1 collected (0 of them with no readable title)
+[2026-12-22T00:24:06.848Z] [mad]   Fetching past: https://madparis.fr/?page=expo-archives-en
+[2026-12-22T00:24:16.339Z] [met]   past: 78 links seen -> 10 navigation, 34 already-seen URL -> 34 collected (0 of them with no readable title)
+[2026-12-22T00:24:16.384Z] [met]   Fetching past 2025: https://www.metmuseum.org/exhibitions/past?year=2025
+[2026-12-22T00:24:16.973Z] [morgan]   paced: request 2 via Cloudflare, after 33s
+[2026-12-22T00:24:20.867Z] [morgan]   upcoming: 7 links seen -> 0 navigation, 0 already-seen URL -> 7 collected (0 of them with no readable title)
+[2026-12-22T00:24:20.879Z] [morgan]   Fetching past 2025-2026: https://www.themorgan.org/exhibitions/past/2025-2026
+[2026-12-22T00:24:41.310Z] [mad]   paced: request 3 via site:madparis.fr, after 34s
+[2026-12-22T00:24:41.656Z] [met]   paced: request 3 via Vercel, after 25s
+[2026-12-22T00:24:49.791Z] [morgan]   paced: request 3 via Cloudflare, after 29s
+[2026-12-22T00:25:10.570Z] [morgan]   TIMEOUT on https://www.themorgan.org/exhibitions/past/2025-2026 — retrying once (the page itself answered in 15.5s; still waiting on 1 other file(s): document www.themorgan.org/exhibitions/past/2025-2026 (10s))
+[2026-12-22T00:25:40.582Z] [morgan]   paced: request 4 via Cloudflare, after 22s
+[2026-12-22T00:26:07.331Z] [morgan]   TIMEOUT: https://www.themorgan.org/exhibitions/past/2025-2026 — page.goto: Timeout 20000ms exceeded.
+Call log:
+[2m  - navigating to "https://www.themorgan.org/exhibitions/past/2025-20 — the page itself never answered within 27s (no reply, so no labels to say who was in front of the site)
+[2026-12-22T00:26:07.500Z] [morgan]   FAILED past 2025-2026 — TIMEOUT
+[2026-12-22T00:26:07.646Z] [morgan]   Fetching past 2024-2025: https://www.themorgan.org/exhibitions/past/2024-2025
+[2026-12-22T00:26:13.584Z] [mad]   consent banner dismissed ("Allow selection")
+[2026-12-22T00:26:32.291Z] [morgan]   paced: request 5 via Cloudflare, after 23s
+[2026-12-22T00:27:36.159Z] [morgan]   TIMEOUT on https://www.themorgan.org/exhibitions/past/2024-2025 — retrying once (the page itself never answered within 63s)
+[2026-12-22T00:27:47.457Z] [mad]   past: 78 links seen -> 0 navigation, 0 already-seen URL -> 78 collected (0 of them with no readable title)
+[2026-12-22T00:27:47.486Z] [mad]   lookback (listing): kept 23, dropped 60 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-22T00:27:47.532Z] [mad]   routine sweep: 15 show(s) closed before 2026-06-22 not swept (--full reads them)
+[2026-12-22T00:27:47.533Z] [mad]   reading 7 individual page(s)…
+[2026-12-22T00:27:47.533Z] [mad]     page 1 of 7
+[2026-12-22T00:27:47.540Z] [mad]   paced: request 4 via site:madparis.fr
+[2026-12-22T00:27:50.589Z] [met]   past 2025: 128 links seen -> 10 navigation, 81 already-seen URL -> 37 collected (0 of them with no readable title)
+[2026-12-22T00:27:50.598Z] [met]   Fetching past 2024: https://www.metmuseum.org/exhibitions/past?year=2024
+[2026-12-22T00:27:50.598Z] [met]   paced: request 4 via Vercel
+[2026-12-22T00:27:57.708Z] [met]   past 2024: 144 links seen -> 10 navigation, 93 already-seen URL -> 41 collected (0 of them with no readable title)
+[2026-12-22T00:27:57.733Z] [met]   lookback (listing): kept 122, dropped 25 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-12-22T00:27:57.746Z] [met]   routine sweep: 75 show(s) closed before 2026-06-22 not swept (--full reads them)
+[2026-12-22T00:27:57.748Z] [met]   reading 47 individual page(s)…
+[2026-12-22T00:27:57.748Z] [met]     page 1 of 47
+[2026-12-22T00:27:57.763Z] [met]     page 10 of 47
+[2026-12-22T00:27:57.768Z] [met]     page 20 of 47
+[2026-12-22T00:27:59.854Z] [morgan]   paced: request 6 via Cloudflare, after 18s
+[2026-12-22T00:28:02.458Z] [morgan]   past 2024-2025: 3 links seen -> 0 navigation, 0 already-seen URL -> 3 collected (0 of them with no readable title)
+[2026-12-22T00:28:02.461Z] [morgan]   Fetching past 2023-2024: https://www.themorgan.org/exhibitions/past/2023-2024
+[2026-12-22T00:28:12.460Z] [mad]   paced: request 5 via site:madparis.fr, after 22s
+[2026-12-22T00:28:18.725Z] [met]   paced: request 5 via Vercel, after 21s
+[2026-12-22T00:28:35.223Z] [morgan]   paced: request 7 via Cloudflare, after 33s
+[2026-12-22T00:28:38.735Z] [morgan]   past 2023-2024: 10 links seen -> 0 navigation, 0 already-seen URL -> 10 collected (0 of them with no readable title)
+[2026-12-22T00:28:38.736Z] [morgan]   Fetching past 2024-2025 p1: https://www.themorgan.org/exhibitions/past/2024-2025?page=1
+[2026-12-22T00:28:43.604Z] [mad]   paced: request 6 via site:madparis.fr, after 29s
+[2026-12-22T00:28:55.066Z] [met]   paced: request 6 via Vercel, after 35s
+[2026-12-22T00:28:55.456Z] [met]     page 30 of 47
+[2026-12-22T00:29:06.133Z] [morgan]   paced: request 8 via Cloudflare, after 27s
+[2026-12-22T00:29:08.686Z] [morgan]   past 2024-2025 p1: 0 links seen -> 0 navigation, 0 already-seen URL -> 0 collected (0 of them with no readable title)
+[2026-12-22T00:29:08.686Z] [morgan]   PAGINATION end: past 2024-2025 p1 added no new exhibitions
+[2026-12-22T00:29:08.686Z] [morgan]   Fetching past 2023-2024 p1: https://www.themorgan.org/exhibitions/past/2023-2024?page=1
+[2026-12-22T00:29:15.298Z] [mad]   paced: request 7 via site:madparis.fr, after 30s
+[2026-12-22T00:29:18.174Z] [met]   paced: request 7 via Vercel, after 23s
+[2026-12-22T00:29:38.363Z] [mad]   paced: request 8 via site:madparis.fr, after 21s
+[2026-12-22T00:29:41.440Z] [morgan]   paced: request 9 via Cloudflare, after 33s
+[2026-12-22T00:29:44.345Z] [morgan]     not a temporary exhibition (venue rule), excluded: Collections Spotlight, Fall 2023 / Winter 2024
+[2026-12-22T00:29:44.345Z] [morgan]   past 2023-2024 p1: 6 links seen -> 0 navigation, 0 already-seen URL, 1 labelled permanent by the venue -> 5 collected (0 of them with no readable title)
+[2026-12-22T00:29:44.346Z] [morgan]   PAGINATION end: past 2023-2024 p1 — its newest exhibition closed 2024-04-21, before the 2024-07-01 floor, so every later page is older still
+[2026-12-22T00:29:44.346Z] [morgan]   lookback (listing): kept 23, dropped 7 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-22T00:29:44.393Z] [morgan]   routine sweep: 11 show(s) closed before 2026-06-22 not swept (--full reads them)
+[2026-12-22T00:29:44.393Z] [morgan]   reading 11 individual page(s)…
+[2026-12-22T00:29:44.394Z] [morgan]     page 1 of 11
+[2026-12-22T00:29:49.052Z] [met]   paced: request 8 via Vercel, after 30s
+[2026-12-22T00:30:15.282Z] [mad]   paced: request 9 via site:madparis.fr, after 35s
+[2026-12-22T00:30:20.017Z] [morgan]   paced: request 10 via Cloudflare, after 36s
+[2026-12-22T00:30:20.200Z] [met]   paced: request 9 via Vercel, after 30s
+[2026-12-22T00:30:45.244Z] [mad]   paced: request 10 via site:madparis.fr, after 28s
+[2026-12-22T00:30:46.215Z] [mad]   Individual pages: 7 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:30:46.216Z] [mad]   7 page(s) kept on disk as read (pages_kept/mad)
+[2026-12-22T00:30:46.233Z] [mad]   → 7 exhibitions, 7 with curatorial text → mad.csv
+[2026-12-22T00:30:46.238Z] [met]   paced: request 10 via Vercel, after 25s
+[2026-12-22T00:30:48.477Z] [morgan]   paced: request 11 via Cloudflare, after 27s
+[2026-12-22T00:31:12.443Z] [morgan]   paced: request 12 via Cloudflare, after 23s
+[2026-12-22T00:31:13.753Z] [met]   paced: request 11 via Vercel, after 27s
+[2026-12-22T00:31:14.402Z] [met]     page 40 of 47
+[2026-12-22T00:31:40.070Z] [morgan]   paced: request 13 via Cloudflare, after 27s
+[2026-12-22T00:31:48.621Z] [met]   paced: request 12 via Vercel, after 34s
+[2026-12-22T00:32:03.549Z] [morgan]   paced: request 14 via Cloudflare, after 23s
+[2026-12-22T00:32:14.393Z] [met]   paced: request 13 via Vercel, after 25s
+[2026-12-22T00:32:29.435Z] [morgan]   paced: request 15 via Cloudflare, after 25s
+[2026-12-22T00:32:30.138Z] [morgan]   Cloudflare OBJECTED (BLOCKED_CHALLENGE) on request 15 of morgan, after 11 clean page(s) here and 11 in the lane.
+[2026-12-22T00:32:30.138Z] [morgan]   The Cloudflare lane is STOPPED for the rest of this run. Nothing more is asked of any site behind it.
+[2026-12-22T00:32:30.140Z] [morgan]   BLOCKED (BLOCKED_CHALLENGE): https://www.themorgan.org/exhibitions/william-blake
+[2026-12-22T00:32:30.142Z] [morgan]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.themorgan.org/exhibitions/lapis-lazuli
+[2026-12-22T00:32:30.145Z] [morgan]     page 10 of 11
+[2026-12-22T00:32:30.150Z] [morgan]   Individual pages: 5 got text, 0 no curatorial text, 6 failed
+[2026-12-22T00:32:30.150Z] [morgan]   5 page(s) kept on disk as read (pages_kept/morgan)
+[2026-12-22T00:32:30.150Z] [morgan]   18 row(s) took their description from the listing; their pages are not opened
+[2026-12-22T00:32:30.151Z] [morgan]   → NOT WRITTEN: refused (BLOCKED_CHALLENGE) after 11 clean page(s). --continue will redo it after the quiet period.
+[2026-12-22T00:32:30.303Z] [menil] 
+[2026-12-22T00:32:30.304Z] [menil] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.304Z] [menil]   MENIL — The Menil Collection, Houston
+[2026-12-22T00:32:30.304Z] [menil] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.304Z] [menil]   Fetching current: https://www.menil.org/exhibitions
+[2026-12-22T00:32:30.314Z] [menil]   robots.txt (www.menil.org, kept copy of 2026-12-17): states no delay, 0 path(s) off-limits
+[2026-12-22T00:32:30.315Z] [menil]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.menil.org/exhibitions
+[2026-12-22T00:32:30.315Z] [menil]   FAILED current — LANE_STOPPED
+[2026-12-22T00:32:30.315Z] [menil]   Fetching upcoming: https://www.menil.org/exhibitions/upcoming
+[2026-12-22T00:32:30.315Z] [menil]   FAILED upcoming — LANE_STOPPED
+[2026-12-22T00:32:30.315Z] [menil]   Fetching past: https://www.menil.org/exhibitions/past
+[2026-12-22T00:32:30.315Z] [menil]   FAILED past — LANE_STOPPED
+[2026-12-22T00:32:30.317Z] [menil]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:32:30.317Z] [menil]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T00:32:30.393Z] [orsay] 
+[2026-12-22T00:32:30.393Z] [orsay] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.393Z] [orsay]   ORSAY — Musée d'Orsay, Paris
+[2026-12-22T00:32:30.393Z] [orsay] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.393Z] [orsay]   Fetching current/upcoming: https://www.musee-orsay.fr/en/program/whats-on/exhibitions
+[2026-12-22T00:32:30.395Z] [orsay]   robots.txt (www.musee-orsay.fr, kept copy of 2026-12-17): states no delay, 32 path(s) off-limits
+[2026-12-22T00:32:30.399Z] [orsay]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.musee-orsay.fr/en/program/whats-on/exhibitions
+[2026-12-22T00:32:30.399Z] [orsay]   FAILED current/upcoming — LANE_STOPPED
+[2026-12-22T00:32:30.399Z] [orsay]   Fetching past: https://www.musee-orsay.fr/en/ressources/expositions-passees
+[2026-12-22T00:32:30.400Z] [orsay]   FAILED past — LANE_STOPPED
+[2026-12-22T00:32:30.401Z] [orsay]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:32:30.401Z] [orsay]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T00:32:30.475Z] [artic] 
+[2026-12-22T00:32:30.476Z] [artic] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.476Z] [artic]   ARTIC — Art Institute of Chicago, Chicago
+[2026-12-22T00:32:30.476Z] [artic] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.476Z] [artic]   Fetching current: https://www.artic.edu/exhibitions
+[2026-12-22T00:32:30.477Z] [artic]   robots.txt (www.artic.edu, kept copy of 2026-12-17): states no delay, 7 path(s) off-limits
+[2026-12-22T00:32:30.478Z] [artic]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.artic.edu/exhibitions
+[2026-12-22T00:32:30.478Z] [artic]   FAILED current — LANE_STOPPED
+[2026-12-22T00:32:30.478Z] [artic]   Fetching upcoming: https://www.artic.edu/exhibitions/upcoming
+[2026-12-22T00:32:30.479Z] [artic]   FAILED upcoming — LANE_STOPPED
+[2026-12-22T00:32:30.479Z] [artic]   Fetching past 2026: https://www.artic.edu/exhibitions/history?year=2026
+[2026-12-22T00:32:30.479Z] [artic]   FAILED past 2026 — LANE_STOPPED
+[2026-12-22T00:32:30.479Z] [artic]   Fetching past 2025: https://www.artic.edu/exhibitions/history?year=2025
+[2026-12-22T00:32:30.480Z] [artic]   FAILED past 2025 — LANE_STOPPED
+[2026-12-22T00:32:30.480Z] [artic]   Fetching past 2024: https://www.artic.edu/exhibitions/history?year=2024
+[2026-12-22T00:32:30.480Z] [artic]   FAILED past 2024 — LANE_STOPPED
+[2026-12-22T00:32:30.480Z] [artic]   Fetching past 2023: https://www.artic.edu/exhibitions/history?year=2023
+[2026-12-22T00:32:30.480Z] [artic]   FAILED past 2023 — LANE_STOPPED
+[2026-12-22T00:32:30.480Z] [artic]   Fetching past p2 2026: https://www.artic.edu/exhibitions/history?year=2026&page=2
+[2026-12-22T00:32:30.480Z] [artic]   FAILED past p2 2026 — LANE_STOPPED
+[2026-12-22T00:32:30.480Z] [artic]   Fetching past p2 2025: https://www.artic.edu/exhibitions/history?year=2025&page=2
+[2026-12-22T00:32:30.480Z] [artic]   FAILED past p2 2025 — LANE_STOPPED
+[2026-12-22T00:32:30.480Z] [artic]   Fetching past p2 2024: https://www.artic.edu/exhibitions/history?year=2024&page=2
+[2026-12-22T00:32:30.480Z] [artic]   FAILED past p2 2024 — LANE_STOPPED
+[2026-12-22T00:32:30.480Z] [artic]   Fetching past p2 2023: https://www.artic.edu/exhibitions/history?year=2023&page=2
+[2026-12-22T00:32:30.480Z] [artic]   FAILED past p2 2023 — LANE_STOPPED
+[2026-12-22T00:32:30.484Z] [artic]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:32:30.484Z] [artic]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T00:32:30.579Z] [moma] 
+[2026-12-22T00:32:30.579Z] [moma] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.579Z] [moma]   MOMA — Museum of Modern Art, New York
+[2026-12-22T00:32:30.580Z] [moma] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.580Z] [moma]   Fetching current/upcoming: https://www.moma.org/calendar/exhibitions
+[2026-12-22T00:32:30.582Z] [moma]   robots.txt (www.moma.org, kept copy of 2026-12-17): states no delay, 20 path(s) off-limits
+[2026-12-22T00:32:30.583Z] [moma]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.moma.org/calendar/exhibitions
+[2026-12-22T00:32:30.584Z] [moma]   FAILED current/upcoming — LANE_STOPPED
+[2026-12-22T00:32:30.587Z] [moma]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:32:30.587Z] [moma]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T00:32:30.690Z] [brit] 
+[2026-12-22T00:32:30.691Z] [brit] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.691Z] [brit]   BRIT — The British Museum, London
+[2026-12-22T00:32:30.691Z] [brit] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:30.691Z] [brit]   Fetching current/upcoming: https://www.britishmuseum.org/exhibitions-events?whats_on_event_type=Exhibition&whats_on_event_type=Experience&whats_on_when=2026-12-22TO2027-12-31
+[2026-12-22T00:32:30.694Z] [brit]   robots.txt (www.britishmuseum.org, kept copy of 2026-12-17): asks 20s between requests, 24 path(s) off-limits — pages at least 20s apart
+[2026-12-22T00:32:30.695Z] [brit]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.britishmuseum.org/exhibitions-events?whats_on_event_type=Exhibition&whats_on_event_type=Experience&whats_on_when=2026-12-22TO2027-12-31
+[2026-12-22T00:32:30.696Z] [brit]   FAILED current/upcoming — LANE_STOPPED
+[2026-12-22T00:32:30.696Z] [brit]   Fetching past: https://www.britishmuseum.org/exhibitions-events/past-exhibitions
+[2026-12-22T00:32:50.129Z] [met]   paced: request 14 via Vercel, after 35s
+[2026-12-22T00:32:50.696Z] [brit]   FAILED past — LANE_STOPPED
+[2026-12-22T00:32:50.697Z] [brit]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:32:50.697Z] [brit]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T00:32:50.820Z] [cincinnati] 
+[2026-12-22T00:32:50.821Z] [cincinnati] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:50.821Z] [cincinnati]   CINCINNATI — Cincinnati Art Museum, Cincinnati
+[2026-12-22T00:32:50.821Z] [cincinnati] ────────────────────────────────────────────────────────────
+[2026-12-22T00:32:50.821Z] [cincinnati]   Fetching special features: https://www.cincinnatiartmuseum.org/art/exhibitions/special-features/
+[2026-12-22T00:32:50.822Z] [cincinnati]   robots.txt (www.cincinnatiartmuseum.org, kept copy of 2026-12-17): no robots.txt (404) — asks nothing
+[2026-12-22T00:32:50.823Z] [cincinnati]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.cincinnatiartmuseum.org/art/exhibitions/special-features/
+[2026-12-22T00:32:50.823Z] [cincinnati]   FAILED special features — LANE_STOPPED; the special features already kept still apply
+[2026-12-22T00:32:50.839Z] [cincinnati]   Fetching current: https://www.cincinnatiartmuseum.org/art/exhibitions/
+[2026-12-22T00:32:50.839Z] [cincinnati]   FAILED current — LANE_STOPPED
+[2026-12-22T00:32:50.840Z] [cincinnati]   Fetching upcoming: https://www.cincinnatiartmuseum.org/art/exhibitions/upcoming-exhibitions/
+[2026-12-22T00:32:50.841Z] [cincinnati]   FAILED upcoming — LANE_STOPPED
+[2026-12-22T00:32:50.841Z] [cincinnati]   Fetching past: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/
+[2026-12-22T00:32:50.842Z] [cincinnati]   FAILED past — LANE_STOPPED
+[2026-12-22T00:32:50.842Z] [cincinnati]   Fetching past 2025: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2025/
+[2026-12-22T00:32:50.843Z] [cincinnati]   FAILED past 2025 — LANE_STOPPED
+[2026-12-22T00:32:50.845Z] [cincinnati]   Fetching past 2024: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2024/
+[2026-12-22T00:32:50.845Z] [cincinnati]   FAILED past 2024 — LANE_STOPPED
+[2026-12-22T00:32:50.845Z] [cincinnati]   Fetching past 2023: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2023/
+[2026-12-22T00:32:50.846Z] [cincinnati]   FAILED past 2023 — LANE_STOPPED
+[2026-12-22T00:32:50.850Z] [cincinnati]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:32:50.851Z] [cincinnati]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T00:33:16.950Z] [met]   paced: request 15 via Vercel, after 26s
+[2026-12-22T00:33:48.325Z] [met]   paced: request 16 via Vercel, after 31s
+[2026-12-22T00:34:22.051Z] [met]   paced: request 17 via Vercel, after 33s
+[2026-12-22T00:34:55.238Z] [met]   paced: request 18 via Vercel, after 32s
+[2026-12-22T00:35:20.631Z] [met]   paced: request 19 via Vercel, after 25s
+[2026-12-22T00:35:21.248Z] [met]   Individual pages: 41 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:35:21.248Z] [met]   32 page(s) taken from an earlier attempt that was cut short — not asked for again (pages_kept/met)
+[2026-12-22T00:35:21.249Z] [met]   15 page(s) kept on disk as read (pages_kept/met)
+[2026-12-22T00:35:21.250Z] [met]     not a temporary exhibition (venue rule), excluded: P. S. Art 2026: Celebrating the Creative Spirit of New York City Kids
+[2026-12-22T00:35:21.251Z] [met]     not a temporary exhibition (venue rule), excluded: The Great Hall Commission: Sandra Mujinga
+[2026-12-22T00:35:21.251Z] [met]     not a temporary exhibition (venue rule), excluded: The Genesis Facade Commission: Danh Vo
+[2026-12-22T00:35:21.251Z] [met]     not a temporary exhibition (venue rule), excluded: Baseball Cards from the Collection of Jefferson R. Burdick
+[2026-12-22T00:35:21.251Z] [met]     not a temporary exhibition (venue rule), excluded: Christmas Tree and Neapolitan Baroque Crèche
+[2026-12-22T00:35:21.251Z] [met]     not a temporary exhibition (venue rule), excluded: The Genesis Facade Commission: Liu Wei, Speculation
+[2026-12-22T00:35:21.251Z] [met]   6 row(s) excluded on their own page (type printed there, or the name it gave)
+[2026-12-22T00:35:21.253Z] [met]   lookback (final): kept 41, dropped 0 closed before 2024-07-01, 0 with no closing date, 1 with no opening date
+[2026-12-22T00:35:21.266Z] [met]   → 41 exhibitions, 41 with curatorial text → met.csv
+[2026-12-22T00:35:22.828Z] 
+[2026-12-22T00:35:22.829Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.829Z]   QC — faulty rows and exceptions
+[2026-12-22T00:35:22.829Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.829Z]   No faulty rows: every row has a title and a known venue code.
+[2026-12-22T00:35:22.829Z]   1 exception(s) against the last run that had each venue:
+[2026-12-22T00:35:22.829Z]     mad: 1 of 8 rows have no description.
+[2026-12-22T00:35:22.829Z] 
+[2026-12-22T00:35:22.829Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.829Z]   SWEEP COMPLETE — SUMMARY
+[2026-12-22T00:35:22.829Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.829Z]   MAD: 7 exhibitions | 7 with text | 1 page(s) blocked/empty
+[2026-12-22T00:35:22.829Z]   MORGAN: NOT WRITTEN — refused (BLOCKED_CHALLENGE) after 11 clean page(s)
+[2026-12-22T00:35:22.829Z]   MENIL: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T00:35:22.829Z]   ORSAY: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T00:35:22.830Z]   ARTIC: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T00:35:22.830Z]   MOMA: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T00:35:22.830Z]   BRIT: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T00:35:22.830Z]   CINCINNATI: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T00:35:22.830Z]   MET: 41 exhibitions | 41 with text
+[2026-12-22T00:35:22.830Z] 
+[2026-12-22T00:35:22.830Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.830Z]   PACING — where each gatekeeper got to
+[2026-12-22T00:35:22.830Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.830Z]   Vercel: met — 19 clean page(s)
+[2026-12-22T00:35:22.830Z]   site:madparis.fr: mad — 10 clean page(s)
+[2026-12-22T00:35:22.830Z]   Cloudflare: morgan, menil, orsay, artic, moma, brit, cincinnati — 11 clean page(s)
+[2026-12-22T00:35:22.830Z]     STOPPED at morgan, its request 15, BLOCKED_CHALLENGE, 8.86 min into the lane
+[2026-12-22T00:35:22.830Z]     11 clean page(s) at morgan and 11 in the lane before it
+[2026-12-22T00:35:22.830Z]     Refused after clean pages: points to a pace or volume limit, not a block.
+[2026-12-22T00:35:22.830Z]     https://www.themorgan.org/exhibitions/william-blake
+[2026-12-22T00:35:22.833Z]     Not asked again before Wed, 23 Dec, 11:32 am Sydney (pacing.json).
+[2026-12-22T00:35:22.833Z] 
+[2026-12-22T00:35:22.834Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.834Z]   COVERAGE — every link accounted for
+[2026-12-22T00:35:22.834Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.834Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-12-22T00:35:22.834Z]   -----------------------------------------------------------------------------------------------
+[2026-12-22T00:35:22.835Z]   mad        current                          4     0       0     0        0        0          4
+[2026-12-22T00:35:22.835Z]   morgan     current                          5     0       0     0        1        0          4
+[2026-12-22T00:35:22.835Z]   met        current/upcoming               120     2       0    63       20        0         35
+[2026-12-22T00:35:22.835Z]   mad        upcoming                         1     0       0     0        0        0          1
+[2026-12-22T00:35:22.836Z]   met        past                            78    10       0    34        0        0         34
+[2026-12-22T00:35:22.836Z]   morgan     upcoming                         7     0       0     0        0        0          7
+[2026-12-22T00:35:22.837Z]   mad        past                            78     0       0     0        0        0         78
+[2026-12-22T00:35:22.837Z]   met        past 2025                      128    10       0    81        0        0         37
+[2026-12-22T00:35:22.838Z]   met        past 2024                      144    10       0    93        0        0         41
+[2026-12-22T00:35:22.838Z]   morgan     past 2024-2025                   3     0       0     0        0        0          3
+[2026-12-22T00:35:22.838Z]   morgan     past 2023-2024                  10     0       0     0        0        0         10
+[2026-12-22T00:35:22.838Z]   morgan     past 2024-2025 p1                0     0       0     0        0        0          0
+[2026-12-22T00:35:22.838Z]   morgan     past 2023-2024 p1                6     0       0     0        0        0          5
+[2026-12-22T00:35:22.838Z] 
+[2026-12-22T00:35:22.838Z] 
+[2026-12-22T00:35:22.838Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.838Z]   TITLES TAKEN FROM THE EXHIBITION'S OWN PAGE — READ BEFORE SENDING
+[2026-12-22T00:35:22.838Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:35:22.839Z] 
+[2026-12-22T00:35:22.839Z]   NAMES STILL MISSING WORDS — the tab title carries words the page does not hold where the check looks:
+[2026-12-22T00:35:22.839Z]   met: recorded "Flip Sides: Seeing Korean Art Anew", tab says "Flip Sides: See Korean Art Anew"
+    https://www.metmuseum.org/exhibitions/flip-sides-seeing-korean-art-anew
+[2026-12-22T00:35:22.839Z] 
+[2026-12-22T00:35:22.839Z]   seen      = links matching the venue's selector on that page
+[2026-12-22T00:35:22.839Z]   nav       = site navigation and filter links, not exhibitions
+[2026-12-22T00:35:22.840Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-12-22T00:35:22.840Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-12-22T00:35:22.840Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-12-22T00:35:22.840Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-12-22T00:35:22.840Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-12-22T00:35:22.840Z] 
+[2026-12-22T00:35:22.840Z] Network bridge: 0 requests served, 0 handed back from files already fetched (not asked again), 0 skipped (image/media/font), 0 failed
+[2026-12-22T00:35:22.840Z] 
+[2026-12-22T00:35:22.841Z] Run directory:   /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332
+[2026-12-22T00:35:22.841Z] Cumulative CSV:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/sweep.csv  (49 rows — met:41, mad:8)
+[2026-12-22T00:35:22.841Z] Log written to:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/log_2026-12-22_112332.txt
+[2026-12-22T00:35:22.841Z] Not yet in this run: ng, rijks, acq, lgd, borghese, frick, morgan, menil, va, louvre, capo, uffizi, brera, orsay, mam, ashmolean, jacquemart, khm, mfab, artic, moma, brit, dellav, tate-modern, tate-britain, wallace, cincinnati
+[2026-12-22T00:35:22.841Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-12-22T00:35:22.841Z] No de-duplication is applied — see passThrough.

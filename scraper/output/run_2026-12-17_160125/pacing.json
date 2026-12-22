@@ -1,0 +1,55 @@
+{
+  "machine": "home",
+  "savedAt": "2026-12-17T05:19:37.917Z",
+  "paceSeconds": 30,
+  "gatekeepers": {
+    "met": "Vercel",
+    "morgan": "Cloudflare",
+    "mad": "site:madparis.fr",
+    "artic": "Cloudflare"
+  },
+  "lanes": {
+    "Cloudflare": {
+      "venues": [
+        "morgan",
+        "artic",
+        "menil",
+        "orsay",
+        "moma",
+        "brit",
+        "cincinnati"
+      ],
+      "clean": 21,
+      "firstAt": "2026-12-17T05:01:27.988Z",
+      "lastAt": "2026-12-17T05:11:42.316Z",
+      "stopped": {
+        "venue": "artic",
+        "url": "https://www.artic.edu/exhibitions",
+        "reason": "BLOCKED_CHALLENGE",
+        "at": "2026-12-17T05:11:42.316Z",
+        "venuePage": 1,
+        "venueCleanBefore": 0,
+        "laneCleanBefore": 21,
+        "minutesIntoLane": 10.24
+      }
+    },
+    "Vercel": {
+      "venues": [
+        "met"
+      ],
+      "clean": 36,
+      "firstAt": "2026-12-17T05:01:28.219Z",
+      "lastAt": "2026-12-17T05:19:37.917Z",
+      "stopped": null
+    },
+    "site:madparis.fr": {
+      "venues": [
+        "mad"
+      ],
+      "clean": 10,
+      "firstAt": "2026-12-17T05:01:29.930Z",
+      "lastAt": "2026-12-17T05:05:54.246Z",
+      "stopped": null
+    }
+  }
+}

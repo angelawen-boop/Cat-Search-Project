@@ -1,0 +1,54 @@
+{
+  "machine": "home",
+  "savedAt": "2026-12-22T00:35:21.267Z",
+  "paceSeconds": 30,
+  "gatekeepers": {
+    "met": "Vercel",
+    "morgan": "Cloudflare",
+    "mad": "site:madparis.fr"
+  },
+  "lanes": {
+    "Vercel": {
+      "venues": [
+        "met"
+      ],
+      "clean": 19,
+      "firstAt": "2026-12-22T00:23:37.969Z",
+      "lastAt": "2026-12-22T00:35:21.139Z",
+      "stopped": null
+    },
+    "site:madparis.fr": {
+      "venues": [
+        "mad"
+      ],
+      "clean": 10,
+      "firstAt": "2026-12-22T00:23:38.255Z",
+      "lastAt": "2026-12-22T00:30:46.064Z",
+      "stopped": null
+    },
+    "Cloudflare": {
+      "venues": [
+        "morgan",
+        "menil",
+        "orsay",
+        "artic",
+        "moma",
+        "brit",
+        "cincinnati"
+      ],
+      "clean": 11,
+      "firstAt": "2026-12-22T00:23:38.636Z",
+      "lastAt": "2026-12-22T00:32:30.137Z",
+      "stopped": {
+        "venue": "morgan",
+        "url": "https://www.themorgan.org/exhibitions/william-blake",
+        "reason": "BLOCKED_CHALLENGE",
+        "at": "2026-12-22T00:32:30.138Z",
+        "venuePage": 15,
+        "venueCleanBefore": 11,
+        "laneCleanBefore": 11,
+        "minutesIntoLane": 8.86
+      }
+    }
+  }
+}
