@@ -238,7 +238,7 @@ A URL the brief repeated across columns means the venue puts all three states on
 | `wallace` | `/whats-on/` is a two-tile hub, not a listing |
 | `menil`, `capo` | show pages are SINGULAR (`/exhibition/`, `/mostra/`); the Menil's address was corrected when wired |
 | `tate-*` | one shared What's On page; its filters work — `gallery_group` separates the Tates, `event_type` asks for exhibitions; `date_range=past` means "already opened", not an archive. `tate-modern` has no past archive; Tate Britain's past is read from its calendar (her decision) |
-| `louvre` | the selector needs the full `/exhibitions/` path or the tabs come in as shows; past years are `?date=YYYY`; the address was corrected when wired |
+| `louvre` | a show's name is the card's title AND subtitle (`postTitle`; the app matches on the whole name). The selector needs the full `/exhibitions/` path or the tabs come in as shows; past years are `?date=YYYY`; the address was corrected when wired |
 | `uffizi` | works (the brief doubted it); the year is in the PATH |
 | `brera` | shows are filed under `/en/news/mostra/` |
 | `khm` | lazy-loads; mixes permanent collections in; no past archive, so an empty past page is correct |

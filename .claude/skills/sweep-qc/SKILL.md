@@ -49,17 +49,23 @@ item — a site put aside, a tentative conclusion, a fix written for this run.
      (`scraper/output/pages_kept/<venue>/`) or saved pages under `docs/`.
      Find the cause. No network request — if only the live site can settle
      it, say exactly which one page would.
-   - **Every `JUNK?` row**: confirm or clear it by reading the whole summary.
-     `CLAUDE.md` §2.1: no row carries a credit line, star rating, ticket price,
-     funder list, opening hours, breadcrumb or cookie notice — ANYWHERE in the
-     summary. One of these present is a fault, never "fine".
+   - **The junk check — only the texts a model will read** (her decision;
+     `docs/compression.md`, "The junk check"): `node scraper/compress.js <run>
+     --to-read` prints them, new shows and changed texts, and nothing else. Read
+     each whole. **A fault only if it could mislead the description:** the show's
+     own text missing or replaced (audio tour, shop, a curator's biography), or a
+     picture caption or another show's text naming artists or works. A credit,
+     sponsor, event, hours or "see our guide" line beside good text is left alone
+     and not reported. `JUNK?` rows are these same texts: confirm or clear.
+     An unchanged text is never checked for junk.
    - **Every `WORSE TEXT` row** is a fault (the last run had more or cleaner
      text): compare the two descriptions and say what was lost.
-   - **Read every title and summary in `sweep.csv`** for junk the patterns
-     miss: cookie notices, prices, opening hours, breadcrumbs, menu text,
-     whole pages, broken characters, halved or run-together titles, a show
-     whose own dates put it before the lookback, notes quoting a page instead
-     of a match. `docs/venues.md` decisions decide what belongs; a row her decision
+   - **Read every title, date and note in `sweep.csv`**: broken characters,
+     halved or run-together titles, a title that lost its subtitle since the last
+     import (the app matches on the whole name: a changed name AND link comes back
+     as a New card), a show whose own dates put it before the lookback, a new or
+     reopened gallery or wing (never a show, her decision), notes quoting a page
+     instead of a match. `docs/venues.md` decisions decide what belongs; a row her decision
      excludes appearing is a fault.
    - The log's TITLES section (titles the page check changed or could not
      complete).
@@ -74,7 +80,8 @@ item — a site put aside, a tentative conclusion, a fix written for this run.
 3. **Fixes** — in a session she is in, a fix is proposed, she says yes, and
    it is made and tested on her saved pages (`docs/<venue>_pages/`); a fault
    in a run's rows is corrected from its kept pages (`reread_kept.js`), never
-   by sweeping again. In the unattended routine, nothing is changed — the
+   by sweeping again — the container's too: it saves the page of every show in
+   the junk check. In the unattended routine, nothing is changed — the
    fix waits in the report.
 
 ## Filing — `docs/sweep_records/` (her design; its README)
@@ -110,7 +117,8 @@ She works IN this session after reading it, so it must be ready to act on.
      link, or a New card). Both come from the last run, not her ledger.
   6. **New dates** — a blank date now filled.
   7. **Changed dates**
-  8. **Description problems** — worse, lost or missing text, and junk.
+  8. **Description problems** — worse, lost or missing text, and junk that could
+     mislead a description (the junk check).
   9. **Others** — anything that fits none of the above (rows kept by rule,
      refusals and their marker rows, a show losing one of two addresses).
 - **Faults** — numbered, each in this shape:

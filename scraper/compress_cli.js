@@ -159,21 +159,13 @@ function plan(dir, { recompress = false, seedWins = false } = {}) {
   const pending = [];
   const tally = { reuse: 0, carried: 0, empty: 0, skipped: 0, review: 0, retitle: 0, fresh: 0 };
 
-  // Every exact address in this run: a remembered description is its own
-  // address's, never a look-alike's (findPrevious).
-  const claimed = new Set(rows.map(C.exactKey).filter(Boolean));
-  rows.forEach((row, i) => {
-    // Marker rows report a listing page the scraper could not read. There is
-    // no exhibition and no prose — compressing one would be inventing.
-    if (isMarkerTitle(row.title)) {
+  for (const d of C.sortRows(rows, recompress ? null : memory)) {
+    const { row, index: i } = d;
+    if (d.marker) {
       done.push({ ...row, summary: '', _row: i });
       tally.empty++;
-      return;
+      continue;
     }
-    const found = recompress ? null : C.findPrevious(memory, row, claimed);
-    // No text this time: carry only words some sweep read at that address.
-    const prev = found && !C.normalizeRaw(row.summary) && !C.mayCarry(memory, found) ? null : found;
-    const d = C.decide(row, prev);
     tally[d.action] = (tally[d.action] || 0) + 1;
 
     if (d.summary !== null && d.summary !== undefined) {
@@ -190,7 +182,7 @@ function plan(dir, { recompress = false, seedWins = false } = {}) {
         englishTitle: C.asksEnglishTitle(row),
       });
     }
-  });
+  }
 
   say('');
   say(`  reuse    ${String(tally.reuse).padStart(4)}   unchanged text, previous wording kept — no model call`);
@@ -384,6 +376,40 @@ function plan(dir, { recompress = false, seedWins = false } = {}) {
   say(`  4. node scraper/compress.js ${dir} --apply`);
 }
 
+// ── The junk check's reading list ────────────────────────────────────────────
+
+/**
+ * The full text of every show a model will read, and no other (docs/compression.md, "The junk check").
+ * Asks no model and writes nothing. `prune`: the container's saved pages of every other show are deleted
+ * — only a venue this run finished, never her machine's.
+ */
+function toRead(dir, { prune = false } = {}) {
+  const runPath = path.join(OUTPUT_DIR, dir);
+  const rows = C.readProForma(path.join(runPath, RAW_CSV));
+  const list = C.rowsToRead(dir, rows);
+  say(`${dir}: ${list.length} of ${rows.length} shows need a model — read these texts, no others.\n`);
+  for (const x of list) {
+    say(`## [${x.row.venue_code}] ${x.row.title}  (${x.action === 'fresh' ? 'new' : 'text changed'})`);
+    if (x.previousSummary) say(`   description now: ${x.previousSummary}`);
+    say(`   ${x.row.url}\n${x.row.summary}\n`);
+  }
+  if (!prune) return;
+  const { VENUES } = require('./sweep_prototype.js');
+  const { keyOf } = require('./page_keep.js');
+  const keep = new Set(list.map(x => keyOf(x.row.url)));
+  let gone = 0;
+  for (const code of new Set(rows.map(r => r.venue_code))) {
+    const v = VENUES[code] || {};
+    if (v.route || v.keepPages) continue;                 // her machine's, or a venue whose pages are reused
+    const store = path.join(OUTPUT_DIR, 'pages_kept', code);
+    for (const f of fs.existsSync(store) ? fs.readdirSync(store) : []) {
+      const m = f.match(/^([0-9a-f]{16})\.(json|html\.gz)$/);
+      if (m && !keep.has(m[1])) { fs.rmSync(path.join(store, f)); if (m[2] === 'json') gone++; }
+    }
+  }
+  say(`Saved pages: ${gone} not needed, deleted.`);
+}
+
 // ── Apply ────────────────────────────────────────────────────────────────────
 
 /**
@@ -564,6 +590,7 @@ function main(argv) {
   if (!dir) { say('No run directory found. Run the sweep first.'); process.exit(1); }
 
   if (flags.has('--check')) { check(dir); return; }
+  if (flags.has('--to-read')) { toRead(dir, { prune: flags.has('--prune-pages') }); return; }
   if (flags.has('--apply')) {
     // TWO GATES, AND THEY GUARD DIFFERENT THINGS. check() reads the MODEL's
     // answers — length, fences, HTML. qc reads the SWEEP's rows, and a row with

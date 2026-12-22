@@ -56,6 +56,21 @@ earlier compressed CSV (run_ and stitch_ folders, newest first;
 
 ---
 
+## The junk check — after sorting, before any model (her decision)
+
+Code sorts every row first (`sortRows`): text unchanged → reuse; changed → review; never seen → fresh. Only
+review and fresh texts are read by a model, so only they are checked for junk, before either model job
+(`--to-read`; about a fifth of a run). The order: sort → junk check → her report, she says which to fix → a rule
+in the recipe AND this run's rows corrected → sorted again (a cleaned text may match last time's) → the two
+runs stitched → the models write.
+- **Reported:** only what could mislead a description — the show's text missing or replaced; a picture caption or
+  another show's text naming artists or works. **Left alone:** credits, sponsors, events, hours, "see our guide"
+  lines beside good text. Evidence: in the Oct and Nov imports no such line had reached a description.
+- A changed text is checked whether or not its description ends up rewritten: junk in it could make the model
+  think the show changed.
+
+---
+
 ## Which model — measured, 10 Sep
 
 **Sonnet writes fresh; Haiku judges staleness.** On 27 National Gallery rows,

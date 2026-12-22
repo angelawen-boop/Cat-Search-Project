@@ -44,7 +44,10 @@ approval), runs the final QC and hands her the CSV. This job does none of that.
    run, all of it. It is the same QC her home runs get (her decision).
    Here, under this job's hard limits: no code change — a fix is proposed in
    the report and waits for her.
-5. Save the report as `report.md` in the run folder. `git add scraper/output
+5. `node scraper/compress.js <run> --to-read --prune-pages > /dev/null` — deletes
+   the saved pages of shows that need no description; the rest stay, so a fault in
+   a text can be corrected without reading the museum again.
+6. Save the report as `report.md` in the run folder. `git add scraper/output
    scraper/robots`, commit ("Monthly container sweep <run>"),
    `git pull --rebase origin main`, push to `main`. Retry the push on network
    failure only (2s, 4s, 8s, 16s).

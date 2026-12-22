@@ -16,3 +16,5 @@ three odd rows. Finding: **the venue rewrote its pages, not a scraper fault.**
 - `drawing.html` — read live 19 Nov 2026. The funders are in a "Thanks to" block
   (`logo-block`) naming the show ("The exhibition Drawing! is made possible …"), which
   the sentence rule missed. Test: `sweep_nov_pages.js`.
+- `vincent_mentzel`, `revolusi`, `draw_dec`, `in_the_print_cabinets_dec` — read live 22 Dec 2026. The picture
+  carousel's captions (`slide-info`) were read as text; without them the page's own later paragraphs are read.

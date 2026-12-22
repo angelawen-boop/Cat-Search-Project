@@ -871,7 +871,36 @@ function rebuildInOrder(rows, parts) {
   return out;
 }
 
+/**
+ * Each row of a run sorted by whether it needs a model: `reuse` (text unchanged), `review` (text
+ * changed: is the old description now false?), `fresh` (never seen), and the rest. Code alone, before
+ * any model runs; the junk check reads only `review` and `fresh` (docs/compression.md, "The junk check").
+ */
+function sortRows(rows, memory) {
+  // Every exact address in this run: a remembered description is its own
+  // address's, never a look-alike's (findPrevious).
+  const claimed = new Set(rows.map(exactKey).filter(Boolean));
+  return rows.map((row, index) => {
+    // Marker rows report a listing page the scraper could not read. There is
+    // no exhibition and no prose — compressing one would be inventing.
+    if (isMarkerTitle(row.title)) return { row, index, marker: true, action: 'empty', summary: '' };
+    const found = memory ? findPrevious(memory, row, claimed) : null;
+    // No text this time: carry only words some sweep read at that address.
+    const prev = found && !normalizeRaw(row.summary) && !mayCarry(memory, found) ? null : found;
+    return { row, index, ...decide(row, prev) };
+  });
+}
+const needsWords = x => x.action === 'review' || x.action === 'fresh';
+
+/** The rows of one run a model will read, sorted against every earlier compression and her seed set. */
+function rowsToRead(dir, rows) {
+  const memory = loadMemory(completedCompressions(dir));
+  mergeSeedMemory(memory, seedMemory(path.join(__dirname, '..', 'Cat_Watch.jsx')), {});
+  return sortRows(rows, memory).filter(needsWords);
+}
+
 module.exports = {
+  sortRows, needsWords, rowsToRead,
   rebuildInOrder,
   parseCsv: PF.parseCsv, readProForma, writeCsv, urlKey, exactKey, titleKey, indexPrevious, looksLikeADifferentEdition,
   mergeSeedMemory,

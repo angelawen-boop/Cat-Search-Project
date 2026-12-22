@@ -240,9 +240,13 @@ function diffRun(dirName) {
   const log = readLogs(abs);
   const windows = W.readWindow(abs);
   const venues = [...new Set(rows.map(r => s(r.venue_code)).filter(Boolean))];
-  return { run: dirName, venues: venues.map(v =>
+  // Junk is raised only where a model will read the text (docs/compression.md, "The junk check").
+  const read = new Set(C.rowsToRead(dirName, rows).map(x => s(x.row.url)));
+  const res = { run: dirName, venues: venues.map(v =>
     diffVenue(v, rows.filter(r => s(r.venue_code) === v), withLog(previousRowsFor(path.basename(abs), v, runs)), log, runDateOf(dirName),
       windows[v] || null)) };
+  for (const v of res.venues) v.junk = v.junk.filter(j => read.has(s(j.url)));
+  return res;
 }
 function withLog(prev) {
   if (prev && prev.abs) prev.log = readLogs(prev.abs);

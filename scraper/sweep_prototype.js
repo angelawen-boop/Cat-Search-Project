@@ -1550,6 +1550,14 @@ function pageKeepFor(code, { asSweep = require.main === module, paced = PACED } 
   if (!asSweep) return null;
   return paced || (VENUES[code] && VENUES[code].keepPages) ? PAGE_KEEP_STORE : null;
 }
+// The container saves the pages of its other venues too, never to reuse them: a row's text is
+// corrected from the saved page (reread_kept.js). Only those of shows needing a description stay
+// (compress_cli.js, --prune-pages).
+const PAGE_SAVE_ONLY = { lookup: () => null, save: PAGE_KEEP_STORE.save, markFinished: PAGE_KEEP_STORE.markFinished };
+function pageSaveFor(code, how = {}) {
+  const { asSweep = require.main === module } = how;
+  return pageKeepFor(code, how) || (asSweep ? PAGE_SAVE_ONLY : null);
+}
 function usePageKeepForFixtures(k) { PAGE_KEEP_FIXTURE = k; }
 
 /**
@@ -2731,7 +2739,10 @@ const TITLE_REPORT = [];
 async function withPostTitle(link, rule, title) {
   if (!title || !rule.postTitle) return title;
   try {
-    const el = await link.$(rule.postTitle);
+    // Inside the link, or beside it in the card (`{ within, sel }`).
+    const at = rule.postTitle;
+    const el = typeof at === 'string' ? await link.$(at)
+      : (await link.evaluateHandle((a, { within, sel }) => { const card = a.closest(within); return card && card.querySelector(sel); }, at)).asElement();
     if (!el) return title;
     const post = squash(await getText(el));
     if (!post) return title;
@@ -3572,7 +3583,9 @@ const VENUES = {
     title: { heading: true, postTitle: '.exhibition-post-title' },
     // The description is named: a catalogue promo panel classed "description" outranks
     // the real text in the shared ladder (docs/ng_pages/).
-    description: '.exhibition-info .body-text',
+    // A show now on carries its text in the "About" section instead, a lead line and paragraphs
+    // (docs/ng_pages/van_eyck_dec.html); its audio-tour and shop cards are classed "description" too.
+    description: '.exhibition-info .body-text, section.main-text .standfirst, section.main-text .body-text > p',
     // Its last lines credit the organising museums and say tickets are needed —
     // no row carries either (CLAUDE.md §2.1; docs/ng_pages/zurbaran.html).
     dropSentence: /(?:The\s+)?Exhibition (?:is )?organised by\b|Tickets are required\b/,
@@ -3583,7 +3596,8 @@ const VENUES = {
     // A funder credit inside the text; the "Thanks to" block (`logo-block`) holds
     // another, with the show's name inside it (docs/rijks_pages/drawing.html).
     dropSentence: /(?:This|The) exhibition is made possible\b/,
-    noise: 'logo-block',
+    // The picture carousel's captions (`slide-info`) are not the show (docs/rijks_pages/vincent_mentzel.html).
+    noise: 'logo-block|slide-info',
     pages: [
       { path: '/en/whats-on/exhibitions/now-on-view', ctx: 'current/upcoming' },
       { path: '/en/whats-on/exhibitions/past',        ctx: 'past' },
@@ -3863,7 +3877,10 @@ const VENUES = {
     within: ['.Expositions_Grid'],
     isNav: href => /\/exhibitions-and-events\/exhibitions\/?$/.test(href)
                 || /\/what-s-on\/exhibitions\/?$/.test(href),
-    title: { heading: true },
+    // The card's subtitle is part of the name, beside the link; the app matches on the whole name.
+    title: { heading: true, postTitle: { within: '.Card_child', sel: '.Card_Secondary_subtitle, .Card_Main_subtitle' } },
+    // The show page prints that subtitle twice among its paragraphs.
+    noise: 'Cover_subtitle|EventHead_subtitle',
     // A "load more" control with no address of its own — clicked, after dismissConsent()
     // clears the cookie popin that once swallowed it (docs/scraper.md §2).
     loadMore: 'a.LoadMoreList_button',
@@ -5210,7 +5227,7 @@ async function fetchIndividualPages(page, rows, venueCode) {
 
 async function fetchIndividualPagesEach(page, rows, venueCode) {
   let fetched = 0, failed = 0, noText = 0, reused = 0, keptNow = 0;
-  const PAGE_KEEP = pageKeepFor(venueCode);
+  const PAGE_KEEP = pageSaveFor(venueCode);
   const nsPage = notShowsPage(venueCode), notShowSet = nsPage ? notShowNames(venueCode) : null;
   // Skip anything already known to have closed before the lookback floor —
   // no point spending a page load on an exhibition we will discard.

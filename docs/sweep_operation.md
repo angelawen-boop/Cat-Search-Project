@@ -22,6 +22,7 @@ node scraper/sweep_diff.js <run>             each venue vs its last run, by addr
 node scraper/sweep_log.js [--json]           rebuild the app's freshness dates
 node scraper/venue_status.js                 what each venue currently yields
 node scraper/robots.js [--report]            each site's robots.txt: its wait and off-limits paths
+node scraper/compress.js <run> --to-read      the texts a model will read: the junk check's list, asks nothing
 node scraper/reread_kept.js <run> <venue> [--write]   a recipe fix applied to the pages that run kept, no network
 npm run test:scraper                         scraper tests (npm test: app and scraper)
 ```
@@ -137,13 +138,11 @@ untried in the Chrome she opens.
 **Pages kept.** Every exhibition page read is kept (`output/pages_kept/<venue>/`),
 so a venue cut short asks next time only for what is missing. Not reused once
 the venue has written a file, after 14 days, or with `--reread`. Her machine:
-always. **Container: only a recipe with `keepPages: true`** — a site that drops
-out or blocks part-way more than once (her decision). Fixtures never keep or
-reuse. `page_keep.js`, `pageKeepFor`; KP-001 to KP-021. **Keeping pages at
-every container venue: reconsider if the monthly routine's reports show many
-faults that kept pages would have fixed without a re-sweep** (her decision).
-If so, the best home is **a separate repo for kept pages** — fetched only when
-needed, never on her laptop, deletable outright; here they bloat every clone.
+always. **Container: reused only for a recipe with `keepPages: true`** — a site that drops
+out or blocks part-way more than once (her decision). **Its other venues' pages are saved, never reused**
+(`pageSaveFor`, her decision), so a fault in a text is corrected without reading the museum again; only the pages
+of shows that need a description are left (`compress.js <run> --to-read --prune-pages`), or they bloat every clone. Fixtures never keep or
+reuse. `page_keep.js`, `pageKeepFor`; KP-001 to KP-021. If they still grow too big: a separate repo for them.
 
 ### What each site asks — robots.txt, both machines
 
