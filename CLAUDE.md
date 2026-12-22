@@ -155,10 +155,10 @@ per venue". **Read it before touching a venue's recipe, rows or counts** — her
 **The original venues were reviewed by her against the live site and re-swept** — `docs/scraper-verification-2026-09-12.md`.
 Read it before touching a venue listed there. The nine venues added since were checked against her counts at intake.
 
-**The last import is 19 Nov** (`stitch_20261119_1053`): the container run alone, QC'd with her, stitched and compressed
+**The import before December's was 19 Nov** (`stitch_20261119_1053`): the container run alone, QC'd with her, stitched and compressed
 as swept; she has imported it. Its faults and fixes: `docs/sweep_records/`.
 
-**December's sweeps — stitched and compressed (`stitch_20261222_1004`), sent to her, not yet imported.** Home and
+**December's sweeps (`stitch_20261222_1004`) — she has imported them** (her quarantine holds their shows). Home and
 container together, the Morgan from its 17 Dec run; every fault settled first (`docs/sweep_records/`, their plan and close).
 
 **The restructure is finished, live at 60** — the app in feature parts: layout, rules and checks `docs/restructure.md`;
@@ -179,8 +179,7 @@ agreed plan, the session's close; the next run's QC reports on each carried item
 swept (her decision). The 15 Oct and 27 Nov home fixes held on December's
 sweep; unseen so far: the Met's Scholastic series staying out, and Brera's bold words mid-sentence. To check on the next
 sweeps: December's fixes, listed in the two runs' plan and close.
-**Live at 60.1 — a quarantined show its venue moves stays out, that show only** (venue, name and overlapping
-dates; its new address quarantined too; `docs/app.md` §4). To see on January's sweeps: quarantined shows not swept
+**Quarantined shows are not swept again** — tested on saved pages, first live at January's sweeps
 (`docs/sweep_operation.md`, "Quarantined shows").
 
 #### 2.2.3 Catalogue lookup generally
