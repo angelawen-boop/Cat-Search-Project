@@ -158,10 +158,8 @@ Read it before touching a venue listed there. The nine venues added since were c
 **The last import is 19 Nov** (`stitch_20261119_1053`): the container run alone, QC'd with her, stitched and compressed
 as swept; she has imported it. Its faults and fixes: `docs/sweep_records/`.
 
-**December's sweeps — QC'd with her, not yet stitched or imported.** Home: `run_2026-12-22_112332`, eight venues, plus
-the Morgan from `run_2026-12-17_160125` (leave out that run's Art Institute file, a refusal record, and its Arts
-Décoratifs file). Container: `run_2026-12-15_015339`. Every fault of both is settled (`docs/sweep_records/`, their plan
-and close); stitching waits for her word.
+**December's sweeps — stitched and compressed (`stitch_20261222_1004`), sent to her, not yet imported.** Home and
+container together, the Morgan from its 17 Dec run; every fault settled first (`docs/sweep_records/`, their plan and close).
 
 **The restructure is finished, live at 60** — the app in feature parts: layout, rules and checks `docs/restructure.md`;
 her venue review page, republished only when a publish changes it: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
