@@ -49,4 +49,10 @@ function archiveYear(ctx) {
   return Number(m[2] || m[1]);
 }
 
-module.exports = { seenOn, listingNote, pagesFromNote, archiveYear };
+/**
+ * A marker row's title: a listing page the sweep reports on ("[past 2026 page]"), not a show. A show's own
+ * name may open with a bracket (Arts Décoratifs, "[FEATURED EXHIBITION] …").
+ */
+const isMarkerTitle = title => /^\[.+ page\]$/.test(String(title || ''));
+
+module.exports = { isMarkerTitle, seenOn, listingNote, pagesFromNote, archiveYear };

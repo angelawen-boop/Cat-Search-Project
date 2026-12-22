@@ -12,6 +12,7 @@
 'use strict';
 
 const fs = require('fs');
+const { isMarkerTitle } = require('./listing_note.js');
 const path = require('path');
 
 const C = require('./compress.js');
@@ -75,7 +76,7 @@ function buildExamples() {
     for (const f of fs.readdirSync(path.join(OUTPUT_DIR, d))) {
       if (!f.endsWith('.csv') || f === RAW_CSV || f === COMPRESSED_CSV) continue;
       for (const r of C.readProForma(path.join(OUTPUT_DIR, d, f))) {
-        if (!r.title || r.title.startsWith('[') || !r.summary) continue;
+        if (!r.title || isMarkerTitle(r.title) || !r.summary) continue;
         rawByKey.set(C.titleKey(r), r.summary);
       }
     }
@@ -164,7 +165,7 @@ function plan(dir, { recompress = false, seedWins = false } = {}) {
   rows.forEach((row, i) => {
     // Marker rows report a listing page the scraper could not read. There is
     // no exhibition and no prose — compressing one would be inventing.
-    if (String(row.title || '').startsWith('[')) {
+    if (isMarkerTitle(row.title)) {
       done.push({ ...row, summary: '', _row: i });
       tally.empty++;
       return;

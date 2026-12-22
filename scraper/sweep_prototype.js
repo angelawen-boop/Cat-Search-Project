@@ -31,7 +31,7 @@ const { HttpsProxyAgent } = require('https-proxy-agent');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const { seenOn, listingNote } = require('./listing_note.js');
+const { seenOn, listingNote, isMarkerTitle } = require('./listing_note.js');
 const { windowFrom, outsideWindow, recordWindow } = require('./routine_window.js');
 const { CSV_HEADER, MARKER_SENTINEL, sweepCell, csvText } = require('./pro_forma.js');
 const { normalizeUrlKey: normalizeUrl, foldLetters } = require('./keys.js');
@@ -360,7 +360,7 @@ function routineFrom(code, { asSweep = require.main === module, full = FULL, tod
 /** Drop rows closed before the routine window, before their pages are opened. Marker rows stay. */
 function applyRoutineWindow(rows, from) {
   if (!from) return rows;
-  const kept = rows.filter(r => (r.title && r.title.startsWith('[')) || !outsideWindow(r, from));
+  const kept = rows.filter(r => isMarkerTitle(r.title) || !outsideWindow(r, from));
   if (kept.length !== rows.length) {
     log(`  routine sweep: ${rows.length - kept.length} show(s) closed before ${from} not swept (--full reads them)`);
   }
@@ -852,7 +852,7 @@ function applyLookback(rows, venueCode, stage) {
   const kept = [];
   let dropped = 0, undated = 0, noStart = 0;
   for (const row of rows) {
-    if (row.title && row.title.startsWith('[')) { kept.push(row); continue; }  // diagnostic placeholder
+    if (isMarkerTitle(row.title)) { kept.push(row); continue; }  // diagnostic placeholder
     // No closing date, but the venue published a year and that whole year is
     // already behind the floor — "Summer 2022" on Acquavella's archive. This
     // is NOT the "unknown date" case the keep-and-flag rule protects: the date
@@ -2540,7 +2540,7 @@ function placeTravellingRuns(rows) {
   const key = r => String(r.title).replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
   const groups = new Map();
   for (const r of rows) {
-    if (!r._place || !r.title || r.title.startsWith('[')) continue;
+    if (!r._place || !r.title || isMarkerTitle(r.title)) continue;
     const k = key(r);
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(r);
@@ -2568,7 +2568,10 @@ const TRAVEL_GAP_DAYS = 183;
 
 async function extractTitle(link, venueCode) {
   const rule = titleRule(venueCode);
-  if (rule.cardParts) return cardPartsTitle(link, rule, placesOf(venueCode));
+  if (rule.cardParts) {
+    const t = await cardPartsTitle(link, rule, placesOf(venueCode));
+    return rule.badge ? t.replace(rule.badge, '') : t;
+  }
   const title = await restoreCase(link, await extractTitleAsShown(link, venueCode));
   return withPostTitle(link, titleRule(venueCode), title);
 }
@@ -3936,7 +3939,7 @@ const VENUES = {
   // listings: what's on (one page) and the past archive (?page=1 is its second page). The
   // link wraps only the title; the tag (.surtitle2) and dates (.surtitle) sit beside it.
   // Her decisions (docs/venues.md): displays and off-site shows always kept; Parcours,
-  // Immersive experience and Invitation dropped; an unseen tag is kept and named.
+  // Immersive experience, Invitation and New galleries dropped; an unseen tag is kept and named.
   orsay: {
     base: 'https://www.musee-orsay.fr',
     // Headed, her machine only (her decision): the container gets a Cloudflare 403, and
@@ -3952,6 +3955,9 @@ const VENUES = {
     isNav: href => /\/en\/program\/whats-on\/exhibitions\/?$/.test(href),
     title: { heading: false, brParts: true },
     datesAt: { within: 'article', sel: '.surtitle' },
+    // An open show's card prints only "Until …"; its page prints the whole run. Read before the
+    // page's hidden data, which can be days out (Le Gray; docs/scraper.md §3).
+    detailDates: '.event-type-date .date',
     // Its main article is class node--promoted, which the shared "promo" noise
     // rule took for a promotion — the description came back empty.
     noiseExempt: 'node--promoted',
@@ -3959,9 +3965,9 @@ const VENUES = {
     description: '.chapo .field, .field--name-field-summary-event p',
     keepOnlyType: {
       within: 'article', label: '.surtitle2',
-      not: /^\s*(Parcours|Immersive experience|Exp[ée]rience immersive|Invitation)\s*$/i,
+      not: /^\s*(Parcours|Immersive experience|Exp[ée]rience immersive|Invitation|New galler(?:y|ies))\s*$/i,
       // Every tag seen on her saved pages; anything else is kept AND named.
-      seen: /^\s*(Exhibition at the museum|Contemporary exhibition|Exceptional presentation|Display|Exhibitions off-site|Parcours|Immersive experience|Invitation)\s*$/i,
+      seen: /^\s*(Exhibition at the museum|Contemporary exhibition|Exceptional presentation|Display|Exhibitions off-site|Parcours|Immersive experience|Invitation|New galler(?:y|ies))\s*$/i,
     },
   },
 
@@ -4008,7 +4014,8 @@ const VENUES = {
     selector: 'ul.liste_enfants li.item a',
     // The listings themselves, should a card ever point back at one.
     isNav: href => /[?&]page=expo-|\/(Current|Upcoming|Past)-exhibitions-\d+\/?$/i.test(href),
-    title: { heading: false, cardParts: { name: '.titre' } },
+    // A badge the museum types into the name, on the card and on the show's page (Yohan Serfaty).
+    title: { heading: false, cardParts: { name: '.titre' }, badge: /^\[FEATURED EXHIBITION\]\s*/i },
     datesAt: { within: null, sel: '.dates' },
     // The lead paragraph and the intro; never an .entry-summary chapeau (teasers for
     // other pages).
@@ -4496,7 +4503,7 @@ const VENUE_ORDER = Object.keys(VENUES);
  */
 function venueTitle(code, title) {
   const v = VENUES[code] || {};
-  if (!title || title.startsWith('[')) return title;
+  if (!title || isMarkerTitle(title)) return title;
   // A gallery tacked onto the title is not part of it (withoutPlaceTail; a venue with several galleries).
   return v.capsTitles ? sweptVenueTitle(code, title) : withoutPlaceTail(code, title);
 }
@@ -4751,7 +4758,7 @@ async function scrapeVenueRows(page, code, { listingOnly = false } = {}) {
   // read: a card's name often arrives on its second link, after the row is made.
   if (notShows) {
     const kept = rows.filter(r => {
-      if (!r.title || r.title.startsWith('[') || !notShows.names.has(notShowKey(r.title))) return true;
+      if (!r.title || isMarkerTitle(r.title) || !notShows.names.has(notShowKey(r.title))) return true;
       log(`    a ${notShows.label} (her decision), excluded: ${r.title}`);
       return false;
     });
@@ -4846,7 +4853,7 @@ async function scrapeVenueRows(page, code, { listingOnly = false } = {}) {
       // standing rule everywhere else in the scraper: an unreadable date is
       // kept and flagged, never treated as evidence.
       if (r.detailFailed) { kept.push(r); continue; }
-      if (!r.start_date && !r.end_date && !String(r.title).startsWith('[')) {
+      if (!r.start_date && !r.end_date && !isMarkerTitle(r.title)) {
         log(`    no dates published — treated as a permanent display, excluded: ${r.title || r.url}`);
         continue;
       }
@@ -5221,7 +5228,7 @@ async function fetchIndividualPagesEach(page, rows, venueCode) {
   // Every tenth page and the first, so a long venue reports without a 200-line
   // log. The count is of pages we will actually open, not of all rows.
   const due = rows.filter(r =>
-    !skip.has(r) && r.url && !r.url.startsWith('[') && !(r.title || '').startsWith('['));
+    !skip.has(r) && r.url && !r.url.startsWith('[') && !isMarkerTitle(r.title));
   if (due.length) log(`  reading ${due.length} individual page(s)…`);
   let seen = 0;
 
@@ -5231,7 +5238,7 @@ async function fetchIndividualPagesEach(page, rows, venueCode) {
     // that listing page, so without this they get fetched all over again and
     // the failure is logged twice.
     if (!row.url || row.url.startsWith('[')) continue;
-    if (row.title && row.title.startsWith('[')) continue;
+    if (isMarkerTitle(row.title)) continue;
     seen++;
     if (seen === 1 || seen % 10 === 0) log(`    page ${seen} of ${due.length}`);
 
@@ -5330,6 +5337,9 @@ async function fetchIndividualPagesEach(page, rows, venueCode) {
       {
         const parts = await readPageNameParts(page);
         if (parts) {
+          const badge = titleRule(venueCode).badge;
+          if (badge) for (const h of parts.headings) h.pieces = h.pieces.map(p => p.replace(badge, '')).filter(Boolean);
+          if (badge) parts.tab = String(parts.tab || '').replace(badge, '');
           const r = titleFromPage({ recorded: row.title, ...parts });
           if (r.changed) {
             TITLE_REPORT.push({ venue: venueCode, kind: 'changed', from: row.title, to: r.title, url: row.url });
@@ -6047,8 +6057,8 @@ async function main() {
       return;
     }
     noteTravellingRuns(rows, code);
-    const real = rows.filter(r => !r.title.startsWith('['));
-    const placeholders = rows.filter(r => r.title.startsWith('['));
+    const real = rows.filter(r => !isMarkerTitle(r.title));
+    const placeholders = rows.filter(r => isMarkerTitle(r.title));
 
     // Written only now, once this venue is finished. If the process dies at
     // any point before this line, the venue simply has no file and is picked

@@ -44,6 +44,20 @@ H.MU[AU.id] = { id: AU.id, card: AU.names.card, country: AU.country };
 check('AD-01: the reader quotes "Through Spring 2027" whole', DATES.findDateRange('Through Spring 2027').shownText === 'Through Spring 2027', DATES.findDateRange('Through Spring 2027').shownText);
 check('AD-02: the reader quotes "until September 2026" whole', DATES.findDateRange('until September 2026').shownText === 'until September 2026', DATES.findDateRange('until September 2026').shownText);
 
+// ── What the reader must never make up.
+{
+  const r = DATES.findDateRange('January 30, 2027–January 2028');
+  check('AD-24: a closing month with no day never makes the opening day the closing one (the Met, Year of the Ram)', r.start === '2027-01-30' && !r.end && r.shownText === 'January 30, 2027-January 2028', JSON.stringify(r));
+  const p = DATES.findDateRangeInProse('From December 05th, 2026 to December 30th, 2040', '2026', 'orsay');
+  check('AD-25: a year past the cutoff leaves the closing date blank, the day never cut in half (d\'Orsay)', p.start === '2026-12-05' && !p.end, JSON.stringify(p));
+  const q = DATES.findDateRangeInProse('From March 26 to June 23', '2026', '');
+  check('AD-26: a run printed with no year still takes the listing\'s', q.start === '2026-03-26' && q.end === '2026-06-23', JSON.stringify(q));
+  const d = DATES.findDateRangeInProse('5 Dec. to 30 Dec. 2040', '2026', '');
+  check('AD-27: a year printed after a shortened month is seen, never replaced', !d.start && !d.end, JSON.stringify(d));
+  const m = DATES.findDateRange('Member Last Look, Jan 3\nThrough Jan 2, 2027');
+  check('AD-28: a members\' last look is not the opening date (MoMA)', !m.start && m.end === '2027-01-02', JSON.stringify(m));
+}
+
 // ── The intake: the assumed day, the words kept, capitalised.
 H.setRows([]);
 {
@@ -61,6 +75,10 @@ H.setRows([]);
 {
   const c = cand(read(row('moma', 'Range Show', '2026-08-01', '', note('Aug 1, 2026-Summer 2027', 'the venue gives a season, not a closing date'))));
   check('AD-06: a real opening date, then a season: the season closes it', c && c.startDate === '2026-08-01' && !c.startShown && c.endDate === '2027-08-31' && c.endShown === 'Summer 2027', JSON.stringify(c));
+}
+{
+  const c = cand(read(row('met', 'Ram Show', '2027-01-30', '', note('January 30, 2027-January 2028', 'the venue gives a month, not a closing date'))));
+  check('AD-29: a real opening date, then a month: the month closes it on its last day', c && c.startDate === '2027-01-30' && c.endDate === '2028-01-31' && c.endShown === 'January 2028', JSON.stringify(c));
 }
 for (const [shown, name] of [['Through late Spring 2027', 'late'], ['Through early 2027', 'early'], ['Spring 2027', 'no word for its side'], ['March / 2026', 'a bare month']]) {
   const c = cand(read(row('moma', 'Blank ' + name, '', '', note(shown))));

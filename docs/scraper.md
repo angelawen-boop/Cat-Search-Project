@@ -160,6 +160,12 @@ September 29 th 2012 to January 6 th 2013  spaced ordinal (small letters only), 
   range** — never swapped for the closing year (Mimmo Jodice's lifespan was once
   stored as his show's run). `anyYear` lifts the floor for date words already cut out of
   the text (Paste, where Claude copies them — `docs/add_by_link.md`, "Pasted pages").
+- **The listing's year is lent only to a date printed with none** ("5 June to 25 October"). A year past 2035
+  leaves the closing date blank: the cutoff stays (her decision), and a day is never cut in half to get round it
+  (d'Orsay's 30 December 2040 became 3 December, the year made up). AD-25 to AD-27.
+- **A closing month with no day** ("January 30, 2027–January 2028", the Met) keeps the opening date and quotes the
+  words, for the app's assumed day. AD-24, AD-29.
+- **MoMA's "Member Last Look, Jan 3"** is dropped before reading: a members' day, not the show's. AD-28.
 - **One `MONTH_PATTERN`, and the prose parser falls through to the listing
   parser** — two parsers drifted twice, losing dates.
 
@@ -186,9 +192,10 @@ own tag → structure (URL, block) → collect, flag, let her decide.
 
 ### Structured data
 
-schema.org Event blocks, read on any venue that has them (only the National
-Gallery today, detail pages only) — a bonus source, never a replacement, and only
-after the name check.
+schema.org Event blocks, read on any venue that has them (detail pages only) — a
+bonus source, never a replacement, and only after the name check. **The page's
+printed date comes first where the two disagree:** d'Orsay's hidden data was one to
+three days out on five open shows, so its recipe reads the printed run (`detailDates`).
 
 ---
 

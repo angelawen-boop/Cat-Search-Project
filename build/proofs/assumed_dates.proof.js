@@ -44,4 +44,9 @@ P.fault('PA-17', 'a real date applied keeps the old words', [[REV, once('if(u.sh
 P.fault('PA-18', 'two runs: the assumed date offered against the real one', [[CSV, once('if(!a||(aAssumed&&!bAssumed)){', 'if(!a){')]], check, own('AD-19'));
 P.fault('PA-19', 'the card shows the closing day without its words', [[SHOW, once('b=r.endShown&&r.endDate?assumedText(r.endShown,r.endDate):fmtDate(r.endDate)', 'b=fmtDate(r.endDate)')]], check, own('AD-20'));
 P.fault('PA-20', 'the card shows the opening day without its words', [[SHOW, once('const a=r.startShown&&r.startDate?assumedText(r.startShown,r.startDate):fmtDate(r.startDate)', 'const a=fmtDate(r.startDate)')]], check, own('AD-21'));
+P.fault('PA-21', 'a closing month with no day not read as one', [[D, once('`(?:(${SEASON}|${M})\\\\s+(', '`(?:(${SEASON})\\\\s+(')]], check, own('AD-24'));
+P.fault('PA-22', 'the closing day cut in half', [[D, once('(?!\\\\d)(?!\\\\s*,?\\\\s*\\\\d{4})`', '(?!\\\\s*,?\\\\s*\\\\d{4})`')]], check, own('AD-25'));
+P.fault('PA-23', "the listing's year never lent", [[D, once("  // Only usable when the listing page told us which year this show belongs to.\n", "  hintYear = '';\n")]], check, own('AD-26'));
+P.fault('PA-24', 'the year after a shortened month missed', [[D, was => was.split('(?!\\\\.?\\\\s*,?').join('(?!\\\\s*,?')]], check, own('AD-27'));
+P.fault('PA-25', "a members' last look read as the opening", [[D, once("    .replace(MEMBER_LAST_LOOK, '')\n", '')]], check, own('AD-28'));
 P.done();

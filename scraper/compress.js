@@ -68,6 +68,7 @@
 'use strict';
 
 const fs = require('fs');
+const { isMarkerTitle } = require('./listing_note.js');
 const path = require('path');
 
 const OUTPUT_DIR = path.join(__dirname, 'output');
@@ -658,7 +659,7 @@ function memoryRows({ dir, file }, outputDir = OUTPUT_DIR) {
   const titleJudged = titleJudgedIn(dir, file, outputDir);
   const rows = [];
   for (const d of readProForma(path.join(outputDir, dir, file))) {
-    if (String(d.title || '').startsWith('[')) continue;
+    if (isMarkerTitle(d.title)) continue;
     // THE EXACT ADDRESS FIRST. With "past" dropped, the Rijksmuseum's older Ed
     // van der Elsken page (404, no text) read Up Close's text as its own.
     const one = k => { const x = texts.get(k); return x && x.size === 1 ? x : null; };

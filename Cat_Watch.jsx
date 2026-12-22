@@ -1982,6 +1982,10 @@ const stripWeekdays = t => String(t || '').replace(WEEKDAY_PREFIX, '');
 // A clock time, with any time zone: "10:00 am ET", "5pm", "10:30–11 a.m." (Yale prints
 // one beside each date, which broke the range). am/pm is required, so a year never matches.
 const CLOCK_TIME = /,?\s*\b\d{1,2}(?::\d{2})?\s*(?:-\s*\d{1,2}(?::\d{2})?\s*)?[ap]\.?m\b\.?(?:\s+(?:[ECMP][SD]?T|GMT|BST|CES?T)\b)?/gi;
+// MoMA's card prints a members' day above the run ("Member Last Look, Jan 3", then "Through Jan 2, 2027"):
+// never one of the show's own dates.
+const MEMBER_LAST_LOOK = new RegExp(
+  `\\bMembers?\\s+Last\\s+Look,?\\s+${MONTH_PATTERN}\\s+\\d{1,2}(?:-\\d{1,2})?(?!\\d)(?!,?\\s*\\d{4})`, 'gi');
 
 /**
  * A run extended after it was announced ("extended to02/11/2025", Uffizi; "prorogata
@@ -2145,6 +2149,7 @@ function findDateRangeCore(raw, opts = {}) {
   // Normalise every dash (the National Gallery mixes U+2012 and U+2013).
   const s = String(raw).replace(/[\u2010-\u2015\u2212\u2043]/g, '-')
     .replace(CLOCK_TIME, '')
+    .replace(MEMBER_LAST_LOOK, '')
     // Weekdays carry no date and break every range pattern (Wallace), so they go first.
     .replace(WEEKDAY_PREFIX, '')
     .replace(ORDINAL_SUFFIX, '$1')
@@ -2246,12 +2251,12 @@ function findDateRangeCore(raw, opts = {}) {
   }
 
   // ── A range whose closing side is not a date ("Aug 1, 2026-Summer 2027", "-ongoing";
-  // MoMA). Caught HERE, above the single-date rule, which wrote the opening date into
+  // MoMA; "January 30, 2027-January 2028", the Met). Caught HERE, above the single-date rule, which wrote the opening date into
   // the closing column. Only the opening date is written; the season's year is kept as
   // `latestYear`, a lookback bound. MO-001 to MO-010.
   m = s.match(new RegExp(
     `(${M}\\s+\\d{1,2},\\s*\\d{4})${RANGE_SEP}` +
-    `(?:(spring|summer|autumn|fall|winter)\\s+(\\d{4})|(ongoing|present|tbc|tba))`, 'i'));
+    `(?:(${SEASON}|${M})\\s+(\\d{4})|(ongoing|present|tbc|tba))`, 'i'));
   if (m) {
     const start = parseMonthDay(titleCase(m[1]), null) || '';
     if (start) {
@@ -2261,7 +2266,7 @@ function findDateRangeCore(raw, opts = {}) {
         ...(seasonYear ? { latestYear: seasonYear } : {}),
         shownText: m[0].trim(),
         shownWhy: m[2]
-          ? 'the venue gives a season, not a closing date'
+          ? `the venue gives a ${monthNum(m[2]) ? 'month' : 'season'}, not a closing date`
           : 'the venue has not announced a closing date',
         raw: frag(m),
       };
@@ -2474,7 +2479,7 @@ function findDateRangeInProseCore(text, hintYear, venue) {
   // Day-first, no year anywhere ("5 June to 25 October", Rijksmuseum): only with the
   // listing's year.
   if (hintYear && plausibleYear(hintYear)) {
-    dm = s.match(new RegExp(`(\\d{1,2})\\s+(${M})[^.]{0,40}?${SEP}(\\d{1,2})\\s+(${M})(?!\\s*,?\\s*\\d{4})`, 'i'));
+    dm = s.match(new RegExp(`(\\d{1,2})\\s+(${M})[^.]{0,40}?${SEP}(\\d{1,2})\\s+(${M})(?!\\.?\\s*,?\\s*\\d{4})`, 'i'));
     if (dm) {
       const sMo = monthNum(dm[2]), eMo = monthNum(dm[4]);
       if (sMo && eMo) {
@@ -2492,7 +2497,7 @@ function findDateRangeInProseCore(text, hintYear, venue) {
     }
 
     // A lone closing date with no year: "Till 29 November".
-    let one = s.match(new RegExp(`\\b(till|until|through)\\s+(\\d{1,2})\\s+(${M})(?!\\s*,?\\s*\\d{4})`, 'i'));
+    let one = s.match(new RegExp(`\\b(till|until|through)\\s+(\\d{1,2})\\s+(${M})(?!\\.?\\s*,?\\s*\\d{4})`, 'i'));
     if (one) {
       const mo = monthNum(one[3]);
       if (mo) return { start: '',
@@ -2501,7 +2506,7 @@ function findDateRangeInProseCore(text, hintYear, venue) {
     }
 
     // A lone opening date with no year: "From 5 June".
-    one = s.match(new RegExp(`\\b(from|opens?|opening|dal|dall['\u2019]?)\\s*(\\d{1,2})\\.?\\s+(${M})(?!\\s*,?\\s*\\d{4})`, 'i'));
+    one = s.match(new RegExp(`\\b(from|opens?|opening|dal|dall['\u2019]?)\\s*(\\d{1,2})\\.?\\s+(${M})(?!\\.?\\s*,?\\s*\\d{4})`, 'i'));
     if (one) {
       const mo = monthNum(one[3]);
       if (mo) return {
@@ -2512,8 +2517,9 @@ function findDateRangeInProseCore(text, hintYear, venue) {
 
   // Same shape but no year anywhere: "From March 26 to June 23".
   // Only usable when the listing page told us which year this show belongs to.
+  // The closing day is never cut in half: "December 30, 2040" is no "December 3" (d'Orsay).
   if (hintYear && plausibleYear(hintYear)) {
-    m = s.match(new RegExp(`(${M})\\s+(\\d{1,2})[^.]{0,40}?${SEP}(${M})\\s+(\\d{1,2})(?!\\s*,?\\s*\\d{4})`, 'i'));
+    m = s.match(new RegExp(`(${M})\\s+(\\d{1,2})[^.]{0,40}?${SEP}(${M})\\s+(\\d{1,2})(?!\\d)(?!\\s*,?\\s*\\d{4})`, 'i'));
     if (m) {
       const sMo = monthNum(m[1]), eMo = monthNum(m[3]);
       if (sMo && eMo) {

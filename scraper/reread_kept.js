@@ -19,6 +19,7 @@
  */
 'use strict';
 const fs = require('fs');
+const { isMarkerTitle } = require('./listing_note.js');
 const path = require('path');
 const zlib = require('zlib');
 
@@ -56,7 +57,7 @@ async function reread(runDir, venue, { S = require('./sweep_prototype.js'), kept
     const quiet = console.log; console.log = () => {};
     try {
       for (const row of rows) {
-        if (row.title.startsWith('[')) continue;               // marker rows
+        if (isMarkerTitle(row.title)) continue;               // marker rows
         if (!kept.has(row.url)) { missing.push(row.title); continue; }
         const before = { ...row };
         // A NAME THE PAGE CHECK CHANGED is re-checked from the listing's name.
