@@ -12,7 +12,8 @@ Faults 1 to 7 are numbered as in the report. Settled so far; a later session add
 
 ## Fixes to make
 
-1. **Tate (Fault 1):** in its own session — the new "Show 6 more" button, then a Tate re-sweep.
+1. **Tate (Fault 1):** the whole list read past the new "Show 6 more" button; both Tates re-swept into this run
+   (Tate Modern 13, Tate Britain 21). Done.
 2. **Louvre names (Fault 2):** the subtitle read back into the name; this run's names corrected. Done.
 3. **Junk:** National Gallery's text from its new "About" section; the Rijksmuseum's captions dropped; rows corrected.
    Done. Everything else in the report's junk table is left alone, under the new junk check.

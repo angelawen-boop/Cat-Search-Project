@@ -160,8 +160,8 @@ as swept; she has imported it. Its faults and fixes: `docs/sweep_records/`.
 
 **December's sweeps — QC'd with her, not yet stitched or imported.** Home: `run_2026-12-22_112332`, eight venues, plus
 the Morgan from `run_2026-12-17_160125` (leave out that run's Art Institute file, a refusal record, and its Arts
-Décoratifs file); every fault settled. Container: `run_2026-12-15_015339`; Tate and faults 4 to 6 still in hand, each in
-its own session. Where each stands: `docs/sweep_records/`, the two runs' plan and close. Stitch only when both are settled.
+Décoratifs file); every fault settled. Container: `run_2026-12-15_015339`; Tate done, faults 4 to 6 in hand in their
+own session. Where each stands: `docs/sweep_records/`, the two runs' plan and close. Stitch only when both are settled.
 
 **The restructure is finished, live at 60** — the app in feature parts: layout, rules and checks `docs/restructure.md`;
 her venue review page, republished only when a publish changes it: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
