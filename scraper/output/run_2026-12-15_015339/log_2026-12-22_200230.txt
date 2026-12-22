@@ -1,0 +1,88 @@
+[2026-12-22T09:02:30.239Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/user/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-12-22T09:02:30.240Z] Cat Watch Sweep Prototype — starting
+[2026-12-22T09:02:30.240Z] Lookback floor: 2024-07-01
+[2026-12-22T09:02:30.241Z] Run directory: /home/user/Cat-Search-Project/scraper/output/run_2026-12-22_200230
+[2026-12-22T09:02:30.241Z] Machine: container (proxy present, so this is the container)
+[2026-12-22T09:02:30.241Z] Venues this run: tate-modern, tate-britain
+[2026-12-22T09:02:30.241Z] Proxy: http://127.0.0.1:43789
+[2026-12-22T09:02:30.241Z] Chromium: /opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+[2026-12-22T09:02:30.391Z] Running 2 venue(s) headless, 2 at a time (one page at a time within each venue)
+[2026-12-22T09:02:30.509Z] [tate-modern] 
+[2026-12-22T09:02:30.509Z] [tate-modern] ────────────────────────────────────────────────────────────
+[2026-12-22T09:02:30.509Z] [tate-modern]   TATE-MODERN — Tate Modern, London
+[2026-12-22T09:02:30.509Z] [tate-modern] ────────────────────────────────────────────────────────────
+[2026-12-22T09:02:30.510Z] [tate-modern]   Fetching current/upcoming: https://www.tate.org.uk/whats-on?date_range=from_now&gallery_group=tate-modern&event_type=exhibition
+[2026-12-22T09:02:30.525Z] [tate-britain] 
+[2026-12-22T09:02:30.525Z] [tate-britain] ────────────────────────────────────────────────────────────
+[2026-12-22T09:02:30.525Z] [tate-britain]   TATE-BRITAIN — Tate Britain, London
+[2026-12-22T09:02:30.525Z] [tate-britain] ────────────────────────────────────────────────────────────
+[2026-12-22T09:02:30.525Z] [tate-britain]   Fetching current/upcoming: https://www.tate.org.uk/whats-on?date_range=from_now&gallery_group=tate-britain&event_type=exhibition
+[2026-12-22T09:02:30.798Z] [tate-modern]   robots.txt (www.tate.org.uk, read now): states no delay, 4 path(s) off-limits
+[2026-12-22T09:02:31.062Z] [tate-britain]   robots.txt (www.tate.org.uk, read now): states no delay, 4 path(s) off-limits
+[2026-12-22T09:02:31.663Z] [tate-modern]   reply labels (HTTP 200): gatekeeper site:www.tate.org.uk · server: gunicorn · via: 1.1 varnish · x-served-by: cache-chi-klot8100039-CHI · x-cache: HIT · x-cache-hits: 0
+[2026-12-22T09:02:31.818Z] [tate-modern]   Fetching the whole list of current/upcoming: https://www.tate.org.uk/whats-on?view=everything&date_range=from_now&event_type=exhibition&gallery_group=tate-modern&more=tate-modern.50
+[2026-12-22T09:02:33.055Z] [tate-britain]   reply labels (HTTP 200): gatekeeper site:www.tate.org.uk · server: gunicorn · via: 1.1 varnish · x-served-by: cache-chi-klot8100104-CHI · x-cache: MISS · x-cache-hits: 0
+[2026-12-22T09:02:33.894Z] [tate-britain]   Fetching the whole list of current/upcoming: https://www.tate.org.uk/whats-on?view=everything&date_range=from_now&event_type=exhibition&gallery_group=tate-britain&more=tate-britain.50
+[2026-12-22T09:02:36.258Z] [tate-modern]   current/upcoming: 26 links seen -> 13 navigation, 0 already-seen URL -> 13 collected (0 of them with no readable title)
+[2026-12-22T09:02:36.262Z] [tate-modern]   lookback (listing): kept 13, dropped 0 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-12-22T09:02:36.264Z] [tate-modern]   reading 13 individual page(s)…
+[2026-12-22T09:02:36.264Z] [tate-modern]     page 1 of 13
+[2026-12-22T09:02:37.685Z] [tate-britain]     ongoing (permanent), excluded: Commission: Chris Ofili: Requiem
+[2026-12-22T09:02:37.733Z] [tate-britain]     not a temporary exhibition (venue rule), excluded: Tate Britain Commission 2026: Zineb Sedira: When Words Fall Silent, Cinema Speaks
+[2026-12-22T09:02:38.269Z] [tate-britain]   current/upcoming: 18 links seen -> 9 navigation, 0 already-seen URL, 1 ongoing/permanent, 1 labelled permanent by the venue -> 7 collected (0 of them with no readable title)
+[2026-12-22T09:02:38.274Z] [tate-britain]   Fetching past and current: https://www.tate.org.uk/whats-on?date_range=custom&gallery_group=tate-britain&event_type=exhibition&date_a=2024-07-01&date_b=2026-12-22
+[2026-12-22T09:02:40.855Z] [tate-britain]   Fetching the whole list of past and current: https://www.tate.org.uk/whats-on?view=everything&date_a=2024-07-01&date_b=2026-12-22&date_range=custom&event_type=exhibition&gallery_group=tate-britain&more=tate-britain.50
+[2026-12-22T09:02:44.294Z] [tate-modern]     page 10 of 13
+[2026-12-22T09:02:45.481Z] [tate-britain]     ongoing (permanent), excluded: Keith Piper & Rex Whistler
+[2026-12-22T09:02:45.696Z] [tate-britain]     not a temporary exhibition (venue rule), excluded: Tate Britain Commission: Alvaro Barrington: Grace
+[2026-12-22T09:02:45.713Z] [tate-britain]     not a temporary exhibition (venue rule), excluded: Turner Prize 2024
+[2026-12-22T09:02:45.998Z] [tate-britain]   past and current: 57 links seen -> 35 navigation, 5 already-seen URL, 1 ongoing/permanent, 2 labelled permanent by the venue -> 14 collected (0 of them with no readable title)
+[2026-12-22T09:02:46.000Z] [tate-britain]   reading 21 individual page(s)…
+[2026-12-22T09:02:46.000Z] [tate-britain]     page 1 of 21
+[2026-12-22T09:02:50.412Z] [tate-modern]   Individual pages: 13 got text, 0 no curatorial text, 0 failed
+[2026-12-22T09:02:50.412Z] [tate-modern]   13 page(s) kept on disk as read (pages_kept/tate-modern)
+[2026-12-22T09:02:50.413Z] [tate-modern]   lookback (final): kept 13, dropped 0 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-12-22T09:02:50.414Z] [tate-modern]   → 13 exhibitions, 13 with curatorial text → tate-modern.csv
+[2026-12-22T09:02:57.315Z] [tate-britain]     page 10 of 21
+[2026-12-22T09:03:09.425Z] [tate-britain]     page 20 of 21
+[2026-12-22T09:03:11.826Z] [tate-britain]   Individual pages: 21 got text, 0 no curatorial text, 0 failed
+[2026-12-22T09:03:11.826Z] [tate-britain]   21 page(s) kept on disk as read (pages_kept/tate-britain)
+[2026-12-22T09:03:11.827Z] [tate-britain]   → 21 exhibitions, 21 with curatorial text → tate-britain.csv
+[2026-12-22T09:03:12.988Z] 
+[2026-12-22T09:03:12.988Z] ────────────────────────────────────────────────────────────
+[2026-12-22T09:03:12.988Z]   QC — faulty rows and exceptions
+[2026-12-22T09:03:12.988Z] ────────────────────────────────────────────────────────────
+[2026-12-22T09:03:12.988Z]   No faulty rows: every row has a title and a known venue code.
+[2026-12-22T09:03:12.988Z]   No exceptions: every venue looks like the last run that had it.
+[2026-12-22T09:03:12.988Z] 
+[2026-12-22T09:03:12.988Z] ────────────────────────────────────────────────────────────
+[2026-12-22T09:03:12.988Z]   SWEEP COMPLETE — SUMMARY
+[2026-12-22T09:03:12.988Z] ────────────────────────────────────────────────────────────
+[2026-12-22T09:03:12.988Z]   TATE-MODERN: 13 exhibitions | 13 with text
+[2026-12-22T09:03:12.988Z]   TATE-BRITAIN: 21 exhibitions | 21 with text
+[2026-12-22T09:03:12.988Z] 
+[2026-12-22T09:03:12.988Z] ────────────────────────────────────────────────────────────
+[2026-12-22T09:03:12.988Z]   COVERAGE — every link accounted for
+[2026-12-22T09:03:12.988Z] ────────────────────────────────────────────────────────────
+[2026-12-22T09:03:12.988Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-12-22T09:03:12.988Z]   -----------------------------------------------------------------------------------------------
+[2026-12-22T09:03:12.988Z]   tate-modern current/upcoming                26    13       0     0        0        0         13
+[2026-12-22T09:03:12.988Z]   tate-britain current/upcoming                18     9       0     0        1        0          7
+[2026-12-22T09:03:12.988Z]   tate-britain past and current                57    35       0     5        1        0         14
+[2026-12-22T09:03:12.988Z] 
+[2026-12-22T09:03:12.988Z]   seen      = links matching the venue's selector on that page
+[2026-12-22T09:03:12.988Z]   nav       = site navigation and filter links, not exhibitions
+[2026-12-22T09:03:12.988Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-12-22T09:03:12.988Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-12-22T09:03:12.988Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-12-22T09:03:12.988Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-12-22T09:03:12.988Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-12-22T09:03:12.988Z] 
+[2026-12-22T09:03:12.988Z] Network bridge: 1033 requests served, 1475 handed back from files already fetched (not asked again), 1327 skipped (image/media/font), 0 failed
+[2026-12-22T09:03:12.988Z] 
+[2026-12-22T09:03:12.988Z] Run directory:   /home/user/Cat-Search-Project/scraper/output/run_2026-12-22_200230
+[2026-12-22T09:03:12.988Z] Cumulative CSV:  /home/user/Cat-Search-Project/scraper/output/run_2026-12-22_200230/sweep.csv  (34 rows — tate-modern:13, tate-britain:21)
+[2026-12-22T09:03:12.988Z] Log written to:  /home/user/Cat-Search-Project/scraper/output/run_2026-12-22_200230/log_2026-12-22_200230.txt
+[2026-12-22T09:03:12.988Z] Not yet in this run: met, ng, rijks, acq, lgd, borghese, frick, morgan, menil, va, louvre, capo, uffizi, brera, orsay, mam, mad, ashmolean, jacquemart, khm, mfab, artic, moma, brit, dellav, wallace, cincinnati
+[2026-12-22T09:03:12.988Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-12-22T09:03:12.988Z] No de-duplication is applied — see passThrough.

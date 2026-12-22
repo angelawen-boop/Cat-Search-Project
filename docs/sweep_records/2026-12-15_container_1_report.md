@@ -39,6 +39,7 @@
    - **What:** Tate Modern's upcoming shows (Monet, Ink, Baya, Munch and others) and Tate Britain's past and upcoming ones (Gainsborough, Hockney, The Tudors).
    - **Cause, proven from the live page:** Tate rebuilt its list. It now shows 6 of 26 results with a new "Show 6 more" button, which the sweep does not recognise.
    - **Fix:** a Tate recipe change to follow the new button, then a Tate re-sweep (your call).
+   - **Done 22 Dec:** both Tates re-swept into this run, Tate Modern 13 and Tate Britain 21; no show from last run missing. The 15 rows gone from Tate Modern are its members' and relaxed hours and private views, left out by your rule. New: Art Now: Clara Hastrup. Changed name: Ink → Ink: Life upon Life. The sweep now checks Tate's own total and reports a list read short.
 2. **Louvre: shows already in your app would come back as New cards.**
    - **What:** Zurbarán, Sculpting Colour, Primeval Waters, Michel Lacoste's donation, Hosts at the Louvre, Martin Schongauer, Michelangelo Rodin, The Carracci Drawings, The Met at the Louvre, A Passion for China. The overnight report missed this.
    - **Cause, proven by comparing with your last Louvre import and from the app's matching rule:** the Louvre moved every show to a new address, and the sweep now reads the name without its subtitle ("Primeval Waters", not "Primeval Waters: Lessons from Mesopotamia"). The app matches a show by address or by name, and both changed.

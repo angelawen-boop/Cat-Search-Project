@@ -80,7 +80,8 @@ function previousRowsFor(selfName, venue, runs = allRuns()) {
 function readLogs(dirAbs) {
   const excluded = new Map();           // venue -> [{ title, reason }]
   const linksSeen = new Map();          // venue -> Map(ctx -> count, or the failure)
-  if (!fs.existsSync(dirAbs)) return { excluded, linksSeen };
+  const short = new Map();              // venue -> Map(ctx -> the page's own total against what was reached)
+  if (!fs.existsSync(dirAbs)) return { excluded, linksSeen, short };
   const put = (v, ctx, val) => { if (!linksSeen.has(v)) linksSeen.set(v, new Map()); linksSeen.get(v).set(ctx, val); };
   for (const f of fs.readdirSync(dirAbs).filter(f => /^log_.*\.txt$/.test(f)).sort()) {
     for (const line of fs.readFileSync(path.join(dirAbs, f), 'utf8').split('\n')) {
@@ -92,11 +93,13 @@ function readLogs(dirAbs) {
       }
       m = line.match(/\] \[([a-z0-9-]+)\]\s+(.+?): (\d+) links seen/);
       if (m) { put(m[1], m[2].trim(), Number(m[3])); continue; }
+      m = line.match(/\] \[([a-z0-9-]+)\]\s+LIST SHORT (.+?): (.+)$/);
+      if (m) { if (!short.has(m[1])) short.set(m[1], new Map()); short.get(m[1]).set(m[2], m[3].trim()); continue; }
       m = line.match(/\] \[([a-z0-9-]+)\]\s+FAILED (.+?) — (\S+)/);
       if (m) put(m[1], m[2].trim(), `none — the page FAILED (${m[3]})`);
     }
   }
-  return { excluded, linksSeen };
+  return { excluded, linksSeen, short };
 }
 
 /** The reason a row's own page was not read, quoted from its note — or ''. */
@@ -129,7 +132,7 @@ function diffVenue(venue, nowRows, prev, log, runDate = '', windowFrom = null) {
   // notSwept: last run's shows closed before a routine run's window — not read, still counted.
   const out = { venue, now: now.length, prevRun: prev && prev.run, prev: null, windowFrom, notSwept: 0,
     gone: [], added: [], moved: [], renamed: [], redated: [], lostSummary: [], noSummary: [],
-    keptNoEnd: [], sameName: [], junk: [], emptiedPages: [], ruleStopped: [], worseText: [], addressLeft: [],
+    keptNoEnd: [], sameName: [], junk: [], emptiedPages: [], shortLists: [...((log.short && log.short.get(venue)) || [])].map(([ctx, what]) => ({ ctx, what })), ruleStopped: [], worseText: [], addressLeft: [],
     // Every marker row, whatever the last run brought (Frick 15 Oct: a refused page that had none).
     markers: markers.map(m => ({ title: m.title, url: m.url, note: s(m.notes).replace(MARKER_SENTINEL, '').trim() })) };
 
@@ -273,6 +276,7 @@ function groupChanges(res) {
     for (const e of v.emptiedPages) put(3, v, typeof e.linksSeen === 'string' && e.linksSeen.startsWith('none')
       ? `EMPTY PAGE "${e.ctx}" brought rows last run; this run ${e.linksSeen.replace('none — ', '')} (log) — a refusal, not an empty page`
       : `EMPTY PAGE "${e.ctx}" brought rows last run, a marker now; links seen this run: ${e.linksSeen}. Either the venue has nothing there now or the page changed — one look at the page settles it.`);
+    for (const x of v.shortLists) put(3, v, `LIST SHORT "${x.ctx}" — ${x.what} (log). A fault: exhibitions are missing`);
     for (const r of v.renamed) put(4, v, `TITLE     "${r.from}" → "${r.to}"${r.onlyCase ? ' (capitals only)' : ''} — a Change card in the app`);
     for (const m of v.moved) put(5, v, `MOVED     "${m.prevTitle}"${m.prevTitle !== m.title ? ` → "${m.title}"` : ''} — new address; ${m.card === 'change'
       ? 'expect a Change card for the link (same name, dates overlap)'

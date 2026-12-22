@@ -52,9 +52,15 @@ are never written into a recipe.**
 - **The index base is the site's:** Menil's bare page is page 1 (`from: 2`), the
   Frick's is page 0 (`from: 1`). P-014.
 - **Where the page after the last is dead, the site's own "more" control decides**
-  (`whileMore`): the next page is asked for only while this one shows it. Tate's
-  "Load N more" fetches `?page=2`; its `page=3` is dead, and a dead page leaves a
-  marker every sweep. `TATE_PAGES`, LP-tate-britain (`docs/tate_pages/`).
+  (`whileMore`): the next page is asked for only while this one shows it — a dead
+  page leaves a marker every sweep. No recipe uses it now.
+- **A list that opens short and grows from the top** (`wholeList`, Tate since
+  Dec 2026): it shows 6, and its "Show 6 more" link re-serves the list from the first
+  card at the next level. A level past the end serves all of it, so the page's own link
+  is followed once at a high level and read once.
+- **`wholeList` checks the page's own total** ("out of 26 results"): fewer cards than
+  that, or no total printed, is `LIST SHORT` in the log, the run's summary and the QC
+  report (Missing shows) — never a card for her. LP-tate-*, `docs/tate_pages/`.
 
 ### A "load more" button is a control
 

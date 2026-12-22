@@ -38,6 +38,7 @@ const PROVEN = {
   khm_season_pages: { files: ['scraper/fixtures/khm_season_pages.js'], proof: 'build/proofs/khm_season_pages.proof.js' },
   mfab_pages:      { files: ['scraper/fixtures/mfab_pages.js'], proof: 'build/proofs/mfab_pages.proof.js' },
   pacing:          { files: ['scraper/pacing.test.js', 'scraper/fixtures/pacing_pages.js'], proof: 'build/proofs/pacing.proof.js' },
+  listing_pages:   { files: ['scraper/fixtures/listing_pages.js'], proof: 'build/proofs/listing_pages.proof.js' },
   routing:         { files: ['scraper/routing.test.js'], proof: 'build/proofs/routing.proof.js' },
 };
 

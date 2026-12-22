@@ -2758,6 +2758,13 @@ async function withPostTitle(link, rule, title) {
 async function extractTitleAsShown(link, venueCode) {
   const rule = titleRule(venueCode);
 
+  // The whole name on the link itself, where the card splits it: Tate prints a series
+  // ("Art Now", "Tate Britain Commission") on its own line above the heading.
+  if (rule.linkLabel) {
+    const t = squash(await link.getAttribute('aria-label').catch(() => ''));
+    if (t.length >= 3 && !isNotATitle(t, rule)) return t;
+  }
+
   if (rule.heading) {
     try {
       // THE HEADING'S OWN JOINED NAME, where a venue writes the name twice.
@@ -3109,6 +3116,31 @@ const COUNTS = [];
 // check whose findings sit only in the middle of a 4,000-line log is a monitor
 // that reports nothing.
 const UNWIRED = [];
+// Listings that reached fewer entries than the venue's page says it has (`wholeList`).
+const SHORT_LISTS = [];
+
+/** The address serving the whole list, built from the page's own "more" link; null when it has none. */
+async function wholeListPath(page, spec, base) {
+  const href = await page.$eval(spec.control, a => a.getAttribute('href')).catch(() => null);
+  if (!href) return null;
+  const u = new URL(href, base);
+  const at = u.searchParams.get(spec.param);
+  if (!at) return null;
+  u.searchParams.set(spec.param, at.replace(/\d+$/, String(spec.level)));
+  return u.pathname + u.search;
+}
+
+/** Entries on the page against the total it prints ("Showing 1–6 out of 26 results"); '' when all are there. */
+async function listShortfall(page, spec) {
+  const { shown, text } = await page.evaluate(({ card, total }) => ({
+    shown: document.querySelectorAll(card).length,
+    text: (document.querySelector(total) || {}).textContent || '',
+  }), spec);
+  const m = text.match(/out of ([\d,]+)/i);
+  if (!m) return `the page prints no total, ${shown} reached`;
+  const total = Number(m[1].replace(/,/g, ''));
+  return shown < total ? `the page says ${total}, ${shown} reached` : '';
+}
 
 /**
  * Read one listing page and turn its links into rows.
@@ -3526,9 +3558,10 @@ const TATE_NOISE = 'editorial-background|accordion|card-content';
 const tateSession = gallery => href => new RegExp(`/whats-on/${gallery}/[^/?#]+/[^/?#]+`).test(href);
 // The funders' paragraph closing a show's text (docs/tate_pages/ink.html, hylozoic_desires.html).
 const TATE_CREDIT = /(?:^|[.!?]\s+)(?:Research\s+)?Supported by\b|\bis supported by\b|\bLead (?:Global )?Supporter\b|\bFurther support (?:from|provided)\b|\bWith additional support\b|\bcommissioned by\b[^.!?]*\bsupported by\b/;
-// Tate's What's On shows 20 cards a page; "Load N more" fetches ?page=2 and is absent
-// on the last page (docs/tate_pages/).
-const TATE_PAGES = { param: 'page', from: 2, whileMore: 'a[data-ajax-type="load-more"]' };
+// Tate's What's On opens on 6 cards; its "Show 6 more" link re-serves the list from the top at
+// more=<gallery>.<level>, and a level past the end serves all of it (docs/tate_pages/).
+const TATE_WHOLE = { control: 'a[data-cluster-control="more"]', param: 'more', level: 50,
+  card: '.event-group-cluster__card', total: '.event-group-cluster__count-line' };
 
 const VENUES = {
   met: {
@@ -4348,11 +4381,11 @@ const VENUES = {
   // the calendar (expandDateRange); Tate Modern's past, never (docs/venues.md).
   'tate-modern': {
     base: 'https://www.tate.org.uk',
+    wholeList: TATE_WHOLE,
     // No excludeOngoing, unlike Tate Britain: nothing here is labelled ongoing, and her
     // count holds. Add it on evidence, never for symmetry.
     pages: [
-      { path: '/whats-on?date_range=from_now&gallery_group=tate-modern&event_type=exhibition', ctx: 'current/upcoming',
-        paginate: TATE_PAGES },
+      { path: '/whats-on?date_range=from_now&gallery_group=tate-modern&event_type=exhibition', ctx: 'current/upcoming' },
     ],
     // The path carries the gallery, so Tate St Ives and Liverpool (cross-promoted) are
     // excluded.
@@ -4366,6 +4399,7 @@ const VENUES = {
     isNav: href => /\/whats-on\/tate-modern\/?$/.test(href) || tateSession('tate-modern')(href),
     // Its promotional hero cards head the card with the GALLERY, not the show.
     title: {
+      linkLabel: true,
       heading: true,
       notATitle: /^TATE MODERN$/i,
       // Once the gallery heading is refused, the link's own text still reads
@@ -4380,6 +4414,7 @@ const VENUES = {
 
   'tate-britain': {
     base: 'https://www.tate.org.uk',
+    wholeList: TATE_WHOLE,
     // Tate prints "ONGOING" where a run would go (Chris Ofili: Requiem) — the venue's own
     // word.
     excludeOngoing: true,
@@ -4389,13 +4424,11 @@ const VENUES = {
     noise: TATE_NOISE,   // see Tate Modern
     creditPara: TATE_CREDIT,
     pages: [
-      { path: '/whats-on?date_range=from_now&gallery_group=tate-britain&event_type=exhibition', ctx: 'current/upcoming',
-        paginate: TATE_PAGES },
+      { path: '/whats-on?date_range=from_now&gallery_group=tate-britain&event_type=exhibition', ctx: 'current/upcoming' },
       // Past exhibitions via the calendar (her finding): a custom from/until range derived
       // at run time (expandDateRange). Shows on now appear on both pages.
       { path: '/whats-on?date_range=custom&gallery_group=tate-britain&event_type=exhibition',
-        ctx: 'past and current', dateRange: true, rangeFrom: 'date_a', rangeTo: 'date_b',
-        carry: { paginate: TATE_PAGES } },
+        ctx: 'past and current', dateRange: true, rangeFrom: 'date_a', rangeTo: 'date_b' },
     ],
     selector: 'a[href*="/whats-on/tate-britain/"]',
     // The app's Add by link: see tate-modern's showPath.
@@ -4406,6 +4439,7 @@ const VENUES = {
     isNav: href => /\/whats-on\/tate-britain\/?$/.test(href) || tateSession('tate-britain')(href),
     // Its promotional hero cards head the card with the GALLERY, not the show.
     title: {
+      linkLabel: true,
       heading: true,
       notATitle: /^TATE BRITAIN$/i,
       // Once the gallery heading is refused, the link's own text still reads
@@ -4548,7 +4582,15 @@ async function scrapeVenueRows(page, code, { listingOnly = false } = {}) {
     const pg = queue[qi];
     const url = v.base + pg.path;
     log(`  Fetching ${pg.ctx}: ${url}`);
-    const r = await safeGoto(page, url, code, pg.ctx);
+    let r = await safeGoto(page, url, code, pg.ctx);
+    // The list opens short: the page's own "more" link leads to all of it (`wholeList`).
+    if (r.ok && v.wholeList) {
+      const whole = await wholeListPath(page, v.wholeList, v.base);
+      if (whole) {
+        log(`  Fetching the whole list of ${pg.ctx}: ${v.base + whole}`);
+        r = await safeGoto(page, v.base + whole, code, pg.ctx);
+      }
+    }
 
     // THE PAGE OF NAMES KEPT APART (`notShows`): its cards are remembered, never
     // rows. A refusal leaves no marker — the names already kept still apply.
@@ -4688,7 +4730,14 @@ async function scrapeVenueRows(page, code, { listingOnly = false } = {}) {
       // already wired — a page with `paginate` is followed by followPagination()
       // and a venue with `loadMore` presses its control, so both are handled and
       // finding their own next-page links would be noise on every sweep.
-      if (!pg.paginate && !v.loadMore) {
+      if (v.wholeList) {
+        const short = await listShortfall(page, v.wholeList);
+        if (short) {
+          log(`  LIST SHORT ${pg.ctx}: ${short}`);
+          SHORT_LISTS.push({ venue: code, page: pg.ctx, url, short });
+        }
+      }
+      if (!pg.paginate && !v.loadMore && !v.wholeList) {
         // A LINK THIS PAGE'S OWN READING FILED AS AN EXHIBITION IS NOT ANOTHER
         // PAGE OF IT. MoMA numbers its exhibitions — /calendar/exhibitions/5890
         // sits under the listing's own path exactly as a page 2 would — so every
@@ -6338,6 +6387,11 @@ async function main() {
       for (const h of u.hints) log(`    offers: ${h}`);
     }
   }
+  if (SHORT_LISTS.length) {
+    log('');
+    logSection('LISTS READ SHORT OF THE VENUE\'S OWN TOTAL — EXHIBITIONS ARE MISSING');
+    for (const x of SHORT_LISTS) log(`  ${x.venue} / ${x.page}: ${x.short} — ${x.url}`);
+  }
   if (TITLE_REPORT.length) {
     log('');
     logSection('TITLES TAKEN FROM THE EXHIBITION\'S OWN PAGE — READ BEFORE SENDING');
@@ -6412,7 +6466,7 @@ module.exports = {
   monthNum, plausibleYear, sane, normalizeUrl, resolveHref,
   pickStructuredEvent, isoDay, runStamp, unusableDateText, isOwnListingPage,
   // Pure, or driven with a gap of milliseconds — scraper/pacing.test.js.
-  gatekeeperFrom, objectionFrom, knownGatekeepers, makePacer, pacedWithheld, usePacerForFixtures, usePageKeepForFixtures, pageKeepFor, UNWIRED,
+  gatekeeperFrom, objectionFrom, knownGatekeepers, makePacer, pacedWithheld, usePacerForFixtures, usePageKeepForFixtures, pageKeepFor, UNWIRED, SHORT_LISTS,
   // Every fixture that drives a browser — see PAUSES THAT ONLY A LIVE PAGE CAN USE.
   useFixtureWaits,
   // Cincinnati's special features — sweep_nov27_pages.js.

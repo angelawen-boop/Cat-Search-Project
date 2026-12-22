@@ -12,10 +12,12 @@
  *   - no row records a page twice
  *   - no row is listed on an archive year before the year it opened (qc.js)
  *   - the named promo victims are listed only where the page really lists them
+ *   - Tate's whole list is read, and a list short of the page's own total is reported
  *
  *   node scraper/fixtures/listing_pages.js
  */
 'use strict';
+require('../test_proofs.js').requireProven(__filename);   // not used until proven at this version (scraper/test_proofs.js)
 const path = require('path');
 const S = require('../sweep_prototype.js');
 S.useFixtureWaits(); // saved pages: nothing can arrive late — see PAUSES THAT ONLY A LIVE PAGE CAN USE
@@ -89,17 +91,34 @@ const CASES = [
   },
 ];
 
-// Tate Britain's past listing carries today's date in its address, so it is built
-// the way the sweep builds it. 21 shows, 20 a page: Whistler is on page 2 only, and
-// the dead page 3 must never be asked for.
+// Tate's list opens on 6 cards and its own "more" link leads to all of it (22 Dec 2026). The past
+// address carries today's date, so it is built the way the sweep builds it.
 {
-  const S0 = require('../sweep_prototype.js');
-  const past = 'https://www.tate.org.uk' + S0.listingPages(S0.VENUES['tate-britain']).find(p => p.dateRange || /date_range=custom/.test(p.path)).path;
+  const T = 'https://www.tate.org.uk';
+  const past = T + S.listingPages(S.VENUES['tate-britain']).find(p => /date_range=custom/.test(p.path)).path;
+  // Written out, not built by the scraper's own function: the addresses Tate's links lead to.
+  // The past one carries the day its first page was saved.
+  const pastWhole = `${T}/whats-on?view=everything&date_a=2024-07-01&date_b=2026-12-22&date_range=custom&event_type=exhibition&gallery_group=tate-britain&more=tate-britain.50`;
+  const now = `${T}/whats-on?date_range=from_now&gallery_group=tate-modern&event_type=exhibition`;
+  const nowWhole = `${T}/whats-on?view=everything&date_range=from_now&event_type=exhibition&gallery_group=tate-modern&more=tate-modern.50`;
   CASES.push({
     venue: 'tate-britain',
-    pages: { [past]: 'tate_pages/tate_britain_past_p1.html', [past + '&page=2']: 'tate_pages/tate_britain_past_p2.html' },
-    only: [['/whats-on/tate-britain/whistler', ['past and current p2']]],
-    neverAsked: [past + '&page=3'],
+    pages: { [past]: 'tate_pages/tate_britain_past_first.html', [pastWhole]: 'tate_pages/tate_britain_past_whole.html' },
+    only: [['/whats-on/tate-britain/whistler', ['past and current']]],
+    // The Commission is out by name (her decision); its name now sits above the heading, as "Art Now" does.
+    absent: ['/zineb-sedira', '/alvaro-barrington', '/turner-prize-2024'],
+    names: [['/steph-huang', 'Art Now: Steph Huang'], ['/whistler', 'James McNeill Whistler']],
+    short: ['past and current', false],
+  }, {
+    venue: 'tate-modern', name: 'tate-modern-whole',
+    pages: { [now]: 'tate_pages/tate_modern_list_first.html', [nowWhole]: 'tate_pages/tate_modern_list_whole.html' },
+    count: 13,
+    short: ['current/upcoming', false],
+  }, {
+    // The whole list answered with the first 6 again: reported, never taken as complete.
+    venue: 'tate-modern', name: 'tate-modern-short',
+    pages: { [now]: 'tate_pages/tate_modern_list_first.html', [nowWhole]: 'tate_pages/tate_modern_list_first.html' },
+    short: ['current/upcoming', true],
   });
 }
 
@@ -113,14 +132,19 @@ const ok = (cond, name, detail) => {
   const browser = await chromium.launch({ executablePath: S.resolveChromium(), headless: true });
   try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-    await context.route(u => u.protocol !== 'file:' && u.protocol !== 'about:', r => r.abort());
+    // A page saved as plain HTML is served at its own address, so its links resolve as live; nothing else leaves.
+    let served = {};
+    await context.route(u => u.protocol !== 'file:' && u.protocol !== 'about:', r => served[r.request().url()]
+      ? r.fulfill({ path: path.join(DOCS, served[r.request().url()]), contentType: 'text/html; charset=utf-8' }).catch(() => {})
+      : r.abort().catch(() => {}));
     const page = await context.newPage();
     const goto = page.goto.bind(page);
 
     for (const c of CASES) {
-      const asked = [];
-      page.goto = (url, o) => (asked.push(url), c.pages[url])
-        ? goto('file://' + path.join(DOCS, c.pages[url]), { ...o, waitUntil: 'load' })
+      S.SHORT_LISTS.length = 0;
+      served = Object.fromEntries(Object.entries(c.pages).filter(([, f]) => /\.html$/.test(f)));
+      page.goto = (url, o) => served[url] ? goto(url, { ...o, waitUntil: 'load' })
+        : c.pages[url] ? goto('file://' + path.join(DOCS, c.pages[url]), { ...o, waitUntil: 'load' })
         : goto('about:blank');
 
       const log = console.log; console.log = () => {};
@@ -131,31 +155,49 @@ const ok = (cond, name, detail) => {
       const pagesOf = r => r._pages.slice();
       const find = end => rows.find(r => r.url.endsWith(end));
 
-      ok(rows.length > 0, `LP-${c.venue}-read: the saved pages yield rows`, `${rows.length} rows`);
-      if (c.count) ok(rows.length === c.count, `LP-${c.venue}-count: the listing area alone still yields all ${c.count} shows`, `${rows.length} rows`);
+      ok(rows.length > 0, `LP-${c.name || c.venue}-read: the saved pages yield rows`, `${rows.length} rows`);
+      if (c.count) ok(rows.length === c.count, `LP-${c.name || c.venue}-count: the listing area alone still yields all ${c.count} shows`, `${rows.length} rows`);
 
       const twice = rows.filter(r => new Set(r._pages).size !== r._pages.length);
-      ok(twice.length === 0, `LP-${c.venue}-once: no row records a page twice (${rows.length} rows)`,
+      ok(twice.length === 0, `LP-${c.name || c.venue}-once: no row records a page twice (${rows.length} rows)`,
         twice.map(r => `${r.title}: ${r._pages.join(', ')}`).slice(0, 3).join(' | '));
 
       for (const [end, want] of c.only || []) {
         const r = find(end);
         ok(r && JSON.stringify(pagesOf(r)) === JSON.stringify(want),
-          `LP-${c.venue}-only: ${end} is listed on ${want.join(', ')} and nowhere else`,
+          `LP-${c.name || c.venue}-only: ${end} is listed on ${want.join(', ')} and nowhere else`,
           r ? `got ${pagesOf(r).join(', ')}` : 'row missing');
       }
-      for (const url of c.neverAsked || []) {
-        ok(!asked.includes(url), `LP-${c.venue}-stop: the page after the last is never asked for`, url);
+      if (c.short) {
+        const [ctx, want] = c.short;
+        const got = S.SHORT_LISTS.filter(x => x.venue === c.venue && x.page === ctx);
+        ok((got.length > 0) === want, `LP-${c.name || c.venue}-total: a list ${want ? 'short of' : 'matching'} the page's own total is ${want ? 'reported' : 'not reported'}`,
+          got.map(x => x.short).join(' | '));
+      }
+      for (const [end, name] of c.names || []) {
+        const r = find(end);
+        ok(r && r.title === name, `LP-${c.name || c.venue}-name: ${end} is named "${name}"`, r ? r.title : 'row missing');
       }
       for (const end of c.absent || []) {
-        ok(!find(end), `LP-${c.venue}-absent: ${end} is not read from a page it is only promoted on`);
+        ok(!find(end), `LP-${c.name || c.venue}-absent: ${end} is not read from a page it is only promoted on, or is left out by rule`);
       }
 
       // The finished notes, through the same writer the CSV uses, then qc.
       S.finishNotes(rows);
       const early = QC.impossibleListings(rows);
-      ok(early.length === 0, `LP-${c.venue}-qc: no row listed on an archive year before it opened`,
+      ok(early.length === 0, `LP-${c.name || c.venue}-qc: no row listed on an archive year before it opened`,
         early.map(x => `${x.title}: ${x.pages.join(', ')}`).join(' | '));
+    }
+
+    // The run's report names a short list, read from the run's own log (sweep_diff.js).
+    {
+      const D = require('../sweep_diff.js');
+      const dir = require('fs').mkdtempSync(path.join(require('os').tmpdir(), 'cw-short-'));
+      require('fs').writeFileSync(path.join(dir, 'log_x.txt'), '[2026-12-22T00:00:00.000Z] [tate-modern]   LIST SHORT current/upcoming: the page says 26, 6 reached\n');
+      const lines = [];
+      D.report({ run: 'x', venues: [D.diffVenue('tate-modern', [], null, D.readLogs(dir))] }, l => lines.push(l));
+      require('fs').rmSync(dir, { recursive: true, force: true });
+      ok(lines.some(l => /tate-modern.*LIST SHORT.*the page says 26, 6 reached/.test(l)), 'LP-report: a short list is named in the run\'s report');
     }
   } finally {
     await browser.close();

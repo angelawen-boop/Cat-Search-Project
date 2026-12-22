@@ -107,6 +107,9 @@ run by hand and the variable that lets a proof run its test.
   name, a bot check served with 200, each wait, one venue per lane, lanes side by side, a refusal stopping its venue and no other, the batches and turns, a batch held until every tab is ready,
   a lane paused for an unknown gatekeeper, what is written, the visible Chrome on her machine only, the profile, the
   port, her tabs left, the no-Chrome message.
+- **Where each row was seen** (`listing_pages.js`): Tate's whole list not asked for, a short list passed as complete or
+  a full one reported short, its series name dropped, the Commission let through; a page recorded twice; a menu promo
+  read as a listing.
 - **Which machine sweeps which venue** (`routing.test.js`): a headed venue left to the container, a route misspelt,
   a not-swept venue or her laptop's venues sent to the container, the headed flag never read, moma's archive swept or
   read as a show; a venue moved to her laptop or back, with no test touched, passes. Its tests were moved out of
