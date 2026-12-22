@@ -1,13 +1,14 @@
 {
   "machine": "home",
-  "savedAt": "2026-12-22T01:00:29.623Z",
+  "savedAt": "2026-12-22T05:08:24.267Z",
   "paceSeconds": 30,
   "gatekeepers": {
     "met": "Vercel",
     "morgan": "Cloudflare",
     "mad": "site:madparis.fr",
     "menil": "Cloudflare",
-    "orsay": "Cloudflare"
+    "orsay": "Cloudflare",
+    "artic": "Cloudflare"
   },
   "lanes": {
     "Vercel": {
@@ -38,9 +39,9 @@
         "brit",
         "cincinnati"
       ],
-      "clean": 41,
+      "clean": 82,
       "firstAt": "2026-12-22T00:23:38.636Z",
-      "lastAt": "2026-12-22T01:00:09.283Z",
+      "lastAt": "2026-12-22T05:08:23.854Z",
       "stopped": {
         "venue": "orsay",
         "url": "https://www.musee-orsay.fr/en/program/whats-on/exhibitions",
