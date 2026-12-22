@@ -1,6 +1,6 @@
 {
   "machine": "home",
-  "savedAt": "2026-12-22T06:21:25.660Z",
+  "savedAt": "2026-12-22T06:39:17.665Z",
   "paceSeconds": 30,
   "gatekeepers": {
     "met": "Vercel",
@@ -42,9 +42,9 @@
         "brit",
         "cincinnati"
       ],
-      "clean": 135,
+      "clean": 162,
       "firstAt": "2026-12-22T00:23:38.636Z",
-      "lastAt": "2026-12-22T06:21:25.215Z",
+      "lastAt": "2026-12-22T06:39:17.339Z",
       "stopped": {
         "venue": "orsay",
         "url": "https://www.musee-orsay.fr/en/program/whats-on/exhibitions",
