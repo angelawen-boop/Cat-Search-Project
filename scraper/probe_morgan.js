@@ -22,6 +22,7 @@
 // Read-only. Writes no CSV and changes nothing in the scraper.
 //   node scraper/probe_morgan.js
 const { chromium } = require('playwright');
+require('./live_gate.js').lock(chromium); // docs/sweep_operation.md, "The live lock"
 
 const URL = 'https://www.themorgan.org/exhibitions/current';
 const SELECTOR = 'a[href*="/exhibitions/"]';   // the Morgan's own, from VENUES

@@ -26,6 +26,11 @@
         "hooks": [
           {
             "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/live-guard.js\"",
+            "statusMessage": "Checking for a live sweep"
+          },
+          {
+            "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/test-guard.js\"",
             "statusMessage": "Checking test run"
           },

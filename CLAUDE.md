@@ -39,7 +39,7 @@ breath. That coupling — not tidiness — is why they live in one repo, on one 
   again or warn about unsaved work. Ask before publishing only when she has NOT said to publish this change in this
   conversation (republishing in the background can lose unsaved work).
 - **Her report and output first** - update the guide only after you have responded to the rest of her request.
-- **Applying to the scraper and scraper-related work only — test conservatively.** Every page a sweep fetches counts towards the venue's rate limit. Use saved pages first, with no network. Never a blanket re-sweep.
+- **Applying to the scraper and scraper-related work only — test conservatively.** Every page a sweep fetches counts towards the venue's rate limit. Use saved pages first, with no network. Never a blanket re-sweep. **The scraper is locked offline in every session (her decision, hard-wired); a live read needs her Allow** — `docs/sweep_operation.md`, "The live lock".
 - **For work not relating to the scraper and which uses Parallel's features — testing is always against the live internet**, ie. pages fetched live through Parallel, never saved or invented pages. How, and what never to re-fetch: `docs/testing.md`.
 - **Raise a past decision by describing the context, not by reference to a date.** She keeps no log and a date tells her nothing. Say it as: "Because of X, you decided Y. Would you like to reconsider? / If this changes your decision, we can do Z." Call it her decision or her judgement call — never a "ruling" or a "rule".
 - **Never end a response fishing for a go** (her decision).

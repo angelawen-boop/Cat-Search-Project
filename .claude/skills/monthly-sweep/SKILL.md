@@ -11,7 +11,7 @@ approval), runs the final QC and hands her the CSV. This job does none of that.
 
 ## Hard limits — nobody is watching
 
-- **Sweep only the container's venues** — `node scraper/sweep_prototype.js`
+- **Sweep only the container's venues** — `LIVE_SWEEP=container node scraper/sweep_prototype.js`
   with no venue names; `machineVenues()` picks them. Never `--home`, never name
   a venue, never `--reread`.
 - **Never sweep a venue again once it has written its file.** Her decision:
@@ -34,10 +34,11 @@ approval), runs the final QC and hands her the CSV. This job does none of that.
 1. `git pull origin main`. Confirm you are on `main` with a clean tree. Then
    `npm ci` — a routine session can start without the repo's own setup having
    run, and the sweep dies on a missing package (5 Oct: `node-fetch`).
-2. Start the sweep **in the background** and wait on its log until it prints
+2. Start the sweep, written exactly as above and with nothing chained after it (the live lock lets only that command and
+   its `--continue` go unasked, once each; `docs/sweep_operation.md`, "The live lock"), **in the background** and wait on its log until it prints
    that it has finished. Never cut it short.
 3. **Venues with no file in the run** (cut short, over budget, browser died):
-   `node scraper/sweep_prototype.js --continue` — it asks only for venues with
+   `LIVE_SWEEP=container node scraper/sweep_prototype.js --continue` — it asks only for venues with
    no file, so a finished venue is never swept again. **Once.** A venue still
    missing after that is a fault for the report.
 4. **QC and diagnosis — follow `.claude/skills/sweep-qc/SKILL.md`** on this

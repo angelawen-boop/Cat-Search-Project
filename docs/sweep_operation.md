@@ -27,6 +27,20 @@ node scraper/reread_kept.js <run> <venue> [--write]   a recipe fix applied to th
 npm run test:scraper                         scraper tests (npm test: app and scraper)
 ```
 
+### The live lock — no session reads a museum without her yes (her decision: hard-wired)
+
+A rehearsal once read the live Louvre: it served saved pages, and what it had not saved went to the real site.
+
+- **In a Claude session everything that loads the scraper is offline** (`scraper/live_gate.js`): its browser and its own
+  requests reach this machine only. Saved pages and fixtures work as before; an address nobody served fails.
+- **The one way out:** `LIVE_SWEEP=<venue codes, comma between>` in front of the command (`container` = the container's
+  venues). The hook (`.claude/hooks/live-guard.js`) asks her, naming the museums; her Allow gives that command a pass
+  for those venues only. **Use it only when she has asked for that live read** — the question is not a way to ask.
+- **The monthly routine** is not asked: its sweep and its `--continue`, once each, and only until she writes in that session.
+- **Her own terminal** is untouched. **Not covered:** a request made without the scraper (`curl`, Parallel).
+
+`live_gate.test.js`, LG-001 to LG-009; proven by `build/proofs/live_gate.proof.js`.
+
 ### The files
 
 | File | What it is |

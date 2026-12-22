@@ -22,6 +22,7 @@
 //   node scraper/probe_access.js            Playwright's Chromium
 //   node scraper/probe_access.js --chrome   installed Google Chrome instead
 const { chromium } = require('playwright');
+require('./live_gate.js').lock(chromium); // docs/sweep_operation.md, "The live lock"
 
 // One listing page per venue, with each venue's OWN link pattern copied from
 // VENUES in sweep_prototype.js, so "exhibition links" counts the same thing.

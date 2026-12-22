@@ -15,6 +15,7 @@
 
 const fetch = require('node-fetch');
 const { HttpsProxyAgent } = require('https-proxy-agent');
+require('./live_gate.js').lock(); // docs/sweep_operation.md, "The live lock"
 const { parse: parseHtml } = require('node-html-parser');
 const fs = require('fs');
 const path = require('path');

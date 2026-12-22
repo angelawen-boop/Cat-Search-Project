@@ -35,6 +35,11 @@ const { seenOn, listingNote, isMarkerTitle } = require('./listing_note.js');
 const { windowFrom, outsideWindow, recordWindow } = require('./routine_window.js');
 const { CSV_HEADER, MARKER_SENTINEL, sweepCell, csvText } = require('./pro_forma.js');
 const { normalizeUrlKey: normalizeUrl, foldLetters } = require('./keys.js');
+// In a Claude session everything that loads this file is offline without her yes (live_gate.js).
+const LIVE = require('./live_gate.js');
+LIVE.lock(chromium);
+const mayRead = codes => LIVE.requireLive(codes, (named, c) => named === c || !VENUES[c]
+  || VENUES[c].command === named || (named === 'container' && machineOf(c) === 'container'));
 
 // ── Proxy setup ───────────────────────────────────────────────────────────────
 const PROXY_URL = process.env.HTTPS_PROXY || process.env.https_proxy;
@@ -927,6 +932,7 @@ async function safeRouteCall(fn) {
  * response and behaves normally — including running the page's JavaScript.
  */
 async function installNetworkBridge(context, { fetchImpl = fetch } = {}) {
+  if (fetchImpl === fetch) LIVE.requireLive([]);
   const stats = { fulfilled: 0, skipped: 0, failed: 0, reused: 0 };
   // FILES REUSED, AS A PERSON'S BROWSER DOES — her go-ahead, 27 Sep. Chromium
   // never reuses a file this bridge hands it (proven: one script, three pages,
@@ -1313,6 +1319,8 @@ async function safeGoto(page, url, venue, context, attempt = 0) {
   // Ctrl-C already seen: stop before opening anything else, rather than
   // letting the rest of the venue fail one page at a time.
   if (STOPPING) throw new ScrapeAborted(url);
+  // A pass covers the venues she allowed, no others. With no pass the browser is offline already.
+  if (!LIVE.locked) mayRead([venue]);
 
   // What the site's robots.txt asks: an address it rules out is not asked for,
   // and pages are at least its stated delay apart. See WHAT THE SITE ASKS.
@@ -5988,6 +5996,9 @@ async function main() {
   for (const line of TIDY_NOTES) log(line);
 
   let RUN_VENUES = venuesForThisRun();
+  if (RUN_VENUES.length) {
+    try { mayRead(RUN_VENUES); } catch (e) { console.error(e.message); process.exit(1); }
+  }
 
   // An interrupted venue must leave NO file behind, so that a file on disk
   // still means "this venue finished". Without this, stopping a run by hand

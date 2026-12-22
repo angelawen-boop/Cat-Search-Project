@@ -114,6 +114,8 @@ run by hand and the variable that lets a proof run its test.
   a not-swept venue or her laptop's venues sent to the container, the headed flag never read, moma's archive swept or
   read as a show; a venue moved to her laptop or back, with no test touched, passes. Its tests were moved out of
   `date.test.js`, whose unproven fingerprint was re-recorded once for that removal alone (her go-ahead).
+- **The live lock** (`live_gate.test.js`): a sweep with no pass, the browser or a request let out, a pass covering too
+  much or never ending, she is not asked, the routine's exemption widened, her own terminal locked.
 - **The lock itself:** each refusal above, a failed proof never recorded, a proof whose test changed while it ran
   never recorded, and the hook's refusals.
 

@@ -39,6 +39,7 @@ const PROVEN = {
   mfab_pages:      { files: ['scraper/fixtures/mfab_pages.js'], proof: 'build/proofs/mfab_pages.proof.js' },
   pacing:          { files: ['scraper/pacing.test.js', 'scraper/fixtures/pacing_pages.js'], proof: 'build/proofs/pacing.proof.js' },
   listing_pages:   { files: ['scraper/fixtures/listing_pages.js'], proof: 'build/proofs/listing_pages.proof.js' },
+  live_gate:       { files: ['scraper/live_gate.test.js', '.claude/hooks/live-guard.js', 'scraper/live_gate.js'], proof: 'build/proofs/live_gate.proof.js' },
   routing:         { files: ['scraper/routing.test.js'], proof: 'build/proofs/routing.proof.js' },
 };
 
