@@ -51,9 +51,9 @@ const CASES = [
     url: 'https://www.louvre.fr/en/exhibitions-and-events/past-exhibitions?date=2025',
     file: 'louvre_past_2025.mhtml',
     named: [
-      ['/exhibitions/the-met-at-the-louvre', 'The Met at the Louvre'],
-      ['/exhibitions/a-new-look-at-watteau', 'A new look at Watteau'],
-      ['/exhibitions/louvre-couture', 'LOUVRE COUTURE'],                       // typed in capitals
+      ['/exhibitions/the-met-at-the-louvre', 'The Met at the Louvre: Near Eastern Antiquities in Dialogue'],
+      ['/exhibitions/a-new-look-at-watteau', 'A new look at Watteau: An actor with no lines: Pierrot, known as Gilles'],
+      ['/exhibitions/louvre-couture', 'LOUVRE COUTURE: Art and Fashion: Statement Pieces'],   // typed in capitals
     ],
   },
   {
