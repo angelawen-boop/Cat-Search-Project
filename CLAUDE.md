@@ -137,11 +137,10 @@ read from the marker rows — why the last attempt brought nothing. When the two
 **Every venue has returned rows at least once.** **`ashmolean` is no longer swept** — added by link only (her decision;
 `docs/venues.md`).
 
-**Access and pace — settled for the six Cloudflare venues:** paced sweeps from her laptop, in a visible Chrome on a profile
-she has browsed in, are clean at all six (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`). **The Art
-Institute is now headed too (her decision), not yet run that way** — her next home sweep shows it. Menil and
-Cincinnati joined them when Cloudflare began refusing the container (19 Nov); both settled headed (her decision), each
-one's first headed sweep clean, every page answered (`docs/sweep_records/`).
+**Access and pace — the seven Cloudflare venues** (the Morgan, d'Orsay, Art Institute, Menil, MoMA, British Museum,
+Cincinnati): paced from her laptop, in a visible Chrome she has warmed, in two batches, the Met and Arts Décoratifs after
+(her decision). A bot check can still come; it now costs that venue only (`docs/sweep_operation.md`, "Pacing"). **Her next
+home sweep is the first run of the batches.**
 
 **Budapest (`mfab`), her addition, is live in her app, its shop's shelf and search checked live.** The
 shelf's two limits she accepted: `docs/app.md`, "Shop addresses". Container venue. Its one-time first sweep back to 2010 is
@@ -158,7 +157,13 @@ per venue". **Read it before touching a venue's recipe, rows or counts** — her
 Read it before touching a venue listed there. The nine venues added since were checked against her counts at intake.
 
 **The last import is 19 Nov** (`stitch_20261119_1053`): the container run alone, QC'd with her, stitched and compressed
-as swept; she has imported it. No home sweep this month (her choice). Its faults and fixes: `docs/sweep_records/`.
+as swept; she has imported it. Its faults and fixes: `docs/sweep_records/`.
+
+**December's home sweep is complete, not yet QC'd, stitched or imported:** `run_2026-12-22_112332`, eight venues, plus the
+Morgan from `run_2026-12-17_160125` (that run's Art Institute file is a refusal record — leave it out). The container's half
+is `run_2026-12-15_015339`. To settle at QC: Arts Décoratifs' *Tribute to Yohan Serfaty* has no description in any run —
+its title opens with "[FEATURED EXHIBITION]" and the sweep takes a leading bracket for a marker row, so its page is
+never opened; MoMA's *Architects of Liberation* opening date moved six months.
 
 **The restructure is finished, live at 60** — the app in feature parts: layout, rules and checks `docs/restructure.md`;
 her venue review page, republished only when a publish changes it: https://claude.ai/artifact/RmSC86pu1rkBxsZDtfdA1J.
@@ -174,11 +179,11 @@ Everything not listed here is finished. Do not reopen a closed item without a ne
 
 **Every run's fixes and what they must prove are filed in `docs/sweep_records/`** (her design: a run's report, the
 agreed plan, the session's close; the next run's QC reports on each carried item). A fix never changes a run already
-swept (her decision). Still waiting for her home sweep (the 15 Oct fixes): the Met's excluded series (P.S. Art,
+swept (her decision). To check on December's home sweep (the 15 Oct fixes): the Met's excluded series (P.S. Art,
 Scholastic, commissions, Burdick, crèche) stay out, checked on the name the show's page gives; no credit lines at Met,
 Art Institute, MAD; no "page couldn't be read" card for an empty Art Institute page 2. Brera's bold words mid-sentence:
 not yet seen in a run.
-Waiting for the next Menil and Cincinnati sweeps (the 27 Nov fixes, `docs/sweep_records/2026-11-27_home_cincinnati_3_close.md`):
+To check on December's Menil and Cincinnati (the 27 Nov fixes, `docs/sweep_records/2026-11-27_home_cincinnati_3_close.md`):
 no funders, news-release teasers or curator credits at Menil; no "Curated by" or sponsor line at Cincinnati; Cincinnati's
 Special Features page read and no special feature in the rows.
 **Live at 60.1 — a quarantined show its venue moves stays out, that show only** (venue, name and overlapping

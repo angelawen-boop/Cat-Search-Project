@@ -4,17 +4,16 @@
 // milliseconds instead of seconds: the same code, a shorter clock. What is
 // worth proving is what the design promises her — one venue at a time behind
 // a gatekeeper, a gap between its pages, different gatekeepers side by side,
-// and the first objection stopping every site behind that gatekeeper.
+// and a refusal stopping the venue that refused and no other.
 
 const test = require('node:test');
 const assert = require('node:assert');
 const {
-  gatekeeperFrom, objectionFrom, laneCooldown, knownGatekeepers, makePacer, pacedWithheld,
+  gatekeeperFrom, objectionFrom, knownGatekeepers, makePacer, pacedWithheld,
 } = require('./sweep_prototype.js');
 
 const CF = { 'cf-ray': '8a1b-CDG', server: 'cloudflare' };
 const PLAIN = { server: 'Apache' };
-const HOUR = 60 * 60 * 1000;
 
 test('P-001 the gatekeeper is read off the reply, never assumed', () => {
   assert.strictEqual(gatekeeperFrom(CF, 'https://www.musee-orsay.fr/en'), 'Cloudflare');
@@ -38,23 +37,9 @@ test('P-002 an objection is a refusal or a bot check — including a check serve
   assert.strictEqual(objectionFrom(404, CF, 'Not found'), null);
 });
 
-test('P-003 a refused lane waits a day; a clean one an hour', () => {
-  const now = Date.parse('2026-09-26T12:00:00Z');
-  const refused = { lanes: { Cloudflare: {
-    lastAt: '2026-09-26T10:00:00Z',
-    stopped: { venue: 'orsay', reason: 'BLOCKED_HTTP_403', at: '2026-09-26T10:00:00Z' } } } };
-  const r = laneCooldown([refused], 'Cloudflare', now);
-  assert.strictEqual(r.wait, true);
-  assert.strictEqual(r.until, Date.parse('2026-09-27T10:00:00Z'));
-  assert.match(r.why, /orsay/);
-  assert.strictEqual(laneCooldown([refused], 'Cloudflare', now + 23 * HOUR).wait, false);
-
-  const clean = { lanes: { Cloudflare: { lastAt: '2026-09-26T11:30:00Z', stopped: null } } };
-  assert.strictEqual(laneCooldown([clean], 'Cloudflare', now).wait, true);
-  assert.strictEqual(laneCooldown([clean], 'Cloudflare', now + 31 * 60 * 1000).wait, false);
-  // Another gatekeeper's record says nothing about this one.
-  assert.strictEqual(laneCooldown([refused, clean], 'site:madparis.fr', now).wait, false);
-  assert.strictEqual(laneCooldown([], 'Cloudflare', now).wait, false);
+test('P-003 no waiting period: nothing is skipped for what an earlier run recorded (her decision)', () => {
+  const sweep = require('fs').readFileSync(require('path').join(__dirname, 'sweep_prototype.js'), 'utf8');
+  assert.doesNotMatch(sweep, /SKIPPED — behind|Quiet period|Not asked again before/);
 });
 
 test('P-004 the newest record of a venue\'s gatekeeper wins', () => {
@@ -117,24 +102,21 @@ test('P-006 different gatekeepers run side by side', async () => {
   assert.ok(took < 2 * GAP - 10, `both lanes waited one gap together, not two in turn (${took}ms)`);
 });
 
-test('P-007 the first objection stops every site behind that gatekeeper, and nothing else', async () => {
-  const p = pacer({ orsay: 'Cloudflare', artic: 'Cloudflare', mad: 'site:madparis.fr' });
+test('P-007 a refusal stops that venue only; the next behind the same gatekeeper goes on, still paced (her decision)', async () => {
+  const p = pacer({ orsay: 'Cloudflare', artic: 'Cloudflare' });
   await p.before('orsay', 'a'); await p.after('orsay', 'a', 200, CF, 'x');
   await p.before('orsay', 'b');
   assert.strictEqual(await p.after('orsay', 'b', 403, CF, 'Just a moment...'), 'BLOCKED_HTTP_403');
   // Orsay asks nothing more, not even once to "check".
-  assert.strictEqual(await p.before('orsay', 'c'), 'LANE_STOPPED');
+  assert.strictEqual(await p.before('orsay', 'c'), 'VENUE_STOPPED');
+  const t0 = Date.now();
   p.release('orsay');
-  // Artic, behind the same gatekeeper, is never asked at all.
-  assert.strictEqual(await p.before('artic', 'a'), 'LANE_STOPPED');
-  // MAD is behind nothing of the kind and carries on.
-  assert.strictEqual(await p.before('mad', 'a'), null);
-
-  const st = p.snapshot().lanes.Cloudflare.stopped;
-  assert.strictEqual(st.venue, 'orsay');
-  assert.strictEqual(st.venuePage, 2);
-  assert.strictEqual(st.venueCleanBefore, 1);
-  assert.strictEqual(st.reason, 'BLOCKED_HTTP_403');
+  assert.strictEqual(await p.before('artic', 'a'), null);
+  assert.ok(Date.now() - t0 >= GAP - 5, 'the gap still holds after a refusal');
+  assert.strictEqual(await p.after('artic', 'a', 200, CF, 'x'), null);
+  const l = p.snapshot().lanes.Cloudflare;
+  assert.deepStrictEqual(l.refused.map(r => [r.venue, r.venuePage, r.venueCleanBefore]), [['orsay', 2, 1]]);
+  assert.strictEqual(l.clean, 2);
 });
 
 test('P-008 an unknown gatekeeper is read off the first reply, with every lane paused for it', async () => {
@@ -155,29 +137,24 @@ test('P-008 an unknown gatekeeper is read off the first reply, with every lane p
   assert.deepStrictEqual(p.snapshot().gatekeepers, { orsay: 'Cloudflare', mad: 'site:madparis.fr' });
 });
 
-test('P-009 once any gatekeeper has refused, a venue whose gatekeeper is unknown is not risked', async () => {
+test('P-009 after a refusal, a venue whose gatekeeper is unknown is still asked', async () => {
   const p = pacer({ orsay: 'Cloudflare' });
   await p.before('orsay', 'a'); await p.after('orsay', 'a', 403, CF, '');
-  assert.strictEqual(await p.before('brit', 'a'), 'LANE_STOPPED');
+  assert.strictEqual(await p.before('brit', 'a'), null);
 });
 
-test('P-010 what is written to disk: a finish or a plain refusal, never a venue cut short', () => {
+test('P-010 what is written to disk: a finish, never a refusal — first page or part-way', () => {
   assert.strictEqual(pacedWithheld(null), null);                                        // container
-  assert.strictEqual(pacedWithheld({ clean: 12, objection: null, sawStop: false }), null);  // finished
-  // Refused on its own first page: the ordinary refusal record, as on the container.
-  assert.strictEqual(pacedWithheld({ clean: 0, objection: 'BLOCKED_HTTP_403', sawStop: true }), null);
-  // Refused part-way: withheld, so --continue redoes it.
-  assert.match(pacedWithheld({ clean: 11, objection: 'BLOCKED_CHALLENGE', sawStop: true }), /after 11 clean/);
-  // Never got to ask because another venue's refusal stopped the lane.
-  assert.match(pacedWithheld({ clean: 0, objection: null, sawStop: true }), /already refused/);
-  assert.match(pacedWithheld({ clean: 5, objection: null, sawStop: true }), /already refused/);
+  assert.strictEqual(pacedWithheld({ clean: 12, objection: null }), null);              // finished
+  assert.match(pacedWithheld({ clean: 0, objection: 'BLOCKED_HTTP_403' }) || '', /on its first page/);
+  assert.match(pacedWithheld({ clean: 11, objection: 'BLOCKED_CHALLENGE' }) || '', /after 11 clean/);
 });
 
 // ── HEADED ────────────────────────────────────────────────────────────────
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { splitHeaded, headedProfileSeeded, HEADED_PROFILE_DIR } = require('./sweep_prototype.js');
+const { splitHeaded, headedBatches, tabStates, readyBatch, headedProfileSeeded, HEADED_PROFILE_DIR } = require('./sweep_prototype.js');
 
 test('H-001 headed venues go to the visible Chrome on her machine only', () => {
   // Venues of its own: which real venues are headed is the recipes' to say (routing.test.js).
@@ -256,4 +233,39 @@ test('H-007 no Chrome open: refused before anything is asked, and says how to op
   const port = await freePort();
   await assert.rejects(attachHeadedContext(port), e =>
     /no open Chrome to work in/.test(e.message) && /probe_headed\.js open/.test(e.message) && /LEAVE IT OPEN/.test(e.message));
+});
+
+// ── HEADED, IN BATCHES ────────────────────────────────────────────────────
+const VEN = {
+  a: { base: 'https://www.a.org', pages: [{ path: '/shows' }], batch: 2, turn: 2 },
+  b: { base: 'https://b.org', pages: [{ path: '/shows' }], batch: 1, turn: 1 },
+  c: { base: 'https://www.c.org', pages: [{ path: '/shows' }], batch: 2, turn: 1 },
+  d: { base: 'https://www.d.org', pages: [{ path: '/shows' }] },
+};
+const TAB = (url, title = 'Exhibitions') => ({ type: 'page', url, title });
+
+test('H-008 headed venues run batch by batch, by turn; one with no batch goes last', () => {
+  assert.deepStrictEqual(headedBatches(['a', 'b', 'c', 'd'], VEN), [['b'], ['c', 'a'], ['d']]);
+  assert.deepStrictEqual(headedBatches(['a'], VEN), [['a']]);
+  assert.deepStrictEqual(headedBatches([], VEN), []);
+});
+
+test('H-009 each tab is told ready, missing or on a bot check', () => {
+  assert.deepStrictEqual(tabStates(['a', 'b', 'c'], [TAB('https://a.org/shows/1'), TAB('https://b.org/', 'Just a moment...'), TAB('https://other.org/?u=c.org')], VEN),
+    [{ code: 'a', state: 'ok' }, { code: 'b', state: 'showing a bot check' }, { code: 'c', state: 'no tab open' }]);
+});
+
+test('H-010 a batch starts only when every one of its tabs is ready', async () => {
+  const run = async (tabsInTurn, { first, answers }) => {
+    let asked = 0, looked = 0;
+    const ok = await readyBatch(['a', 'c'], { first, venues: VEN, logFn: () => {},
+      tabs: async () => tabsInTurn[Math.min(looked++, tabsInTurn.length - 1)], ask: async () => answers[asked++] ?? false });
+    return { ok, asked, looked };
+  };
+  const both = [TAB('https://a.org/'), TAB('https://c.org/')], one = [TAB('https://a.org/')];
+  assert.deepStrictEqual(await run([both], { first: true, answers: [] }), { ok: true, asked: 0, looked: 1 });       // warmed already
+  assert.deepStrictEqual(await run([both], { first: false, answers: [true] }), { ok: true, asked: 1, looked: 1 });  // a later batch waits for her
+  assert.deepStrictEqual(await run([one, both], { first: true, answers: [true] }), { ok: true, asked: 1, looked: 2 });
+  assert.deepStrictEqual(await run([null], { first: true, answers: [true] }), { ok: false, asked: 2, looked: 2 });  // no Chrome
+  assert.strictEqual((await run([one], { first: true, answers: [] })).ok, false);                                  // never on its own
 });

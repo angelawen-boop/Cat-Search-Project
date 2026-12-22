@@ -95,7 +95,7 @@ const DEBUG_PORT = 9222;
 //           Cloudflare serves it from cache, so it never reaches the origin and
 //           proves nothing about whether we are let in.
 //   morgan  current.
-const { VENUES } = require('./sweep_prototype.js');
+const { VENUES, headedBatches } = require('./sweep_prototype.js');
 const target = (code, ctx) => {
   const v = VENUES[code], pg = v.pages.find(p => p.ctx === ctx);
   return { code, base: v.base, listing: pg.path, selector: pg.selector || v.selector, isNav: v.isNav || (() => false) };
@@ -356,7 +356,7 @@ async function probeVenue(page, target, budget) {
 
 function openChrome() {
   // Each headed venue's first listing page, read from its recipe: moving a venue never touches this file.
-  const warmUp = Object.keys(VENUES).filter(c => VENUES[c].headed).map(c => VENUES[c].base + VENUES[c].pages[0].path);
+  const batches = headedBatches(Object.keys(VENUES).filter(c => VENUES[c].headed)).map(b => b.map(c => VENUES[c].base + VENUES[c].pages[0].path));
   const bin = resolveChrome();
   if (!bin) {
     console.log('Could not find Chrome. Tell Claude what `which google-chrome` prints.');
@@ -372,14 +372,14 @@ function openChrome() {
   const child = spawn(bin, [
     `--user-data-dir=${PROFILE_DIR}`,
     `--remote-debugging-port=${DEBUG_PORT}`,
-    warmUp[0],
+    batches[0][0],
   ], { detached: true, stdio: 'ignore' });
   child.unref();
 
   console.log('A browser window should appear. It is a fresh Chrome with no');
   console.log('bookmarks or sign-ins, which is expected.\n');
-  console.log('Visit the venue you are about to sweep for a minute, as you normally would:');
-  for (const u of warmUp) console.log('   ' + u);
+  console.log('Visit each museum of the batch about to be swept, each in its own tab:');
+  batches.forEach((b, i) => { console.log(`  Batch ${i + 1}`); for (const u of b) console.log('   ' + u); });
   console.log('Click into a couple of exhibitions. Let any security check finish.\n');
   console.log('Then LEAVE IT OPEN. The sweep works in a tab of its own in this window');
   console.log('(mode B) and leaves your tabs and the window as they are.');

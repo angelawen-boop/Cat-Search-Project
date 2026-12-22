@@ -108,13 +108,12 @@ All behind Cloudflare, one pacing lane, all swept from her laptop in a visible
 Chrome on the seeded profile. `menil` and `cincinnati` were marked headed after
 Cloudflare began refusing the container (her decision); both settled headed — each one's first
 headed sweep (27 Nov) was clean, every page answered (her decision). `artic` was headless
-(clean 15 Oct, 88 pages) until she reported it refused at home, which stopped the lane for the headed
-venues; made headed (her decision), not yet run that way.
+(clean 15 Oct, refused 17 Dec); made headed (her decision), its first headed sweep (22 Dec) clean, 41 pages.
 
 | Mode | What it is | Runs |
 |---|---|---|
 | A (`--launch-chrome`) | The sweep launches Chrome on the seeded profile | MoMA stopped at page 19 after 18 clean (27 Sep). d'Orsay 403 at 18 after 17 (29 Sep). British Museum 41 clean (28 Sep). All at 30s |
-| **B (default)** | She opens Chrome, warms it up, leaves it open; the sweep attaches | 30 Sep: d'Orsay 54 pages, Morgan 18 (twice), MoMA 25, British Museum 37. No challenge, four venues back to back with `--ignore-cooldown` |
+| **B (default)** | She opens Chrome, warms it up, leaves it open; the sweep attaches | 30 Sep: d'Orsay 54 pages, Morgan 18 (twice), MoMA 25, British Museum 37. No challenge, four venues back to back. 22 Dec: the Morgan stopped after 11 pages and d'Orsay on its first in full runs; d'Orsay clean later alone, as were `artic`, `moma`, `brit`, `cincinnati`; `menil` clean |
 | C | Her everyday Chrome and profile | Rejected (`CLAUDE.md` §4.2) |
 
 Mode A's stops can't show whether pages or minutes triggered them. That mode B is

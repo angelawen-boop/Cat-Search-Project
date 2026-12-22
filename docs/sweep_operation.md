@@ -11,7 +11,6 @@ node scraper/sweep_prototype.js --full       home venues back to 1 July 2024, ou
 node scraper/sweep_prototype.js --jobs=6     venues at once (default 4)
 node scraper/sweep_prototype.js --budget-mins=3   abandon a venue after N min
 node scraper/sweep_prototype.js --pace=30    her machine: seconds between pages (default 30)
-node scraper/sweep_prototype.js --ignore-cooldown   her machine: ask a gatekeeper still in its quiet period
 node scraper/sweep_prototype.js --reread     her machine: ignore pages kept from a cut-short attempt
 node scraper/from_saved_pages.js <venue> <listing.mhtml> <page.mhtml> ...   rows from pages she saved, no network
 node scraper/stitch.js <run> <run> ...       combine runs into one importable file
@@ -91,41 +90,49 @@ one-place check refuses a typed-out copy). Naming venues by hand overrides it, a
 on the profile `probe_headed.js open` seeds**, paced; never headless there,
 never on an unseeded profile. The container never sweeps it (her decision).
 `probe_headed.js open` lists every headed venue's listing page, read from the recipes.
-Design: the HEADED block in `sweep_prototype.js`; `pacing.test.js` H-001 to H-007.
+Design: the HEADED block in `sweep_prototype.js`; `pacing.test.js` H-001 to H-010.
 
 **Three modes — never blur them:**
 - **B — THE DEFAULT (her decision).** She opens Chrome, warms it up,
   LEAVES IT OPEN; the sweep attaches and works in a tab of its own, closing only
   its own tabs. No Chrome open → nothing asked, the run says so; never falls
-  back to A. **Clean at the first six; `artic` not yet run headed.**
+  back to A. **All seven have run clean this way**, though a bot check can still come (below).
 - **A — `--launch-chrome`.** The sweep launches Chrome, which announces it is
   driven by a program. Stopped part-way at MoMA and d'Orsay; kept, not default.
 - **C — her everyday Chrome and profile. Rejected** (§4.2).
 
-**Her steps for a headed run:**
-1. `git pull`.
-2. `node scraper/probe_headed.js open`, browse the venue a minute, let any check
-   finish, **LEAVE IT OPEN**.
-3. `node scraper/sweep_prototype.js <venue>` (add `--ignore-cooldown` inside the
-   hour after a clean run), then push the run (above).
-4. A REFUSED lane waits a day — that wait has evidence behind it.
+**Two batches, then the headless venues (her decision).** Each recipe's `batch` and `turn` hold the order: the Morgan,
+d'Orsay; then the Art Institute, Menil, MoMA, British Museum, Cincinnati; then the Met and Arts Décoratifs side by side.
+One command runs it all. A batch starts only when EVERY one of its tabs is open and past any bot check (`readyBatch`,
+all or none); before the second the run waits for her to warm it and press Enter.
+
+**Her steps for a home sweep:**
+1. `git pull --no-rebase --no-edit`.
+2. `node scraper/probe_headed.js open`; warm the first batch, a tab each, a couple of exhibitions; **LEAVE IT OPEN**.
+3. `node scraper/sweep_prototype.js`. When it asks, warm the second batch in the same Chrome and press Enter.
+4. It ends with ALL DONE, or NOT DONE naming each venue, why, and the command that finishes them. Then push the run (above).
 
 **Sizes at 30s:** brit ~37 pages, orsay ~64, morgan 18, moma 15, menil 28, cincinnati 20 (routine sweeps).
 
 **Her decisions:** never split one venue across days, and no slower pace.
-**Open with her:** whether several Cloudflare venues may be spread across days
-(she once ran four of them in one afternoon, clean).
 
 ### Pacing — her machine only (her approval)
 
 **The limit belongs to the gatekeeper, not the venue.** On her machine every
 venue is paced in **lanes by gatekeeper, read off the reply** (never typed in;
 kept in the run's `pacing.json`): one venue at a time per lane, ~30s varied
-between pages, counted from when the last page finished (P-005b), lanes side by side. **The first refusal or bot check stops the
-whole lane for the run** — no retry. A refused lane is not asked for a day, a
-clean one gets an hour's quiet. A venue cut short is NOT written, so
-`--continue` redoes it. Design: the PACING block; P-001 to P-010, PC-001 to
-PC-013. **Unproven:** whether a limit is on speed or per browsing session.
+between pages, counted from when the last page finished (P-005b), lanes side by side. Design: the PACING block;
+P-001 to P-010, PC-001 to PC-013.
+
+**A refusal or bot check stops that venue only** — no retry, the next one goes on, and no waiting period follows (her
+decision). It replaced stopping every venue behind the gatekeeper for a day: refusals have not spread. After the Morgan
+refused (22 Dec), Menil ran clean 11 minutes later; after d'Orsay refused, four others ran clean the same day; 27 Nov
+the same. The one spread seen (22 Sep) was unpaced, in a Chrome the sweep launched. **A refused venue is never
+written**, on its first page or later, so `--continue` redoes it.
+
+**Why a bot check comes is not known.** Ruled out on 22 Dec: a stale warm-up (d'Orsay refused with a Cloudflare pass 21
+seconds old), page count, pace. Waiting for a check to clear failed four times of four (22 Sep, a launched Chrome);
+untried in the Chrome she opens.
 
 **Pages kept.** Every exhibition page read is kept (`output/pages_kept/<venue>/`),
 so a venue cut short asks next time only for what is missing. Not reused once

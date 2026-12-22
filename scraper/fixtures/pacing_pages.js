@@ -10,7 +10,7 @@
  *   part-way    a bot check on the third page: nothing more is requested,
  *               and the venue is withheld from disk (--continue redoes it).
  *   first page  a bot check served WITH A 200 on the first page: caught by its
- *               title, nothing more requested, written as a plain refusal.
+ *               title, nothing more requested, and withheld from disk too.
  *
  *   node scraper/fixtures/pacing_pages.js
  */
@@ -33,7 +33,7 @@ const LISTINGS = [
 const FILES = ['current_upcoming.html', 'past.html', 'past_page2.html', 'past_page3.html', 'past_page4.html'];
 const CF = { 'cf-ray': '8c0ffee-CDG', server: 'cloudflare' };
 const CHALLENGE = '<html><head><title>Just a moment...</title></head><body>Checking your browser before accessing www.musee-orsay.fr. This takes a few seconds and needs JavaScript.</body></html>';
-const GAP = 150;
+const GAP = 1500; // longer than a saved page takes to read, or the spacing check proves nothing
 
 let failures = 0;
 const check = (name, ok, got) => {
@@ -85,7 +85,7 @@ async function run(browser, objectAt, { listingOnly = true } = {}) {
     r = await run(browser, { index: 2, status: 403 }, { listingOnly: false });
     check('PC-006: after a bot check on page 3, nothing more is requested — no listing, no exhibition page',
       r.hits.length === 3 && r.pagesAsked.length === 3, r.pagesAsked.join(' | '));
-    const st = r.pacer.snapshot().lanes.Cloudflare.stopped;
+    const st = r.pacer.snapshot().lanes.Cloudflare.refused[0];
     check('PC-007: where it stopped is recorded — orsay, its 3rd request, after 2 clean',
       st && st.venue === 'orsay' && st.venuePage === 3 && st.venueCleanBefore === 2 && st.reason === 'BLOCKED_HTTP_403', JSON.stringify(st));
     check('PC-008: a venue refused part-way is withheld from disk', /after 2 clean/.test(S.pacedWithheld(r.pacer.venue('orsay')) || ''), S.pacedWithheld(r.pacer.venue('orsay')));
@@ -101,7 +101,7 @@ async function run(browser, objectAt, { listingOnly = true } = {}) {
     check('PC-011: its marker row says it was a bot check',
       markers.some(m => /bot check instead of the page/.test(m.notes)), markers.map(m => m.notes).join(' | '));
     check('PC-012: the challenge page was never read as exhibitions', r.rows.every(x => x.title.startsWith('[')), r.rows.map(x => x.title).join(' | '));
-    check('PC-013: refused on its own first page — written, as the plain refusal record', S.pacedWithheld(r.pacer.venue('orsay')) === null);
+    check('PC-013: refused on its own first page — withheld from disk, so it is never counted as done', /on its first page/.test(S.pacedWithheld(r.pacer.venue('orsay')) || ''));
   } finally {
     await browser.close();
   }

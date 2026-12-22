@@ -104,7 +104,7 @@ run by hand and the variable that lets a proof run its test.
   text through and nothing else; the check run whole says identical, and catches a fault end to end. Its walk runs
   the page's timers on a stand-in clock and hands back real work in the order asked, so no idle waits: about a minute.
 - **Her machine's pacing and headed rules** (`pacing.test.js`): each rule undone in the scraper — the gatekeeper's
-  name, a bot check served with 200, each wait, one venue per lane, lanes side by side, a refusal stopping its lane,
+  name, a bot check served with 200, each wait, one venue per lane, lanes side by side, a refusal stopping its venue and no other, the batches and turns, a batch held until every tab is ready,
   a lane paused for an unknown gatekeeper, what is written, the visible Chrome on her machine only, the profile, the
   port, her tabs left, the no-Chrome message.
 - **Which machine sweeps which venue** (`routing.test.js`): a headed venue left to the container, a route misspelt,

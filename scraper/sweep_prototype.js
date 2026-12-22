@@ -1505,7 +1505,7 @@ const FAILURE_PROSE = {
 // "could not be read: <this>. Marker row", which venue_status.js reads whole.
 FAILURE_PROSE.BLOCKED_CHALLENGE = BOT_CHECK_SAID;
 FAILURE_PROSE.ROBOTS_OFF_LIMITS = 'not asked for, because the venue’s robots.txt marks this address off-limits';
-FAILURE_PROSE.LANE_STOPPED = 'not asked for, because the gatekeeper in front of this site had just refused us and the run stopped asking';
+FAILURE_PROSE.VENUE_STOPPED = 'not asked for, because the site had just refused us and the run stopped asking it';
 
 function failureProse(reason) {
   const blocked = /^BLOCKED_HTTP_(\d+)$/.exec(reason);
@@ -1516,37 +1516,22 @@ function failureProse(reason) {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
- * PACING — her machine only. Her approval, 26 Sep 2026.
+ * PACING — her machine only (her decision; docs/sweep_operation.md, "Pacing").
  *
- * THE LIMIT BELONGS TO THE GATEKEEPER, NOT THE VENUE. Cloudflare stands in
- * front of artic, moma, brit, morgan and orsay. Requests to several of them
- * from one address add up, in Cloudflare's eyes, to one burst — on 22 Sep a
- * challenge at one museum followed us to the next. So pages are paced per
- * GATEKEEPER ("lane"), and different lanes run side by side.
+ * Venues are paced per GATEKEEPER ("lane"): one venue at a time behind each,
+ * one page at a time, a gap varied around --pace=<seconds> (default 30).
+ * Which lane a venue is in is READ OFF THE REPLY (gatekeeperFrom), never typed
+ * in, and kept in the run's pacing.json for the next run.
  *
- *   - Which lane a venue is in is READ OFF THE REPLY (gatekeeperFrom), never
- *     typed in. What was read is kept in the run's pacing.json, so the next
- *     run knows before it sends anything.
- *   - One venue at a time per lane, one page at a time, a gap between pages
- *     varied around --pace=<seconds> (default 30).
- *   - STOP AT THE FIRST OBJECTION. A refusal or a bot check stops the WHOLE
- *     lane for the rest of the run: no retry, no moving on to the next site
- *     behind the same gatekeeper. That is what keeps one museum's judgement
- *     from spreading to the others.
- *   - A lane that was refused is not asked again for a day; one that finished
- *     clean is left an hour's quiet (laneCooldown). --ignore-cooldown overrides.
- *   - Where it stopped is recorded: refused on page 1 after a quiet day means
- *     blocked for this kind of browser; refused after 11 clean pages means a
- *     pace or volume limit. That is the question 22 Sep left open.
- *
- * The container is untouched: its venues are not behind these gatekeepers and
- * a paced 21-venue sweep would take hours for nothing.
+ * The first refusal or bot check stops THAT VENUE for the run, no retry; the
+ * next venue in the lane goes on. No waiting period follows (her decision:
+ * a refusal has not spread to the next museum). A refused venue is never
+ * written, so --continue redoes it.
  * ═════════════════════════════════════════════════════════════════════════ */
 
 const PACED = MACHINE === 'home';
 const PACE_ARG = ARGS.find(a => a.startsWith('--pace='));
 const PACE_MS = Math.max(1000, Math.round((parseFloat(PACE_ARG?.split('=')[1] ?? '30') || 30) * 1000));
-const IGNORE_COOLDOWN = ARGS.includes('--ignore-cooldown');
 
 // PAGES KEPT. Every exhibition page read is kept as it is read, so a venue cut
 // short does not have to ask for it again. The design and when a kept page is
@@ -1566,8 +1551,6 @@ function pageKeepFor(code, { asSweep = require.main === module, paced = PACED } 
   return paced || (VENUES[code] && VENUES[code].keepPages) ? PAGE_KEEP_STORE : null;
 }
 function usePageKeepForFixtures(k) { PAGE_KEEP_FIXTURE = k; }
-const COOLDOWN_AFTER_REFUSAL_MS = 24 * 60 * 60 * 1000;
-const QUIET_AFTER_CLEAN_MS = 60 * 60 * 1000;
 
 /**
  * Who answered: the gatekeeper's own name, or "site:<host>" when nothing in
@@ -1615,30 +1598,6 @@ function objectionFrom(status, headers, title) {
   return null;
 }
 
-/**
- * Whether a lane may be asked at all, from what earlier runs recorded.
- * `history` is a list of pacing.json contents. Pure: `now` is passed in.
- */
-function laneCooldown(history, lane, now = Date.now()) {
-  let lastStop = null, lastAt = 0;
-  for (const h of history || []) {
-    const l = h && h.lanes && h.lanes[lane];
-    if (!l) continue;
-    if (l.stopped && (!lastStop || Date.parse(l.stopped.at) > Date.parse(lastStop.at))) lastStop = l.stopped;
-    const t = Date.parse(l.lastAt || '') || 0;
-    if (t > lastAt) lastAt = t;
-  }
-  if (lastStop) {
-    const until = Date.parse(lastStop.at) + COOLDOWN_AFTER_REFUSAL_MS;
-    if (now < until) return { wait: true, until, why: `refused us at ${lastStop.venue} (${lastStop.reason}) on ${sydneyTime(Date.parse(lastStop.at))}` };
-  }
-  if (lastAt) {
-    const until = lastAt + QUIET_AFTER_CLEAN_MS;
-    if (now < until) return { wait: true, until, why: `was last asked at ${sydneyTime(lastAt)}` };
-  }
-  return { wait: false };
-}
-
 /** The latest gatekeeper each venue was seen behind, across earlier runs. */
 function knownGatekeepers(history) {
   const out = {}, when = {};
@@ -1656,17 +1615,17 @@ function knownGatekeepers(history) {
  * milliseconds; the sweep makes exactly one.
  *
  *   before(code, url)  wait for this venue's turn in its lane and for the gap.
- *                      Returns 'LANE_STOPPED' if the lane has been stopped.
+ *                      Returns 'VENUE_STOPPED' once this venue has refused.
  *   after(code, url, status, headers, title)
  *                      reads who answered and whether it objected. Returns the
- *                      objection, or null. An objection stops the lane.
+ *                      objection, or null. An objection stops the venue.
  *   failed(code)       a request that got no reply at all (timeout, reset).
  *   release(code)      the venue is finished; the next in its lane may start.
  */
 function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => false,
                      random = Math.random, sleepChunkMs = 1000, onChange = () => {} }) {
-  const lanes = new Map();      // name -> { holder, queue:[resolve], lastAt, firstAt, clean, venues:Set, stopped }
-  const venues = new Map();     // code -> { lane, clean, objection, sawStop, waitedMs, waitingSince, requests }
+  const lanes = new Map();      // name -> { holder, queue:[resolve], lastAt, firstAt, clean, venues:Set, refused:[] }
+  const venues = new Map();     // code -> { lane, clean, objection, waitedMs, waitingSince, requests }
   const discovered = {};        // code -> gatekeeper, as read THIS run
   let lastAny = 0;              // the latest request on ANY lane
   // While a venue with an unknown gatekeeper sends its first page, every lane
@@ -1674,11 +1633,11 @@ function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => fal
   let discovery = null;
 
   const laneOf = name => {
-    if (!lanes.has(name)) lanes.set(name, { holder: null, queue: [], lastAt: 0, firstAt: 0, clean: 0, venues: new Set(), stopped: null });
+    if (!lanes.has(name)) lanes.set(name, { holder: null, queue: [], lastAt: 0, firstAt: 0, clean: 0, venues: new Set(), refused: [] });
     return lanes.get(name);
   };
   const venueOf = code => {
-    if (!venues.has(code)) venues.set(code, { lane: known[code] || null, clean: 0, objection: null, sawStop: false, waitedMs: 0, waitingSince: 0, requests: 0 });
+    if (!venues.has(code)) venues.set(code, { lane: known[code] || null, clean: 0, objection: null, waitedMs: 0, waitingSince: 0, requests: 0 });
     return venues.get(code);
   };
 
@@ -1712,13 +1671,11 @@ function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => fal
 
   async function before(code, url) {
     const v = venueOf(code);
+    if (v.objection) return 'VENUE_STOPPED';
     if (!v.lane) {
       // Gatekeeper not known yet: this first request could belong to ANY lane,
       // so it is spaced from every lane's last request, and discoveries go one
-      // at a time. And if any lane has already stopped this run, a venue that
-      // might stand behind the same gatekeeper is not risked at all.
-      const anyStopped = () => [...lanes.values()].some(l => l.stopped);
-      if (anyStopped()) { v.sawStop = true; return 'LANE_STOPPED'; }
+      // at a time.
       while (discovery) await discovery.promise;
       let resolve;
       discovery = { promise: new Promise(r => { resolve = r; }) };
@@ -1726,7 +1683,6 @@ function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => fal
       try {
         // Lanes are paused now, so lastAny cannot move while this waits.
         await waitUntil(v, lastAny + jitter());
-        if (anyStopped()) { v.sawStop = true; done(); return 'LANE_STOPPED'; }
         lastAny = Date.now();
         v.requests++;
         v.pendingDiscovery = done;   // released in after(), failed() or release()
@@ -1736,7 +1692,6 @@ function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => fal
     }
     await holdLane(v, code, v.lane);
     const l = laneOf(v.lane);
-    if (l.stopped) { v.sawStop = true; return 'LANE_STOPPED'; }
     const gap = jitter();
     const waitFor = Math.max(0, l.lastAt + gap - Date.now());
     // Re-checked after every wait: a discovery may have started meanwhile, and
@@ -1746,7 +1701,6 @@ function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => fal
       await waitUntil(v, l.lastAt + gap);
       if (!discovery) break;
     }
-    if (l.stopped) { v.sawStop = true; return 'LANE_STOPPED'; }
     l.lastAt = lastAny = Date.now();
     if (!l.firstAt) l.firstAt = l.lastAt;
     v.requests++;
@@ -1785,15 +1739,13 @@ function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => fal
     const objection = objectionFrom(status, headers, title);
     if (objection) {
       v.objection = objection;
-      if (!l.stopped) {
-        l.stopped = {
-          venue: code, url, reason: objection, at: new Date().toISOString(),
-          venuePage: v.requests, venueCleanBefore: v.clean, laneCleanBefore: l.clean,
-          minutesIntoLane: l.firstAt ? Math.round((Date.now() - l.firstAt) / 600) / 100 : 0,
-        };
-        logFn(`  ${v.lane} OBJECTED (${objection}) on request ${v.requests} of ${code}, after ${v.clean} clean page(s) here and ${l.clean} in the lane.`);
-        logFn(`  The ${v.lane} lane is STOPPED for the rest of this run. Nothing more is asked of any site behind it.`);
-      }
+      l.refused.push({
+        venue: code, url, reason: objection, at: new Date().toISOString(),
+        venuePage: v.requests, venueCleanBefore: v.clean, laneCleanBefore: l.clean,
+        minutesIntoLane: l.firstAt ? Math.round((Date.now() - l.firstAt) / 600) / 100 : 0,
+      });
+      logFn(`  ${v.lane} OBJECTED (${objection}) on request ${v.requests} of ${code}, after ${v.clean} clean page(s) here and ${l.clean} in the lane.`);
+      logFn(`  Nothing more is asked of ${code} this run. The other venues go on.`);
     } else {
       v.clean++; l.clean++;
     }
@@ -1830,7 +1782,7 @@ function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => fal
         venues: [...l.venues], clean: l.clean,
         firstAt: l.firstAt ? new Date(l.firstAt).toISOString() : null,
         lastAt: l.lastAt ? new Date(l.lastAt).toISOString() : null,
-        stopped: l.stopped,
+        refused: l.refused,
       };
     }
     return out;
@@ -1840,23 +1792,21 @@ function makePacer({ gapMs, known = {}, logFn = () => {}, isStopping = () => fal
 }
 
 /**
- * Why a paced venue must NOT be written to disk, or null when it may be.
- * Written: an ordinary finish, or the plain refusal record (its own first
- * request was the objection). Withheld: refused part-way, or never got to ask.
+ * Why a paced venue must NOT be written to disk, or null when it may be: any
+ * refusal, on its first page or part-way, leaves it unfinished.
  */
 function pacedWithheld(pv) {
-  if (!pv) return null;
-  if (pv.objection) return pv.clean > 0 ? `refused (${pv.objection}) after ${pv.clean} clean page(s)` : null;
-  if (pv.sawStop) return 'its gatekeeper had already refused us this run, so nothing more was asked';
-  return null;
+  if (!pv || !pv.objection) return null;
+  return `refused (${pv.objection}) ` + (pv.clean > 0 ? `after ${pv.clean} clean page(s)` : 'on its first page');
 }
 
-// Her clock, for the lines she reads: "not asked again before …".
-function sydneyTime(ms) {
-  return new Intl.DateTimeFormat('en-AU', {
-    timeZone: RUN_TZ, weekday: 'short', day: 'numeric', month: 'short',
-    hour: 'numeric', minute: '2-digit', hour12: true,
-  }).format(new Date(ms)) + ' Sydney';
+/** Why a venue is on the run's closing NOT DONE list, from its summary entry. */
+function notDoneReason(s) {
+  if (!s) return 'not asked';
+  if (s.refused) return s.refused;
+  if (s.hung) return 'took too long';
+  if (s.aborted) return 'stopped part-way';
+  return s.error || 'not finished';
 }
 
 const PACING_FILE = 'pacing.json';
@@ -3748,6 +3698,7 @@ const VENUES = {
   morgan: {
     // Headed (her decision): headless has never got in; never headless from her machine.
     headed: true,
+    batch: 1, turn: 1,
     base: 'https://www.themorgan.org',
 
     // Three listings, three views (Drupal), each with its own way in — docs/morgan_pages/.
@@ -3821,6 +3772,7 @@ const VENUES = {
     // Headed, her machine only (her decision): Cloudflare refuses the container.
     headed: true,
     route: 'local',
+    batch: 2, turn: 2,
     // See excludeUndated in scrapeVenue — her decision on its permanent galleries.
     excludeUndated: true,
     // Her decisions, this venue only (docs/venues.md): "Foyer Installation: …" rotations,
@@ -3990,6 +3942,7 @@ const VENUES = {
     // Headed, her machine only (her decision): the container gets a Cloudflare 403, and
     // a headless laptop sweep was refused too.
     headed: true,
+    batch: 1, turn: 2,
     route: 'local',
     pages: [
       { path: '/en/program/whats-on/exhibitions', ctx: 'current/upcoming' },
@@ -4200,8 +4153,9 @@ const VENUES = {
   },
 
   artic: {
-    // Headed (her decision): Cloudflare refused it headless, and a refusal there stops the lane for every headed venue.
+    // Headed (her decision): Cloudflare refused it headless.
     headed: true,
+    batch: 2, turn: 1,
     base: 'https://www.artic.edu',
     // A curator or organiser credit is its own paragraph ("X is curated by …").
     creditPara: /^(?:[^.]{0,160}\bis curated by\b|It is curated by\b|(?:This|The) exhibition is (?:co-)?organized by\b)/,
@@ -4299,6 +4253,7 @@ const VENUES = {
 
     // A visible Chrome with her history — see HEADED. Mode B by default.
     headed: true,
+    batch: 2, turn: 3,
     // Her machine only, after a complete clean headed sweep from her laptop (her decision).
     route: 'local',
   },
@@ -4306,6 +4261,7 @@ const VENUES = {
   brit: {
     // Headed (her decision): headless has never got in; never headless from her machine.
     headed: true,
+    batch: 2, turn: 4,
     // Her machine only, after a complete clean headed sweep from her laptop (her decision).
     route: 'local',
     base: 'https://www.britishmuseum.org',
@@ -4467,6 +4423,7 @@ const VENUES = {
     // Headed, her machine only (her decision): Cloudflare refuses the container.
     headed: true,
     route: 'local',
+    batch: 2, turn: 5,
     // What she types to name it on the command line (her decision).
     command: 'cinci',
     base: 'https://www.cincinnatiartmuseum.org',
@@ -5722,8 +5679,10 @@ function resolveChromium() {
  *
  * A venue marked `headed: true` is swept in a VISIBLE Google Chrome on a
  * profile she has browsed in. Nothing else about the sweep changes: same
- * recipe, same pacing lanes, same stop at the first objection. One Chrome, so
- * headed venues go one after another.
+ * recipe, same pacing. One Chrome, so headed venues go one after another, in
+ * two batches: each recipe's `batch` and `turn` (her decision). She warms a
+ * batch's tabs; every one must be open and past any bot check before that batch
+ * starts (readyBatch). The headless venues go after the last batch.
  *
  * MODE B, THE DEFAULT — her ruling, 29 Sep. She opens that Chrome herself
  * (`node scraper/probe_headed.js open`), warms it up, and LEAVES IT OPEN; the
@@ -5746,8 +5705,7 @@ function resolveChromium() {
  * her everyday Chrome, and is never committed (.gitignore).
  *
  * An UNSEEDED profile is refused before anything is asked: its history is the
- * whole reason this works, and a blank one is the 16 Sep refusal again —
- * spent on a gatekeeper that then stops the lane for a day.
+ * whole reason this works.
  *
  * On the container nothing changes: no display, no Chrome. A headed venue is
  * still attempted headless there, for its marker rows, and the run says so.
@@ -5766,6 +5724,18 @@ function resolveChrome() {
   ];
   for (const c of candidates) if (fs.existsSync(c)) return c;
   return null;
+}
+
+/** The headed venues in the order they run: a list per batch, by turn. One with no batch goes last. */
+function headedBatches(codes, venues = VENUES) {
+  const batchOf = c => venues[c].batch || Infinity;
+  const turnOf = c => venues[c].turn || Infinity;
+  const batches = new Map();
+  for (const c of [...codes].sort((a, b) => batchOf(a) - batchOf(b) || turnOf(a) - turnOf(b) || 0)) {
+    if (!batches.has(batchOf(c))) batches.set(batchOf(c), []);
+    batches.get(batchOf(c)).push(c);
+  }
+  return [...batches.values()];
 }
 
 /** Has Chrome ever run on this profile? It writes Default/ on first use. */
@@ -5808,6 +5778,62 @@ async function attachHeadedContext(port = HEADED_DEBUG_PORT) {
     throw new Error('the open Chrome has no window to work in — open one, then run this again');
   }
   return { context, detach: () => browser.close().catch(() => {}) };
+}
+
+/** The tabs open in her Chrome ({ url, title }), or null when no Chrome is listening. */
+async function openTabs(port = HEADED_DEBUG_PORT) {
+  try {
+    const r = await fetch(`http://127.0.0.1:${port}/json/list`, { signal: AbortSignal.timeout(5000) });
+    return (await r.json()).filter(t => t.type === 'page');
+  } catch { return null; }
+}
+
+/** Each venue's tab: 'ok', 'no tab open' or 'showing a bot check'. */
+function tabStates(codes, tabs, venues = VENUES) {
+  const host = u => { try { return new URL(u).host.toLowerCase().replace(/^www\./, ''); } catch { return ''; } };
+  return codes.map(code => {
+    const own = tabs.filter(t => host(t.url) === host(venues[code].base));
+    const state = !own.length ? 'no tab open' : own.some(t => CHALLENGE_TITLE.test(String(t.title || ''))) ? 'showing a bot check' : 'ok';
+    return { code, state };
+  });
+}
+
+/** Waits for her Enter. False when there is no keyboard to wait on, or the run is being stopped. */
+function askEnter() {
+  if (!process.stdin.isTTY) return Promise.resolve(false);
+  return new Promise(resolve => {
+    const asked = Date.now();
+    const rl = require('readline').createInterface({ input: process.stdin, terminal: false });
+    let over = false;
+    const done = v => { if (over) return; over = true; clearInterval(timer); rl.close(); process.stdin.pause(); resolve(v); };
+    const timer = setInterval(() => { if (STOPPING) done(false); }, 300);
+    // An Enter typed while the last batch was running is not an answer.
+    rl.on('line', () => { if (Date.now() - asked > 300) done(true); });
+    rl.on('close', () => done(false));
+  });
+}
+
+/**
+ * Holds a batch until EVERY one of its tabs is ready (her decision: all or
+ * none). The first batch is checked at once; a later one asks her to warm it.
+ */
+async function readyBatch(codes, { first = false, tabs = openTabs, ask = askEnter, venues = VENUES, logFn = log } = {}) {
+  const list = cs => { for (const c of cs) logFn(`    ${venues[c].base}${venues[c].pages[0].path}`); };
+  if (!first) {
+    logFn('  WARM THESE IN THE SAME CHROME, THEN PRESS ENTER:');
+    list(codes);
+    if (!await ask()) return false;
+  }
+  for (;;) {
+    const open = await tabs();
+    const notReady = open ? tabStates(codes, open, venues).filter(t => t.state !== 'ok') : [];
+    if (open && !notReady.length) return true;
+    if (!open) logFn('  NOT STARTED: Chrome is not open. In another terminal: node scraper/probe_headed.js open');
+    else for (const t of notReady) logFn(`  NOT STARTED: ${t.code} — ${t.state}`);
+    logFn('  FIX, THEN PRESS ENTER:');
+    list(open ? notReady.map(t => t.code) : codes);
+    if (!await ask()) return false;
+  }
 }
 
 async function launchHeadedContext() {
@@ -5927,12 +5953,11 @@ async function main() {
     logSection('PACING — her machine');
     log(`  Gap between pages: about ${Math.round(PACE_MS / 1000)}s, varied 75–125%, per gatekeeper.`);
     log('  One venue at a time behind each gatekeeper; different gatekeepers side by side.');
-    log('  The first refusal or bot check stops that gatekeeper for the rest of the run.');
+    log('  The first refusal or bot check stops that venue only; the others go on.');
 
     // A venue that needs a visible browser gets one — see HEADED. Never
-    // headless here: a refusal would stop its gatekeeper's lane for a day to
-    // learn something already known. And never on an UNSEEDED profile, for
-    // the same reason: the history is what gets it in.
+    // headless here, and never on an UNSEEDED profile: the history is what
+    // gets it in.
     if (wantHeaded.length) {
       if (headedProfileSeeded()) {
         log(LAUNCH_CHROME
@@ -5947,20 +5972,9 @@ async function main() {
 
     const history = readPacingHistory();
     const known = knownGatekeepers(history);
-    const cooling = [];
     for (const c of RUN_VENUES) {
-      if (!known[c]) { log(`  ${c}: gatekeeper not known yet — read off its first reply.`); continue; }
-      const cd = laneCooldown(history, known[c]);
-      if (!cd.wait) { log(`  ${c}: behind ${known[c]}, from an earlier run.`); continue; }
-      const until = sydneyTime(cd.until);
-      if (IGNORE_COOLDOWN) {
-        log(`  ${c}: behind ${known[c]}, which ${cd.why}. Quiet period until ${until} OVERRIDDEN by --ignore-cooldown.`);
-      } else {
-        log(`  ${c}: SKIPPED — behind ${known[c]}, which ${cd.why}. Not asked again before ${until}.`);
-        cooling.push(c);
-      }
+      log(known[c] ? `  ${c}: behind ${known[c]}, from an earlier run.` : `  ${c}: gatekeeper not known yet — read off its first reply.`);
     }
-    RUN_VENUES = RUN_VENUES.filter(c => !cooling.includes(c));
 
     // --continue into the same run: what the earlier invocation learned is read
     // ONCE, here, and every write adds this invocation on top of it.
@@ -5980,7 +5994,7 @@ async function main() {
             clean: (p.clean || 0) + l.clean,
             firstAt: p.firstAt || l.firstAt,
             lastAt: l.lastAt || p.lastAt,
-            stopped: l.stopped || p.stopped,
+            refused: [...(p.refused || []), ...l.refused],
           } : l;
         }
         fs.writeFileSync(path.join(RUN_DIR, PACING_FILE), JSON.stringify(merged, null, 2) + '\n');
@@ -6009,11 +6023,8 @@ async function main() {
   const chromePath = resolveChromium();
   log(`Chromium: ${chromePath || '(Playwright default)'}`);
 
-  const browser = await chromium.launch({
-    executablePath: chromePath,
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox'],
-  });
+  // Launched when the headless venues start: after the headed batches, on her machine.
+  let browser = null;
 
   const summary = {};
   const netTotals = { fulfilled: 0, skipped: 0, failed: 0, reused: 0 };
@@ -6027,16 +6038,12 @@ async function main() {
     // individual pages have had a chance to fill in missing dates.
     const rows = applyLookback(await scrapeVenue(page, code), code, 'final');
 
-    // HER MACHINE: A VENUE CUT SHORT BY A STOPPED LANE IS NOT FINISHED.
-    // Written only when it is the plain refusal record — this venue's own first
-    // request was the objection, so its marker rows say exactly that, as on the
-    // container. Anything else is not written, so --continue redoes it once the
-    // quiet period is over: a venue that got 11 clean pages and then nothing,
-    // or one that never got to ask.
+    // HER MACHINE: A REFUSED VENUE IS NOT FINISHED, on its first page or
+    // part-way. It is not written, so --continue redoes it.
     const why = pacedWithheld(PACER && PACER.venue(code));
     if (why) {
-      log(`  → NOT WRITTEN: ${why}. --continue will redo it after the quiet period.`);
-      summary[code] = { laneStopped: why };
+      log(`  → NOT WRITTEN: ${why}.`);
+      summary[code] = { refused: why };
       return;
     }
     noteTravellingRuns(rows, code);
@@ -6048,15 +6055,10 @@ async function main() {
     // up by the next --continue. There is never a half-scraped venue on disk.
     writeVenueCsv(code, rows);
     recordWindow(RUN_DIR, code, routineFrom(code));
-    // PAGES KEPT: a venue swept to the end with nothing refused is finished,
-    // so its next sweep reads everything fresh. One refused on its first
-    // request is written (its refusal record) but NOT finished — the pages kept
-    // from an earlier attempt still count.
-    {
-      const pv = PACER && PACER.venue(code);
-      const keep = pageKeepFor(code);
-      if (keep && !(pv && (pv.objection || pv.sawStop))) keep.markFinished(code);
-    }
+    // PAGES KEPT: a venue swept to the end is finished, so its next sweep reads
+    // everything fresh.
+    const keep = pageKeepFor(code);
+    if (keep) keep.markFinished(code);
 
     summary[code] = {
       total: rows.length,
@@ -6071,11 +6073,10 @@ async function main() {
   // fixed slice, so one slow venue cannot leave a worker idle while another
   // still has five to do.
   const queue = [...RUN_VENUES];
-  // Two queues on her machine: headed venues go to the one visible Chrome, one
-  // after another; the rest to headless workers. See HEADED.
+  // On her machine the headed venues go to the one visible Chrome, one after
+  // another in their batches; then the rest to headless workers. See HEADED.
   const split = splitHeaded(queue, PACED);
   const headlessQ = { items: split.headless, next: 0 };
-  const headedQ = { items: split.headed, next: 0 };
 
   async function worker(n, q = headlessQ, openContext = null) {
     // No userAgent override — see the note where USER_AGENT used to be defined.
@@ -6188,32 +6189,43 @@ async function main() {
     }
   }
 
-  // Her machine: every venue gets a worker, because the lanes, not the worker
-  // count, decide what is in flight — a worker waiting for the Cloudflare lane
-  // must not hold up MAD, which is behind nothing of the kind.
-  const hq = headlessQ.items.length;
-  const workerCount = (PACED && !JOBS_ARG) ? hq : Math.min(CONCURRENCY, hq);
-  log(`Running ${hq} venue(s) headless, ${workerCount} at a time (one page at a time within each venue)`);
-  const workers = Array.from({ length: workerCount }, (_, n) => worker(n));
-  if (headedQ.items.length) {
-    log(`Running ${headedQ.items.length} venue(s) in a visible Chrome, one after another: ${headedQ.items.join(', ')}`);
-    workers.push(worker('headed', headedQ, async () => {
+  const batches = headedBatches(split.headed);
+  for (const [i, codes] of batches.entries()) {
+    if (STOPPING) break;
+    logSection(`BATCH ${i + 1} OF ${batches.length} — in the visible Chrome, one after another: ${codes.join(', ')}`);
+    if (!LAUNCH_CHROME && !await readyBatch(codes, { first: i === 0 })) {
+      for (const c of codes) summary[c] = { error: 'its batch was not started' };
+      continue;
+    }
+    const q = { items: codes, next: 0 };
+    await worker('headed', q, async () => {
       try { return LAUNCH_CHROME ? await launchHeadedContext() : await attachHeadedContext(); }
       catch (e) {
-        // No Chrome to work in — none open (B) or it would not launch (A):
-        // nothing was asked of any venue. Each headed
-        // venue says why and writes nothing, so --continue picks it up.
-        for (const c of headedQ.items) summary[c] = { error: `no visible Chrome to work in: ${e.message}` };
-        headedQ.next = headedQ.items.length;
+        // No Chrome to work in: nothing was asked of any venue, and each says why.
+        for (const c of codes) summary[c] = { error: `no visible Chrome to work in: ${e.message}` };
+        q.next = codes.length;
         log(`  NO VISIBLE CHROME TO WORK IN — ${e.message}`);
         throw Object.assign(e, { headedLaunch: true });
       }
-    }).catch(e => { if (!e.headedLaunch) throw e; }));
+    }).catch(e => { if (!e.headedLaunch) throw e; });
   }
-  await Promise.all(workers);
+
+  // Her machine: every headless venue gets a worker, because the lanes, not the
+  // worker count, decide what is in flight.
+  const hq = headlessQ.items.length;
+  if (hq && !STOPPING) {
+    browser = await chromium.launch({
+      executablePath: chromePath,
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    });
+    const workerCount = (PACED && !JOBS_ARG) ? hq : Math.min(CONCURRENCY, hq);
+    log(`Running ${hq} venue(s) headless, ${workerCount} at a time (one page at a time within each venue)`);
+    await Promise.all(Array.from({ length: workerCount }, (_, n) => worker(n)));
+  }
 
   const netStats = netTotals;
-  await browser.close().catch(() => {});
+  if (browser) await browser.close().catch(() => {});
 
   const built = rebuildSweepCsv();
 
@@ -6246,31 +6258,23 @@ async function main() {
   for (const [code, s] of Object.entries(summary)) {
     if (s.error) {
       log(`  ${code.toUpperCase()}: FATAL ERROR — ${s.error}`);
-    } else if (s.laneStopped) {
-      log(`  ${code.toUpperCase()}: NOT WRITTEN — ${s.laneStopped}`);
+    } else if (s.refused) {
+      log(`  ${code.toUpperCase()}: NOT WRITTEN — ${s.refused}`);
     } else {
       const blocked = s.placeholders > 0 ? ` | ${s.placeholders} page(s) blocked/empty` : '';
       log(`  ${code.toUpperCase()}: ${s.real} exhibitions | ${s.withSummary} with text${blocked}`);
     }
   }
-  // ── Pacing: where each gatekeeper lane got to ───────────────────────────────
-  // The question this answers is WHICH KIND of refusal: on the very first page
-  // after a quiet day is a block on this kind of browser; after a run of clean
-  // pages is a pace or volume limit.
+  // ── Pacing: where each gatekeeper lane got to, and who refused ─────────────
   if (PACER) {
     logSection('PACING — where each gatekeeper got to');
     const snap = PACER.snapshot();
     for (const [name, l] of Object.entries(snap.lanes)) {
       log(`  ${name}: ${l.venues.join(', ')} — ${l.clean} clean page(s)`);
-      if (l.stopped) {
-        const st = l.stopped;
-        log(`    STOPPED at ${st.venue}, its request ${st.venuePage}, ${st.reason}, ${st.minutesIntoLane} min into the lane`);
+      for (const st of l.refused) {
+        log(`    REFUSED at ${st.venue}, its request ${st.venuePage}, ${st.reason}, ${st.minutesIntoLane} min into the lane`);
         log(`    ${st.venueCleanBefore} clean page(s) at ${st.venue} and ${st.laneCleanBefore} in the lane before it`);
-        log(`    ${st.laneCleanBefore === 0
-          ? 'Refused on the lane\'s first page: points to a block on this kind of browser (if the lane had been quiet a day).'
-          : 'Refused after clean pages: points to a pace or volume limit, not a block.'}`);
         log(`    ${st.url}`);
-        log(`    Not asked again before ${sydneyTime(Date.parse(st.at) + COOLDOWN_AFTER_REFUSAL_MS)} (pacing.json).`);
       }
     }
     if (!Object.keys(snap.lanes).length) log('  No requests were made.');
@@ -6332,11 +6336,18 @@ async function main() {
   log('');
   log(`Network bridge: ${netStats.fulfilled} requests served, ${netStats.reused} handed back from files already fetched (not asked again), ${netStats.skipped} skipped (image/media/font), ${netStats.failed} failed`);
   log('');
-  const outstanding = VENUE_ORDER.filter(c => !venueIsDone(c));
+  // Her machine: what this run was asked for and has not finished. The container: every venue.
+  const asked = PACED ? (WANTED.length ? namedVenues(WANTED) : machineVenues()) : VENUE_ORDER;
+  const outstanding = asked.filter(c => !venueIsDone(c) || (summary[c] && summary[c].refused));
   log(`Run directory:   ${RUN_DIR}`);
   log(`Cumulative CSV:  ${CSV_PATH}  (${built.rows} rows — ${built.included.join(', ')})`);
   log(`Log written to:  ${LOG_PATH}`);
-  if (outstanding.length) {
+  if (PACED) {
+    log(outstanding.length ? '\nNOT DONE:' : '\nALL DONE.');
+    for (const c of outstanding) log(`  ${c} — ${notDoneReason(summary[c])}`);
+    // Named, so a venue refused after an earlier finish in this run is asked again.
+    if (outstanding.length) log(`To finish: node scraper/sweep_prototype.js --continue ${outstanding.join(' ')}`);
+  } else if (outstanding.length) {
     log(`Not yet in this run: ${outstanding.join(', ')}`);
     log(`  Finish it with:  node scraper/sweep_prototype.js --continue`);
   } else {
@@ -6374,13 +6385,13 @@ module.exports = {
   monthNum, plausibleYear, sane, normalizeUrl, resolveHref,
   pickStructuredEvent, isoDay, runStamp, unusableDateText, isOwnListingPage,
   // Pure, or driven with a gap of milliseconds — scraper/pacing.test.js.
-  gatekeeperFrom, objectionFrom, laneCooldown, knownGatekeepers, makePacer, pacedWithheld, usePacerForFixtures, usePageKeepForFixtures, pageKeepFor, UNWIRED,
+  gatekeeperFrom, objectionFrom, knownGatekeepers, makePacer, pacedWithheld, usePacerForFixtures, usePageKeepForFixtures, pageKeepFor, UNWIRED,
   // Every fixture that drives a browser — see PAUSES THAT ONLY A LIVE PAGE CAN USE.
   useFixtureWaits,
   // Cincinnati's special features — sweep_nov27_pages.js.
   notShowKey, readNotShows, rememberNotShows, useNotShowsDirForFixtures,
   // HEADED: pure, or a path — pacing.test.js H-001 to H-003; mode B, H-005 to H-007.
-  splitHeaded, headedProfileSeeded, HEADED_PROFILE_DIR, resolveChrome, HEADED_DEBUG_PORT, attachHeadedContext,
+  splitHeaded, headedBatches, tabStates, readyBatch, headedProfileSeeded, HEADED_PROFILE_DIR, resolveChrome, HEADED_DEBUG_PORT, attachHeadedContext,
   machineOf, namedVenues,
   saysOngoing, applyLookback, expandYearArchive, expandDateRange, expandFromToday, keptDespiteLookback, withoutQuery, listingPages, followPagination,
   detectUnwiredPagination, recipeDrivenParams,
