@@ -12,7 +12,7 @@ pushing it. Stitch and compress come only after both have passed.
 
 **Which run:** the one she names; otherwise `git pull origin main` and take
 the newest `scraper/output/run_*` that holds this pile's venues (a home run
-holds only met, artic, mad, brit, orsay, morgan, moma).
+holds only met, artic, mad, brit, orsay, morgan, moma, menil, cincinnati).
 
 **Unattended (the monthly routine): no network request** — the log, the notes,
 kept pages and her saved pages under `docs/` only. If only the live site can
@@ -126,7 +126,7 @@ She works IN this session after reading it, so it must be ready to act on.
   home run, "Next: stitch and compress, once the faults are fixed."
 
 **Only this run's venues.** A container run never mentions a home venue
-(met, artic, mad, brit, orsay, morgan, moma — `route: 'local'`), and a home
+(met, artic, mad, brit, orsay, morgan, moma, menil, cincinnati — `route: 'local'`), and a home
 run never mentions a container venue, even where a script prints it
 (`venue_status.js` lists every venue): the two piles must not be confused
 (her decision).

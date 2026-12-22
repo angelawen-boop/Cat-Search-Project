@@ -139,8 +139,7 @@ read from the marker rows — why the last attempt brought nothing. When the two
 
 **Access and pace — the seven Cloudflare venues** (the Morgan, d'Orsay, Art Institute, Menil, MoMA, British Museum,
 Cincinnati): paced from her laptop, in a visible Chrome she has warmed, in two batches, the Met and Arts Décoratifs after
-(her decision). A bot check can still come; it now costs that venue only (`docs/sweep_operation.md`, "Pacing"). **Her next
-home sweep is the first run of the batches.**
+(her decision). A bot check can still come; it now costs that venue only (`docs/sweep_operation.md`, "Pacing").
 
 **Budapest (`mfab`), her addition, is live in her app, its shop's shelf and search checked live.** The
 shelf's two limits she accepted: `docs/app.md`, "Shop addresses". Container venue. Its one-time first sweep back to 2010 is
@@ -447,7 +446,7 @@ Each line came from a real failure. Details are in git history and `docs/`.
   the closing side only. Listings: read every page and stop at the lookback floor; a load-more click must not follow its
   href. Titles: noise stripping is case-exact; never strip a location that tells two shows apart. `resolveChromium()` needs
   both halves. A blanket find-and-replace can eat definitions you just added.
-- **A container dry run with `--home` keeps the network bridge on.** Stub every venue it names.
+- **A container dry run with `--home` keeps the network bridge on**, and with the proxy unset it still reaches live sites. Stub every venue it names, the headless ones too (a rehearsal opened real pages at two museums).
 - **One owner per fact.** Two steps looking for the same thing contradict each other on the card (Canaletto): one step finds it, code decides it, one sentence says it.
 - **An excerpt is what matches the query, not the page.** Short excerpts are not an empty page; judge emptiness on the whole page (Watteau).
 - **Subagents:** send only the rows and fields the question needs. Wording is not a control — remove the tool or check the answer.
