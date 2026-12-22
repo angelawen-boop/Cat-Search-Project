@@ -1,0 +1,143 @@
+[2026-12-22T06:13:55.124Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-12-22T06:13:55.128Z] Cat Watch Sweep Prototype — starting
+[2026-12-22T06:13:55.129Z] Lookback floor: 2024-07-01
+[2026-12-22T06:13:55.131Z] Routine sweep: cincinnati read shows on, upcoming or closed since 2026-06-22 (--full for everything back to the floor).
+[2026-12-22T06:13:55.131Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332 (continuing)
+[2026-12-22T06:13:55.131Z] Machine: home (no proxy, so this is not the container)
+[2026-12-22T06:13:55.131Z] Venues this run: cincinnati
+[2026-12-22T06:13:55.132Z] Already complete in this run: met, menil, orsay, mad, artic, moma, brit
+[2026-12-22T06:13:55.133Z] 
+[2026-12-22T06:13:55.134Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:13:55.135Z]   PACING — her machine
+[2026-12-22T06:13:55.136Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:13:55.137Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-12-22T06:13:55.137Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-12-22T06:13:55.137Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-12-22T06:13:55.138Z]   In the Chrome you opened and left open, in a tab of its own (mode B): cincinnati
+[2026-12-22T06:13:55.159Z]   cincinnati: behind Cloudflare, which refused us at orsay (BLOCKED_CHALLENGE) on Tue, 22 Dec, 12:00 pm Sydney. Quiet period until Wed, 23 Dec, 12:00 pm Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T06:13:55.161Z]   Venues this run: cincinnati
+[2026-12-22T06:13:55.162Z] Proxy: (none — direct egress assumed)
+[2026-12-22T06:13:55.164Z]   Expected on an ordinary machine; Chromium will connect directly.
+[2026-12-22T06:13:55.164Z]   In a Claude Code container this means every venue will fail to load.
+[2026-12-22T06:13:55.167Z] Chromium: /home/awen/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+[2026-12-22T06:13:55.797Z] Running 0 venue(s) headless, 0 at a time (one page at a time within each venue)
+[2026-12-22T06:13:55.798Z] Running 1 venue(s) in a visible Chrome, one after another: cincinnati
+[2026-12-22T06:13:56.101Z] [cincinnati] 
+[2026-12-22T06:13:56.102Z] [cincinnati] ────────────────────────────────────────────────────────────
+[2026-12-22T06:13:56.102Z] [cincinnati]   CINCINNATI — Cincinnati Art Museum, Cincinnati
+[2026-12-22T06:13:56.102Z] [cincinnati] ────────────────────────────────────────────────────────────
+[2026-12-22T06:13:56.103Z] [cincinnati]   Fetching special features: https://www.cincinnatiartmuseum.org/art/exhibitions/special-features/
+[2026-12-22T06:13:56.110Z] [cincinnati]   robots.txt (www.cincinnatiartmuseum.org, kept copy of 2026-12-17): no robots.txt (404) — asks nothing
+[2026-12-22T06:13:56.114Z] [cincinnati]   paced: request 1 via Cloudflare
+[2026-12-22T06:14:01.456Z] [cincinnati]   special features: 8 links seen -> 0 navigation, 4 already-seen URL -> 4 collected (0 of them with no readable title)
+[2026-12-22T06:14:01.459Z] [cincinnati]   special features: 4 listed, 0 new — kept as special features, never rows
+[2026-12-22T06:14:01.460Z] [cincinnati]   Fetching current: https://www.cincinnatiartmuseum.org/art/exhibitions/
+[2026-12-22T06:14:21.161Z] [cincinnati]   paced: request 2 via Cloudflare, after 20s
+[2026-12-22T06:14:26.306Z] [cincinnati]   current: 6 links seen -> 0 navigation, 3 already-seen URL -> 3 collected (0 of them with no readable title)
+[2026-12-22T06:14:26.324Z] [cincinnati]   Fetching upcoming: https://www.cincinnatiartmuseum.org/art/exhibitions/upcoming-exhibitions/
+[2026-12-22T06:14:49.610Z] [cincinnati]   paced: request 3 via Cloudflare, after 23s
+[2026-12-22T06:14:54.613Z] [cincinnati]   upcoming: 4 links seen -> 0 navigation, 2 already-seen URL -> 2 collected (0 of them with no readable title)
+[2026-12-22T06:14:54.625Z] [cincinnati]   Fetching past: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/
+[2026-12-22T06:15:20.089Z] [cincinnati]   paced: request 4 via Cloudflare, after 25s
+[2026-12-22T06:15:24.249Z] [cincinnati]   past: 16 links seen -> 0 navigation, 8 already-seen URL -> 8 collected (0 of them with no readable title)
+[2026-12-22T06:15:24.270Z] [cincinnati]   UNWIRED PAGINATION past: this page links another page and no recipe follows it — page 2025 -> /art/exhibitions/exhibition-archive/2025/ | page 2024 -> /art/exhibitions/exhibition-archive/2024/ | page 2023 -> /art/exhibitions/exhibition-archive/2023/ | page 2022 -> /art/exhibitions/exhibition-archive/2022/
+[2026-12-22T06:15:24.270Z] [cincinnati]   Fetching past 2025: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2025/
+[2026-12-22T06:15:48.876Z] [cincinnati]   paced: request 5 via Cloudflare, after 25s
+[2026-12-22T06:15:54.130Z] [cincinnati]   past 2025: 28 links seen -> 0 navigation, 14 already-seen URL -> 14 collected (0 of them with no readable title)
+[2026-12-22T06:15:54.141Z] [cincinnati]   Fetching past 2024: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2024/
+[2026-12-22T06:16:23.947Z] [cincinnati]   paced: request 6 via Cloudflare, after 30s
+[2026-12-22T06:16:28.386Z] [cincinnati]   past 2024: 22 links seen -> 0 navigation, 11 already-seen URL -> 11 collected (0 of them with no readable title)
+[2026-12-22T06:16:28.398Z] [cincinnati]   Fetching past 2023: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2023/
+[2026-12-22T06:17:00.194Z] [cincinnati]   paced: request 7 via Cloudflare, after 32s
+[2026-12-22T06:17:07.056Z] [cincinnati]   past 2023: 30 links seen -> 0 navigation, 15 already-seen URL -> 15 collected (0 of them with no readable title)
+[2026-12-22T06:17:07.068Z] [cincinnati]     a special feature (her decision), excluded: To See and Be Seen: American Women Photographers After the 1960s
+[2026-12-22T06:17:07.068Z] [cincinnati]     a special feature (her decision), excluded: Gifts from Japan
+[2026-12-22T06:17:07.069Z] [cincinnati]     a special feature (her decision), excluded: Tamary Kudita: African Victorian and Birds of Paradise
+[2026-12-22T06:17:07.069Z] [cincinnati]     a special feature (her decision), excluded: Fine Lines: Contemporary Japanese Ceramics
+[2026-12-22T06:17:07.069Z] [cincinnati]     a special feature (her decision), excluded: You and Me and the Space Between: Our Expedition Starts Now
+[2026-12-22T06:17:07.070Z] [cincinnati]     a special feature (her decision), excluded: Influence(d): Female Innovators in Contemporary Japanese Design
+[2026-12-22T06:17:07.070Z] [cincinnati]     a special feature (her decision), excluded: The Alice F. and Harris K. Weston Collection of Post-World War II Modern and Contemporary Art
+[2026-12-22T06:17:07.070Z] [cincinnati]     a special feature (her decision), excluded: Modern and Contemporary Craft
+[2026-12-22T06:17:07.071Z] [cincinnati]     a special feature (her decision), excluded: Shapeshifting: Unconventional Approaches in Contemporary Japanese Design
+[2026-12-22T06:17:07.071Z] [cincinnati]     a special feature (her decision), excluded: Looking at Animals: Photographs from the Collection
+[2026-12-22T06:17:07.071Z] [cincinnati]     a special feature (her decision), excluded: A Celebration of Japanese Fashion
+[2026-12-22T06:17:07.071Z] [cincinnati]     a special feature (her decision), excluded: Modern and Contemporary Ceramics
+[2026-12-22T06:17:07.071Z] [cincinnati]     a special feature (her decision), excluded: Contemporary Japanese Ceramics
+[2026-12-22T06:17:07.072Z] [cincinnati]     a special feature (her decision), excluded: Bold Gestures: Contemporary Japanese Ceramics
+[2026-12-22T06:17:07.073Z] [cincinnati]   lookback (listing): kept 27, dropped 12 closed before 2024-07-01, 0 with no closing date, 0 with no opening date
+[2026-12-22T06:17:07.097Z] [cincinnati]   routine sweep: 19 show(s) closed before 2026-06-22 not swept (--full reads them)
+[2026-12-22T06:17:07.101Z] [cincinnati]   reading 8 individual page(s)…
+[2026-12-22T06:17:07.101Z] [cincinnati]     page 1 of 8
+[2026-12-22T06:17:30.182Z] [cincinnati]   paced: request 8 via Cloudflare, after 23s
+[2026-12-22T06:18:04.707Z] [cincinnati]   paced: request 9 via Cloudflare, after 32s
+[2026-12-22T06:18:32.524Z] [cincinnati]   paced: request 10 via Cloudflare, after 25s
+[2026-12-22T06:19:04.374Z] [cincinnati]   paced: request 11 via Cloudflare, after 30s
+[2026-12-22T06:19:39.991Z] [cincinnati]   paced: request 12 via Cloudflare, after 30s
+[2026-12-22T06:20:08.591Z] [cincinnati]   paced: request 13 via Cloudflare, after 25s
+[2026-12-22T06:20:44.392Z] [cincinnati]   paced: request 14 via Cloudflare, after 33s
+[2026-12-22T06:21:23.133Z] [cincinnati]   paced: request 15 via Cloudflare, after 37s
+[2026-12-22T06:21:25.648Z] [cincinnati]   Individual pages: 8 got text, 0 no curatorial text, 0 failed
+[2026-12-22T06:21:25.648Z] [cincinnati]   8 page(s) kept on disk as read (pages_kept/cincinnati)
+[2026-12-22T06:21:25.659Z] [cincinnati]   → 8 exhibitions, 8 with curatorial text → cincinnati.csv
+[2026-12-22T06:21:31.699Z] 
+[2026-12-22T06:21:31.699Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.699Z]   QC — faulty rows and exceptions
+[2026-12-22T06:21:31.699Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.699Z]   No faulty rows: every row has a title and a known venue code.
+[2026-12-22T06:21:31.699Z]   2 exception(s) against the last run that had each venue:
+[2026-12-22T06:21:31.699Z]     orsay: returned NO exhibitions — 58 in run_2026-09-30_140401. Marker rows only now.
+[2026-12-22T06:21:31.699Z]     mad: 1 of 8 rows have no description.
+[2026-12-22T06:21:31.699Z] 
+[2026-12-22T06:21:31.699Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.699Z]   SWEEP COMPLETE — SUMMARY
+[2026-12-22T06:21:31.699Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.699Z]   CINCINNATI: 8 exhibitions | 8 with text
+[2026-12-22T06:21:31.699Z] 
+[2026-12-22T06:21:31.699Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.699Z]   PACING — where each gatekeeper got to
+[2026-12-22T06:21:31.699Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.700Z]   Cloudflare: cincinnati — 15 clean page(s)
+[2026-12-22T06:21:31.700Z] 
+[2026-12-22T06:21:31.700Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.700Z]   COVERAGE — every link accounted for
+[2026-12-22T06:21:31.700Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.700Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-12-22T06:21:31.700Z]   -----------------------------------------------------------------------------------------------
+[2026-12-22T06:21:31.700Z]   cincinnati special features                 8     0       0     4        0        0          4
+[2026-12-22T06:21:31.700Z]   cincinnati current                          6     0       0     3        0        0          3
+[2026-12-22T06:21:31.700Z]   cincinnati upcoming                         4     0       0     2        0        0          2
+[2026-12-22T06:21:31.700Z]   cincinnati past                            16     0       0     8        0        0          8
+[2026-12-22T06:21:31.700Z]   cincinnati past 2025                       28     0       0    14        0        0         14
+[2026-12-22T06:21:31.700Z]   cincinnati past 2024                       22     0       0    11        0        0         11
+[2026-12-22T06:21:31.701Z]   cincinnati past 2023                       30     0       0    15        0        0         15
+[2026-12-22T06:21:31.701Z] 
+[2026-12-22T06:21:31.701Z] 
+[2026-12-22T06:21:31.701Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.701Z]   MORE PAGES OFFERED THAN TAKEN — CHECK THESE
+[2026-12-22T06:21:31.701Z] ────────────────────────────────────────────────────────────
+[2026-12-22T06:21:31.701Z]   Each page below links to another page of itself, and no recipe follows it.
+[2026-12-22T06:21:31.701Z]   Exhibitions may be missing from the CSV with nothing else to show it.
+[2026-12-22T06:21:31.701Z] 
+[2026-12-22T06:21:31.701Z]   cincinnati / past
+[2026-12-22T06:21:31.701Z]     https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/
+[2026-12-22T06:21:31.702Z]     offers: page 2025 -> /art/exhibitions/exhibition-archive/2025/
+[2026-12-22T06:21:31.702Z]     offers: page 2024 -> /art/exhibitions/exhibition-archive/2024/
+[2026-12-22T06:21:31.702Z]     offers: page 2023 -> /art/exhibitions/exhibition-archive/2023/
+[2026-12-22T06:21:31.702Z]     offers: page 2022 -> /art/exhibitions/exhibition-archive/2022/
+[2026-12-22T06:21:31.702Z] 
+[2026-12-22T06:21:31.702Z]   seen      = links matching the venue's selector on that page
+[2026-12-22T06:21:31.702Z]   nav       = site navigation and filter links, not exhibitions
+[2026-12-22T06:21:31.702Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-12-22T06:21:31.702Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-12-22T06:21:31.702Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-12-22T06:21:31.702Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-12-22T06:21:31.703Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-12-22T06:21:31.703Z] 
+[2026-12-22T06:21:31.703Z] Network bridge: 0 requests served, 0 handed back from files already fetched (not asked again), 0 skipped (image/media/font), 0 failed
+[2026-12-22T06:21:31.703Z] 
+[2026-12-22T06:21:31.703Z] Run directory:   /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332
+[2026-12-22T06:21:31.703Z] Cumulative CSV:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/sweep.csv  (126 rows — met:41, menil:13, orsay:2, mad:8, artic:20, moma:18, brit:16, cincinnati:8)
+[2026-12-22T06:21:31.703Z] Log written to:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/log_2026-12-22_171355.txt
+[2026-12-22T06:21:31.703Z] Not yet in this run: ng, rijks, acq, lgd, borghese, frick, morgan, va, louvre, capo, uffizi, brera, mam, ashmolean, jacquemart, khm, mfab, dellav, tate-modern, tate-britain, wallace
+[2026-12-22T06:21:31.704Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-12-22T06:21:31.704Z] No de-duplication is applied — see passThrough.
