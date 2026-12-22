@@ -1,0 +1,108 @@
+[2026-12-22T05:12:13.067Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-12-22T05:12:13.071Z] Cat Watch Sweep Prototype — starting
+[2026-12-22T05:12:13.071Z] Lookback floor: 2024-07-01
+[2026-12-22T05:12:13.074Z] Routine sweep: moma read shows on, upcoming or closed since 2026-06-22 (--full for everything back to the floor).
+[2026-12-22T05:12:13.074Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332 (continuing)
+[2026-12-22T05:12:13.074Z] Machine: home (no proxy, so this is not the container)
+[2026-12-22T05:12:13.075Z] Venues this run: moma
+[2026-12-22T05:12:13.076Z] Already complete in this run: met, menil, orsay, mad, artic
+[2026-12-22T05:12:13.077Z] 
+[2026-12-22T05:12:13.078Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:12:13.079Z]   PACING — her machine
+[2026-12-22T05:12:13.080Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:12:13.081Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-12-22T05:12:13.081Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-12-22T05:12:13.081Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-12-22T05:12:13.082Z]   In the Chrome you opened and left open, in a tab of its own (mode B): moma
+[2026-12-22T05:12:13.100Z]   moma: behind Cloudflare, which refused us at orsay (BLOCKED_CHALLENGE) on Tue, 22 Dec, 12:00 pm Sydney. Quiet period until Wed, 23 Dec, 12:00 pm Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T05:12:13.104Z]   Venues this run: moma
+[2026-12-22T05:12:13.104Z] Proxy: (none — direct egress assumed)
+[2026-12-22T05:12:13.105Z]   Expected on an ordinary machine; Chromium will connect directly.
+[2026-12-22T05:12:13.105Z]   In a Claude Code container this means every venue will fail to load.
+[2026-12-22T05:12:13.106Z] Chromium: /home/awen/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+[2026-12-22T05:12:13.937Z] Running 0 venue(s) headless, 0 at a time (one page at a time within each venue)
+[2026-12-22T05:12:13.937Z] Running 1 venue(s) in a visible Chrome, one after another: moma
+[2026-12-22T05:12:14.365Z] [moma] 
+[2026-12-22T05:12:14.368Z] [moma] ────────────────────────────────────────────────────────────
+[2026-12-22T05:12:14.392Z] [moma]   MOMA — Museum of Modern Art, New York
+[2026-12-22T05:12:14.393Z] [moma] ────────────────────────────────────────────────────────────
+[2026-12-22T05:12:14.397Z] [moma]   Fetching current/upcoming: https://www.moma.org/calendar/exhibitions
+[2026-12-22T05:12:14.438Z] [moma]   robots.txt (www.moma.org, kept copy of 2026-12-17): states no delay, 20 path(s) off-limits
+[2026-12-22T05:12:14.443Z] [moma]   paced: request 1 via Cloudflare
+[2026-12-22T05:12:20.027Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: Build and Balance like Brancusi
+[2026-12-22T05:12:20.060Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: The Sumptuous Discovery of Gotham a Go-Go
+[2026-12-22T05:12:20.090Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: Creativity Lab: Art of the Book
+[2026-12-22T05:12:20.124Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: Hyundai Card First Look: R. Buckminster Fuller
+[2026-12-22T05:12:20.162Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: Yoko Ono: IMAGINE PEACE
+[2026-12-22T05:12:20.251Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: Art Lab: Imagination
+[2026-12-22T05:12:20.281Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: The Modern Window: Sofía Sinibaldi
+[2026-12-22T05:12:20.309Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: Hyundai Card First Look: Robert Pruitt
+[2026-12-22T05:12:20.384Z] [moma]     the venue tags this "Installations and projects", not an exhibition, excluded: Modern Mural: Nina Chanel Abney’s LOVE NYC
+[2026-12-22T05:12:20.385Z] [moma]   current/upcoming: 29 links seen -> 2 navigation, 0 already-seen URL, 9 tagged by the venue as another kind of event -> 18 collected (0 of them with no readable title)
+[2026-12-22T05:12:20.401Z] [moma]   lookback (listing): kept 18, dropped 0 closed before 2024-07-01, 1 with no closing date, 0 with no opening date
+[2026-12-22T05:12:20.406Z] [moma]   reading 18 individual page(s)…
+[2026-12-22T05:12:20.406Z] [moma]     page 1 of 18
+[2026-12-22T05:12:47.008Z] [moma]   paced: request 2 via Cloudflare, after 27s
+[2026-12-22T05:13:13.084Z] [moma]   paced: request 3 via Cloudflare, after 23s
+[2026-12-22T05:13:48.783Z] [moma]   paced: request 4 via Cloudflare, after 33s
+[2026-12-22T05:14:16.862Z] [moma]   paced: request 5 via Cloudflare, after 25s
+[2026-12-22T05:14:54.268Z] [moma]   paced: request 6 via Cloudflare, after 35s
+[2026-12-22T05:15:24.231Z] [moma]   paced: request 7 via Cloudflare, after 28s
+[2026-12-22T05:15:59.367Z] [moma]   paced: request 8 via Cloudflare, after 33s
+[2026-12-22T05:16:35.087Z] [moma]   paced: request 9 via Cloudflare, after 33s
+[2026-12-22T05:17:07.073Z] [moma]   paced: request 10 via Cloudflare, after 30s
+[2026-12-22T05:17:09.313Z] [moma]     page 10 of 18
+[2026-12-22T05:17:41.558Z] [moma]   paced: request 11 via Cloudflare, after 32s
+[2026-12-22T05:18:05.726Z] [moma]   paced: request 12 via Cloudflare, after 22s
+[2026-12-22T05:18:40.416Z] [moma]   paced: request 13 via Cloudflare, after 33s
+[2026-12-22T05:19:13.953Z] [moma]   paced: request 14 via Cloudflare, after 31s
+[2026-12-22T05:19:43.983Z] [moma]   paced: request 15 via Cloudflare, after 28s
+[2026-12-22T05:20:11.058Z] [moma]   paced: request 16 via Cloudflare, after 24s
+[2026-12-22T05:20:40.465Z] [moma]   paced: request 17 via Cloudflare, after 27s
+[2026-12-22T05:21:07.277Z] [moma]   paced: request 18 via Cloudflare, after 24s
+[2026-12-22T05:21:38.732Z] [moma]   paced: request 19 via Cloudflare, after 30s
+[2026-12-22T05:21:41.186Z] [moma]   Individual pages: 18 got text, 0 no curatorial text, 0 failed
+[2026-12-22T05:21:41.187Z] [moma]   18 page(s) kept on disk as read (pages_kept/moma)
+[2026-12-22T05:21:41.315Z] [moma]   → 18 exhibitions, 18 with curatorial text → moma.csv
+[2026-12-22T05:21:46.503Z] 
+[2026-12-22T05:21:46.503Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:21:46.503Z]   QC — faulty rows and exceptions
+[2026-12-22T05:21:46.503Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:21:46.503Z]   No faulty rows: every row has a title and a known venue code.
+[2026-12-22T05:21:46.503Z]   2 exception(s) against the last run that had each venue:
+[2026-12-22T05:21:46.503Z]     orsay: returned NO exhibitions — 58 in run_2026-09-30_140401. Marker rows only now.
+[2026-12-22T05:21:46.503Z]     mad: 1 of 8 rows have no description.
+[2026-12-22T05:21:46.503Z] 
+[2026-12-22T05:21:46.503Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:21:46.503Z]   SWEEP COMPLETE — SUMMARY
+[2026-12-22T05:21:46.503Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:21:46.504Z]   MOMA: 18 exhibitions | 18 with text
+[2026-12-22T05:21:46.504Z] 
+[2026-12-22T05:21:46.504Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:21:46.504Z]   PACING — where each gatekeeper got to
+[2026-12-22T05:21:46.504Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:21:46.504Z]   Cloudflare: moma — 19 clean page(s)
+[2026-12-22T05:21:46.504Z] 
+[2026-12-22T05:21:46.504Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:21:46.504Z]   COVERAGE — every link accounted for
+[2026-12-22T05:21:46.504Z] ────────────────────────────────────────────────────────────
+[2026-12-22T05:21:46.504Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-12-22T05:21:46.504Z]   -----------------------------------------------------------------------------------------------
+[2026-12-22T05:21:46.504Z]   moma       current/upcoming                29     2       0     0        0        0         18
+[2026-12-22T05:21:46.504Z] 
+[2026-12-22T05:21:46.504Z]   seen      = links matching the venue's selector on that page
+[2026-12-22T05:21:46.504Z]   nav       = site navigation and filter links, not exhibitions
+[2026-12-22T05:21:46.504Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-12-22T05:21:46.504Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-12-22T05:21:46.505Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-12-22T05:21:46.505Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-12-22T05:21:46.505Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-12-22T05:21:46.505Z] 
+[2026-12-22T05:21:46.505Z] Network bridge: 0 requests served, 0 handed back from files already fetched (not asked again), 0 skipped (image/media/font), 0 failed
+[2026-12-22T05:21:46.505Z] 
+[2026-12-22T05:21:46.505Z] Run directory:   /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332
+[2026-12-22T05:21:46.505Z] Cumulative CSV:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/sweep.csv  (102 rows — met:41, menil:13, orsay:2, mad:8, artic:20, moma:18)
+[2026-12-22T05:21:46.505Z] Log written to:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/log_2026-12-22_161213.txt
+[2026-12-22T05:21:46.505Z] Not yet in this run: ng, rijks, acq, lgd, borghese, frick, morgan, va, louvre, capo, uffizi, brera, mam, ashmolean, jacquemart, khm, mfab, brit, dellav, tate-modern, tate-britain, wallace, cincinnati
+[2026-12-22T05:21:46.505Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-12-22T05:21:46.505Z] No de-duplication is applied — see passThrough.
