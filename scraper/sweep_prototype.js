@@ -3631,6 +3631,9 @@ const VENUES = {
     dropSentence: /(?:This|The) exhibition is made possible\b/,
     // The picture carousel's captions (`slide-info`) are not the show (docs/rijks_pages/vincent_mentzel.html).
     noise: 'logo-block|slide-info',
+    // Displays changed every six months and the restoration project are not shows; the print
+    // cabinets come under an English or a Dutch name (her decision; docs/venues.md).
+    excludeTitle: /^20th-century galleries$|^In the Rijksmuseum print cabinets$|^In de prentenkabinetten van het Rijksmuseum$|^Operation Night Watch\b/i,
     pages: [
       { path: '/en/whats-on/exhibitions/now-on-view', ctx: 'current/upcoming' },
       { path: '/en/whats-on/exhibitions/past',        ctx: 'past' },

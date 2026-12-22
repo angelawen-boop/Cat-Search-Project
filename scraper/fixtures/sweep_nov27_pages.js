@@ -1,5 +1,6 @@
 /**
- * THE 27 NOV HOME RUN'S FAULTS (MENIL, CINCINNATI), ON PAGES THAT RUN KEPT AND HER SAVED SPECIAL FEATURES PAGE.
+ * THE 27 NOV HOME RUN'S FAULTS (MENIL, CINCINNATI), ON PAGES THAT RUN KEPT AND HER SAVED SPECIAL FEATURES PAGE;
+ * AND THE DEC CONTAINER RUN'S RIJKSMUSEUM ROWS THAT ARE NOT SHOWS.
  *
  * Each venue's REAL recipe goes to the REAL listing reader or getCuratorialText; no network.
  *
@@ -8,6 +9,8 @@
  *   Cincinnati — no "Curated by …" paragraph, no "…is made possible by…" sponsor line (docs/cincinnati_pages/).
  *   Cincinnati — special features are never rows (her decision): the names on its Special Features page are
  *     kept, and a kept name is dropped from any listing; a show the museum lists as an exhibition stays.
+ *   Rijksmuseum — the six-monthly displays and Operation Night Watch are never rows, its exhibitions stay
+ *     (her decision; docs/rijks_pages/now_on_view_dec.html).
  *
  *   node scraper/fixtures/sweep_nov27_pages.js     (proof: build/proofs/sweep_nov27_pages.proof.js)
  */
@@ -102,6 +105,20 @@ const SAVED = {
         !titles.includes('Fine Lines: Contemporary Japanese Ceramics') && !titles.includes('Modern and Contemporary Craft') && titles.includes('Longing: Painting from the Pahari Kingdoms of the Northwest Himalayas'), titles.join(' | '));
     }
     fs.rmSync(dir, { recursive: true, force: true });
+
+    {
+      const rows = await listing('rijks', { 'https://www.rijksmuseum.nl/en/whats-on/exhibitions/now-on-view': 'rijks_pages/now_on_view_dec.html' });
+      const urls = rows.map(r => r.url), has = end => urls.some(u => u.endsWith(end));
+      check('N27-11: Rijksmuseum — the 20th-century galleries are dropped', rows.length > 0 && !has('/new-displays-in-the-20th-century-galleries'), urls.join(' '));
+      check('N27-12: Rijksmuseum — the print cabinets are dropped at their Dutch address', rows.length > 0 && !has('/in-de-prentenkabinetten-van-het-rijksmuseum'), urls.join(' '));
+      check('N27-13: Rijksmuseum — Operation Night Watch is dropped', rows.length > 0 && !has('/operation-night-watch'), urls.join(' '));
+      const shows = ['draw', 'forever-for-everyone', 'netherlands-layered-lands', 'rembrandt-and-titus-father-and-son', 'willem-de-kooning-at-work', 'worn', 'document-netherlands-new-energy'];
+      check('N27-14: Rijksmuseum — its exhibitions stay', shows.every(s => has('/' + s)), urls.join(' '));
+      const re = S.VENUES.rijks.excludeTitle;
+      check('N27-15: Rijksmuseum — the print cabinets\' Dutch name is dropped too', re.test('In de prentenkabinetten van het Rijksmuseum'));
+      const real = ['Carel Visser in the Rijksmuseum Gardens', 'Isamu Noguchi: In the Rijksmuseum gardens', 'Women on Paper', 'The best Italian drawings', 'At Home in the 17th Century'];
+      check('N27-16: Rijksmuseum — shows with like names stay', !real.some(t => re.test(t)), real.filter(t => re.test(t)).join(' | '));
+    }
   } finally {
     await browser.close();
   }

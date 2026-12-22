@@ -18,3 +18,5 @@ three odd rows. Finding: **the venue rewrote its pages, not a scraper fault.**
   the sentence rule missed. Test: `sweep_nov_pages.js`.
 - `vincent_mentzel`, `revolusi`, `draw_dec`, `in_the_print_cabinets_dec` — read live 22 Dec 2026. The picture
   carousel's captions (`slide-info`) were read as text; without them the page's own later paragraphs are read.
+- `now_on_view_dec` — the current listing, read live 22 Dec 2026: the six-monthly displays, the print cabinets at
+  their Dutch address and Operation Night Watch among the exhibitions. Test: `sweep_nov27_pages.js`, N27-11 to 16.
