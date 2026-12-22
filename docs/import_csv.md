@@ -28,6 +28,12 @@ Keep an exhibition if it was **open at any point on or after 1 July 2024**.
   before the floor. Lookback test only — **nothing is written into the date
   columns.**
 
+**Why the container still reads all the way back — revisited, kept (her decision).** Old shows' dates and titles
+barely change, and small slips there do not matter to her. Links do: when a museum moves its pages, only a re-read
+brings the new address, and she would not notice a dead link herself. The container runs overnight, so it costs her
+almost nothing. The home venues keep their six-month routine (`docs/sweep_operation.md`, "Routine and full sweeps").
+No separate check of saved links (her decision).
+
 ### The scraper must never de-duplicate
 
 **It records everything it finds and makes no judgement about duplicates, ever.**

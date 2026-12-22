@@ -208,7 +208,7 @@ written; older ones are not swept, even if never read before. `--full` (her call
 reads all. The run's `window.json` records each routine venue's window; QC, `sweep_diff.js` and
 `venue_status.js` count a venue's older shows from earlier runs, so 200 + 3 new reads 203.
 `routine_window.js`; RW-001 to RW-010. Proven live on MAD: 8 pages of 22, count held at 22.
-The container is unchanged. Pace stays at 30s.
+The container always reads in full (her decision; why: `docs/import_csv.md`). Pace stays at 30s.
 
 ## The monthly routine
 
