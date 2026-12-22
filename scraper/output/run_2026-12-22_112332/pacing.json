@@ -1,11 +1,13 @@
 {
   "machine": "home",
-  "savedAt": "2026-12-22T00:35:21.267Z",
+  "savedAt": "2026-12-22T01:00:29.623Z",
   "paceSeconds": 30,
   "gatekeepers": {
     "met": "Vercel",
     "morgan": "Cloudflare",
-    "mad": "site:madparis.fr"
+    "mad": "site:madparis.fr",
+    "menil": "Cloudflare",
+    "orsay": "Cloudflare"
   },
   "lanes": {
     "Vercel": {
@@ -36,18 +38,18 @@
         "brit",
         "cincinnati"
       ],
-      "clean": 11,
+      "clean": 41,
       "firstAt": "2026-12-22T00:23:38.636Z",
-      "lastAt": "2026-12-22T00:32:30.137Z",
+      "lastAt": "2026-12-22T01:00:09.283Z",
       "stopped": {
-        "venue": "morgan",
-        "url": "https://www.themorgan.org/exhibitions/william-blake",
+        "venue": "orsay",
+        "url": "https://www.musee-orsay.fr/en/program/whats-on/exhibitions",
         "reason": "BLOCKED_CHALLENGE",
-        "at": "2026-12-22T00:32:30.138Z",
-        "venuePage": 15,
-        "venueCleanBefore": 11,
-        "laneCleanBefore": 11,
-        "minutesIntoLane": 8.86
+        "at": "2026-12-22T01:00:09.283Z",
+        "venuePage": 1,
+        "venueCleanBefore": 0,
+        "laneCleanBefore": 30,
+        "minutesIntoLane": 16.33
       }
     }
   }

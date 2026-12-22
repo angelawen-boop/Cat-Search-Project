@@ -1,0 +1,256 @@
+[2026-12-22T00:43:47.862Z] Could not tidy old runs (ENOTEMPTY: directory not empty, rename '/home/awen/Cat-Search-Project/scraper/ou) — carrying on.
+[2026-12-22T00:43:47.864Z] Cat Watch Sweep Prototype — starting
+[2026-12-22T00:43:47.864Z] Lookback floor: 2024-07-01
+[2026-12-22T00:43:47.866Z] Routine sweep: menil, orsay, artic, moma, brit, cincinnati read shows on, upcoming or closed since 2026-06-22 (--full for everything back to the floor).
+[2026-12-22T00:43:47.866Z] Run directory: /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332 (continuing)
+[2026-12-22T00:43:47.866Z] Machine: home (no proxy, so this is not the container)
+[2026-12-22T00:43:47.866Z] Venues this run: menil, orsay, artic, moma, brit, cincinnati
+[2026-12-22T00:43:47.867Z] Already complete in this run: met, mad
+[2026-12-22T00:43:47.868Z] 
+[2026-12-22T00:43:47.868Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:43:47.869Z]   PACING — her machine
+[2026-12-22T00:43:47.870Z] ────────────────────────────────────────────────────────────
+[2026-12-22T00:43:47.870Z]   Gap between pages: about 30s, varied 75–125%, per gatekeeper.
+[2026-12-22T00:43:47.870Z]   One venue at a time behind each gatekeeper; different gatekeepers side by side.
+[2026-12-22T00:43:47.870Z]   The first refusal or bot check stops that gatekeeper for the rest of the run.
+[2026-12-22T00:43:47.871Z]   In the Chrome you opened and left open, in a tab of its own (mode B): menil, orsay, artic, moma, brit, cincinnati
+[2026-12-22T00:43:47.882Z]   menil: behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Tue, 22 Dec, 11:32 am Sydney. Quiet period until Wed, 23 Dec, 11:32 am Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T00:43:47.883Z]   orsay: behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Tue, 22 Dec, 11:32 am Sydney. Quiet period until Wed, 23 Dec, 11:32 am Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T00:43:47.884Z]   artic: behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Tue, 22 Dec, 11:32 am Sydney. Quiet period until Wed, 23 Dec, 11:32 am Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T00:43:47.885Z]   moma: behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Tue, 22 Dec, 11:32 am Sydney. Quiet period until Wed, 23 Dec, 11:32 am Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T00:43:47.886Z]   brit: behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Tue, 22 Dec, 11:32 am Sydney. Quiet period until Wed, 23 Dec, 11:32 am Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T00:43:47.887Z]   cincinnati: behind Cloudflare, which refused us at morgan (BLOCKED_CHALLENGE) on Tue, 22 Dec, 11:32 am Sydney. Quiet period until Wed, 23 Dec, 11:32 am Sydney OVERRIDDEN by --ignore-cooldown.
+[2026-12-22T00:43:47.888Z]   Venues this run: menil, orsay, artic, moma, brit, cincinnati
+[2026-12-22T00:43:47.888Z] Proxy: (none — direct egress assumed)
+[2026-12-22T00:43:47.888Z]   Expected on an ordinary machine; Chromium will connect directly.
+[2026-12-22T00:43:47.888Z]   In a Claude Code container this means every venue will fail to load.
+[2026-12-22T00:43:47.889Z] Chromium: /home/awen/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome
+[2026-12-22T00:43:48.245Z] Running 0 venue(s) headless, 0 at a time (one page at a time within each venue)
+[2026-12-22T00:43:48.245Z] Running 6 venue(s) in a visible Chrome, one after another: menil, orsay, artic, moma, brit, cincinnati
+[2026-12-22T00:43:49.352Z] [menil] 
+[2026-12-22T00:43:49.352Z] [menil] ────────────────────────────────────────────────────────────
+[2026-12-22T00:43:49.352Z] [menil]   MENIL — The Menil Collection, Houston
+[2026-12-22T00:43:49.353Z] [menil] ────────────────────────────────────────────────────────────
+[2026-12-22T00:43:49.353Z] [menil]   Fetching current: https://www.menil.org/exhibitions
+[2026-12-22T00:43:49.360Z] [menil]   robots.txt (www.menil.org, kept copy of 2026-12-17): states no delay, 0 path(s) off-limits
+[2026-12-22T00:43:49.362Z] [menil]   paced: request 1 via Cloudflare
+[2026-12-22T00:43:54.317Z] [menil]   current: 12 links seen -> 0 navigation, 0 already-seen URL -> 12 collected (0 of them with no readable title)
+[2026-12-22T00:43:54.318Z] [menil]   Fetching upcoming: https://www.menil.org/exhibitions/upcoming
+[2026-12-22T00:44:20.587Z] [menil]   paced: request 2 via Cloudflare, after 26s
+[2026-12-22T00:44:23.820Z] [menil]   upcoming: 3 links seen -> 0 navigation, 0 already-seen URL -> 3 collected (0 of them with no readable title)
+[2026-12-22T00:44:23.828Z] [menil]   Fetching past: https://www.menil.org/exhibitions/past
+[2026-12-22T00:44:54.871Z] [menil]   paced: request 3 via Cloudflare, after 31s
+[2026-12-22T00:45:00.676Z] [menil]     not a temporary exhibition (venue rule), excluded: Foyer Installation: Chryssa, Dorothy Hood, and Terry Winters
+[2026-12-22T00:45:01.195Z] [menil]     not a temporary exhibition (venue rule), excluded: Foyer Installation: Pop Art
+[2026-12-22T00:45:01.539Z] [menil]     not a temporary exhibition (venue rule), excluded: Animals, Monsters, and Creatures from the Collection
+[2026-12-22T00:45:01.539Z] [menil]   past: 12 links seen -> 0 navigation, 0 already-seen URL, 3 labelled permanent by the venue -> 9 collected (0 of them with no readable title)
+[2026-12-22T00:45:01.539Z] [menil]   Fetching current p2: https://www.menil.org/exhibitions?page=2
+[2026-12-22T00:45:25.105Z] [menil]   paced: request 4 via Cloudflare, after 24s
+[2026-12-22T00:45:28.484Z] [menil]     not a temporary exhibition (venue rule), excluded: Foyer Installation: Still, Rauschenberg, and Smith
+[2026-12-22T00:45:28.485Z] [menil]   current p2: 3 links seen -> 0 navigation, 0 already-seen URL, 1 labelled permanent by the venue -> 2 collected (0 of them with no readable title)
+[2026-12-22T00:45:28.485Z] [menil]   Fetching past p2: https://www.menil.org/exhibitions/past?page=2
+[2026-12-22T00:45:55.349Z] [menil]   paced: request 5 via Cloudflare, after 27s
+[2026-12-22T00:45:59.413Z] [menil]     not a temporary exhibition (venue rule), excluded: Foyer Installation: René Magritte
+[2026-12-22T00:45:59.982Z] [menil]     not a temporary exhibition (venue rule), excluded: Portraits of Women from the Collection
+[2026-12-22T00:46:00.153Z] [menil]     not a temporary exhibition (venue rule), excluded: Foyer Installation: On Kawara
+[2026-12-22T00:46:00.235Z] [menil]     not a temporary exhibition (venue rule), excluded: Abstraction after Modernism: Recent Acquisitions
+[2026-12-22T00:46:00.312Z] [menil]   past p2: 12 links seen -> 0 navigation, 0 already-seen URL, 4 labelled permanent by the venue -> 8 collected (0 of them with no readable title)
+[2026-12-22T00:46:00.313Z] [menil]   Fetching current p3: https://www.menil.org/exhibitions?page=3
+[2026-12-22T00:46:27.478Z] [menil]   paced: request 6 via Cloudflare, after 27s
+[2026-12-22T00:46:30.842Z] [menil]   current p3: 0 links seen -> 0 navigation, 0 already-seen URL -> 0 collected (0 of them with no readable title)
+[2026-12-22T00:46:30.842Z] [menil]   PAGINATION end: current p3 added no new exhibitions
+[2026-12-22T00:46:30.842Z] [menil]   Fetching past p3: https://www.menil.org/exhibitions/past?page=3
+[2026-12-22T00:47:01.644Z] [menil]   paced: request 7 via Cloudflare, after 31s
+[2026-12-22T00:47:06.386Z] [menil]   past p3: 12 links seen -> 0 navigation, 0 already-seen URL -> 12 collected (0 of them with no readable title)
+[2026-12-22T00:47:06.387Z] [menil]   Fetching past p4: https://www.menil.org/exhibitions/past?page=4
+[2026-12-22T00:47:26.859Z] [menil]   paced: request 8 via Cloudflare, after 20s
+[2026-12-22T00:47:31.358Z] [menil]   past p4: 12 links seen -> 0 navigation, 0 already-seen URL -> 12 collected (0 of them with no readable title)
+[2026-12-22T00:47:31.358Z] [menil]   PAGINATION end: past p4 — its newest exhibition closed 2023-03-12, before the 2024-07-01 floor, so every later page is older still
+[2026-12-22T00:47:31.363Z] [menil]   lookback (listing): kept 36, dropped 22 closed before 2024-07-01, 9 with no closing date, 0 with no opening date
+[2026-12-22T00:47:31.440Z] [menil]   routine sweep: 14 show(s) closed before 2026-06-22 not swept (--full reads them)
+[2026-12-22T00:47:31.442Z] [menil]   reading 22 individual page(s)…
+[2026-12-22T00:47:31.442Z] [menil]     page 1 of 22
+[2026-12-22T00:47:53.617Z] [menil]   paced: request 9 via Cloudflare, after 22s
+[2026-12-22T00:48:18.340Z] [menil]   paced: request 10 via Cloudflare, after 24s
+[2026-12-22T00:48:55.464Z] [menil]   paced: request 11 via Cloudflare, after 36s
+[2026-12-22T00:49:31.914Z] [menil]   paced: request 12 via Cloudflare, after 35s
+[2026-12-22T00:50:07.314Z] [menil]   paced: request 13 via Cloudflare, after 34s
+[2026-12-22T00:50:42.598Z] [menil]   paced: request 14 via Cloudflare, after 34s
+[2026-12-22T00:51:16.740Z] [menil]   paced: request 15 via Cloudflare, after 33s
+[2026-12-22T00:51:45.572Z] [menil]   paced: request 16 via Cloudflare, after 28s
+[2026-12-22T00:52:22.202Z] [menil]   paced: request 17 via Cloudflare, after 35s
+[2026-12-22T00:52:23.337Z] [menil]     page 10 of 22
+[2026-12-22T00:52:57.855Z] [menil]   paced: request 18 via Cloudflare, after 35s
+[2026-12-22T00:53:33.544Z] [menil]   paced: request 19 via Cloudflare, after 35s
+[2026-12-22T00:54:01.709Z] [menil]   paced: request 20 via Cloudflare, after 27s
+[2026-12-22T00:54:40.041Z] [menil]   paced: request 21 via Cloudflare, after 37s
+[2026-12-22T00:55:06.152Z] [menil]   paced: request 22 via Cloudflare, after 25s
+[2026-12-22T00:55:41.983Z] [menil]   paced: request 23 via Cloudflare, after 34s
+[2026-12-22T00:56:19.193Z] [menil]   paced: request 24 via Cloudflare, after 36s
+[2026-12-22T00:56:44.927Z] [menil]   paced: request 25 via Cloudflare, after 25s
+[2026-12-22T00:57:19.591Z] [menil]   paced: request 26 via Cloudflare, after 33s
+[2026-12-22T00:57:54.889Z] [menil]   paced: request 27 via Cloudflare, after 34s
+[2026-12-22T00:57:56.439Z] [menil]     page 20 of 22
+[2026-12-22T00:58:21.605Z] [menil]   paced: request 28 via Cloudflare, after 25s
+[2026-12-22T00:58:56.234Z] [menil]   paced: request 29 via Cloudflare, after 33s
+[2026-12-22T00:59:31.991Z] [menil]   paced: request 30 via Cloudflare, after 34s
+[2026-12-22T00:59:33.248Z] [menil]   Individual pages: 22 got text, 0 no curatorial text, 0 failed
+[2026-12-22T00:59:33.248Z] [menil]   22 page(s) kept on disk as read (pages_kept/menil)
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: Modern and Contemporary
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: Surrealism
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: Africa
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: 4th–18th Century Europe
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: Pacific Islands
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: A Surrealist Wunderkammer
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: Outdoor Sculpture
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: Indigenous Americas
+[2026-12-22T00:59:33.248Z] [menil]     no dates published — treated as a permanent display, excluded: Ancient Mediterranean
+[2026-12-22T00:59:33.248Z] [menil]   9 undated row(s) excluded as permanent displays (venue rule)
+[2026-12-22T00:59:33.252Z] [menil]   → 13 exhibitions, 13 with curatorial text → menil.csv
+[2026-12-22T00:59:33.408Z] [orsay] 
+[2026-12-22T00:59:33.409Z] [orsay] ────────────────────────────────────────────────────────────
+[2026-12-22T00:59:33.409Z] [orsay]   ORSAY — Musée d'Orsay, Paris
+[2026-12-22T00:59:33.409Z] [orsay] ────────────────────────────────────────────────────────────
+[2026-12-22T00:59:33.409Z] [orsay]   Fetching current/upcoming: https://www.musee-orsay.fr/en/program/whats-on/exhibitions
+[2026-12-22T00:59:33.415Z] [orsay]   robots.txt (www.musee-orsay.fr, kept copy of 2026-12-17): states no delay, 32 path(s) off-limits
+[2026-12-22T01:00:09.125Z] [orsay]   paced: request 1 via Cloudflare, after 36s
+[2026-12-22T01:00:09.283Z] [orsay]   Cloudflare OBJECTED (BLOCKED_CHALLENGE) on request 1 of orsay, after 0 clean page(s) here and 30 in the lane.
+[2026-12-22T01:00:09.283Z] [orsay]   The Cloudflare lane is STOPPED for the rest of this run. Nothing more is asked of any site behind it.
+[2026-12-22T01:00:09.284Z] [orsay]   BLOCKED (BLOCKED_CHALLENGE): https://www.musee-orsay.fr/en/program/whats-on/exhibitions
+[2026-12-22T01:00:09.284Z] [orsay]   FAILED current/upcoming — BLOCKED_CHALLENGE
+[2026-12-22T01:00:09.284Z] [orsay]   Fetching past: https://www.musee-orsay.fr/en/ressources/expositions-passees
+[2026-12-22T01:00:09.286Z] [orsay]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.musee-orsay.fr/en/ressources/expositions-passees
+[2026-12-22T01:00:09.287Z] [orsay]   FAILED past — LANE_STOPPED
+[2026-12-22T01:00:09.288Z] [orsay]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T01:00:09.290Z] [orsay]   → 0 exhibitions, 0 with curatorial text → orsay.csv
+[2026-12-22T01:00:09.375Z] [artic] 
+[2026-12-22T01:00:09.375Z] [artic] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:09.375Z] [artic]   ARTIC — Art Institute of Chicago, Chicago
+[2026-12-22T01:00:09.375Z] [artic] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:09.376Z] [artic]   Fetching current: https://www.artic.edu/exhibitions
+[2026-12-22T01:00:09.378Z] [artic]   robots.txt (www.artic.edu, kept copy of 2026-12-17): states no delay, 7 path(s) off-limits
+[2026-12-22T01:00:09.379Z] [artic]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.artic.edu/exhibitions
+[2026-12-22T01:00:09.379Z] [artic]   FAILED current — LANE_STOPPED
+[2026-12-22T01:00:09.379Z] [artic]   Fetching upcoming: https://www.artic.edu/exhibitions/upcoming
+[2026-12-22T01:00:09.379Z] [artic]   FAILED upcoming — LANE_STOPPED
+[2026-12-22T01:00:09.380Z] [artic]   Fetching past 2026: https://www.artic.edu/exhibitions/history?year=2026
+[2026-12-22T01:00:09.380Z] [artic]   FAILED past 2026 — LANE_STOPPED
+[2026-12-22T01:00:09.380Z] [artic]   Fetching past 2025: https://www.artic.edu/exhibitions/history?year=2025
+[2026-12-22T01:00:09.380Z] [artic]   FAILED past 2025 — LANE_STOPPED
+[2026-12-22T01:00:09.380Z] [artic]   Fetching past 2024: https://www.artic.edu/exhibitions/history?year=2024
+[2026-12-22T01:00:09.380Z] [artic]   FAILED past 2024 — LANE_STOPPED
+[2026-12-22T01:00:09.380Z] [artic]   Fetching past 2023: https://www.artic.edu/exhibitions/history?year=2023
+[2026-12-22T01:00:09.380Z] [artic]   FAILED past 2023 — LANE_STOPPED
+[2026-12-22T01:00:09.380Z] [artic]   Fetching past p2 2026: https://www.artic.edu/exhibitions/history?year=2026&page=2
+[2026-12-22T01:00:09.380Z] [artic]   FAILED past p2 2026 — LANE_STOPPED
+[2026-12-22T01:00:09.380Z] [artic]   Fetching past p2 2025: https://www.artic.edu/exhibitions/history?year=2025&page=2
+[2026-12-22T01:00:09.380Z] [artic]   FAILED past p2 2025 — LANE_STOPPED
+[2026-12-22T01:00:09.380Z] [artic]   Fetching past p2 2024: https://www.artic.edu/exhibitions/history?year=2024&page=2
+[2026-12-22T01:00:09.380Z] [artic]   FAILED past p2 2024 — LANE_STOPPED
+[2026-12-22T01:00:09.380Z] [artic]   Fetching past p2 2023: https://www.artic.edu/exhibitions/history?year=2023&page=2
+[2026-12-22T01:00:09.380Z] [artic]   FAILED past p2 2023 — LANE_STOPPED
+[2026-12-22T01:00:09.381Z] [artic]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T01:00:09.381Z] [artic]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T01:00:09.440Z] [moma] 
+[2026-12-22T01:00:09.440Z] [moma] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:09.441Z] [moma]   MOMA — Museum of Modern Art, New York
+[2026-12-22T01:00:09.441Z] [moma] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:09.441Z] [moma]   Fetching current/upcoming: https://www.moma.org/calendar/exhibitions
+[2026-12-22T01:00:09.442Z] [moma]   robots.txt (www.moma.org, kept copy of 2026-12-17): states no delay, 20 path(s) off-limits
+[2026-12-22T01:00:09.443Z] [moma]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.moma.org/calendar/exhibitions
+[2026-12-22T01:00:09.443Z] [moma]   FAILED current/upcoming — LANE_STOPPED
+[2026-12-22T01:00:09.444Z] [moma]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T01:00:09.444Z] [moma]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T01:00:09.507Z] [brit] 
+[2026-12-22T01:00:09.507Z] [brit] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:09.508Z] [brit]   BRIT — The British Museum, London
+[2026-12-22T01:00:09.508Z] [brit] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:09.509Z] [brit]   Fetching current/upcoming: https://www.britishmuseum.org/exhibitions-events?whats_on_event_type=Exhibition&whats_on_event_type=Experience&whats_on_when=2026-12-22TO2027-12-31
+[2026-12-22T01:00:09.512Z] [brit]   robots.txt (www.britishmuseum.org, kept copy of 2026-12-17): asks 20s between requests, 24 path(s) off-limits — pages at least 20s apart
+[2026-12-22T01:00:09.513Z] [brit]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.britishmuseum.org/exhibitions-events?whats_on_event_type=Exhibition&whats_on_event_type=Experience&whats_on_when=2026-12-22TO2027-12-31
+[2026-12-22T01:00:09.514Z] [brit]   FAILED current/upcoming — LANE_STOPPED
+[2026-12-22T01:00:09.514Z] [brit]   Fetching past: https://www.britishmuseum.org/exhibitions-events/past-exhibitions
+[2026-12-22T01:00:29.532Z] [brit]   FAILED past — LANE_STOPPED
+[2026-12-22T01:00:29.533Z] [brit]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T01:00:29.533Z] [brit]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T01:00:29.599Z] [cincinnati] 
+[2026-12-22T01:00:29.600Z] [cincinnati] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:29.600Z] [cincinnati]   CINCINNATI — Cincinnati Art Museum, Cincinnati
+[2026-12-22T01:00:29.600Z] [cincinnati] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:29.600Z] [cincinnati]   Fetching special features: https://www.cincinnatiartmuseum.org/art/exhibitions/special-features/
+[2026-12-22T01:00:29.604Z] [cincinnati]   robots.txt (www.cincinnatiartmuseum.org, kept copy of 2026-12-17): no robots.txt (404) — asks nothing
+[2026-12-22T01:00:29.605Z] [cincinnati]   not requesting anything more from this venue (LANE_STOPPED) — first skipped: https://www.cincinnatiartmuseum.org/art/exhibitions/special-features/
+[2026-12-22T01:00:29.605Z] [cincinnati]   FAILED special features — LANE_STOPPED; the special features already kept still apply
+[2026-12-22T01:00:29.619Z] [cincinnati]   Fetching current: https://www.cincinnatiartmuseum.org/art/exhibitions/
+[2026-12-22T01:00:29.619Z] [cincinnati]   FAILED current — LANE_STOPPED
+[2026-12-22T01:00:29.619Z] [cincinnati]   Fetching upcoming: https://www.cincinnatiartmuseum.org/art/exhibitions/upcoming-exhibitions/
+[2026-12-22T01:00:29.619Z] [cincinnati]   FAILED upcoming — LANE_STOPPED
+[2026-12-22T01:00:29.619Z] [cincinnati]   Fetching past: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/
+[2026-12-22T01:00:29.620Z] [cincinnati]   FAILED past — LANE_STOPPED
+[2026-12-22T01:00:29.620Z] [cincinnati]   Fetching past 2025: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2025/
+[2026-12-22T01:00:29.620Z] [cincinnati]   FAILED past 2025 — LANE_STOPPED
+[2026-12-22T01:00:29.620Z] [cincinnati]   Fetching past 2024: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2024/
+[2026-12-22T01:00:29.620Z] [cincinnati]   FAILED past 2024 — LANE_STOPPED
+[2026-12-22T01:00:29.621Z] [cincinnati]   Fetching past 2023: https://www.cincinnatiartmuseum.org/art/exhibitions/exhibition-archive/2023/
+[2026-12-22T01:00:29.621Z] [cincinnati]   FAILED past 2023 — LANE_STOPPED
+[2026-12-22T01:00:29.622Z] [cincinnati]   Individual pages: 0 got text, 0 no curatorial text, 0 failed
+[2026-12-22T01:00:29.622Z] [cincinnati]   → NOT WRITTEN: its gatekeeper had already refused us this run, so nothing more was asked. --continue will redo it after the quiet period.
+[2026-12-22T01:00:32.279Z] 
+[2026-12-22T01:00:32.279Z] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:32.279Z]   QC — faulty rows and exceptions
+[2026-12-22T01:00:32.279Z] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:32.279Z]   No faulty rows: every row has a title and a known venue code.
+[2026-12-22T01:00:32.279Z]   2 exception(s) against the last run that had each venue:
+[2026-12-22T01:00:32.279Z]     orsay: returned NO exhibitions — 58 in run_2026-09-30_140401. Marker rows only now.
+[2026-12-22T01:00:32.279Z]     mad: 1 of 8 rows have no description.
+[2026-12-22T01:00:32.279Z] 
+[2026-12-22T01:00:32.279Z] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:32.279Z]   SWEEP COMPLETE — SUMMARY
+[2026-12-22T01:00:32.279Z] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:32.280Z]   MENIL: 13 exhibitions | 13 with text
+[2026-12-22T01:00:32.280Z]   ORSAY: 0 exhibitions | 0 with text | 2 page(s) blocked/empty
+[2026-12-22T01:00:32.280Z]   ARTIC: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T01:00:32.280Z]   MOMA: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T01:00:32.280Z]   BRIT: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T01:00:32.280Z]   CINCINNATI: NOT WRITTEN — its gatekeeper had already refused us this run, so nothing more was asked
+[2026-12-22T01:00:32.280Z] 
+[2026-12-22T01:00:32.280Z] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:32.280Z]   PACING — where each gatekeeper got to
+[2026-12-22T01:00:32.280Z] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:32.280Z]   Cloudflare: menil, orsay, artic, moma, brit, cincinnati — 30 clean page(s)
+[2026-12-22T01:00:32.280Z]     STOPPED at orsay, its request 1, BLOCKED_CHALLENGE, 16.33 min into the lane
+[2026-12-22T01:00:32.280Z]     0 clean page(s) at orsay and 30 in the lane before it
+[2026-12-22T01:00:32.280Z]     Refused after clean pages: points to a pace or volume limit, not a block.
+[2026-12-22T01:00:32.280Z]     https://www.musee-orsay.fr/en/program/whats-on/exhibitions
+[2026-12-22T01:00:32.280Z]     Not asked again before Wed, 23 Dec, 12:00 pm Sydney (pacing.json).
+[2026-12-22T01:00:32.280Z] 
+[2026-12-22T01:00:32.280Z] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:32.280Z]   COVERAGE — every link accounted for
+[2026-12-22T01:00:32.280Z] ────────────────────────────────────────────────────────────
+[2026-12-22T01:00:32.280Z]   venue      page                          seen   nav offsite   dup  ongoing  noTitle  collected
+[2026-12-22T01:00:32.280Z]   -----------------------------------------------------------------------------------------------
+[2026-12-22T01:00:32.281Z]   menil      current                         12     0       0     0        0        0         12
+[2026-12-22T01:00:32.282Z]   menil      upcoming                         3     0       0     0        0        0          3
+[2026-12-22T01:00:32.282Z]   menil      past                            12     0       0     0        0        0          9
+[2026-12-22T01:00:32.282Z]   menil      current p2                       3     0       0     0        0        0          2
+[2026-12-22T01:00:32.282Z]   menil      past p2                         12     0       0     0        0        0          8
+[2026-12-22T01:00:32.282Z]   menil      current p3                       0     0       0     0        0        0          0
+[2026-12-22T01:00:32.282Z]   menil      past p3                         12     0       0     0        0        0         12
+[2026-12-22T01:00:32.282Z]   menil      past p4                         12     0       0     0        0        0         12
+[2026-12-22T01:00:32.282Z] 
+[2026-12-22T01:00:32.282Z]   seen      = links matching the venue's selector on that page
+[2026-12-22T01:00:32.282Z]   nav       = site navigation and filter links, not exhibitions
+[2026-12-22T01:00:32.283Z]   offsite   = resolved to another host and was not followed; each one is logged above
+[2026-12-22T01:00:32.283Z]   dup       = an address already collected; noted on the existing row, never dropped silently
+[2026-12-22T01:00:32.283Z]   ongoing   = the venue labelled it a permanent display, not a temporary exhibition; each one is named above
+[2026-12-22T01:00:32.283Z]   noTitle   = rows that still have no exhibition name once the page is fully read
+[2026-12-22T01:00:32.283Z]   collected = rows handed on to the lookback filter and detail-page fetch
+[2026-12-22T01:00:32.283Z] 
+[2026-12-22T01:00:32.283Z] Network bridge: 0 requests served, 0 handed back from files already fetched (not asked again), 0 skipped (image/media/font), 0 failed
+[2026-12-22T01:00:32.283Z] 
+[2026-12-22T01:00:32.283Z] Run directory:   /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332
+[2026-12-22T01:00:32.283Z] Cumulative CSV:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/sweep.csv  (64 rows — met:41, menil:13, orsay:2, mad:8)
+[2026-12-22T01:00:32.283Z] Log written to:  /home/awen/Cat-Search-Project/scraper/output/run_2026-12-22_112332/log_2026-12-22_114347.txt
+[2026-12-22T01:00:32.283Z] Not yet in this run: ng, rijks, acq, lgd, borghese, frick, morgan, va, louvre, capo, uffizi, brera, mam, ashmolean, jacquemart, khm, mfab, artic, moma, brit, dellav, tate-modern, tate-britain, wallace, cincinnati
+[2026-12-22T01:00:32.283Z]   Finish it with:  node scraper/sweep_prototype.js --continue
+[2026-12-22T01:00:32.283Z] No de-duplication is applied — see passThrough.
