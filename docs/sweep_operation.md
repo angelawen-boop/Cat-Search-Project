@@ -85,7 +85,7 @@ one-place check refuses a typed-out copy). Naming venues by hand overrides it, a
 - **The two machines never sweep the same venue** — doubling what a
   rate-limited venue sees turns a working venue into a blocked one.
 
-### Headed venues — `moma`, `brit`, `morgan`, `orsay`, `menil`, `cincinnati`
+### Headed venues — `moma`, `brit`, `morgan`, `orsay`, `menil`, `cincinnati`, `artic`
 
 **`headed: true`: on her machine the venue is swept in a visible Google Chrome
 on the profile `probe_headed.js open` seeds**, paced; never headless there,
@@ -97,7 +97,7 @@ Design: the HEADED block in `sweep_prototype.js`; `pacing.test.js` H-001 to H-00
 - **B — THE DEFAULT (her decision).** She opens Chrome, warms it up,
   LEAVES IT OPEN; the sweep attaches and works in a tab of its own, closing only
   its own tabs. No Chrome open → nothing asked, the run says so; never falls
-  back to A. **Clean at all six.**
+  back to A. **Clean at the first six; `artic` not yet run headed.**
 - **A — `--launch-chrome`.** The sweep launches Chrome, which announces it is
   driven by a program. Stopped part-way at MoMA and d'Orsay; kept, not default.
 - **C — her everyday Chrome and profile. Rejected** (§4.2).

@@ -102,12 +102,14 @@ person opening the site in an ordinary browser.
 
 ---
 
-## 2. The headed venues — `brit`, `orsay`, `morgan`, `moma`, `menil`, `cincinnati`
+## 2. The headed venues — `brit`, `orsay`, `morgan`, `moma`, `menil`, `cincinnati`, `artic`
 
 All behind Cloudflare, one pacing lane, all swept from her laptop in a visible
 Chrome on the seeded profile. `menil` and `cincinnati` were marked headed after
 Cloudflare began refusing the container (her decision); both settled headed — each one's first
-headed sweep (27 Nov) was clean, every page answered (her decision).
+headed sweep (27 Nov) was clean, every page answered (her decision). `artic` was headless
+(clean 15 Oct, 88 pages) until she reported it refused at home, which stopped the lane for the headed
+venues; made headed (her decision), not yet run that way.
 
 | Mode | What it is | Runs |
 |---|---|---|
@@ -199,7 +201,7 @@ is its only wait.
 
 ## 6. Art Institute of Chicago (`artic`)
 
-Swept from her laptop; the container gets Cloudflare's challenge. Her count
+Swept from her laptop, headed; the container gets Cloudflare's challenge. Her count
 matched on every page (12 Sep).
 
 - **Archive:** `history?year=YYYY`, 20 per page, `&page=2` for the rest. **Year

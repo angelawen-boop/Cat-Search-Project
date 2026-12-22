@@ -138,7 +138,8 @@ read from the marker rows — why the last attempt brought nothing. When the two
 `docs/venues.md`).
 
 **Access and pace — settled for the six Cloudflare venues:** paced sweeps from her laptop, in a visible Chrome on a profile
-she has browsed in, are clean at all six (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`). Menil and
+she has browsed in, are clean at all six (`docs/venues.md`, "The headed venues"; `docs/sweep_operation.md`). **The Art
+Institute is now headed too (her decision), not yet run that way** — her next home sweep shows it. Menil and
 Cincinnati joined them when Cloudflare began refusing the container (19 Nov); both settled headed (her decision), each
 one's first headed sweep clean, every page answered (`docs/sweep_records/`).
 

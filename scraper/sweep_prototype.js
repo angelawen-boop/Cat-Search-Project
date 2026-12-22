@@ -4200,6 +4200,8 @@ const VENUES = {
   },
 
   artic: {
+    // Headed (her decision): Cloudflare refused it headless, and a refusal there stops the lane for every headed venue.
+    headed: true,
     base: 'https://www.artic.edu',
     // A curator or organiser credit is its own paragraph ("X is curated by …").
     creditPara: /^(?:[^.]{0,160}\bis curated by\b|It is curated by\b|(?:This|The) exhibition is (?:co-)?organized by\b)/,
